@@ -1,0 +1,51 @@
+import type { Metadata, Viewport } from 'next';
+import type { ReactNode } from 'react';
+import '@fontsource-variable/bricolage-grotesque/wdth.css';
+import './globals.css';
+import { Footer } from '@/components/Footer';
+import { Masthead } from '@/components/Masthead';
+import { site } from '@/lib/config';
+import { getPosts, getProfile, getStories } from '@/lib/instagram';
+import { isDemoMode } from '@/lib/token';
+import { topTags } from '@/lib/transform';
+
+export const metadata: Metadata = {
+  metadataBase: new URL(site.url),
+  title: { default: `${site.name}: Nigerian entertainment and pop culture`, template: `%s | ${site.name}` },
+  description: site.description,
+  alternates: { canonical: '/', types: { 'application/rss+xml': '/feed.xml' } },
+  // Pages without a picture of their own (home, topics, About) share the logo card.
+  openGraph: { type: 'website', siteName: site.name, locale: 'en_NG', url: site.url, images: ['/og.png'] },
+  twitter: { card: 'summary_large_image', site: `@${site.handle}`, images: ['/og.png'] },
+};
+
+export const viewport: Viewport = {
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#ffffff' },
+    { media: '(prefers-color-scheme: dark)', color: '#131313' },
+  ],
+};
+
+export default async function RootLayout({ children }: { children: ReactNode }) {
+  // If Instagram is unreachable the chrome still renders; pages decide what to do about content.
+  const [posts, stories, profile] = await Promise.all([getPosts().catch(() => []), getStories(), getProfile()]);
+  const topics = topTags(posts, 10, posts.length > 30 ? 2 : 1);
+
+  return (
+    <html lang="en-NG">
+      <body>
+        <a className="skip" href="#main">
+          Skip to content
+        </a>
+        {isDemoMode() && (
+          <p className="demo-note">
+            Demo mode. These are sample posts. Add your Instagram token to show @{site.handle}.
+          </p>
+        )}
+        <Masthead topics={topics} hasStories={stories.length > 0} />
+        <main id="main">{children}</main>
+        <Footer bio={profile.bio} />
+      </body>
+    </html>
+  );
+}
