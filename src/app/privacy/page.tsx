@@ -57,7 +57,7 @@ export default function PrivacyPage() {
       <h3>When you contact us</h3>
       <p>
         If you email us or message us on Instagram, we receive your name, contact details and whatever you choose to send. We
-        use it only to reply and to deal with your request, for example a news tip, an advertising enquiry or a correction. We
+        use it only to reply and to deal with your request, for example a news tip, a press release or a correction. We
         keep this correspondence for as long as we need it for that purpose, and for up to three years afterwards in case of
         follow-up or a legal claim. We protect the identity of sources who ask to stay anonymous.
       </p>

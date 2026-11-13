@@ -56,9 +56,6 @@ export default async function AboutPage() {
           <strong>Corrections in the open.</strong> If we get something wrong, we fix it and say what changed. See{' '}
           <Link href="/contact#corrections">how to ask for a correction</Link>.
         </li>
-        <li>
-          <strong>Clear labels.</strong> Paid or sponsored content is always marked as such, and never dressed up as news.
-        </li>
       </ul>
 
       {(profile.followers !== null || profile.mediaCount !== null) && (
@@ -82,9 +79,9 @@ export default async function AboutPage() {
         </dl>
       )}
 
-      <h2>Work with us</h2>
+      <h2>Get in touch</h2>
       <p>
-        For news tips, advertising and partnerships, press enquiries or anything else, see our{' '}
+        For news tips, press releases, corrections or anything else, see our{' '}
         <Link href="/contact">contact page</Link>.
       </p>
 

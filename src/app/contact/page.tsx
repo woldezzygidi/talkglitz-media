@@ -5,7 +5,7 @@ import { site } from '@/lib/config';
 
 export const metadata: Metadata = {
   title: 'Contact us',
-  description: `How to reach ${site.legalName}: news tips, advertising, press, corrections and privacy requests.`,
+  description: `How to reach ${site.legalName}: news tips, press, corrections and privacy requests.`,
   alternates: { canonical: '/contact' },
 };
 
@@ -59,16 +59,6 @@ export default function ContactPage() {
           share.
         </p>
         <Reach subject="News tip" label="Send a tip" />
-      </section>
-
-      <section className="doc__block" id="advertising">
-        <h2>Advertising and partnerships</h2>
-        <p>
-          We work with brands, labels, film studios and event organisers on sponsored posts, campaign coverage and event
-          partnerships across our Instagram and this site. Tell us about your brand, your dates and your budget, and we will
-          come back with options. Sponsored content is always labelled.
-        </p>
-        <Reach subject="Advertising enquiry" label="Ask about advertising" />
       </section>
 
       <section className="doc__block" id="press">
