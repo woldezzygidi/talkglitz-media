@@ -20,6 +20,9 @@ const posts = readdirSync('data')
   .flatMap((f) => JSON.parse(gunzipSync(readFileSync(join('data', f))).toString('utf8')))
   .sort((a, b) => (a.d < b.d ? 1 : a.d > b.d ? -1 : 0)); // newest first
 
+// Safety net: a headline is plain text, never markup.
+for (const p of posts) p.t = p.t.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+
 const index = new Map(posts.map((p, i) => [p.s, i]));
 let files = 0;
 
