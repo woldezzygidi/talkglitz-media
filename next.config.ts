@@ -1,8 +1,41 @@
 import type { NextConfig } from 'next';
 
+/**
+ * talkglitz.media used to be a WordPress site. Its 23,000+ articles now live
+ * on archive.talkglitz.media at exactly the same paths. Any address that isn't
+ * a page of this site is sent there with a permanent (301) redirect, so old
+ * links, bookmarks and search rankings carry across.
+ */
+const ARCHIVE = 'https://archive.talkglitz.media';
+
+// Paths that belong to this site. Everything else is an old WordPress address.
+// Each is anchored, because real article slugs start with words like "about" and "iconic".
+const OURS = [
+  'post/', 'topic/', 'api/', '_next/', 'demo-media/',
+  'about/?$', 'feed\\.xml$', 'sitemap\\.xml$', 'robots\\.txt$',
+  'icon\\.png$', 'apple-icon\\.png$', 'favicon\\.ico$', 'logo\\.webp$', 'og\\.png$',
+].join('|');
+
 const config: NextConfig = {
   poweredByHeader: false,
   reactStrictMode: true,
+  // Old WordPress URLs end in "/". Without this, Next would first strip the
+  // slash with a redirect of its own, making a three-hop chain.
+  skipTrailingSlashRedirect: true,
+  async redirects() {
+    return [
+      // WordPress's RSS feed: subscribers get today's stories instead.
+      { source: '/feed', destination: '/feed.xml', statusCode: 301 },
+      { source: '/feed/', destination: '/feed.xml', statusCode: 301 },
+      // WordPress's About page.
+      { source: '/about-us', destination: '/about', statusCode: 301 },
+      { source: '/about-us/', destination: '/about', statusCode: 301 },
+      // WordPress search (/?s=davido) goes to the archive's search.
+      { source: '/', has: [{ type: 'query', key: 's' }], destination: `${ARCHIVE}/`, statusCode: 301 },
+      // Every other old address, same path on the archive.
+      { source: `/:path((?!(?:${OURS})).+)`, destination: `${ARCHIVE}/:path`, statusCode: 301 },
+    ];
+  },
   async headers() {
     return [
       {
