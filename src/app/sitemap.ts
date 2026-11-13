@@ -12,6 +12,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   return [
     { url: site.url, lastModified: newest, changeFrequency: 'hourly', priority: 1 },
     { url: `${site.url}/about`, changeFrequency: 'monthly', priority: 0.3 },
+    { url: `${site.url}/contact`, changeFrequency: 'yearly', priority: 0.3 },
+    { url: `${site.url}/privacy`, changeFrequency: 'yearly', priority: 0.1 },
+    { url: `${site.url}/cookies`, changeFrequency: 'yearly', priority: 0.1 },
     ...posts.map((post) => ({
       url: `${site.url}/post/${post.slug}`,
       lastModified: post.timestamp,

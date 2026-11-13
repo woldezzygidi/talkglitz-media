@@ -12,7 +12,7 @@ const ARCHIVE = 'https://archive.talkglitz.media';
 // Each is anchored, because real article slugs start with words like "about" and "iconic".
 const OURS = [
   'post/', 'topic/', 'api/', '_next/', 'demo-media/',
-  'about/?$', 'feed\\.xml$', 'sitemap\\.xml$', 'robots\\.txt$',
+  'about/?$', 'contact/?$', 'privacy/?$', 'cookies/?$', 'feed\\.xml$', 'sitemap\\.xml$', 'robots\\.txt$',
   'icon\\.png$', 'apple-icon\\.png$', 'favicon\\.ico$', 'logo\\.webp$', 'og\\.png$',
 ].join('|');
 
@@ -30,6 +30,10 @@ const config: NextConfig = {
       // WordPress's About page.
       { source: '/about-us', destination: '/about', statusCode: 301 },
       { source: '/about-us/', destination: '/about', statusCode: 301 },
+      // Other WordPress-era page addresses.
+      ...['contact-us', 'contact', 'advertise', 'advertise-with-us'].map((p) => ({ source: `/${p}/`, destination: '/contact', statusCode: 301 as const })),
+      ...['privacy-policy', 'privacy'].map((p) => ({ source: `/${p}/`, destination: '/privacy', statusCode: 301 as const })),
+      ...['cookie-policy', 'cookies'].map((p) => ({ source: `/${p}/`, destination: '/cookies', statusCode: 301 as const })),
       // WordPress search (/?s=davido) goes to the archive's search.
       { source: '/', has: [{ type: 'query', key: 's' }], destination: `${ARCHIVE}/`, statusCode: 301 },
       // Every other old address, same path on the archive.

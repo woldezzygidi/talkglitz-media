@@ -10,26 +10,24 @@ export function Footer({ bio }: { bio: string }) {
           <Wordmark />
           <p>{bio || site.description}</p>
         </div>
-        <ul className="foot__links">
-          <li>
-            <a href={site.instagramUrl} target="_blank" rel="noopener noreferrer">
-              Instagram
-            </a>
-          </li>
-          <li>
-            <Link href="/about">About</Link>
-          </li>
-          <li>
-            <a href="/feed.xml">RSS feed</a>
-          </li>
-          {site.contactEmail && (
+        <nav className="foot__cols" aria-label="Footer">
+          <ul className="foot__links">
+            <li><Link href="/about">About us</Link></li>
+            <li><Link href="/contact">Contact us</Link></li>
+            <li><Link href="/contact#advertising">Advertise</Link></li>
+            <li><a href={site.archiveUrl}>Archive</a></li>
+          </ul>
+          <ul className="foot__links">
             <li>
-              <a href={`mailto:${site.contactEmail}`}>Contact</a>
+              <a href={site.instagramUrl} target="_blank" rel="noopener noreferrer">Instagram</a>
             </li>
-          )}
-        </ul>
+            <li><a href="/feed.xml">RSS feed</a></li>
+            <li><Link href="/privacy">Privacy policy</Link></li>
+            <li><Link href="/cookies">Cookie policy</Link></li>
+          </ul>
+        </nav>
         <p className="foot__fine">
-          Every post on this site is published first on our Instagram, @{site.handle}. © {new Date().getFullYear()} {site.name} Media.
+          © {new Date().getFullYear()} {site.legalName}. Every post on this site is published first on our Instagram, @{site.handle}.
         </p>
       </div>
     </footer>

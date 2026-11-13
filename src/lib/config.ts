@@ -15,7 +15,13 @@ export const site = {
   locale: 'en-NG',
   timeZone: 'Africa/Lagos',
   contactEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL || '',
+  /** The business behind the site, as named in the legal pages. */
+  legalName: 'TalkGlitz Media',
+  archiveUrl: 'https://archive.talkglitz.media',
 } as const;
+
+/** Date the privacy and cookie policies last changed. Update it whenever they do. */
+export const policyUpdated = '13 November 2026';
 
 export const feed = {
   /** Seconds before the site asks Instagram for posts again. */

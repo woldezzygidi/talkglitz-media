@@ -150,6 +150,9 @@ ${body}
       <li><a href="${IG}" rel="noopener" target="_blank">Instagram</a></li>
       <li><a href="/years/">Browse by year</a></li>
       <li><a href="/search/">Search the archive</a></li>
+      <li><a href="${MAIN}/contact">Contact us</a></li>
+      <li><a href="${MAIN}/privacy">Privacy policy</a></li>
+      <li><a href="${MAIN}/cookies">Cookie policy</a></li>
     </ul>
     <p class="foot__fine">© ${new Date().getUTCFullYear()} TalkGlitz Media.</p>
   </div>
