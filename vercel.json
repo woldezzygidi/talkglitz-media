@@ -1,6 +1,10 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "ignoreCommand": "git diff --quiet HEAD^ HEAD -- . ':(exclude)archive' ':(exclude)automation' ':(exclude).github' ':(exclude)README.md'",
   "crons": [
-    { "path": "/api/cron/refresh-token", "schedule": "0 3 * * 1" }
+    {
+      "path": "/api/cron/refresh-token",
+      "schedule": "0 3 * * 1"
+    }
   ]
 }
