@@ -43,9 +43,43 @@ function parseFeed(xml, fallbackSource) {
     const date = Date.parse(decode(tag(block, 'pubDate') || tag(block, 'published') || tag(block, 'updated') || tag(block, 'dc:date')));
     const summary = decode(tag(block, 'description') || tag(block, 'summary') || tag(block, 'content:encoded')).slice(0, 600);
     const source = decode(tag(block, 'source')) || fallbackSource;
-    if (title && /^https?:\/\//.test(link)) items.push({ title, link, date: Number.isFinite(date) ? date : Date.now(), summary, source });
+    const image = feedImage(block);
+    if (title && /^https?:\/\//.test(link)) items.push({ title, link, date: Number.isFinite(date) ? date : Date.now(), summary, source, image });
   }
   return items;
+}
+
+/** A picture the feed itself attaches to the item, if any. */
+function feedImage(block) {
+  const pick = (re) => block.match(re)?.[1]?.replace(/&amp;/g, '&');
+  const url =
+    pick(/<media:content[^>]+url="([^"]+)"[^>]*(?:medium="image"|type="image)/i) ||
+    pick(/<media:content[^>]+url="([^"]+\.(?:jpe?g|png|webp)[^"]*)"/i) ||
+    pick(/<media:thumbnail[^>]+url="([^"]+)"/i) ||
+    pick(/<enclosure[^>]+url="([^"]+)"[^>]*type="image/i) ||
+    pick(/<img[^>]+src=["']([^"']+\.(?:jpe?g|png|webp)[^"']*)["']/i) ||
+    pick(/&lt;img[^&]+src=&quot;([^&]+\.(?:jpe?g|png|webp)[^&]*)&quot;/i);
+  return url && /^https:\/\//.test(url) && !/gravatar|emoji|logo|avatar|1x1|pixel/i.test(url) ? url : '';
+}
+
+/** From the article page: its social-preview picture, site name, and any video it embeds. */
+async function articleMedia(url) {
+  if (/news\.google\.com/.test(new URL(url).host)) return {};
+  try {
+    const html = await get(url);
+    const meta = (prop) =>
+      html.match(new RegExp(`<meta[^>]+(?:property|name)=["']${prop}["'][^>]+content=["']([^"']+)["']`, 'i'))?.[1] ||
+      html.match(new RegExp(`<meta[^>]+content=["']([^"']+)["'][^>]+(?:property|name)=["']${prop}["']`, 'i'))?.[1];
+    const image = (meta('og:image') || meta('og:image:url') || meta('twitter:image') || '').replace(/&amp;/g, '&');
+    const site = decode(meta('og:site_name') || '');
+    const yt = html.match(/(?:youtube\.com\/embed\/|youtube\.com\/watch\?v=|youtu\.be\/)([\w-]{11})/i)?.[1];
+    const ig = html.match(/https:\/\/www\.instagram\.com\/(?:p|reel|tv)\/[\w-]+/i)?.[0];
+    const tt = html.match(/https:\/\/www\.tiktok\.com\/@[\w.]+\/video\/\d+/i)?.[0];
+    const video = yt ? `https://www.youtube.com/watch?v=${yt}` : ig ? `${ig}/` : tt || '';
+    return { image: /^https:\/\//.test(image) ? image : '', site, video };
+  } catch {
+    return {};
+  }
 }
 
 async function get(url) {
@@ -137,12 +171,17 @@ Return JSON only: {"drafts":[{
   "caption": "the Instagram caption (no hashtags in it)",
   "hashtags": ["6 to 10 relevant hashtags without #, mixing specific names and broad tags like NaijaEntertainment"],
   "category": "one or two words, e.g. Music, Celebrity, Nollywood, Reality TV, Style, Sport, Viral",
-  "whyHot": "one sentence for the editor on why this will do well"
+  "whyHot": "one sentence for the editor on why this will do well",
+  "isVideo": true if the story is mainly about a video, clip, music video, trailer or viral skit, otherwise false
 }]}
+When two stories are equally good, prefer one marked (has picture).
 Write at most ${DRAFTS_PER_RUN} drafts. If nothing is worth posting, return {"drafts":[]}.`;
 
 async function write(items, trends) {
-  const list = items.slice(0, 30).map((it, i) => `[${i}] ${it.title}\n    source: ${it.source}\n    ${it.summary.slice(0, 350)}`).join('\n');
+  const list = items
+    .slice(0, 30)
+    .map((it, i) => `[${i}] ${it.title}${it.image ? ' (has picture)' : ''}\n    source: ${it.source}\n    ${it.summary.slice(0, 350)}`)
+    .join('\n');
   const user = `What Nigeria is searching for right now: ${trends.join(', ') || 'unknown'}\n\nFresh headlines:\n${list}`;
   let lastErr;
   for (const model of MODELS) {
@@ -185,16 +224,26 @@ if (items.length) {
   log(`${fresh.length} not seen before`);
   if (fresh.length) {
     const raw = await write(fresh, trends);
-    const drafts = raw
-      .filter((d) => Number.isInteger(d.index) && fresh[d.index])
-      .map((d) => ({
-        cardText: d.cardText,
-        caption: d.caption,
-        hashtags: d.hashtags,
-        category: d.category,
-        whyHot: d.whyHot,
-        sources: [{ name: fresh[d.index].source, url: fresh[d.index].link }],
-      }));
+    const picked = raw.filter((d) => Number.isInteger(d.index) && fresh[d.index]);
+    const drafts = await Promise.all(
+      picked.map(async (d) => {
+        const item = fresh[d.index];
+        const media = item.image && !d.isVideo ? {} : await articleMedia(item.link);
+        const image = item.image || media.image || '';
+        return {
+          cardText: d.cardText,
+          caption: d.caption,
+          hashtags: d.hashtags,
+          category: d.category,
+          whyHot: d.whyHot,
+          sources: [{ name: item.source, url: item.link }],
+          image: image || undefined,
+          imageCredit: image ? media.site || item.source : undefined,
+          videoUrl: d.isVideo && media.video ? media.video : undefined,
+        };
+      }),
+    );
+    log(`Pictures found for ${drafts.filter((d) => d.image).length} of ${drafts.length}; video links for ${drafts.filter((d) => d.videoUrl).length}`);
     const res = await site('/api/studio/ingest', { drafts, seen: fresh.slice(0, 30).map((i) => i.link) });
     added = res.added;
   }

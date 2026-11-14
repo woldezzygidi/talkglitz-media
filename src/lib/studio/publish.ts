@@ -8,7 +8,11 @@ import { site } from '../config';
 const GRAPH = 'https://graph.facebook.com/v22.0';
 
 export function fullCaption(d: Draft): string {
-  const credit = d.sources.length ? `\n\n📰 Source: ${d.sources.map((s) => s.name).join(', ')}` : '';
+  const lines: string[] = [];
+  if (d.videoUrl) lines.push(`▶️ Watch: ${d.videoUrl}`);
+  if (d.sources.length) lines.push(`📰 Source: ${d.sources.map((s) => s.name).join(', ')}`);
+  if (d.image) lines.push(`📸 ${d.imageCredit || d.sources[0]?.name || 'Original source'}`);
+  const credit = lines.length ? `\n\n${lines.join('\n')}` : '';
   const tags = d.hashtags.length ? `\n.\n.\n${d.hashtags.map((t) => `#${t.replace(/^#/, '')}`).join(' ')}` : '';
   return `${d.caption.trim()}${credit}${tags}`.slice(0, 2200);
 }

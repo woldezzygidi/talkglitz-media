@@ -1484,3 +1484,5 @@ button {
 .btn--ghost { background: none; border-color: transparent; color: var(--muted); }
 .btn--ghost:hover { color: var(--ink); }
 .draft__msg { min-height: 1.4em; font-size: 0.9375rem; font-weight: 600; color: var(--muted); }
+.draft__hint { font-size: 0.875rem; color: var(--muted); }
+.draft__field--small { flex: 0 0 13rem; }

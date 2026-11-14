@@ -14,6 +14,9 @@ type Body = {
   caption?: string;
   hashtags?: string;
   category?: string;
+  image?: string;
+  imageCredit?: string;
+  videoUrl?: string;
 };
 
 /** Reviewer actions from /studio. Protected by the studio password (see src/proxy.ts). */
@@ -31,6 +34,9 @@ export async function POST(req: Request) {
   if (body.hashtags !== undefined) {
     d.hashtags = body.hashtags.split(/[\s,]+/).map((t) => t.replace(/[^\p{L}\p{N}_]/gu, '')).filter(Boolean).slice(0, 12);
   }
+  if (body.image !== undefined) d.image = /^https:\/\//.test(body.image.trim()) ? body.image.trim() : undefined;
+  if (body.imageCredit !== undefined) d.imageCredit = body.imageCredit.trim().slice(0, 60) || undefined;
+  if (body.videoUrl !== undefined) d.videoUrl = /^https:\/\//.test(body.videoUrl.trim()) ? body.videoUrl.trim() : undefined;
   d.updatedAt = Date.now();
 
   switch (body.action) {

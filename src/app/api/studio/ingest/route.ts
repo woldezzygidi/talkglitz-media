@@ -30,6 +30,9 @@ export async function POST(req: Request) {
         .filter((s) => /^https?:\/\//.test(String(s?.url)))
         .slice(0, 3)
         .map((s) => ({ name: clean(s.name, 60), url: String(s.url).slice(0, 600) })),
+      image: /^https:\/\//.test(String(d.image)) ? String(d.image).slice(0, 1000) : undefined,
+      imageCredit: d.image ? clean(d.imageCredit, 60) || undefined : undefined,
+      videoUrl: /^https:\/\//.test(String(d.videoUrl)) ? String(d.videoUrl).slice(0, 600) : undefined,
     }))
     .filter((d) => d.cardText && d.caption && d.sources.length);
 

@@ -71,6 +71,9 @@ function DraftCard({ draft, onChange }: { draft: Draft; onChange: (d: Draft) => 
   const [caption, setCaption] = useState(draft.caption);
   const [hashtags, setHashtags] = useState(draft.hashtags.join(' '));
   const [category, setCategory] = useState(draft.category);
+  const [image, setImage] = useState(draft.image ?? '');
+  const [imageCredit, setImageCredit] = useState(draft.imageCredit ?? '');
+  const [videoUrl, setVideoUrl] = useState(draft.videoUrl ?? '');
   const [busy, setBusy] = useState('');
   const [msg, setMsg] = useState(draft.error ?? '');
   const editable = draft.status !== 'published';
@@ -83,7 +86,7 @@ function DraftCard({ draft, onChange }: { draft: Draft; onChange: (d: Draft) => 
       const res = await fetch('/api/studio/action', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ id: draft.id, action, cardText, caption, hashtags, category }),
+        body: JSON.stringify({ id: draft.id, action, cardText, caption, hashtags, category, image, imageCredit, videoUrl }),
       });
       const json = (await res.json()) as { draft?: Draft; message?: string };
       if (json.draft) onChange(json.draft);
@@ -137,6 +140,24 @@ function DraftCard({ draft, onChange }: { draft: Draft; onChange: (d: Draft) => 
             <input value={category} maxLength={24} onChange={(e) => setCategory(e.target.value)} disabled={!editable} />
           </label>
         </div>
+
+        <div className="draft__row">
+          <label className="draft__field">
+            <span>Picture link (leave empty for a text-only card)</span>
+            <input value={image} type="url" placeholder="https://…" onChange={(e) => setImage(e.target.value)} disabled={!editable} />
+          </label>
+          <label className="draft__field draft__field--small">
+            <span>Photo credit</span>
+            <input value={imageCredit} maxLength={60} onChange={(e) => setImageCredit(e.target.value)} disabled={!editable} />
+          </label>
+        </div>
+        <label className="draft__field">
+          <span>Video link (adds a play badge and a “Watch” link to the caption)</span>
+          <input value={videoUrl} type="url" placeholder="https://…" onChange={(e) => setVideoUrl(e.target.value)} disabled={!editable} />
+        </label>
+        {editable && (
+          <p className="draft__hint">Changed the picture or headline? Press Save edits to refresh the preview.</p>
+        )}
 
         {editable && (
           <div className="draft__actions">

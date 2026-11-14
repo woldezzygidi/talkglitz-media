@@ -20,25 +20,39 @@ function load() {
   return assets;
 }
 
-function headlineSize(text: string): number {
+function headlineSize(text: string, withImage: boolean): number {
   const n = text.length;
-  if (n <= 32) return 132;
-  if (n <= 50) return 112;
-  if (n <= 70) return 96;
-  if (n <= 95) return 84;
-  return 72;
+  const scale = withImage ? 0.78 : 1;
+  const base = n <= 32 ? 132 : n <= 50 ? 112 : n <= 70 ? 96 : n <= 95 ? 84 : 72;
+  return Math.round(base * scale);
 }
 
-/**
- * The branded image Instagram posts: black card, the logo's four TV colours,
- * a big condensed headline. JPEG, because that is what Instagram accepts.
- * Public on purpose: Instagram has to fetch it.
- */
+const PHOTO_W = 920;
+const PHOTO_H = 640;
+
+/** Fetch the story's picture and crop it to the panel. Any failure means "no picture". */
+async function photo(url?: string): Promise<string | null> {
+  if (!url) return null;
+  try {
+    const res = await fetch(url, {
+      headers: { 'User-Agent': 'Mozilla/5.0 (compatible; TalkGlitzStudio/1.0; +https://talkglitz.media/about)', Accept: 'image/*' },
+      signal: AbortSignal.timeout(8000),
+    });
+    if (!res.ok || !(res.headers.get('content-type') ?? '').startsWith('image/')) return null;
+    const buf = Buffer.from(await res.arrayBuffer());
+    const out = await sharp(buf).resize(PHOTO_W, PHOTO_H, { fit: 'cover', position: 'attention' }).jpeg({ quality: 88 }).toBuffer();
+    return `data:image/jpeg;base64,${out.toString('base64')}`;
+  } catch {
+    return null;
+  }
+}
+
 export async function GET(_req: Request, { params }: { params: Promise<{ id: string }> }) {
   const draft = await getDraft((await params).id);
   if (!draft) return new Response('Not found', { status: 404 });
-  const { bold, regular, logo } = await load();
+  const [{ bold, regular, logo }, pic] = await Promise.all([load(), photo(draft.image)]);
   const source = draft.sources[0]?.name;
+  const credit = draft.imageCredit || source;
 
   const png = new ImageResponse(
     (
@@ -61,8 +75,28 @@ export async function GET(_req: Request, { params }: { params: Promise<{ id: str
               </span>
             )}
           </div>
-          <div style={{ display: 'flex', flex: 1, alignItems: 'flex-end', paddingBottom: 56 }}>
-            <div style={{ display: 'flex', fontFamily: 'Bold', fontSize: headlineSize(draft.cardText), lineHeight: 1.02, letterSpacing: -1.5 }}>
+          {pic && (
+            <div style={{ display: 'flex', position: 'relative', marginTop: 48, width: PHOTO_W, height: PHOTO_H, borderRadius: 18, overflow: 'hidden' }}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={pic} width={PHOTO_W} height={PHOTO_H} alt="" style={{ objectFit: 'cover' }} />
+              {draft.videoUrl && (
+                <div style={{ position: 'absolute', left: 0, top: 0, width: PHOTO_W, height: PHOTO_H, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', width: 150, height: 150, borderRadius: 999, background: 'rgba(19,19,19,0.72)', border: '6px solid #f4f4f4' }}>
+                    <svg width="56" height="66" viewBox="0 0 12 14" style={{ marginLeft: 12 }}>
+                      <path d="M0 0 L12 7 L0 14 Z" fill="#f4f4f4" />
+                    </svg>
+                  </div>
+                </div>
+              )}
+              {credit && (
+                <div style={{ position: 'absolute', right: 16, bottom: 16, display: 'flex', background: 'rgba(19,19,19,0.78)', color: '#f4f4f4', fontSize: 24, padding: '6px 14px', borderRadius: 8 }}>
+                  Photo: {credit}
+                </div>
+              )}
+            </div>
+          )}
+          <div style={{ display: 'flex', flex: 1, alignItems: pic ? 'center' : 'flex-end', paddingBottom: pic ? 16 : 56, paddingTop: pic ? 24 : 0 }}>
+            <div style={{ display: 'flex', fontFamily: 'Bold', fontSize: headlineSize(draft.cardText, Boolean(pic)), lineHeight: 1.02, letterSpacing: -1.5 }}>
               {draft.cardText}
             </div>
           </div>

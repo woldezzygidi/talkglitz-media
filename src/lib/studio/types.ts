@@ -19,6 +19,12 @@ export interface Draft {
   /** Why the job thinks this is worth posting: shown to the reviewer only. */
   whyHot: string;
   sources: Source[];
+  /** The story's own picture (or video thumbnail), shown inside the card with a credit. */
+  image?: string;
+  /** Who the picture belongs to, printed on the card and in the caption. */
+  imageCredit?: string;
+  /** The story is mainly a video: the card gets a play badge and the caption links to it. */
+  videoUrl?: string;
   /** When it will go out (ms since epoch), once approved. */
   slot?: number;
   publishedAt?: number;
@@ -28,4 +34,4 @@ export interface Draft {
 }
 
 /** What the hourly job sends in. */
-export type IncomingDraft = Pick<Draft, 'cardText' | 'caption' | 'hashtags' | 'category' | 'whyHot' | 'sources'>;
+export type IncomingDraft = Pick<Draft, 'cardText' | 'caption' | 'hashtags' | 'category' | 'whyHot' | 'sources' | 'image' | 'imageCredit' | 'videoUrl'>;
