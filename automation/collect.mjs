@@ -14,9 +14,7 @@ import { readFileSync } from 'node:fs';
 const SITE = (process.env.SITE_URL || 'https://talkglitz.media').replace(/\/+$/, '');
 const SECRET = process.env.STUDIO_SECRET;
 const GEMINI_KEY = process.env.GEMINI_API_KEY;
-const MODELS = (process.env.STUDIO_MODELS || 'gemini-3.8-flash,gemini-3.5-flash,gemini-3.5-flash-lite')
-  .split(',')
-  .map((s) => s.trim());
+const MODELS = (process.env.STUDIO_MODELS || 'gemini-3.8-flash,gemini-3.5-flash,gemini-3.5-flash-lite').split(',').map((s) => s.trim());
 const DRAFTS_PER_RUN = Number(process.env.DRAFTS_PER_RUN || 3);
 const MAX_AGE_H = 18;
 
@@ -57,8 +55,10 @@ function parseFeed(xml, fallbackSource) {
     const summary = decode(tag(block, 'description') || tag(block, 'summary') || tag(block, 'content:encoded')).slice(0, 600);
     const source = decode(tag(block, 'source')) || fallbackSource;
     const image = feedImage(block);
+    // WordPress feeds (BellaNaija, NotJustOk…) often carry the whole article here.
+    const content = articleFromHtml(tag(block, 'content:encoded').replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1'));
     if (title && /^https?:\/\//.test(link))
-      items.push({ title, link, date: Number.isFinite(date) ? date : Date.now(), summary, source, image });
+      items.push({ title, link, date: Number.isFinite(date) ? date : Date.now(), summary, source, image, content });
   }
   return items;
 }
@@ -76,8 +76,30 @@ function feedImage(block) {
   return url && /^https:\/\//.test(url) && !/gravatar|emoji|logo|avatar|1x1|pixel/i.test(url) ? url : '';
 }
 
-/** From the article page: its social-preview picture, site name, and any video it embeds. */
-async function articleMedia(url) {
+/** The readable body of an article: its paragraphs, minus menus, ads and "read also" links. */
+const BOILERPLATE =
+  /^(read (also|more)|also read|related|recommended|advertisement|sponsored|subscribe|sign up|follow us|click here|join our|download our|share this|source:|photo:|image:|credit:|watch the video|see (more|photos)|©)/i;
+function articleFromHtml(html = '') {
+  if (!html) return '';
+  let body = html.replace(/<(script|style|noscript|svg|nav|header|footer|aside|form|figure|iframe)[\s\S]*?<\/\1>/gi, ' ');
+  const main =
+    body.match(/<article[\s\S]*?<\/article>/i)?.[0] ||
+    body.match(/<div[^>]+(?:entry-content|article-body|post-content|story-body|article-content|td-post-content)[^>]*>[\s\S]*$/i)?.[0];
+  if (main && main.length > 500) body = main;
+  const paras = [];
+  const seen = new Set();
+  for (const m of body.matchAll(/<(p|h2|h3|li|blockquote)[^>]*>([\s\S]*?)<\/\1>/gi)) {
+    const text = decode(m[2]);
+    if (text.length < 35 || BOILERPLATE.test(text) || seen.has(text)) continue;
+    if (/cookie|javascript|newsletter|all rights reserved/i.test(text) && text.length < 160) continue;
+    seen.add(text);
+    paras.push(text);
+  }
+  return paras.join('\n').slice(0, 9000);
+}
+
+/** From the article page: its social-preview picture, site name, any video it embeds, and the article text. */
+async function articlePage(url) {
   if (/news\.google\.com/.test(new URL(url).host)) return {};
   try {
     const html = await get(url);
@@ -90,7 +112,7 @@ async function articleMedia(url) {
     const ig = html.match(/https:\/\/www\.instagram\.com\/(?:p|reel|tv)\/[\w-]+/i)?.[0];
     const tt = html.match(/https:\/\/www\.tiktok\.com\/@[\w.]+\/video\/\d+/i)?.[0];
     const video = yt ? `https://www.youtube.com/watch?v=${yt}` : ig ? `${ig}/` : tt || '';
-    return { image: /^https:\/\//.test(image) ? image : '', site, video };
+    return { image: /^https:\/\//.test(image) ? image : '', site, video, text: articleFromHtml(html) };
   } catch {
     return {};
   }
@@ -168,6 +190,21 @@ async function site(path, body) {
 
 /* ── Writing ──────────────────────────────────────────────────────────── */
 
+const RULES = `Accuracy rules, no exceptions:
+- Use ONLY facts stated in the material you are given. Never add names, numbers, dates, quotes or details that are not there.
+- Attribute: say who reported it ("according to Pulse Nigeria", "X said on Instagram").
+- Allegations stay allegations ("reportedly", "alleged"). Never state as fact that a named person did something wrong.
+- No insults, body shaming, or mocking anyone's appearance, religion, ethnicity or family.
+
+Caption structure (the first paragraph also becomes the headline of the post on talkglitz.media):
+- First paragraph: ONE short headline sentence, 50–90 characters, that says the news on its own (who + what).
+  No emojis, hashtags or quotes in it. Then a blank line.
+- Then short paragraphs with the details and attribution.
+- Style: lively, warm, Naija-flavoured but clear English (light pidgin is fine, e.g. "e choke"),
+  a few fitting emojis after the first paragraph.
+- Do NOT ask readers to comment, share, tag friends, like or follow, and do not end with a question to the audience
+  ("What do you think?", "Drop your thoughts", "Let us know in the comments"). End on a fact or a punchy line.`;
+
 const SYSTEM = `You are the social desk editor at TalkGlitz, a Nigerian entertainment and pop culture brand on Instagram (@talkglitz).
 You pick the most buzzworthy stories from a list of fresh headlines and write Instagram posts for them.
 
@@ -176,20 +213,8 @@ reality TV (BBNaija), skits and viral moments, fashion and owambe culture, Niger
 or that match what Nigeria is searching for. Skip hard politics, crime with private victims, deaths of private people, medical claims,
 and anything that is only a rumour from an unnamed source.
 
-Accuracy rules, no exceptions:
-- Use ONLY facts stated in the item's title and summary. Never add names, numbers, dates, quotes or details that are not there.
-- Attribute: say who reported it ("according to Pulse Nigeria", "X said on Instagram").
-- Allegations stay allegations ("reportedly", "alleged"). Never state as fact that a named person did something wrong.
-- No insults, body shaming, or mocking anyone's appearance, religion, ethnicity or family.
-
-Caption structure (the first paragraph also becomes the headline of the post on talkglitz.media):
-- First paragraph: ONE short headline sentence, 50–90 characters, that says the news on its own (who + what).
-  No emojis, hashtags or quotes in it. Then a blank line.
-- Then 1–3 short paragraphs with the details and attribution.
-- Style: lively, warm, Naija-flavoured but clear English (light pidgin is fine, e.g. "e choke"), 60–140 words in total,
-  a few fitting emojis after the first paragraph.
-- Do NOT ask readers to comment, share, tag friends, like or follow, and do not end with a question to the audience
-  ("What do you think?", "Drop your thoughts", "Let us know in the comments"). End on a fact or a punchy line.
+${RULES}
+- Length here: 60–140 words. (A fuller version is written afterwards from the whole article.)
 
 Return JSON only: {"drafts":[{
   "index": <number of the item you used>,
@@ -200,14 +225,39 @@ Return JSON only: {"drafts":[{
   "whyHot": "one sentence for the editor on why this will do well",
   "isVideo": true if the story is mainly about a video, clip, music video, trailer or viral skit, otherwise false
 }]}
-When two stories are equally good, prefer one marked (has picture).
+When two stories are equally good, prefer one marked (has picture), then one marked (full article).
 Write at most ${DRAFTS_PER_RUN} drafts. If nothing is worth posting, return {"drafts":[]}.`;
+
+const FULL = `You are the social desk editor at TalkGlitz, a Nigerian entertainment and pop culture brand on Instagram (@talkglitz).
+You get one news article. Write the Instagram post that fully summarises it, so a follower knows the whole story
+without opening the link.
+
+Coverage: include EVERY material fact in the article: who, what, when, where, how and why; names and roles; numbers, prices,
+dates, titles of songs, films, shows and features; the direct quotes that matter (short, in quotation marks, attributed);
+what happened before and what happens next; reactions the article reports. Leave out only navigation text, adverts,
+unrelated "read also" links and repetition. Do not pad.
+
+${RULES}
+- Length: as long as the article needs, usually 120–260 words, never more than 1,500 characters.
+
+Return JSON only: {
+  "cardText": "headline for the image, max 70 characters, punchy, factual, no hashtags or emojis",
+  "caption": "the Instagram caption (no hashtags in it)",
+  "hashtags": ["6 to 10 relevant hashtags without #"],
+  "category": "one or two words",
+  "isVideo": true or false
+}`;
 
 // Safety net for the rules above: drop a closing "comment below"-style line, and make
 // sure the first paragraph is short enough to be the website headline.
-const ENGAGEMENT = /\b(comment|comments|let us know|tell us|drop (your|a)|share (your|this)|tag (a|your)|sound off|thoughts\??|what do you think|who else|are you (excited|ready)|would you|do you)\b/i;
+const ENGAGEMENT =
+  /\b(comment|comments|let us know|tell us|drop (your|a)|share (your|this)|tag (a|your)|sound off|thoughts\??|what do you think|who else|are you (excited|ready)|would you|do you)\b/i;
 function tidyCaption(caption = '') {
-  let paras = String(caption).replace(/\r/g, '').split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
+  let paras = String(caption)
+    .replace(/\r/g, '')
+    .split(/\n\s*\n/)
+    .map((p) => p.trim())
+    .filter(Boolean);
   while (paras.length > 1) {
     const last = paras[paras.length - 1];
     const lines = last.split('\n');
@@ -228,9 +278,24 @@ function tidyCaption(caption = '') {
 async function write(items, trends) {
   const list = items
     .slice(0, 30)
-    .map((it, i) => `[${i}] ${it.title}${it.image ? ' (has picture)' : ''}\n    source: ${it.source}\n    ${it.summary.slice(0, 350)}`)
+    .map((it, i) => {
+      const full = !/news\.google\.com/.test(it.link) || it.content ? ' (full article)' : '';
+      return `[${i}] ${it.title}${it.image ? ' (has picture)' : ''}${full}\n    source: ${it.source}\n    ${it.summary.slice(0, 350)}`;
+    })
     .join('\n');
   const user = `What Nigeria is searching for right now: ${trends.join(', ') || 'unknown'}\n\nFresh headlines:\n${list}`;
+  const parsed = await gemini(SYSTEM, user);
+  return Array.isArray(parsed) ? parsed : (parsed.drafts ?? parsed.posts ?? []);
+}
+
+/** Rewrites one picked draft from the whole article, so nothing in the story is left out. */
+async function writeFull(item, text) {
+  const user = `Source: ${item.source}\nLink: ${item.link}\nHeadline: ${item.title}\n\nArticle:\n${text}`;
+  const out = await gemini(FULL, user);
+  return out && typeof out.caption === 'string' && out.caption.length > 80 ? out : null;
+}
+
+async function gemini(system, user) {
   let lastErr;
   for (const model of MODELS) {
     try {
@@ -238,7 +303,7 @@ async function write(items, trends) {
         method: 'POST',
         headers: { 'x-goog-api-key': GEMINI_KEY, 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          systemInstruction: { parts: [{ text: SYSTEM }] },
+          systemInstruction: { parts: [{ text: system }] },
           contents: [{ role: 'user', parts: [{ text: user }] }],
           generationConfig: { responseMimeType: 'application/json', temperature: 0.6 },
         }),
@@ -259,9 +324,8 @@ async function write(items, trends) {
       } catch {
         log(`  ${model} returned text that isn't JSON: ${content.slice(0, 300)}`);
       }
-      const drafts = Array.isArray(parsed) ? parsed : (parsed.drafts ?? parsed.posts ?? []);
-      log(`Wrote ${drafts.length} drafts with ${model}`);
-      return drafts;
+      log(`  answered by ${model}`);
+      return parsed;
     } catch (e) {
       lastErr = e;
       log(`  ${model} failed: ${e.message}`);
@@ -290,24 +354,34 @@ if (items.length) {
     });
     if (raw) {
       const picked = raw.filter((d) => Number.isInteger(d.index) && fresh[d.index]);
-      const drafts = await Promise.all(
-        picked.map(async (d) => {
-          const item = fresh[d.index];
-          const media = item.image && !d.isVideo ? {} : await articleMedia(item.link);
-          const image = item.image || media.image || '';
-          return {
-            cardText: d.cardText,
-            caption: tidyCaption(d.caption),
-            hashtags: d.hashtags,
-            category: d.category,
-            whyHot: d.whyHot,
-            sources: [{ name: item.source, url: item.link }],
-            image: image || undefined,
-            imageCredit: image ? media.site || item.source : undefined,
-            videoUrl: d.isVideo && media.video ? media.video : undefined,
-          };
-        }),
-      );
+      log(`Picked ${picked.length} stories`);
+      const drafts = [];
+      for (const d of picked) {
+        const item = fresh[d.index];
+        const page = await articlePage(item.link);
+        const text = (page.text?.length ?? 0) > (item.content?.length ?? 0) ? page.text : item.content;
+        let w = d;
+        if (text && text.length > 400) {
+          const full = await writeFull(item, text).catch((e) => {
+            log(`  full write failed: ${e.message}`);
+            return null;
+          });
+          if (full) w = { ...d, ...full, whyHot: d.whyHot };
+          log(`  ${item.title.slice(0, 60)}: ${full ? `written from the full article (${text.length} chars)` : 'kept the short version'}`);
+        } else log(`  ${item.title.slice(0, 60)}: no article text found, kept the short version`);
+        const image = item.image || page.image || '';
+        drafts.push({
+          cardText: w.cardText,
+          caption: tidyCaption(w.caption),
+          hashtags: w.hashtags,
+          category: w.category,
+          whyHot: w.whyHot,
+          sources: [{ name: item.source, url: item.link }],
+          image: image || undefined,
+          imageCredit: image ? page.site || item.source : undefined,
+          videoUrl: w.isVideo && page.video ? page.video : undefined,
+        });
+      }
       log(
         `Pictures found for ${drafts.filter((d) => d.image).length} of ${drafts.length}; video links for ${drafts.filter((d) => d.videoUrl).length}`,
       );
