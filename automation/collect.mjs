@@ -48,7 +48,10 @@ const tag = (xml, name) => xml.match(new RegExp(`<${name}[^>]*>([\\s\\S]*?)</${n
 function parseFeed(xml, fallbackSource) {
   const items = [];
   for (const block of xml.match(/<item[\s>][\s\S]*?<\/item>|<entry[\s>][\s\S]*?<\/entry>/gi) ?? []) {
-    const title = decode(tag(block, 'title'));
+    const source0 = decode(tag(block, 'source'));
+    // Google News appends " - Publisher" to every headline; drop it so the same story from the publisher's own feed matches.
+    let title = decode(tag(block, 'title'));
+    if (source0 && title.endsWith(` - ${source0}`)) title = title.slice(0, -(source0.length + 3)).trim();
     let link = decode(tag(block, 'link'));
     if (!link) link = block.match(/<link[^>]*href="([^"]+)"/i)?.[1] ?? '';
     const date = Date.parse(decode(tag(block, 'pubDate') || tag(block, 'published') || tag(block, 'updated') || tag(block, 'dc:date')));
@@ -100,9 +103,13 @@ function articleFromHtml(html = '') {
 
 /** From the article page: its social-preview picture, site name, any video it embeds, and the article text. */
 async function articlePage(url) {
-  if (/news\.google\.com/.test(new URL(url).host)) return {};
+  if (/news\.google\.com/.test(new URL(url).host)) {
+    const real = await resolveGoogleNews(url);
+    if (!real) return {};
+    url = real;
+  }
   try {
-    const html = await get(url);
+    const html = await get(url, { browser: true });
     const meta = (prop) =>
       html.match(new RegExp(`<meta[^>]+(?:property|name)=["']${prop}["'][^>]+content=["']([^"']+)["']`, 'i'))?.[1] ||
       html.match(new RegExp(`<meta[^>]+content=["']([^"']+)["'][^>]+(?:property|name)=["']${prop}["']`, 'i'))?.[1];
@@ -112,19 +119,66 @@ async function articlePage(url) {
     const ig = html.match(/https:\/\/www\.instagram\.com\/(?:p|reel|tv)\/[\w-]+/i)?.[0];
     const tt = html.match(/https:\/\/www\.tiktok\.com\/@[\w.]+\/video\/\d+/i)?.[0];
     const video = yt ? `https://www.youtube.com/watch?v=${yt}` : ig ? `${ig}/` : tt || '';
-    return { image: /^https:\/\//.test(image) ? image : '', site, video, text: articleFromHtml(html) };
+    return { url, image: /^https:\/\//.test(image) ? image : '', site, video, text: articleFromHtml(html) };
   } catch {
     return {};
   }
 }
 
-async function get(url) {
+const BROWSER_UA = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36';
+
+async function get(url, { browser = false } = {}) {
   const res = await fetch(url, {
-    headers: { 'User-Agent': 'Mozilla/5.0 (compatible; TalkGlitzStudio/1.0; +https://talkglitz.media/about)' },
+    headers: browser
+      ? { 'User-Agent': BROWSER_UA, Accept: 'text/html,application/xhtml+xml,*/*;q=0.8', 'Accept-Language': 'en-NG,en;q=0.9' }
+      : { 'User-Agent': 'Mozilla/5.0 (compatible; TalkGlitzStudio/1.0; +https://talkglitz.media/about)' },
     signal: AbortSignal.timeout(15_000),
   });
   if (!res.ok) throw new Error(`${res.status}`);
   return res.text();
+}
+
+/**
+ * Google News links point at news.google.com, not the article. This asks
+ * Google for the publisher's own address (the same call its web page makes),
+ * so we can read the real article. Returns null if Google won't say.
+ */
+async function resolveGoogleNews(url) {
+  const id = url.match(/\/(?:rss\/)?articles\/([^/?#]+)/)?.[1];
+  if (!id) return null;
+  // Older links carry the address inside the id itself.
+  try {
+    const raw = Buffer.from(id.replace(/-/g, '+').replace(/_/g, '/'), 'base64').toString('latin1');
+    const direct = raw.match(/https?:\/\/[\x21-\x7e]+/)?.[0];
+    if (direct && !/news\.google\.com/.test(direct)) return direct.replace(/[\x00-\x20]+$/, '');
+  } catch {}
+  try {
+    const page = await get(`https://news.google.com/articles/${id}?hl=en-NG&gl=NG&ceid=NG:en`, { browser: true });
+    const sig = page.match(/data-n-a-sg="([^"]+)"/)?.[1];
+    const ts = page.match(/data-n-a-ts="([^"]+)"/)?.[1];
+    if (!sig || !ts) return null;
+    const req = [
+      [
+        [
+          'Fbv4je',
+          `["garturlreq",[["X","X",["X","X"],null,null,1,1,"US:en",null,1,null,null,null,null,null,0,1],"X","X",1,[1,1,1],1,1,null,0,0,null,0],"${id}",${ts},"${sig}"]`,
+          null,
+          'generic',
+        ],
+      ],
+    ];
+    const res = await fetch('https://news.google.com/_/DotsSplashUi/data/batchexecute', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8', 'User-Agent': BROWSER_UA },
+      body: `f.req=${encodeURIComponent(JSON.stringify(req))}`,
+      signal: AbortSignal.timeout(15_000),
+    });
+    const text = await res.text();
+    const found = text.match(/\[\\"garturlres\\",\\"(https?:[^\\"]+)\\"/)?.[1];
+    return found ? found.replace(/\\u003d/g, '=').replace(/\\u0026/g, '&') : null;
+  } catch {
+    return null;
+  }
 }
 
 async function gather() {
@@ -159,8 +213,12 @@ async function gather() {
 
   const cutoff = Date.now() - MAX_AGE_H * 3600_000;
   const seen = new Set();
+  // When several feeds carry the same story, keep the copy from the publisher's own feed
+  // (it has the real link and often the full text) rather than the Google News one.
+  const rank = (it) => (it.content ? 0 : /news\.google\.com/.test(it.link) ? 2 : 1);
   const fresh = items
     .filter((it) => it.date >= cutoff)
+    .sort((a, b) => rank(a) - rank(b))
     .filter((it) => {
       const k = it.title
         .toLowerCase()
@@ -275,7 +333,7 @@ function tidyCaption(caption = '') {
   return paras.join('\n\n');
 }
 
-async function write(items, trends) {
+async function write(items, trends, covered = []) {
   const list = items
     .slice(0, 30)
     .map((it, i) => {
@@ -283,7 +341,10 @@ async function write(items, trends) {
       return `[${i}] ${it.title}${it.image ? ' (has picture)' : ''}${full}\n    source: ${it.source}\n    ${it.summary.slice(0, 350)}`;
     })
     .join('\n');
-  const user = `What Nigeria is searching for right now: ${trends.join(', ') || 'unknown'}\n\nFresh headlines:\n${list}`;
+  const done = covered.length
+    ? `\n\nAlready covered in the last two days (do NOT pick these stories again, even from another outlet, unless there is a genuinely new development):\n${covered.map((c) => `- ${c}`).join('\n')}`
+    : '';
+  const user = `What Nigeria is searching for right now: ${trends.join(', ') || 'unknown'}${done}\n\nFresh headlines:\n${list}`;
   const parsed = await gemini(SYSTEM, user);
   return Array.isArray(parsed) ? parsed : (parsed.drafts ?? parsed.posts ?? []);
 }
@@ -307,7 +368,7 @@ async function gemini(system, user) {
           contents: [{ role: 'user', parts: [{ text: user }] }],
           generationConfig: { responseMimeType: 'application/json', temperature: 0.6 },
         }),
-        signal: AbortSignal.timeout(90_000),
+        signal: AbortSignal.timeout(50_000),
       });
       const text = await res.text();
       let json = {};
@@ -342,13 +403,13 @@ log(`${items.length} fresh items`);
 
 let added = 0;
 if (items.length) {
-  const { unseen } = await site('/api/studio/filter', { urls: items.map((i) => i.link) });
+  const { unseen, covered = [] } = await site('/api/studio/filter', { urls: items.map((i) => i.link) });
   const fresh = items.filter((i) => unseen.includes(i.link));
   log(`${fresh.length} not seen before`);
   if (fresh.length) {
     // If the writer is down this hour, leave the links unseen so the next run can try them,
     // and still post anything already approved below.
-    const raw = await write(fresh, trends).catch((e) => {
+    const raw = await write(fresh, trends, covered).catch((e) => {
       log(`Writer unavailable this run: ${e.message}`);
       return null;
     });
@@ -368,7 +429,10 @@ if (items.length) {
           });
           if (full) w = { ...d, ...full, whyHot: d.whyHot };
           log(`  ${item.title.slice(0, 60)}: ${full ? `written from the full article (${text.length} chars)` : 'kept the short version'}`);
-        } else log(`  ${item.title.slice(0, 60)}: no article text found, kept the short version`);
+        } else
+          log(
+            `  ${item.title.slice(0, 60)}: no article text found${page.url ? '' : /news\.google/.test(item.link) ? ' (Google News link not resolved)' : ''}, kept the short version`,
+          );
         const image = item.image || page.image || '';
         drafts.push({
           cardText: w.cardText,
@@ -376,7 +440,7 @@ if (items.length) {
           hashtags: w.hashtags,
           category: w.category,
           whyHot: w.whyHot,
-          sources: [{ name: item.source, url: item.link }],
+          sources: [{ name: item.source, url: page.url || item.link }],
           image: image || undefined,
           imageCredit: image ? page.site || item.source : undefined,
           videoUrl: w.isVideo && page.video ? page.video : undefined,
