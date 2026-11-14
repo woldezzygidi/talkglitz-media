@@ -167,8 +167,8 @@ talkglitz.media currently serves an existing site with its own article URLs. Poi
 ## Studio: hourly Instagram drafts
 
 Every hour a GitHub Action (`.github/workflows/studio.yml`, script in `automation/`)
-reads Nigerian entertainment news feeds, Google News and Google Trends, has an AI
-model (GitHub Models, free with the repository's own token) write up to three
+reads Nigerian entertainment news feeds, Google News and Google Trends, has Google
+Gemini (free tier; key in the `GEMINI_API_KEY` repository secret) write up to three
 TalkGlitz-style drafts using only the facts in the source, and sends them to
 `talkglitz.media/studio`.
 

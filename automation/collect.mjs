@@ -2,36 +2,49 @@
 //
 // 1. Reads Nigerian entertainment news feeds, Google News searches and Google Trends.
 // 2. Asks talkglitz.media which links are new.
-// 3. Has an AI model (GitHub Models, free with the repo's own token) pick the most
+// 3. Has Google Gemini (free tier, key in the GEMINI_API_KEY secret) pick the most
 //    buzzworthy few and write TalkGlitz-style drafts using only the facts given.
 // 4. Sends the drafts to the Studio for a person to review, and asks the site to
 //    post anything approved whose time has come.
 //
-// Needs: STUDIO_SECRET, SITE_URL, GITHUB_TOKEN (with models: read).
+// Needs: STUDIO_SECRET, SITE_URL, GEMINI_API_KEY.
 
 import { readFileSync } from 'node:fs';
 
 const SITE = (process.env.SITE_URL || 'https://talkglitz.media').replace(/\/+$/, '');
 const SECRET = process.env.STUDIO_SECRET;
-const GH_TOKEN = process.env.GITHUB_TOKEN;
-const MODELS = (process.env.STUDIO_MODELS || 'openai/gpt-4.1-mini,openai/gpt-4o-mini').split(',').map((s) => s.trim());
+const GEMINI_KEY = process.env.GEMINI_API_KEY;
+const MODELS = (process.env.STUDIO_MODELS || 'gemini-2.5-flash,gemini-flash-latest,gemini-2.0-flash,gemini-2.5-flash-lite')
+  .split(',')
+  .map((s) => s.trim());
 const DRAFTS_PER_RUN = Number(process.env.DRAFTS_PER_RUN || 3);
 const MAX_AGE_H = 18;
 
 if (!SECRET) throw new Error('STUDIO_SECRET is not set.');
+if (!GEMINI_KEY) throw new Error('GEMINI_API_KEY is not set.');
 const cfg = JSON.parse(readFileSync(new URL('./sources.json', import.meta.url)));
 const log = (...a) => console.log(new Date().toISOString().slice(11, 19), ...a);
 
 /* ── Reading feeds (RSS 2.0 and Atom, no dependencies) ─────────────────── */
 
 const decode = (s = '') =>
-  s.replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1')
+  s
+    .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1')
     .replace(/<[^>]+>/g, ' ')
-    .replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>')
-    .replace(/&quot;/g, '"').replace(/&#0?39;|&apos;|&#8217;|&rsquo;/g, '’').replace(/&#8216;|&lsquo;/g, '‘')
-    .replace(/&#8220;|&ldquo;/g, '“').replace(/&#8221;|&rdquo;/g, '”').replace(/&#8211;|&ndash;/g, '–').replace(/&#8212;|&mdash;/g, '—')
+    .replace(/&nbsp;/g, ' ')
+    .replace(/&amp;/g, '&')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"')
+    .replace(/&#0?39;|&apos;|&#8217;|&rsquo;/g, '’')
+    .replace(/&#8216;|&lsquo;/g, '‘')
+    .replace(/&#8220;|&ldquo;/g, '“')
+    .replace(/&#8221;|&rdquo;/g, '”')
+    .replace(/&#8211;|&ndash;/g, '–')
+    .replace(/&#8212;|&mdash;/g, '—')
     .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n)))
-    .replace(/\s+/g, ' ').trim();
+    .replace(/\s+/g, ' ')
+    .trim();
 const tag = (xml, name) => xml.match(new RegExp(`<${name}[^>]*>([\\s\\S]*?)</${name}>`, 'i'))?.[1] ?? '';
 
 function parseFeed(xml, fallbackSource) {
@@ -44,7 +57,8 @@ function parseFeed(xml, fallbackSource) {
     const summary = decode(tag(block, 'description') || tag(block, 'summary') || tag(block, 'content:encoded')).slice(0, 600);
     const source = decode(tag(block, 'source')) || fallbackSource;
     const image = feedImage(block);
-    if (title && /^https?:\/\//.test(link)) items.push({ title, link, date: Number.isFinite(date) ? date : Date.now(), summary, source, image });
+    if (title && /^https?:\/\//.test(link))
+      items.push({ title, link, date: Number.isFinite(date) ? date : Date.now(), summary, source, image });
   }
   return items;
 }
@@ -112,7 +126,10 @@ async function gather() {
   let trends = [];
   try {
     const xml = await get(`https://trends.google.com/trending/rss?geo=${cfg.googleTrendsGeo}`);
-    trends = (xml.match(/<item>[\s\S]*?<\/item>/g) ?? []).map((b) => decode(tag(b, 'title'))).filter(Boolean).slice(0, 25);
+    trends = (xml.match(/<item>[\s\S]*?<\/item>/g) ?? [])
+      .map((b) => decode(tag(b, 'title')))
+      .filter(Boolean)
+      .slice(0, 25);
     log(`  Google Trends          ${trends.length} searches`);
   } catch (e) {
     log(`  Google Trends          skipped (${e.message})`);
@@ -123,7 +140,10 @@ async function gather() {
   const fresh = items
     .filter((it) => it.date >= cutoff)
     .filter((it) => {
-      const k = it.title.toLowerCase().replace(/[^a-z0-9]+/g, ' ').slice(0, 70);
+      const k = it.title
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, ' ')
+        .slice(0, 70);
       if (seen.has(k)) return false;
       seen.add(k);
       return true;
@@ -184,47 +204,39 @@ async function write(items, trends) {
     .join('\n');
   const user = `What Nigeria is searching for right now: ${trends.join(', ') || 'unknown'}\n\nFresh headlines:\n${list}`;
   let lastErr;
-  const endpoints = [
-    'https://models.github.ai/inference/chat/completions',
-    'https://models.inference.ai.azure.com/chat/completions',
-  ];
-  for (const endpoint of endpoints) {
-    for (const model of MODELS) {
-      const name = endpoint.includes('azure') ? model.split('/').pop() : model;
+  for (const model of MODELS) {
+    try {
+      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
+        method: 'POST',
+        headers: { 'x-goog-api-key': GEMINI_KEY, 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          systemInstruction: { parts: [{ text: SYSTEM }] },
+          contents: [{ role: 'user', parts: [{ text: user }] }],
+          generationConfig: { responseMimeType: 'application/json', temperature: 0.6 },
+        }),
+        signal: AbortSignal.timeout(120_000),
+      });
+      const text = await res.text();
+      let json = {};
       try {
-        const res = await fetch(endpoint, {
-          method: 'POST',
-          headers: { Authorization: `Bearer ${GH_TOKEN}`, 'Content-Type': 'application/json', Accept: 'application/json' },
-          body: JSON.stringify({
-            model: name,
-            temperature: 0.6,
-            response_format: { type: 'json_object' },
-            messages: [{ role: 'system', content: SYSTEM }, { role: 'user', content: user }],
-          }),
-          signal: AbortSignal.timeout(90_000),
-        });
-        const text = await res.text();
-        let json = {};
-        try {
-          json = JSON.parse(text);
-        } catch {}
-        if (!res.ok || !json.choices) {
-          throw new Error(`${res.status} ${res.headers.get('content-type')} ${text.slice(0, 300).replace(/\s+/g, ' ')}`);
-        }
-        const content = json.choices[0]?.message?.content ?? '';
-        let parsed = {};
-        try {
-          parsed = JSON.parse(content.replace(/^```(?:json)?|```$/g, '').trim());
-        } catch {
-          log(`  ${name} returned text that isn't JSON: ${content.slice(0, 300)}`);
-        }
-        const drafts = Array.isArray(parsed) ? parsed : parsed.drafts ?? parsed.posts ?? [];
-        log(`Wrote ${drafts.length} drafts with ${name} (${new URL(endpoint).host})`);
-        return drafts;
-      } catch (e) {
-        lastErr = e;
-        log(`  ${name} at ${new URL(endpoint).host} failed: ${e.message}`);
+        json = JSON.parse(text);
+      } catch {}
+      const content = (json.candidates?.[0]?.content?.parts ?? []).map((p) => p.text ?? '').join('');
+      if (!res.ok || !content) {
+        throw new Error(`${res.status} ${(json.error?.message ?? text).slice(0, 300).replace(/\s+/g, ' ')}`);
       }
+      let parsed = {};
+      try {
+        parsed = JSON.parse(content.replace(/^```(?:json)?|```$/g, '').trim());
+      } catch {
+        log(`  ${model} returned text that isn't JSON: ${content.slice(0, 300)}`);
+      }
+      const drafts = Array.isArray(parsed) ? parsed : (parsed.drafts ?? parsed.posts ?? []);
+      log(`Wrote ${drafts.length} drafts with ${model}`);
+      return drafts;
+    } catch (e) {
+      lastErr = e;
+      log(`  ${model} failed: ${e.message}`);
     }
   }
   throw lastErr;
@@ -242,29 +254,38 @@ if (items.length) {
   const fresh = items.filter((i) => unseen.includes(i.link));
   log(`${fresh.length} not seen before`);
   if (fresh.length) {
-    const raw = await write(fresh, trends);
-    const picked = raw.filter((d) => Number.isInteger(d.index) && fresh[d.index]);
-    const drafts = await Promise.all(
-      picked.map(async (d) => {
-        const item = fresh[d.index];
-        const media = item.image && !d.isVideo ? {} : await articleMedia(item.link);
-        const image = item.image || media.image || '';
-        return {
-          cardText: d.cardText,
-          caption: d.caption,
-          hashtags: d.hashtags,
-          category: d.category,
-          whyHot: d.whyHot,
-          sources: [{ name: item.source, url: item.link }],
-          image: image || undefined,
-          imageCredit: image ? media.site || item.source : undefined,
-          videoUrl: d.isVideo && media.video ? media.video : undefined,
-        };
-      }),
-    );
-    log(`Pictures found for ${drafts.filter((d) => d.image).length} of ${drafts.length}; video links for ${drafts.filter((d) => d.videoUrl).length}`);
-    const res = await site('/api/studio/ingest', { drafts, seen: fresh.slice(0, 30).map((i) => i.link) });
-    added = res.added;
+    // If the writer is down this hour, leave the links unseen so the next run can try them,
+    // and still post anything already approved below.
+    const raw = await write(fresh, trends).catch((e) => {
+      log(`Writer unavailable this run: ${e.message}`);
+      return null;
+    });
+    if (raw) {
+      const picked = raw.filter((d) => Number.isInteger(d.index) && fresh[d.index]);
+      const drafts = await Promise.all(
+        picked.map(async (d) => {
+          const item = fresh[d.index];
+          const media = item.image && !d.isVideo ? {} : await articleMedia(item.link);
+          const image = item.image || media.image || '';
+          return {
+            cardText: d.cardText,
+            caption: d.caption,
+            hashtags: d.hashtags,
+            category: d.category,
+            whyHot: d.whyHot,
+            sources: [{ name: item.source, url: item.link }],
+            image: image || undefined,
+            imageCredit: image ? media.site || item.source : undefined,
+            videoUrl: d.isVideo && media.video ? media.video : undefined,
+          };
+        }),
+      );
+      log(
+        `Pictures found for ${drafts.filter((d) => d.image).length} of ${drafts.length}; video links for ${drafts.filter((d) => d.videoUrl).length}`,
+      );
+      const res = await site('/api/studio/ingest', { drafts, seen: fresh.slice(0, 30).map((i) => i.link) });
+      added = res.added;
+    }
   }
 }
 log(`Sent ${added} drafts to the Studio`);
