@@ -5,7 +5,13 @@ import type { IncomingDraft } from '@/lib/studio/types';
 
 export const dynamic = 'force-dynamic';
 
-const clean = (s: unknown, max: number) => String(s ?? '').replace(/\s+\n/g, '\n').trim().slice(0, max);
+const clean = (s: unknown, max: number) =>
+  String(s ?? '')
+    .replace(/\r/g, '')
+    .replace(/[ \t]+\n/g, '\n')
+    .replace(/\n{3,}/g, '\n\n')
+    .trim()
+    .slice(0, max);
 
 /** Shorten at a word boundary so a headline never ends mid-word. */
 const headline = (s: unknown, max = 100) => {
