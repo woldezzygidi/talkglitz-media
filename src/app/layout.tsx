@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from 'next';
+import Script from 'next/script';
 import type { ReactNode } from 'react';
 import '@fontsource-variable/bricolage-grotesque/wdth.css';
 import './globals.css';
@@ -51,6 +52,8 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
         <Masthead topics={topics} hasStories={stories.length > 0} />
         <main id="main">{children}</main>
         <Footer bio={profile.bio} />
+        {/* Google Analytics, loaded only after the reader accepts (see public/consent.js). */}
+        <Script src="/consent.js" strategy="afterInteractive" />
       </body>
     </html>
   );

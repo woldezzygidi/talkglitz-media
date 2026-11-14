@@ -21,7 +21,7 @@ export default function PrivacyPage() {
     <DocPage
       title="Privacy policy"
       updated={policyUpdated}
-      lede="The short version: you can read everything on this site without an account, we set no cookies, and we don’t track you or show you targeted ads."
+      lede="The short version: you can read everything on this site without an account, we only use Google Analytics if you say yes, and we never show you targeted ads or sell your information."
     >
       <h2>Who we are</h2>
       <p>
@@ -34,8 +34,9 @@ export default function PrivacyPage() {
       <h2>What we collect, and why</h2>
       <h3>When you read the site</h3>
       <p>
-        We don’t ask you for any personal information to read the site, and we don’t use analytics, advertising or tracking
-        tools. Like every website, though, some technical information is processed so pages can reach you:
+        We don’t ask you for any personal information to read the site, and we don’t use advertising or tracking tools. Like
+        every website, though, some technical information is processed so pages can reach you, and with your permission we
+        measure how the site is used:
       </p>
       <ul>
         <li>
@@ -52,6 +53,16 @@ export default function PrivacyPage() {
             Instagram’s privacy policy
           </a>
           .
+        </li>
+        <li>
+          <strong>Google Analytics, only if you accept.</strong> If you press Accept on the cookie notice, Google Analytics 4
+          records the pages you view, how you arrived (for example from Instagram or a search engine), your approximate
+          location (country and city, worked out from your IP address, which Google Analytics 4 does not store), and your
+          device and browser type, linked to a random identifier in a cookie. We use these statistics only to understand our
+          audience and decide what to cover. Our legal basis is your consent, which you can withdraw at any time from the{' '}
+          <a href="#cookie-settings" data-cookie-settings>Cookie settings</a> link. Google’s advertising features are turned
+          off. Google Analytics keeps detailed visit data for 2 months and data tied to the random identifier for up to 14
+          months, after which it is deleted. See our <Link href="/cookies">cookie policy</Link>.
         </li>
       </ul>
 
@@ -73,8 +84,8 @@ export default function PrivacyPage() {
 
       <h2>What we don’t do</h2>
       <ul>
-        <li>We don’t set cookies. See our <Link href="/cookies">cookie policy</Link>.</li>
-        <li>We don’t use analytics, ad networks, tracking pixels or fingerprinting.</li>
+        <li>We don’t set any cookie without your consent. See our <Link href="/cookies">cookie policy</Link>.</li>
+        <li>We don’t use ad networks, advertising cookies, tracking pixels or fingerprinting.</li>
         <li>We don’t sell, rent or trade personal information.</li>
         <li>We don’t have user accounts, comments or a mailing list on the site.</li>
       </ul>
@@ -93,6 +104,9 @@ export default function PrivacyPage() {
         </li>
         <li>
           <strong>DreamHost</strong> hosts our email.
+        </li>
+        <li>
+          <strong>Google</strong> provides Google Analytics, if you accept it, and processes that data on our behalf.
         </li>
       </ul>
       <p>
@@ -136,8 +150,8 @@ export default function PrivacyPage() {
 
       <h2>Changes to this policy</h2>
       <p>
-        If we change how we handle personal information, for example by adding analytics, we will update this page and the
-        date at the top before the change takes effect.
+        If we change how we handle personal information, we will update this page and the date at the top before the change
+        takes effect.
       </p>
     </DocPage>
   );

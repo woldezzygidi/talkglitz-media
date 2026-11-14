@@ -21,7 +21,7 @@ export const site = {
 } as const;
 
 /** Date the privacy and cookie policies last changed. Update it whenever they do. */
-export const policyUpdated = '13 November 2026';
+export const policyUpdated = '14 November 2026';
 
 export const feed = {
   /** Seconds before the site asks Instagram for posts again. */

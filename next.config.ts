@@ -13,7 +13,7 @@ const ARCHIVE = 'https://archive.talkglitz.media';
 const OURS = [
   'post/', 'topic/', 'api/', '_next/', 'demo-media/',
   'about/?$', 'studio/?$', 'contact/?$', 'privacy/?$', 'cookies/?$', 'feed\\.xml$', 'sitemap\\.xml$', 'robots\\.txt$',
-  'icon\\.png$', 'apple-icon\\.png$', 'favicon\\.ico$', 'logo\\.webp$', 'og\\.png$',
+  'icon\\.png$', 'apple-icon\\.png$', 'consent\\.js$', 'favicon\\.ico$', 'logo\\.webp$', 'og\\.png$',
 ].join('|');
 
 const config: NextConfig = {

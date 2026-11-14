@@ -24,6 +24,7 @@ export function Footer({ bio }: { bio: string }) {
             <li><a href="/feed.xml">RSS feed</a></li>
             <li><Link href="/privacy">Privacy policy</Link></li>
             <li><Link href="/cookies">Cookie policy</Link></li>
+            <li><a href="#cookie-settings" data-cookie-settings>Cookie settings</a></li>
           </ul>
         </nav>
         <p className="foot__fine">

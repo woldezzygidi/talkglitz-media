@@ -6,7 +6,7 @@ import { policyUpdated, site } from '@/lib/config';
 
 export const metadata: Metadata = pageMeta({
   title: 'Cookie policy',
-  description: `${site.legalName} sets no cookies on talkglitz.media. What that means, and what third parties may do.`,
+  description: `The cookies ${site.legalName} uses on talkglitz.media, only with your consent, and how to change your choice.`,
   path: '/cookies',
 });
 
@@ -15,7 +15,7 @@ export default function CookiesPage() {
     <DocPage
       title="Cookie policy"
       updated={policyUpdated}
-      lede="We don’t set any cookies on talkglitz.media or archive.talkglitz.media. That is why you won’t see a cookie banner here."
+      lede="We use one kind of cookie: Google Analytics, to count visits and see which stories people read. It is only set if you press Accept, and you can change your mind at any time."
     >
       <h2>What cookies are</h2>
       <p>
@@ -25,19 +25,52 @@ export default function CookiesPage() {
       </p>
 
       <h2>Cookies we use</h2>
-      <p>None. The site does not set cookies or use similar storage, in any part of the site, for any purpose:</p>
+      <p>
+        <strong>Audience measurement (Google Analytics), only if you accept.</strong> When you first visit talkglitz.media or
+        archive.talkglitz.media we ask whether you are happy for us to use Google Analytics. If you press Accept, Google
+        Analytics 4, a service of Google, sets these first-party cookies:
+      </p>
       <ul>
-        <li>no analytics or audience measurement;</li>
-        <li>no advertising or retargeting;</li>
-        <li>no social media tracking pixels;</li>
-        <li>no accounts or logins that would need a session cookie.</li>
+        <li>
+          <code>_ga</code>: tells visits from the same browser apart, using a random number. Kept for up to 2 years.
+        </li>
+        <li>
+          <code>_ga_XSXWYJPL6J</code>: keeps track of the current visit. Kept for up to 2 years.
+        </li>
       </ul>
       <p>
-        Features that might normally rely on cookies work without them. For example, the archive search runs entirely in your
-        browser and doesn’t save what you type.
+        We use this only to see how many people visit, which stories and topics they read, roughly where they are (country and
+        city, from the IP address, which Google Analytics 4 does not store) and which device and browser they use. It helps us
+        decide what to cover. We have switched off Google’s advertising features: no Google signals, no ad personalisation and
+        no remarketing, and we never combine this information with anything that identifies you. If you press Decline, or do
+        nothing, Google Analytics is not loaded at all and no analytics cookies are set.
+      </p>
+      <p>
+        <strong>Remembering your choice (strictly necessary).</strong> We store your Accept or Decline answer in your
+        browser’s local storage under the name <code>tg-consent</code>, so we don’t ask again on every page. It holds only
+        your answer and the date, and expires after 12 months, when we ask again.
+      </p>
+      <p>We don’t use cookies for advertising or retargeting, social media tracking pixels, or logins.</p>
+
+      <h2>Changing your mind</h2>
+      <p>
+        You can change your choice at any time with the <a href="#cookie-settings" data-cookie-settings>Cookie settings</a>{' '}
+        link at the bottom of every page. If you switch from Accept to Decline we delete the Google Analytics cookies we can
+        reach and stop loading it. You can also use Google’s{' '}
+        <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener noreferrer">
+          Analytics opt-out browser add-on
+        </a>
+        .
       </p>
 
       <h2>Third parties</h2>
+      <p>
+        Google’s use of the information it collects through Google Analytics is described in{' '}
+        <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">
+          how Google uses information from sites that use its services
+        </a>
+        .
+      </p>
       <p>
         Post images and videos are loaded from Instagram’s servers, run by Meta Platforms. Loading them is not designed to set
         cookies, but if your browser already holds Instagram or Facebook cookies, for example because you are logged in to
@@ -54,8 +87,8 @@ export default function CookiesPage() {
 
       <h2>Managing cookies in your browser</h2>
       <p>
-        You can see, block and delete cookies in your browser’s settings, and most browsers can block third-party cookies
-        altogether. Doing so won’t affect how this site works. Your browser’s help pages explain how:{' '}
+        You can also see, block and delete cookies in your browser’s settings. Blocking them won’t affect how this site works.
+        Your browser’s help pages explain how:{' '}
         <a href="https://support.google.com/chrome/answer/95647" target="_blank" rel="noopener noreferrer">Chrome</a>,{' '}
         <a href="https://support.apple.com/guide/safari/manage-cookies-sfri11471/mac" target="_blank" rel="noopener noreferrer">Safari</a>,{' '}
         <a href="https://support.mozilla.org/kb/enhanced-tracking-protection-firefox-desktop" target="_blank" rel="noopener noreferrer">Firefox</a>,{' '}
@@ -64,8 +97,8 @@ export default function CookiesPage() {
 
       <h2>If this changes</h2>
       <p>
-        If we ever add cookies, for example for audience measurement, we will update this page first and, where the law
-        requires it, ask for your consent before setting any that aren’t strictly necessary.
+        If we add or change cookies, we will update this page and the date at the top first, and ask for your consent again
+        where the law requires it.
       </p>
       <p>
         Questions? See our <Link href="/privacy">privacy policy</Link> or <Link href="/contact">contact us</Link>.

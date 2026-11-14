@@ -115,6 +115,7 @@ ${robots ? `<meta name="robots" content="${robots}">` : ''}
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${CSS_FILE}">
+<script src="/consent.js" defer></script>
 ${jsonLd ? `<script type="application/ld+json">${JSON.stringify(jsonLd).replace(/</g, '\\u003c')}</script>` : ''}
 </head>
 <body class="${bodyClass}">
@@ -153,6 +154,7 @@ ${body}
       <li><a href="${MAIN}/contact">Contact us</a></li>
       <li><a href="${MAIN}/privacy">Privacy policy</a></li>
       <li><a href="${MAIN}/cookies">Cookie policy</a></li>
+      <li><a href="#cookie-settings" data-cookie-settings>Cookie settings</a></li>
     </ul>
     <p class="foot__fine">© ${new Date().getUTCFullYear()} TalkGlitz Media.</p>
   </div>
