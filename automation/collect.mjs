@@ -184,35 +184,47 @@ async function write(items, trends) {
     .join('\n');
   const user = `What Nigeria is searching for right now: ${trends.join(', ') || 'unknown'}\n\nFresh headlines:\n${list}`;
   let lastErr;
-  for (const model of MODELS) {
-    try {
-      const res = await fetch('https://models.github.ai/inference/chat/completions', {
-        method: 'POST',
-        headers: { Authorization: `Bearer ${GH_TOKEN}`, 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({
-          model,
-          temperature: 0.6,
-          response_format: { type: 'json_object' },
-          messages: [{ role: 'system', content: SYSTEM }, { role: 'user', content: user }],
-        }),
-        signal: AbortSignal.timeout(90_000),
-      });
-      const json = await res.json().catch(() => ({}));
-      if (!res.ok) throw new Error(`${model}: ${res.status} ${json.error?.message ?? JSON.stringify(json).slice(0, 200)}`);
-      const content = json.choices?.[0]?.message?.content ?? '';
-      let parsed = {};
+  const endpoints = [
+    'https://models.github.ai/inference/chat/completions',
+    'https://models.inference.ai.azure.com/chat/completions',
+  ];
+  for (const endpoint of endpoints) {
+    for (const model of MODELS) {
+      const name = endpoint.includes('azure') ? model.split('/').pop() : model;
       try {
-        parsed = JSON.parse(content.replace(/^```(?:json)?|```$/g, '').trim());
-      } catch {
-        log(`  ${model} returned something that isn't JSON: ${content.slice(0, 300)}`);
+        const res = await fetch(endpoint, {
+          method: 'POST',
+          headers: { Authorization: `Bearer ${GH_TOKEN}`, 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({
+            model: name,
+            temperature: 0.6,
+            response_format: { type: 'json_object' },
+            messages: [{ role: 'system', content: SYSTEM }, { role: 'user', content: user }],
+          }),
+          signal: AbortSignal.timeout(90_000),
+        });
+        const text = await res.text();
+        let json = {};
+        try {
+          json = JSON.parse(text);
+        } catch {}
+        if (!res.ok || !json.choices) {
+          throw new Error(`${res.status} ${res.headers.get('content-type')} ${text.slice(0, 300).replace(/\s+/g, ' ')}`);
+        }
+        const content = json.choices[0]?.message?.content ?? '';
+        let parsed = {};
+        try {
+          parsed = JSON.parse(content.replace(/^```(?:json)?|```$/g, '').trim());
+        } catch {
+          log(`  ${name} returned text that isn't JSON: ${content.slice(0, 300)}`);
+        }
+        const drafts = Array.isArray(parsed) ? parsed : parsed.drafts ?? parsed.posts ?? [];
+        log(`Wrote ${drafts.length} drafts with ${name} (${new URL(endpoint).host})`);
+        return drafts;
+      } catch (e) {
+        lastErr = e;
+        log(`  ${name} at ${new URL(endpoint).host} failed: ${e.message}`);
       }
-      const drafts = Array.isArray(parsed) ? parsed : parsed.drafts ?? parsed.posts ?? [];
-      log(`Wrote ${drafts.length} drafts with ${model}`);
-      if (!drafts.length) log(`  model reply: ${JSON.stringify(json).slice(0, 600)}`);
-      return drafts;
-    } catch (e) {
-      lastErr = e;
-      log(`  model ${model} failed: ${e.message}`);
     }
   }
   throw lastErr;
