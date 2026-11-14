@@ -1,13 +1,14 @@
 import type { Metadata } from 'next';
+import { pageMeta } from '@/lib/meta';
 import Link from 'next/link';
 import { DocPage } from '@/components/DocPage';
 import { policyUpdated, site } from '@/lib/config';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: 'Cookie policy',
   description: `${site.legalName} sets no cookies on talkglitz.media. What that means, and what third parties may do.`,
-  alternates: { canonical: '/cookies' },
-};
+  path: '/cookies',
+});
 
 export default function CookiesPage() {
   return (

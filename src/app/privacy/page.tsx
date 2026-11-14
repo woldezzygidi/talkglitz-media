@@ -1,13 +1,14 @@
 import type { Metadata } from 'next';
+import { pageMeta } from '@/lib/meta';
 import Link from 'next/link';
 import { DocPage } from '@/components/DocPage';
 import { policyUpdated, site } from '@/lib/config';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: 'Privacy policy',
   description: `What personal information ${site.legalName} collects when you read talkglitz.media, and your rights over it.`,
-  alternates: { canonical: '/privacy' },
-};
+  path: '/privacy',
+});
 
 export default function PrivacyPage() {
   const contact = site.contactEmail ? (

@@ -15,6 +15,32 @@ export default async function HomePage() {
   const [posts, stories, profile] = await Promise.all([getPosts(), getStories(), getProfile()]);
   const [lead, ...rest] = posts;
 
+  // Tells search engines who publishes the site and links it to the Instagram account.
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'NewsMediaOrganization',
+        '@id': `${site.url}/#org`,
+        name: site.legalName,
+        alternateName: site.name,
+        url: site.url,
+        logo: { '@type': 'ImageObject', url: `${site.url}/logo.webp` },
+        sameAs: [site.instagramUrl, site.archiveUrl],
+        ...(site.contactEmail ? { email: site.contactEmail } : {}),
+      },
+      {
+        '@type': 'WebSite',
+        '@id': `${site.url}/#website`,
+        name: site.name,
+        url: site.url,
+        inLanguage: 'en-NG',
+        description: site.description,
+        publisher: { '@id': `${site.url}/#org` },
+      },
+    ],
+  };
+
   return (
     <>
       <Stories stories={stories} handle={profile.username} avatar={profile.avatar} />
@@ -61,6 +87,8 @@ export default async function HomePage() {
           <Feed initial={rest.slice(0, feed.pageSize).map(toSummary)} total={posts.length} startOffset={1} />
         </section>
       )}
+
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }} />
     </>
   );
 }

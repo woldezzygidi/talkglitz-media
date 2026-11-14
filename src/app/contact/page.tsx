@@ -1,13 +1,14 @@
 import type { Metadata } from 'next';
+import { pageMeta } from '@/lib/meta';
 import { DocPage } from '@/components/DocPage';
 import { Icon } from '@/components/Icon';
 import { site } from '@/lib/config';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: 'Contact us',
   description: `How to reach ${site.legalName}: news tips, press, corrections and privacy requests.`,
-  alternates: { canonical: '/contact' },
-};
+  path: '/contact',
+});
 
 const email = site.contactEmail;
 const mail = (subject: string) => `mailto:${email}?subject=${encodeURIComponent(subject)}`;

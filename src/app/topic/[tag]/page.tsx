@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { pageMeta } from '@/lib/meta';
 import { notFound } from 'next/navigation';
 import { Feed } from '@/components/Feed';
 import { feed, site } from '@/lib/config';
@@ -30,11 +31,7 @@ async function load(raw: string) {
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { slug, label, matches } = await load((await params).tag);
   if (matches.length === 0) return { title: 'Topic not found' };
-  return {
-    title: `#${label}`,
-    description: `Every ${site.name} post tagged #${label}.`,
-    alternates: { canonical: `/topic/${encodeURIComponent(slug)}` },
-  };
+  return pageMeta({ title: `#${label}`, description: `Every ${site.name} post tagged #${label}.`, path: `/topic/${encodeURIComponent(slug)}` });
 }
 
 export default async function TopicPage({ params }: Params) {

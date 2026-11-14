@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { notFound } from 'next/navigation';
+import { notFound, permanentRedirect } from 'next/navigation';
 import { Icon } from '@/components/Icon';
 import { PostCard } from '@/components/PostCard';
 import { PostMedia } from '@/components/PostMedia';
@@ -28,27 +28,61 @@ async function load(slug: string) {
   return id ? getPost(id) : null;
 }
 
-export async function generateMetadata({ params }: Params): Promise<Metadata> {
-  const post = await load((await params).slug);
-  if (!post) return { title: 'Post not found' };
+/**
+ * A post that was deleted and posted again (to fix a picture, say) gets a new
+ * Instagram id, so its old address would go dead. If a current post has the
+ * same headline, send old links and shares there instead of "not found".
+ */
+async function reposted(slug: string): Promise<string | null> {
+  const base = slug.replace(/-?\d{5,}$/, '');
+  if (base.length < 12) return null;
+  const posts = await getPosts().catch(() => []);
+  return posts.find((p) => p.slug.startsWith(`${base}-`) && p.slug !== slug)?.slug ?? null;
+}
 
-  const url = `/post/${post.slug}`;
+const shareImage = (id: string, alt: string) => ({ url: `${site.url}/api/share/${id}`, width: 1200, height: 630, alt, type: 'image/jpeg' });
+
+export async function generateMetadata({ params }: Params): Promise<Metadata> {
+  const slug = (await params).slug;
+  const post = await load(slug);
+  if (!post) {
+    const moved = await reposted(slug);
+    return moved ? { alternates: { canonical: `/post/${moved}` } } : { title: 'Post not found', robots: { index: false } };
+  }
+
+  const url = `${site.url}/post/${post.slug}`;
   const description = post.excerpt || `${post.title}. From @${site.handle} on Instagram.`;
-  // The stable /api/media address always redirects to a live image, so shared links keep their preview.
-  const image = `${site.url}${post.coverFallback}`;
+  // Served from our own domain as a real 1200×630 JPEG, so every platform can show it.
+  const image = shareImage(post.id, post.title);
 
   return {
     title: post.title,
     description,
     alternates: { canonical: url },
-    openGraph: { type: 'article', title: post.title, description, url, publishedTime: post.timestamp, images: [image] },
-    twitter: { card: 'summary_large_image', title: post.title, description, images: [image] },
+    openGraph: {
+      type: 'article',
+      siteName: site.name,
+      locale: 'en_NG',
+      title: post.title,
+      description,
+      url,
+      publishedTime: post.timestamp,
+      authors: [site.instagramUrl],
+      tags: post.tags.map((t) => t.label),
+      images: [image],
+    },
+    twitter: { card: 'summary_large_image', site: `@${site.handle}`, creator: `@${site.handle}`, title: post.title, description, images: [image] },
   };
 }
 
 export default async function PostPage({ params }: Params) {
-  const post = await load((await params).slug);
-  if (!post) notFound();
+  const slug = (await params).slug;
+  const post = await load(slug);
+  if (!post) {
+    const moved = await reposted(slug);
+    if (moved) permanentRedirect(`/post/${moved}`);
+    notFound();
+  }
 
   const posts = await getPosts().catch(() => []);
   const position = posts.findIndex((p) => p.id === post.id);
@@ -57,22 +91,46 @@ export default async function PostPage({ params }: Params) {
   const related = relatedPosts(posts, post, 3);
   const url = `${site.url}/post/${post.slug}`;
 
+  const org = { '@type': 'NewsMediaOrganization', '@id': `${site.url}/#org`, name: site.legalName, url: site.url, logo: { '@type': 'ImageObject', url: `${site.url}/logo.webp` }, sameAs: [site.instagramUrl] };
   const jsonLd = {
     '@context': 'https://schema.org',
-    '@type': 'SocialMediaPosting',
-    headline: post.title,
-    datePublished: post.timestamp,
-    url,
-    mainEntityOfPage: url,
-    image: `${site.url}${post.coverFallback}`,
-    sameAs: post.permalink,
-    author: { '@type': 'Organization', name: `${site.name} Media`, url: site.url },
-    publisher: {
-      '@type': 'Organization',
-      name: `${site.name} Media`,
-      url: site.url,
-      logo: { '@type': 'ImageObject', url: `${site.url}/logo.webp` },
-    },
+    '@graph': [
+      {
+        '@type': 'NewsArticle',
+        '@id': `${url}#article`,
+        headline: post.title.length > 110 ? `${post.title.slice(0, 109)}…` : post.title,
+        description: post.excerpt || undefined,
+        articleBody: post.body || undefined,
+        datePublished: post.timestamp,
+        dateModified: post.timestamp,
+        url,
+        mainEntityOfPage: { '@type': 'WebPage', '@id': url },
+        image: [{ '@type': 'ImageObject', url: `${site.url}/api/share/${post.id}`, width: 1200, height: 630 }, `${site.url}${post.coverFallback}`],
+        keywords: post.tags.map((t) => t.label).join(', ') || undefined,
+        inLanguage: 'en-NG',
+        isAccessibleForFree: true,
+        sameAs: post.permalink,
+        author: { '@id': `${site.url}/#org` },
+        publisher: { '@id': `${site.url}/#org` },
+        ...(post.likes !== null || post.comments !== null
+          ? {
+              interactionStatistic: [
+                ...(post.likes !== null ? [{ '@type': 'InteractionCounter', interactionType: 'https://schema.org/LikeAction', userInteractionCount: post.likes }] : []),
+                ...(post.comments !== null ? [{ '@type': 'InteractionCounter', interactionType: 'https://schema.org/CommentAction', userInteractionCount: post.comments }] : []),
+              ],
+            }
+          : {}),
+      },
+      org,
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: site.url },
+          ...(post.tags[0] ? [{ '@type': 'ListItem', position: 2, name: `#${post.tags[0].label}`, item: `${site.url}/topic/${encodeURIComponent(post.tags[0].slug)}` }] : []),
+          { '@type': 'ListItem', position: post.tags[0] ? 3 : 2, name: post.title },
+        ],
+      },
+    ],
   };
 
   return (

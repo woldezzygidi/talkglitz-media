@@ -15,8 +15,14 @@ export const metadata: Metadata = {
   description: site.description,
   alternates: { canonical: '/', types: { 'application/rss+xml': '/feed.xml' } },
   // Pages without a picture of their own (home, topics, About) share the logo card.
-  openGraph: { type: 'website', siteName: site.name, locale: 'en_NG', url: site.url, images: ['/og.png'] },
-  twitter: { card: 'summary_large_image', site: `@${site.handle}`, images: ['/og.png'] },
+  openGraph: {
+    type: 'website',
+    siteName: site.name,
+    locale: 'en_NG',
+    url: site.url,
+    images: [{ url: '/og.png', width: 1200, height: 630, alt: `${site.name}: Nigerian entertainment and pop culture`, type: 'image/png' }],
+  },
+  twitter: { card: 'summary_large_image', site: `@${site.handle}`, images: [{ url: '/og.png', width: 1200, height: 630, alt: site.name }] },
 };
 
 export const viewport: Viewport = {

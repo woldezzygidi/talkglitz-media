@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { pageMeta } from '@/lib/meta';
 import Link from 'next/link';
 import { DocPage } from '@/components/DocPage';
 import { Icon } from '@/components/Icon';
@@ -8,11 +9,11 @@ import { getProfile } from '@/lib/instagram';
 
 export const revalidate = 3600;
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: 'About us',
   description: `${site.legalName} covers Nigerian celebrities, music, film, style and pop culture. Who we are and how we work.`,
-  alternates: { canonical: '/about' },
-};
+  path: '/about',
+});
 
 export default async function AboutPage() {
   const profile = await getProfile();
