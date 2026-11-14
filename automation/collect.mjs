@@ -14,7 +14,7 @@ import { readFileSync } from 'node:fs';
 const SITE = (process.env.SITE_URL || 'https://talkglitz.media').replace(/\/+$/, '');
 const SECRET = process.env.STUDIO_SECRET;
 const GEMINI_KEY = process.env.GEMINI_API_KEY;
-const MODELS = (process.env.STUDIO_MODELS || 'gemini-3.8-flash,gemini-3.5-flash,gemini-3.5-flash-lite').split(',').map((s) => s.trim());
+const MODELS = (process.env.STUDIO_MODELS || 'gemini-3.5-flash,gemini-3.8-flash,gemini-3.5-flash-lite').split(',').map((s) => s.trim());
 const DRAFTS_PER_RUN = Number(process.env.DRAFTS_PER_RUN || 3);
 const MAX_AGE_H = 18;
 
