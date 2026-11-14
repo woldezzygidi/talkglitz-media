@@ -163,3 +163,28 @@ Not tested: the real Instagram API (it needs your login), Safari and Firefox, an
 ## Before you switch the domain
 
 talkglitz.media currently serves an existing site with its own article URLs. Pointing the domain at this app replaces it: old article links will stop working and search traffic to them will be lost. Either move the old site to a subdomain (for example `archive.talkglitz.media`) and redirect old URLs there, or accept the loss knowingly. Redirect rules can go in `next.config.ts`.
+
+## Studio: hourly Instagram drafts
+
+Every hour a GitHub Action (`.github/workflows/studio.yml`, script in `automation/`)
+reads Nigerian entertainment news feeds, Google News and Google Trends, has an AI
+model (GitHub Models, free with the repository's own token) write up to three
+TalkGlitz-style drafts using only the facts in the source, and sends them to
+`talkglitz.media/studio`.
+
+A person reviews each draft at **talkglitz.media/studio** (username `studio`,
+password = the `STUDIO_PASSWORD` environment variable in Vercel): check it
+against the linked source, edit, then **Approve and schedule** or **Post now**.
+Approved drafts go out at the next free slot: 7:30, 9:30, 11:30, 13:30, 15:30,
+17:30, 19:30 and 21:30 Lagos time. Unreviewed drafts expire after 24 hours.
+
+Each post is a branded image card (`/api/studio/card/[id]`) plus caption,
+source credit and hashtags, published through Meta's Content Publishing API.
+Nothing is ever posted without a person approving it.
+
+| Setting | Where | What |
+| --- | --- | --- |
+| `STUDIO_PASSWORD` | Vercel | Studio password |
+| `STUDIO_SECRET` | Vercel **and** GitHub repository secret | Lets the hourly job talk to the site |
+| `KV_REST_API_URL`, `KV_REST_API_TOKEN` | Vercel (Upstash integration) | Draft storage |
+| `automation/sources.json` | repository | Feeds and searches the job reads |

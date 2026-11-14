@@ -1,0 +1,31 @@
+export type DraftStatus = 'pending' | 'scheduled' | 'published' | 'skipped' | 'failed' | 'expired';
+
+export interface Source {
+  name: string;
+  url: string;
+}
+
+/** One proposed Instagram post, written by the hourly job and reviewed by a person. */
+export interface Draft {
+  id: string;
+  createdAt: number;
+  updatedAt: number;
+  status: DraftStatus;
+  /** Short headline printed on the image card. */
+  cardText: string;
+  caption: string;
+  hashtags: string[];
+  category: string;
+  /** Why the job thinks this is worth posting: shown to the reviewer only. */
+  whyHot: string;
+  sources: Source[];
+  /** When it will go out (ms since epoch), once approved. */
+  slot?: number;
+  publishedAt?: number;
+  igMediaId?: string;
+  igPermalink?: string;
+  error?: string;
+}
+
+/** What the hourly job sends in. */
+export type IncomingDraft = Pick<Draft, 'cardText' | 'caption' | 'hashtags' | 'category' | 'whyHot' | 'sources'>;

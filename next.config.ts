@@ -12,7 +12,7 @@ const ARCHIVE = 'https://archive.talkglitz.media';
 // Each is anchored, because real article slugs start with words like "about" and "iconic".
 const OURS = [
   'post/', 'topic/', 'api/', '_next/', 'demo-media/',
-  'about/?$', 'contact/?$', 'privacy/?$', 'cookies/?$', 'feed\\.xml$', 'sitemap\\.xml$', 'robots\\.txt$',
+  'about/?$', 'studio/?$', 'contact/?$', 'privacy/?$', 'cookies/?$', 'feed\\.xml$', 'sitemap\\.xml$', 'robots\\.txt$',
   'icon\\.png$', 'apple-icon\\.png$', 'favicon\\.ico$', 'logo\\.webp$', 'og\\.png$',
 ].join('|');
 
