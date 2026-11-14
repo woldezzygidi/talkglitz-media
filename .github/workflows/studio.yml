@@ -1,0 +1,33 @@
+name: Studio, hourly drafts
+
+# Every hour at :35 (GitHub may start it a few minutes late): find stories,
+# write drafts for the Studio, and post anything approved whose slot has come.
+on:
+  schedule:
+    - cron: '35 * * * *'
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+  models: read
+
+concurrency:
+  group: studio
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: automation
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node automation/collect.mjs
+        env:
+          STUDIO_SECRET: ${{ secrets.STUDIO_SECRET }}
+          SITE_URL: https://talkglitz.media
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
