@@ -451,6 +451,7 @@ if (items.length) {
       );
       const res = await site('/api/studio/ingest', { drafts, seen: fresh.slice(0, 30).map((i) => i.link) });
       added = res.added;
+      if (res.duplicates) log(`Dropped ${res.duplicates} as repeats of stories already drafted`);
     }
   }
 }

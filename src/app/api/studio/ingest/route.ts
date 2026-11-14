@@ -1,5 +1,6 @@
 import { machineAuthorized, unauthorized } from '@/lib/studio/auth';
-import { addDrafts, markSeen } from '@/lib/studio/store';
+import { sameStory, storyKey } from '@/lib/studio/similar';
+import { addDrafts, listDrafts, markSeen } from '@/lib/studio/store';
 import type { IncomingDraft } from '@/lib/studio/types';
 
 export const dynamic = 'force-dynamic';
@@ -36,7 +37,24 @@ export async function POST(req: Request) {
     }))
     .filter((d) => d.cardText && d.caption && d.sources.length);
 
-  const saved = await addDrafts(drafts);
+  // Drop anything that is the same story as a draft from the last three days
+  // (whatever its status, so a skipped story stays skipped), or as another draft in this batch.
+  const recent = (await listDrafts(150).catch(() => []))
+    .filter((d) => Date.now() - d.createdAt < 72 * 3600_000)
+    .map((d) => storyKey(d.cardText, d.caption));
+  const keep: IncomingDraft[] = [];
+  let duplicates = 0;
+  for (const d of drafts) {
+    const k = storyKey(d.cardText, d.caption);
+    if (recent.some((r) => sameStory(k, r))) {
+      duplicates += 1;
+      continue;
+    }
+    recent.push(k);
+    keep.push(d);
+  }
+
+  const saved = await addDrafts(keep);
   await markSeen([...(body.seen ?? []), ...drafts.flatMap((d) => d.sources.map((s) => s.url))]);
-  return Response.json({ ok: true, added: saved.length });
+  return Response.json({ ok: true, added: saved.length, duplicates });
 }
