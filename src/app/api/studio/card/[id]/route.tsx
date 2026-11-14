@@ -2,6 +2,7 @@ import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { ImageResponse } from 'next/og';
 import sharp from 'sharp';
+import { loadPicture } from '@/lib/studio/picture';
 import { getDraft } from '@/lib/studio/store';
 
 export const runtime = 'nodejs';
@@ -34,13 +35,14 @@ const PHOTO_H = 640;
 async function photo(url?: string): Promise<string | null> {
   if (!url) return null;
   try {
-    const res = await fetch(url, {
-      headers: { 'User-Agent': 'Mozilla/5.0 (compatible; TalkGlitzStudio/1.0; +https://talkglitz.media/about)', Accept: 'image/*' },
-      signal: AbortSignal.timeout(8000),
-    });
-    if (!res.ok || !(res.headers.get('content-type') ?? '').startsWith('image/')) return null;
-    const buf = Buffer.from(await res.arrayBuffer());
-    const out = await sharp(buf).resize(PHOTO_W, PHOTO_H, { fit: 'cover', position: 'attention' }).jpeg({ quality: 88 }).toBuffer();
+    const pic = await loadPicture(url);
+    if ('error' in pic) return null;
+    const out = await sharp(pic.bytes, { animated: false })
+      .rotate()
+      .resize(PHOTO_W, PHOTO_H, { fit: 'cover', position: 'attention' })
+      .flatten({ background: '#131313' })
+      .jpeg({ quality: 88 })
+      .toBuffer();
     return `data:image/jpeg;base64,${out.toString('base64')}`;
   } catch {
     return null;

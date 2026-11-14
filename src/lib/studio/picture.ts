@@ -1,0 +1,117 @@
+/**
+ * Turns whatever a reviewer pastes into the "Picture link" box into a picture
+ * we can actually draw. Server only.
+ *
+ * Accepts a direct image address, an http:// address, an address without
+ * "https://", or the link to an article / Instagram post / tweet. For a page,
+ * the page's own share picture (og:image or twitter:image) is used.
+ */
+
+const BROWSER_UA =
+  'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36';
+
+const MAX_BYTES = 15 * 1024 * 1024;
+
+export interface Picture {
+  /** The direct image address that worked. */
+  url: string;
+  bytes: Buffer;
+  /** The site's own name, when the link was a page. Handy as a photo credit. */
+  site?: string;
+}
+
+/** "www.x.com/a.jpg" → "https://www.x.com/a.jpg". Returns null for anything that isn't a web address. */
+export function normaliseLink(raw: string | undefined): string | null {
+  let s = (raw ?? '').trim().replace(/^<|>$/g, '');
+  if (!s) return null;
+  if (s.startsWith('//')) s = `https:${s}`;
+  if (!/^[a-z][a-z0-9+.-]*:/i.test(s)) s = `https://${s}`;
+  try {
+    const u = new URL(s);
+    if (u.protocol !== 'https:' && u.protocol !== 'http:') return null;
+    if (!u.hostname.includes('.')) return null;
+    // Public sites only: no local or private-network addresses.
+    if (/^(localhost|.*\.local|.*\.internal)$/i.test(u.hostname)) return null;
+    if (/^(127\.|10\.|0\.|169\.254\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.)/.test(u.hostname) || u.hostname.startsWith('[')) return null;
+    return u.toString();
+  } catch {
+    return null;
+  }
+}
+
+async function fetchLink(url: string, accept: string): Promise<Response> {
+  const u = new URL(url);
+  return fetch(url, {
+    headers: { 'User-Agent': BROWSER_UA, Accept: accept, 'Accept-Language': 'en', Referer: `${u.protocol}//${u.host}/` },
+    redirect: 'follow',
+    signal: AbortSignal.timeout(9000),
+    cache: 'no-store',
+  });
+}
+
+const decode = (s: string) =>
+  s.replace(/&amp;/g, '&').replace(/&#x2F;/gi, '/').replace(/&#47;/g, '/').replace(/&quot;/g, '"').replace(/&#39;/g, "'");
+
+function metaContent(html: string, prop: string): string | undefined {
+  const a = html.match(new RegExp(`<meta[^>]+(?:property|name)=["']${prop}["'][^>]*content=["']([^"']+)["']`, 'i'))?.[1];
+  const b = html.match(new RegExp(`<meta[^>]+content=["']([^"']+)["'][^>]*(?:property|name)=["']${prop}["']`, 'i'))?.[1];
+  const v = a || b;
+  return v ? decode(v) : undefined;
+}
+
+/** True when the bytes look like an image sharp can read (JPEG, PNG, GIF, WebP, AVIF/HEIC, TIFF, SVG). */
+function looksLikeImage(buf: Buffer): boolean {
+  if (buf.length < 12) return false;
+  const hex = buf.subarray(0, 4).toString('hex');
+  if (hex.startsWith('ffd8ff') || hex === '89504e47' || hex === '47494638' || hex.startsWith('49492a') || hex.startsWith('4d4d002a')) return true;
+  if (buf.subarray(0, 4).toString() === 'RIFF' && buf.subarray(8, 12).toString() === 'WEBP') return true;
+  if (buf.subarray(4, 8).toString() === 'ftyp') return true;
+  return /^\s*(<\?xml[^>]*>\s*)?<svg/i.test(buf.subarray(0, 256).toString());
+}
+
+async function readCapped(res: Response): Promise<Buffer | null> {
+  const len = Number(res.headers.get('content-length') ?? 0);
+  if (len > MAX_BYTES) return null;
+  const buf = Buffer.from(await res.arrayBuffer());
+  return buf.length > MAX_BYTES ? null : buf;
+}
+
+/**
+ * Loads a picture from a link. Returns null, with a reason, when nothing
+ * usable can be found, so the caller can tell the reviewer instead of
+ * quietly posting a text-only card.
+ */
+export async function loadPicture(raw: string | undefined): Promise<Picture | { error: string }> {
+  const url = normaliseLink(raw);
+  if (!url) return { error: 'That doesn’t look like a web link. Paste the picture’s address, or the link to the article or post it’s from.' };
+
+  let res: Response;
+  try {
+    res = await fetchLink(url, 'image/avif,image/webp,image/*,text/html;q=0.9,*/*;q=0.8');
+  } catch {
+    return { error: 'Couldn’t reach that link (it timed out or the site refused). Try a different picture link.' };
+  }
+  if (!res.ok) return { error: `That site answered “${res.status}” for the link. Try opening it in a new tab, then copy the picture’s own address.` };
+
+  const type = (res.headers.get('content-type') ?? '').toLowerCase();
+  if (type.includes('text/html') || type.includes('application/xhtml')) {
+    // A page, not a picture: use the picture the page itself shares.
+    const html = (await res.text()).slice(0, 600_000);
+    const found = metaContent(html, 'og:image:secure_url') || metaContent(html, 'og:image') || metaContent(html, 'og:image:url') || metaContent(html, 'twitter:image') || metaContent(html, 'twitter:image:src');
+    const site = metaContent(html, 'og:site_name');
+    if (!found) return { error: 'That page has no share picture we can use. Open the picture itself, copy its address (right-click → Copy image address), and paste that.' };
+    const imgUrl = normaliseLink(new URL(found, res.url || url).toString());
+    if (!imgUrl) return { error: 'That page’s picture link is broken. Copy the picture’s own address instead.' };
+    try {
+      const imgRes = await fetchLink(imgUrl, 'image/avif,image/webp,image/*,*/*;q=0.8');
+      const bytes = imgRes.ok ? await readCapped(imgRes) : null;
+      if (bytes && looksLikeImage(bytes)) return { url: imgUrl, bytes, site };
+    } catch {}
+    return { error: 'Found the page’s picture but couldn’t download it. Copy the picture’s own address instead.' };
+  }
+
+  const bytes = await readCapped(res);
+  if (!bytes) return { error: 'That picture is too large (over 15 MB). Use a smaller version.' };
+  if (!looksLikeImage(bytes)) return { error: 'That link doesn’t lead to a picture. Copy the picture’s own address (right-click → Copy image address).' };
+  return { url: res.url && res.url.startsWith('http') ? res.url : url, bytes };
+}

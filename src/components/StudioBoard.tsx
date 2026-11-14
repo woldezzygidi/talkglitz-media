@@ -89,7 +89,12 @@ function DraftCard({ draft, onChange }: { draft: Draft; onChange: (d: Draft) => 
         body: JSON.stringify({ id: draft.id, action, cardText, caption, hashtags, category, image, imageCredit, videoUrl }),
       });
       const json = (await res.json()) as { draft?: Draft; message?: string };
-      if (json.draft) onChange(json.draft);
+      if (json.draft) {
+        onChange(json.draft);
+        setImage(json.draft.image ?? '');
+        setImageCredit(json.draft.imageCredit ?? '');
+        setVideoUrl(json.draft.videoUrl ?? '');
+      }
       if (!res.ok) setMsg(json.message ?? 'That didn’t work. Try again.');
       else if (action === 'save') setMsg('Saved.');
     } catch {
@@ -143,8 +148,8 @@ function DraftCard({ draft, onChange }: { draft: Draft; onChange: (d: Draft) => 
 
         <div className="draft__row">
           <label className="draft__field">
-            <span>Picture link (leave empty for a text-only card)</span>
-            <input value={image} type="url" placeholder="https://…" onChange={(e) => setImage(e.target.value)} disabled={!editable} />
+            <span>Picture link: the picture’s address, or the article / Instagram post it’s from (empty = text-only card)</span>
+            <input value={image} type="text" inputMode="url" autoComplete="off" placeholder="https://…" onChange={(e) => setImage(e.target.value)} disabled={!editable} />
           </label>
           <label className="draft__field draft__field--small">
             <span>Photo credit</span>
@@ -153,10 +158,10 @@ function DraftCard({ draft, onChange }: { draft: Draft; onChange: (d: Draft) => 
         </div>
         <label className="draft__field">
           <span>Video link (adds a play badge and a “Watch” link to the caption)</span>
-          <input value={videoUrl} type="url" placeholder="https://…" onChange={(e) => setVideoUrl(e.target.value)} disabled={!editable} />
+          <input value={videoUrl} type="text" inputMode="url" autoComplete="off" placeholder="https://…" onChange={(e) => setVideoUrl(e.target.value)} disabled={!editable} />
         </label>
         {editable && (
-          <p className="draft__hint">Changed the picture or headline? Press Save edits to refresh the preview.</p>
+          <p className="draft__hint">Changed the picture or headline? Press Save edits and check the preview before posting.</p>
         )}
 
         {editable && (
@@ -185,6 +190,18 @@ function DraftCard({ draft, onChange }: { draft: Draft; onChange: (d: Draft) => 
                 Skip
               </button>
             )}
+          </div>
+        )}
+        {draft.status === 'published' && (
+          <div className="draft__actions">
+            <button
+              type="button"
+              className="btn btn--line"
+              onClick={() => act('reuse', 'Move this back to review so you can fix it and post it again? Delete the old post in the Instagram app first if it shouldn’t stay up.')}
+              disabled={!!busy}
+            >
+              Fix and post again
+            </button>
           </div>
         )}
         <p className="draft__msg" role="status">{msg}</p>

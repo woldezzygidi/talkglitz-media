@@ -1,6 +1,7 @@
 import { revalidateTag } from 'next/cache';
 import { TAG_POSTS } from '@/lib/instagram';
 import { publishToInstagram } from '@/lib/studio/publish';
+import { loadPicture, normaliseLink } from '@/lib/studio/picture';
 import { nextFreeSlot } from '@/lib/studio/slots';
 import { getDraft, saveDraft, takenSlots } from '@/lib/studio/store';
 
@@ -9,7 +10,7 @@ export const maxDuration = 60;
 
 type Body = {
   id: string;
-  action: 'save' | 'schedule' | 'now' | 'skip' | 'unschedule' | 'restore';
+  action: 'save' | 'schedule' | 'now' | 'skip' | 'unschedule' | 'restore' | 'reuse';
   cardText?: string;
   caption?: string;
   hashtags?: string;
@@ -25,6 +26,14 @@ export async function POST(req: Request) {
   if (!body?.id) return Response.json({ ok: false, message: 'Missing draft.' }, { status: 400 });
   const d = await getDraft(body.id);
   if (!d) return Response.json({ ok: false, message: 'That draft no longer exists.' }, { status: 404 });
+  if (body.action === 'reuse') {
+    // A posted draft goes back to review so it can be fixed and posted again.
+    // (Delete the old post in the Instagram app first if it shouldn't stay up.)
+    if (d.status !== 'published') return Response.json({ ok: false, message: 'Only posted drafts can be reused.' }, { status: 400 });
+    Object.assign(d, { status: 'pending', createdAt: Date.now(), updatedAt: Date.now(), publishedAt: undefined, igMediaId: undefined, igPermalink: undefined, slot: undefined, error: undefined });
+    await saveDraft(d);
+    return Response.json({ ok: true, draft: d });
+  }
   if (d.status === 'published') return Response.json({ ok: false, message: 'Already posted.' }, { status: 409 });
 
   // Edits come with every action, so what the reviewer sees is what gets posted.
@@ -34,9 +43,20 @@ export async function POST(req: Request) {
   if (body.hashtags !== undefined) {
     d.hashtags = body.hashtags.split(/[\s,]+/).map((t) => t.replace(/[^\p{L}\p{N}_]/gu, '')).filter(Boolean).slice(0, 12);
   }
-  if (body.image !== undefined) d.image = /^https:\/\//.test(body.image.trim()) ? body.image.trim() : undefined;
   if (body.imageCredit !== undefined) d.imageCredit = body.imageCredit.trim().slice(0, 60) || undefined;
-  if (body.videoUrl !== undefined) d.videoUrl = /^https:\/\//.test(body.videoUrl.trim()) ? body.videoUrl.trim() : undefined;
+  if (body.videoUrl !== undefined) d.videoUrl = normaliseLink(body.videoUrl) ?? undefined;
+  if (body.image !== undefined) d.image = body.image.trim() || undefined;
+
+  // Never post a text-only card by accident: if there's a picture link, it has
+  // to load. A page link (article, Instagram post) is swapped for its picture.
+  if (d.image && (body.action === 'save' || body.action === 'schedule' || body.action === 'now')) {
+    const pic = await loadPicture(d.image);
+    if ('error' in pic) {
+      return Response.json({ ok: false, message: `Picture problem: ${pic.error} Nothing was saved or posted.` }, { status: 422 });
+    }
+    d.image = pic.url;
+    if (!d.imageCredit && pic.site) d.imageCredit = pic.site.slice(0, 60);
+  }
   d.updatedAt = Date.now();
 
   switch (body.action) {
