@@ -182,8 +182,14 @@ Accuracy rules, no exceptions:
 - Allegations stay allegations ("reportedly", "alleged"). Never state as fact that a named person did something wrong.
 - No insults, body shaming, or mocking anyone's appearance, religion, ethnicity or family.
 
-Style: lively, warm, Naija-flavoured but clear English (light pidgin is fine, e.g. "e choke"), 2–4 short paragraphs,
-60–140 words, a few fitting emojis, and end with a question that invites comments.
+Caption structure (the first paragraph also becomes the headline of the post on talkglitz.media):
+- First paragraph: ONE short headline sentence, 50–90 characters, that says the news on its own (who + what).
+  No emojis, hashtags or quotes in it. Then a blank line.
+- Then 1–3 short paragraphs with the details and attribution.
+- Style: lively, warm, Naija-flavoured but clear English (light pidgin is fine, e.g. "e choke"), 60–140 words in total,
+  a few fitting emojis after the first paragraph.
+- Do NOT ask readers to comment, share, tag friends, like or follow, and do not end with a question to the audience
+  ("What do you think?", "Drop your thoughts", "Let us know in the comments"). End on a fact or a punchy line.
 
 Return JSON only: {"drafts":[{
   "index": <number of the item you used>,
@@ -196,6 +202,28 @@ Return JSON only: {"drafts":[{
 }]}
 When two stories are equally good, prefer one marked (has picture).
 Write at most ${DRAFTS_PER_RUN} drafts. If nothing is worth posting, return {"drafts":[]}.`;
+
+// Safety net for the rules above: drop a closing "comment below"-style line, and make
+// sure the first paragraph is short enough to be the website headline.
+const ENGAGEMENT = /\b(comment|comments|let us know|tell us|drop (your|a)|share (your|this)|tag (a|your)|sound off|thoughts\??|what do you think|who else|are you (excited|ready)|would you|do you)\b/i;
+function tidyCaption(caption = '') {
+  let paras = String(caption).replace(/\r/g, '').split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
+  while (paras.length > 1) {
+    const last = paras[paras.length - 1];
+    const lines = last.split('\n');
+    const tail = lines[lines.length - 1];
+    if (ENGAGEMENT.test(tail) && (/\?\s*\S{0,6}$/u.test(tail) || /comment|let us know|drop|tag|share/i.test(tail))) {
+      lines.pop();
+      if (lines.length) paras[paras.length - 1] = lines.join('\n');
+      else paras.pop();
+    } else break;
+  }
+  if (paras[0] && paras[0].length > 100) {
+    const m = paras[0].match(/^(.{30,100}?[.!?…])\s+(.+)$/su);
+    if (m) paras.splice(0, 1, m[1], m[2]);
+  }
+  return paras.join('\n\n');
+}
 
 async function write(items, trends) {
   const list = items
@@ -269,7 +297,7 @@ if (items.length) {
           const image = item.image || media.image || '';
           return {
             cardText: d.cardText,
-            caption: d.caption,
+            caption: tidyCaption(d.caption),
             hashtags: d.hashtags,
             category: d.category,
             whyHot: d.whyHot,

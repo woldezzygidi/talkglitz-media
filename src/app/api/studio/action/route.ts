@@ -18,6 +18,8 @@ type Body = {
   image?: string;
   imageCredit?: string;
   videoUrl?: string;
+  sourceName?: string;
+  sourceUrl?: string;
 };
 
 /** Reviewer actions from /studio. Protected by the studio password (see src/proxy.ts). */
@@ -46,6 +48,16 @@ export async function POST(req: Request) {
   if (body.imageCredit !== undefined) d.imageCredit = body.imageCredit.trim().slice(0, 60) || undefined;
   if (body.videoUrl !== undefined) d.videoUrl = normaliseLink(body.videoUrl) ?? undefined;
   if (body.image !== undefined) d.image = body.image.trim() || undefined;
+  if (body.sourceName !== undefined || body.sourceUrl !== undefined) {
+    const name = (body.sourceName ?? d.sources[0]?.name ?? '').trim().slice(0, 60);
+    const rawUrl = (body.sourceUrl ?? d.sources[0]?.url ?? '').trim();
+    const url = rawUrl ? normaliseLink(rawUrl) : '';
+    if (url === null) {
+      return Response.json({ ok: false, message: 'The source link doesn’t look like a web address. Nothing was saved or posted.' }, { status: 422 });
+    }
+    // The first source is the one credited in the caption; any others stay as they were.
+    d.sources = name || url ? [{ name: name || new URL(url as string).hostname.replace(/^www\./, ''), url: url as string }, ...d.sources.slice(1)] : d.sources.slice(1);
+  }
 
   // Never post a text-only card by accident: if there's a picture link, it has
   // to load. A page link (article, Instagram post) is swapped for its picture.

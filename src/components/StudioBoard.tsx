@@ -74,6 +74,8 @@ function DraftCard({ draft, onChange }: { draft: Draft; onChange: (d: Draft) => 
   const [image, setImage] = useState(draft.image ?? '');
   const [imageCredit, setImageCredit] = useState(draft.imageCredit ?? '');
   const [videoUrl, setVideoUrl] = useState(draft.videoUrl ?? '');
+  const [sourceName, setSourceName] = useState(draft.sources[0]?.name ?? '');
+  const [sourceUrl, setSourceUrl] = useState(draft.sources[0]?.url ?? '');
   const [busy, setBusy] = useState('');
   const [msg, setMsg] = useState(draft.error ?? '');
   const editable = draft.status !== 'published';
@@ -86,7 +88,7 @@ function DraftCard({ draft, onChange }: { draft: Draft; onChange: (d: Draft) => 
       const res = await fetch('/api/studio/action', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ id: draft.id, action, cardText, caption, hashtags, category, image, imageCredit, videoUrl }),
+        body: JSON.stringify({ id: draft.id, action, cardText, caption, hashtags, category, image, imageCredit, videoUrl, sourceName, sourceUrl }),
       });
       const json = (await res.json()) as { draft?: Draft; message?: string };
       if (json.draft) {
@@ -94,6 +96,8 @@ function DraftCard({ draft, onChange }: { draft: Draft; onChange: (d: Draft) => 
         setImage(json.draft.image ?? '');
         setImageCredit(json.draft.imageCredit ?? '');
         setVideoUrl(json.draft.videoUrl ?? '');
+        setSourceName(json.draft.sources[0]?.name ?? '');
+        setSourceUrl(json.draft.sources[0]?.url ?? '');
       }
       if (!res.ok) setMsg(json.message ?? 'That didn’t work. Try again.');
       else if (action === 'save') setMsg('Saved.');
@@ -132,7 +136,7 @@ function DraftCard({ draft, onChange }: { draft: Draft; onChange: (d: Draft) => 
           <input value={cardText} maxLength={110} onChange={(e) => setCardText(e.target.value)} disabled={!editable} />
         </label>
         <label className="draft__field">
-          <span>Caption</span>
+          <span>Caption (keep the first paragraph short: it becomes the headline on talkglitz.media)</span>
           <textarea value={caption} rows={7} onChange={(e) => setCaption(e.target.value)} disabled={!editable} />
         </label>
         <div className="draft__row">
@@ -154,6 +158,16 @@ function DraftCard({ draft, onChange }: { draft: Draft; onChange: (d: Draft) => 
           <label className="draft__field draft__field--small">
             <span>Photo credit</span>
             <input value={imageCredit} maxLength={60} onChange={(e) => setImageCredit(e.target.value)} disabled={!editable} />
+          </label>
+        </div>
+        <div className="draft__row">
+          <label className="draft__field draft__field--small">
+            <span>Source name (shown as “📰 Source:” in the caption)</span>
+            <input value={sourceName} maxLength={60} onChange={(e) => setSourceName(e.target.value)} disabled={!editable} />
+          </label>
+          <label className="draft__field">
+            <span>Source link</span>
+            <input value={sourceUrl} type="text" inputMode="url" autoComplete="off" placeholder="https://…" onChange={(e) => setSourceUrl(e.target.value)} disabled={!editable} />
           </label>
         </div>
         <label className="draft__field">
