@@ -199,10 +199,17 @@ async function write(items, trends) {
       });
       const json = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(`${model}: ${res.status} ${json.error?.message ?? JSON.stringify(json).slice(0, 200)}`);
-      const content = json.choices?.[0]?.message?.content ?? '{}';
-      const parsed = JSON.parse(content.replace(/^```(?:json)?|```$/g, '').trim());
-      log(`Wrote ${parsed.drafts?.length ?? 0} drafts with ${model}`);
-      return parsed.drafts ?? [];
+      const content = json.choices?.[0]?.message?.content ?? '';
+      let parsed = {};
+      try {
+        parsed = JSON.parse(content.replace(/^```(?:json)?|```$/g, '').trim());
+      } catch {
+        log(`  ${model} returned something that isn't JSON: ${content.slice(0, 300)}`);
+      }
+      const drafts = Array.isArray(parsed) ? parsed : parsed.drafts ?? parsed.posts ?? [];
+      log(`Wrote ${drafts.length} drafts with ${model}`);
+      if (!drafts.length) log(`  model reply: ${JSON.stringify(json).slice(0, 600)}`);
+      return drafts;
     } catch (e) {
       lastErr = e;
       log(`  model ${model} failed: ${e.message}`);

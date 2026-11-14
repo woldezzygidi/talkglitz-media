@@ -1,16 +1,34 @@
 {
   "_note": "Where the hourly job looks for stories. RSS/Atom feeds only. Add or remove freely; a feed that fails is skipped.",
   "feeds": [
-    { "name": "BellaNaija", "url": "https://www.bellanaija.com/feed/" },
-    { "name": "NotJustOk", "url": "https://notjustok.com/feed/" },
-    { "name": "TooXclusive", "url": "https://tooxclusive.com/feed/" },
-    { "name": "Pulse Nigeria", "url": "https://www.pulse.ng/rss" },
-    { "name": "Legit.ng", "url": "https://www.legit.ng/rss/all.rss" },
-    { "name": "Premium Times", "url": "https://www.premiumtimesng.com/entertainment/feed" },
-    { "name": "Punch", "url": "https://punchng.com/topics/entertainment/feed/" },
-    { "name": "Vanguard", "url": "https://www.vanguardngr.com/category/entertainment/feed/" },
-    { "name": "The NET", "url": "https://www.thenetng.net/feed/" },
-    { "name": "Nollywood Reinvented", "url": "https://nollywoodreinvented.com/feed" }
+    {
+      "name": "BellaNaija",
+      "url": "https://www.bellanaija.com/feed/"
+    },
+    {
+      "name": "NotJustOk",
+      "url": "https://notjustok.com/feed/"
+    },
+    {
+      "name": "Legit.ng",
+      "url": "https://www.legit.ng/rss/all.rss"
+    },
+    {
+      "name": "Premium Times",
+      "url": "https://www.premiumtimesng.com/entertainment/feed"
+    },
+    {
+      "name": "Punch",
+      "url": "https://punchng.com/topics/entertainment/feed/"
+    },
+    {
+      "name": "Vanguard",
+      "url": "https://www.vanguardngr.com/category/entertainment/feed/"
+    },
+    {
+      "name": "Nollywood Reinvented",
+      "url": "https://nollywoodreinvented.com/feed"
+    }
   ],
   "googleNews": [
     "Nollywood OR Afrobeats OR BBNaija OR \"Nigerian celebrity\"",
