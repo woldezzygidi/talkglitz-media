@@ -16,7 +16,34 @@ const OURS = [
   'icon\\.png$', 'apple-icon\\.png$', 'consent\\.js$', 'favicon\\.ico$', 'logo\\.webp$', 'og\\.png$',
 ].join('|');
 
+/**
+ * Content Security Policy (ISO 27001 A.8.26). What pages may load:
+ * - scripts: our own, plus Google Analytics (only loaded after consent).
+ *   'unsafe-inline' is needed for the inline data Next.js streams into each page;
+ *   no third-party script can run without being listed here.
+ * - images and video: Instagram's CDN changes host names, so any https source.
+ * - no plugins, no framing by other sites, forms only to ourselves.
+ */
+const CSP = [
+  "default-src 'self'",
+  "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com",
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data: blob: https:",
+  "media-src 'self' blob: https:",
+  "font-src 'self' data:",
+  "connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com",
+  "frame-src 'none'",
+  "frame-ancestors 'self'",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+  'upgrade-insecure-requests',
+].join('; ');
+
 const config: NextConfig = {
+  // The site never uses next/image (Instagram's CDN serves the pictures), so the
+  // image optimisation endpoint is switched off entirely: less attack surface.
+  images: { unoptimized: true },
   poweredByHeader: false,
   reactStrictMode: true,
   // Old WordPress URLs end in "/". Without this, Next would first strip the
@@ -55,7 +82,10 @@ const config: NextConfig = {
           { key: 'X-Content-Type-Options', value: 'nosniff' },
           { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
           { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
-          { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=()' },
+          { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()' },
+          { key: 'Strict-Transport-Security', value: 'max-age=63072000; includeSubDomains; preload' },
+          { key: 'Cross-Origin-Opener-Policy', value: 'same-origin' },
+          { key: 'Content-Security-Policy', value: CSP },
         ],
       },
     ];

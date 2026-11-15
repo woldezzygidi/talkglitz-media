@@ -7,6 +7,9 @@
  * the page's own share picture (og:image or twitter:image) is used.
  */
 
+import { lookup } from 'node:dns/promises';
+import { isIP } from 'node:net';
+
 const BROWSER_UA =
   'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36';
 
@@ -39,14 +42,54 @@ export function normaliseLink(raw: string | undefined): string | null {
   }
 }
 
+/** True for addresses that aren't on the public internet (loopback, private, link-local, cloud metadata, CGNAT, multicast…). */
+export function isPrivateAddress(ip: string): boolean {
+  if (isIP(ip) === 4) {
+    const [a, b] = ip.split('.').map(Number);
+    return (
+      a === 0 || a === 10 || a === 127 || a >= 224 ||
+      (a === 100 && b >= 64 && b <= 127) || // carrier-grade NAT
+      (a === 169 && b === 254) || // link-local, incl. cloud metadata 169.254.169.254
+      (a === 172 && b >= 16 && b <= 31) ||
+      (a === 192 && (b === 168 || b === 0)) ||
+      (a === 198 && (b === 18 || b === 19))
+    );
+  }
+  const v6 = ip.toLowerCase();
+  if (v6.startsWith('::ffff:')) return isPrivateAddress(v6.slice(7)); // IPv4-mapped
+  return v6 === '::' || v6 === '::1' || /^(fc|fd|fe[89ab]|ff)/.test(v6);
+}
+
+/** Resolves the host and refuses it unless every address it points to is public. */
+async function assertPublicHost(hostname: string): Promise<void> {
+  const host = hostname.replace(/^\[|\]$/g, '');
+  const addrs = isIP(host) ? [{ address: host }] : await lookup(host, { all: true, verbatim: true });
+  if (!addrs.length || addrs.some((a) => isPrivateAddress(a.address))) throw new Error('blocked-address');
+}
+
+/**
+ * Fetches a public URL. Redirects are followed by hand (at most 4), and every
+ * hop is re-checked, so a link can't bounce the server into a private network
+ * (SSRF, ISO 27001 A.8.28).
+ */
 async function fetchLink(url: string, accept: string): Promise<Response> {
-  const u = new URL(url);
-  return fetch(url, {
-    headers: { 'User-Agent': BROWSER_UA, Accept: accept, 'Accept-Language': 'en', Referer: `${u.protocol}//${u.host}/` },
-    redirect: 'follow',
-    signal: AbortSignal.timeout(9000),
-    cache: 'no-store',
-  });
+  let current = url;
+  for (let hop = 0; hop <= 4; hop++) {
+    const checked = normaliseLink(current);
+    if (!checked) throw new Error('blocked-address');
+    const u = new URL(checked);
+    await assertPublicHost(u.hostname);
+    const res = await fetch(u, {
+      headers: { 'User-Agent': BROWSER_UA, Accept: accept, 'Accept-Language': 'en', Referer: `${u.protocol}//${u.host}/` },
+      redirect: 'manual',
+      signal: AbortSignal.timeout(9000),
+      cache: 'no-store',
+    });
+    const next = res.status >= 300 && res.status < 400 ? res.headers.get('location') : null;
+    if (!next) return res;
+    current = new URL(next, u).toString();
+  }
+  throw new Error('too-many-redirects');
 }
 
 const decode = (s: string) =>

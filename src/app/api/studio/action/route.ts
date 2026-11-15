@@ -2,6 +2,7 @@ import { revalidateTag } from 'next/cache';
 import { TAG_POSTS } from '@/lib/instagram';
 import { publishToInstagram } from '@/lib/studio/publish';
 import { loadPicture, normaliseLink } from '@/lib/studio/picture';
+import { audit, type AuditEvent } from '@/lib/studio/security';
 import { nextFreeSlot } from '@/lib/studio/slots';
 import { getDraft, saveDraft, takenSlots } from '@/lib/studio/store';
 
@@ -22,10 +23,18 @@ type Body = {
   sourceUrl?: string;
 };
 
+const ACTIONS: Body['action'][] = ['save', 'schedule', 'now', 'skip', 'unschedule', 'restore', 'reuse'];
+const TEXT_FIELDS = ['cardText', 'caption', 'hashtags', 'category', 'image', 'imageCredit', 'videoUrl', 'sourceName', 'sourceUrl'] as const;
+
 /** Reviewer actions from /studio. Protected by the studio password (see src/proxy.ts). */
 export async function POST(req: Request) {
   const body = (await req.json().catch(() => null)) as Body | null;
-  if (!body?.id) return Response.json({ ok: false, message: 'Missing draft.' }, { status: 400 });
+  if (!body?.id || typeof body.id !== 'string') return Response.json({ ok: false, message: 'Missing draft.' }, { status: 400 });
+  if (!ACTIONS.includes(body.action)) return Response.json({ ok: false, message: 'Unknown action.' }, { status: 400 });
+  // Every text field must be a string (or absent) before anything below touches it.
+  for (const f of TEXT_FIELDS) {
+    if (body[f] !== undefined && typeof body[f] !== 'string') return Response.json({ ok: false, message: `Invalid ${f}.` }, { status: 400 });
+  }
   const d = await getDraft(body.id);
   if (!d) return Response.json({ ok: false, message: 'That draft no longer exists.' }, { status: 404 });
   if (body.action === 'reuse') {
@@ -34,6 +43,7 @@ export async function POST(req: Request) {
     if (d.status !== 'published') return Response.json({ ok: false, message: 'Only posted drafts can be reused.' }, { status: 400 });
     Object.assign(d, { status: 'pending', createdAt: Date.now(), updatedAt: Date.now(), publishedAt: undefined, igMediaId: undefined, igPermalink: undefined, slot: undefined, error: undefined });
     await saveDraft(d);
+    await audit('draft.reuse', req, { draftId: d.id });
     return Response.json({ ok: true, draft: d });
   }
   if (d.status === 'published') return Response.json({ ok: false, message: 'Already posted.' }, { status: 409 });
@@ -99,5 +109,6 @@ export async function POST(req: Request) {
       break;
   }
   await saveDraft(d);
+  await audit(`draft.${body.action}` as AuditEvent, req, { draftId: d.id, status: d.status, igMediaId: d.igMediaId });
   return Response.json({ ok: d.status !== 'failed', draft: d, message: d.error });
 }

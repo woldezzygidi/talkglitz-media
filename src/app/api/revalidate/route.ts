@@ -17,8 +17,8 @@ function matches(given: string | null, expected: string | undefined): boolean {
  *   curl -X POST "https://talkglitz.media/api/revalidate" -H "Authorization: Bearer $REVALIDATE_SECRET"
  */
 async function handle(request: NextRequest) {
-  const bearer = request.headers.get('authorization')?.replace(/^Bearer\s+/i, '') ?? null;
-  const given = bearer ?? request.nextUrl.searchParams.get('secret');
+  // Header only: a secret in the address would end up in logs and browser history.
+  const given = request.headers.get('authorization')?.replace(/^Bearer\s+/i, '') ?? null;
   if (!matches(given, process.env.REVALIDATE_SECRET)) {
     return Response.json({ ok: false, message: 'Wrong or missing secret.' }, { status: 401 });
   }
@@ -33,4 +33,4 @@ async function handle(request: NextRequest) {
   });
 }
 
-export { handle as GET, handle as POST };
+export { handle as POST };

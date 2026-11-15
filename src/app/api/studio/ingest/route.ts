@@ -1,3 +1,4 @@
+import { audit } from '@/lib/studio/security';
 import { machineAuthorized, unauthorized } from '@/lib/studio/auth';
 import { sameStory, storyKey } from '@/lib/studio/similar';
 import { addDrafts, listDrafts, markSeen } from '@/lib/studio/store';
@@ -22,7 +23,10 @@ const headline = (s: unknown, max = 100) => {
 
 /** The hourly job hands over new drafts, and every link it looked at. */
 export async function POST(req: Request) {
-  if (!machineAuthorized(req)) return unauthorized();
+  if (!machineAuthorized(req)) {
+    await audit('machine.auth_failed', req, { path: '/api/studio/ingest' });
+    return unauthorized();
+  }
   const body = (await req.json().catch(() => ({}))) as { drafts?: IncomingDraft[]; seen?: string[] };
 
   const drafts: IncomingDraft[] = (body.drafts ?? [])

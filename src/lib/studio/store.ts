@@ -22,7 +22,7 @@ function conn() {
 
 type Cmd = (string | number)[];
 
-async function pipeline(cmds: Cmd[]): Promise<unknown[]> {
+export async function pipeline(cmds: Cmd[]): Promise<unknown[]> {
   if (cmds.length === 0) return [];
   const { url, token } = conn();
   const res = await fetch(`${url}/pipeline`, {
