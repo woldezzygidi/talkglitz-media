@@ -6,17 +6,93 @@
   "framework": null,
   "trailingSlash": true,
   "headers": [
-    { "source": "/style.(.*).css", "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }] },
-    { "source": "/fonts/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }] },
-    { "source": "/(.*)", "headers": [
-      { "key": "X-Content-Type-Options", "value": "nosniff" },
-      { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" }
-    ] }
+    {
+      "source": "/style.(.*).css",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/fonts/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        }
+      ]
+    }
   ],
   "redirects": [
-    { "source": "/feed/", "destination": "https://talkglitz.media/feed.xml", "permanent": true },
-    { "source": "/:path*/feed/", "destination": "https://talkglitz.media/feed.xml", "permanent": true },
-    { "source": "/wp-admin/:path*", "destination": "/", "permanent": true },
-    { "source": "/wp-login.php", "destination": "/", "permanent": true }
+    {
+      "source": "/feed/",
+      "destination": "https://talkglitz.media/feed.xml",
+      "permanent": true
+    },
+    {
+      "source": "/:path*/feed/",
+      "destination": "https://talkglitz.media/feed.xml",
+      "permanent": true
+    },
+    {
+      "source": "/wp-admin/:path*",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/wp-login.php",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/:cat([a-z0-9\\-]+)/:mm(\\d{2})/:yyyy(\\d{4})/:slug/",
+      "destination": "/:slug/",
+      "permanent": true
+    },
+    {
+      "source": "/:yyyy(\\d{4})/:mm(\\d{2})/:dd(\\d{2})/:slug/",
+      "destination": "/:slug/",
+      "permanent": true
+    },
+    {
+      "source": "/:yyyy(\\d{4})/:mm(\\d{2})/:slug((?!page/)[^/]+)/",
+      "destination": "/:slug/",
+      "permanent": true
+    },
+    {
+      "source": "/:cat([a-z0-9\\-]+)/:slug((?!page/)[^/]+)/:id(\\d+)/",
+      "destination": "/:slug/",
+      "permanent": true
+    },
+    {
+      "source": "/:cat(admission|arts\\-culture|audio|business|buzz|campus\\-stories|comedy\\-skits|crime|economy|editorials|education|entertainment|events\\-shows|fashion\\-and\\-style|featured|features|foreign|games|gossip|health|health\\-news|international|interviews|lifestyle|lyrics|mobile\\-gadgets|mobile\\-networks|movies\\-box\\-office|music\\-news|naija|naija\\-hip\\-hop|news|news\\-update|photos|politics|relationship\\-matters|short\\-film|social\\-media|sponsored|sport|tasued|tasued\\-gist|technology|trailers|video)/page/:n(\\d+)/",
+      "destination": "/category/:cat/page/:n/",
+      "permanent": true
+    },
+    {
+      "source": "/:cat(admission|arts\\-culture|audio|business|buzz|campus\\-stories|comedy\\-skits|crime|economy|editorials|education|entertainment|events\\-shows|fashion\\-and\\-style|featured|features|foreign|games|gossip|health|health\\-news|international|interviews|lifestyle|lyrics|mobile\\-gadgets|mobile\\-networks|movies\\-box\\-office|music\\-news|naija|naija\\-hip\\-hop|news|news\\-update|photos|politics|relationship\\-matters|short\\-film|social\\-media|sponsored|sport|tasued|tasued\\-gist|technology|trailers|video)/",
+      "destination": "/category/:cat/",
+      "permanent": true
+    },
+    {
+      "source": "/:cat(admission|arts\\-culture|audio|business|buzz|campus\\-stories|comedy\\-skits|crime|economy|editorials|education|entertainment|events\\-shows|fashion\\-and\\-style|featured|features|foreign|games|gossip|health|health\\-news|international|interviews|lifestyle|lyrics|mobile\\-gadgets|mobile\\-networks|movies\\-box\\-office|music\\-news|naija|naija\\-hip\\-hop|news|news\\-update|photos|politics|relationship\\-matters|short\\-film|social\\-media|sponsored|sport|tasued|tasued\\-gist|technology|trailers|video)/:slug((?!page/)[^/]+)/",
+      "destination": "/:slug/",
+      "permanent": true
+    }
   ]
 }

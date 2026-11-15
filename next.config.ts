@@ -12,7 +12,7 @@ const ARCHIVE = 'https://archive.talkglitz.media';
 // Each is anchored, because real article slugs start with words like "about" and "iconic".
 const OURS = [
   'post/', 'topic/', 'api/', '_next/', 'demo-media/',
-  'about/?$', 'studio/?$', 'contact/?$', 'privacy/?$', 'cookies/?$', 'feed\\.xml$', 'sitemap\\.xml$', 'robots\\.txt$',
+  'about/?$', 'studio/?$', 'contact/?$', 'privacy/?$', 'cookies/?$', 'feed\\.xml$', 'sitemap\\.xml$', 'sitemap_index\\.xml$', 'sitemap-legacy\\.xml$', 'robots\\.txt$',
   'icon\\.png$', 'apple-icon\\.png$', 'consent\\.js$', 'favicon\\.ico$', 'logo\\.webp$', 'og\\.png$',
 ].join('|');
 
@@ -34,6 +34,13 @@ const config: NextConfig = {
       ...['contact-us', 'contact', 'advertise', 'advertise-with-us'].map((p) => ({ source: `/${p}/`, destination: '/contact', statusCode: 301 as const })),
       ...['privacy-policy', 'privacy'].map((p) => ({ source: `/${p}/`, destination: '/privacy', statusCode: 301 as const })),
       ...['cookie-policy', 'cookies'].map((p) => ({ source: `/${p}/`, destination: '/cookies', statusCode: 301 as const })),
+      // WordPress (Yoast) per-section sitemaps that Google still has on file: point them at the
+      // list of old addresses, so every old URL gets re-checked and its redirect followed.
+      {
+        source: '/:file((?:post|page|category|post_tag|tag|author|attachment|web-story|news)-sitemap\\d*\\.xml)',
+        destination: '/sitemap-legacy.xml',
+        statusCode: 301,
+      },
       // WordPress search (/?s=davido) goes to the archive's search.
       { source: '/', has: [{ type: 'query', key: 's' }], destination: `${ARCHIVE}/`, statusCode: 301 },
       // Every other old address, same path on the archive.
