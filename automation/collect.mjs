@@ -16,6 +16,8 @@ const SECRET = process.env.STUDIO_SECRET;
 const GEMINI_KEY = process.env.GEMINI_API_KEY;
 const MODELS = (process.env.STUDIO_MODELS || 'gemini-3.5-flash,gemini-3.8-flash,gemini-3.5-flash-lite').split(',').map((s) => s.trim());
 const DRAFTS_PER_RUN = Number(process.env.DRAFTS_PER_RUN || 3);
+// Minimum viral-potential score (1-10) a story needs before it becomes a draft.
+const MIN_VIRAL = Number(process.env.STUDIO_MIN_VIRAL || 8);
 const MAX_AGE_H = 18;
 
 if (!SECRET) throw new Error('STUDIO_SECRET is not set.');
@@ -266,9 +268,18 @@ Caption structure (the first paragraph also becomes the headline of the post on 
 const SYSTEM = `You are the social desk editor at TalkGlitz, a Nigerian entertainment and pop culture brand on Instagram (@talkglitz).
 You pick the most buzzworthy stories from a list of fresh headlines and write Instagram posts for them.
 
-Choose stories Nigerian Instagram audiences will talk about: celebrities, Afrobeats and music releases, Nollywood and box office,
-reality TV (BBNaija), skits and viral moments, fashion and owambe culture, Nigerian sport stars. Prefer stories several outlets cover,
-or that match what Nigeria is searching for. Skip hard politics, crime with private victims, deaths of private people, medical claims,
+ONLY pick stories with high viral potential: the kind Nigerian Instagram will share, argue about in the comments and screenshot.
+Topics: celebrities and their relationships, beefs and clap-backs, Afrobeats releases and milestones, Nollywood and box office,
+reality TV (BBNaija), viral skits and videos, fashion and owambe moments, Nigerian sport stars.
+
+Score each candidate's viral potential from 1 to 10 using the evidence given:
+- strong signals: covered by several outlets, matches a trending Google search, a top-tier celebrity (Davido, Wizkid, Burna Boy,
+  Tiwa Savage, Rema, Asake, Funke Akindele, BBNaija stars and the like), a surprising twist, drama or a big number,
+  a first/record, a moment people will want to react to.
+- weak signals: one outlet only, minor names, routine announcements, press releases, events listings, generic lifestyle tips.
+Only stories that score 8 or more are worth writing up. Most hours, nothing will qualify, and that is expected.
+
+Skip hard politics, crime with private victims, deaths of private people, medical claims,
 and anything that is only a rumour from an unnamed source.
 
 ${RULES}
@@ -280,7 +291,8 @@ Return JSON only: {"drafts":[{
   "caption": "the Instagram caption (no hashtags in it)",
   "hashtags": ["6 to 10 relevant hashtags without #, mixing specific names and broad tags like NaijaEntertainment"],
   "category": "one or two words, e.g. Music, Celebrity, Nollywood, Reality TV, Style, Sport, Viral",
-  "whyHot": "one sentence for the editor on why this will do well",
+  "whyHot": "one sentence for the editor citing the evidence (outlets, trend, star power) for why this will spread",
+  "viralScore": <whole number 1-10>,
   "isVideo": true if the story is mainly about a video, clip, music video, trailer or viral skit, otherwise false
 }]}
 When two stories are equally good, prefer one marked (has picture), then one marked (full article).
@@ -334,12 +346,55 @@ function tidyCaption(caption = '') {
   return paras.join('\n\n');
 }
 
+// ── Buzz signals ─────────────────────────────────────────────────────────
+// How many different outlets are running the same story, and whether it matches
+// what Nigeria is searching for on Google right now. Used to rank candidates and
+// shown to the model, so it judges virality from evidence, not just the headline.
+const STOP = new Set(
+  'the and for with from that this has have had his her its their they them she him are was were will been into over after about says said new just more than then what when who how why not but you your our out off all can one two three ago year years week day days time today reveals reacts shares'.split(
+    ' ',
+  ),
+);
+const words = (t) =>
+  new Set(
+    String(t)
+      .toLowerCase()
+      .normalize('NFKD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .split(/[^a-z0-9]+/)
+      .filter((w) => w.length >= 3 && !STOP.has(w)),
+  );
+function addSignals(fresh, all, trends) {
+  const keys = all.map((it) => ({ src: it.source, w: words(it.title) }));
+  const trendWords = trends.map((t) => words(t));
+  for (const it of fresh) {
+    const w = words(it.title);
+    const outlets = new Set([it.source]);
+    for (const k of keys) {
+      let shared = 0;
+      for (const x of w) if (k.w.has(x)) shared++;
+      if (shared >= 3 && shared / Math.max(1, Math.min(w.size, k.w.size)) >= 0.5) outlets.add(k.src);
+    }
+    it.outlets = outlets.size;
+    it.trend = trends.find((t, i) => [...trendWords[i]].length && [...trendWords[i]].every((x) => w.has(x))) || '';
+    it.buzz = (it.outlets - 1) * 2 + (it.trend ? 4 : 0) + (it.image ? 1 : 0);
+  }
+  // Strongest signals first; newest breaks ties.
+  return fresh.sort((a, b) => b.buzz - a.buzz || b.date - a.date);
+}
+
 async function write(items, trends, covered = []) {
   const list = items
     .slice(0, 30)
     .map((it, i) => {
       const full = !/news\.google\.com/.test(it.link) || it.content ? ' (full article)' : '';
-      return `[${i}] ${it.title}${it.image ? ' (has picture)' : ''}${full}\n    source: ${it.source}\n    ${it.summary.slice(0, 350)}`;
+      const buzz = [
+        it.outlets > 1 ? `covered by ${it.outlets} outlets` : 'one outlet',
+        it.trend ? `matches trending search "${it.trend}"` : '',
+      ]
+        .filter(Boolean)
+        .join(', ');
+      return `[${i}] ${it.title}${it.image ? ' (has picture)' : ''}${full}\n    source: ${it.source} · signals: ${buzz}\n    ${it.summary.slice(0, 350)}`;
     })
     .join('\n');
   const done = covered.length
@@ -416,7 +471,11 @@ log(`${items.length} fresh items`);
 let added = 0;
 if (items.length) {
   const { unseen, covered = [] } = await site('/api/studio/filter', { urls: items.map((i) => i.link) });
-  const fresh = items.filter((i) => unseen.includes(i.link));
+  const fresh = addSignals(
+    items.filter((i) => unseen.includes(i.link)),
+    items,
+    trends,
+  );
   log(`${fresh.length} not seen before`);
   if (fresh.length) {
     // If the writer is down this hour, leave the links unseen so the next run can try them,
@@ -426,7 +485,11 @@ if (items.length) {
       return null;
     });
     if (raw) {
-      const picked = raw.filter((d) => Number.isInteger(d.index) && fresh[d.index]).slice(0, maxDrafts);
+      const valid = raw.filter((d) => Number.isInteger(d.index) && fresh[d.index]);
+      for (const d of valid) log(`  candidate ${d.viralScore ?? '?'}/10: ${fresh[d.index].title.slice(0, 70)}`);
+      // Only clearly viral stories make it to the Studio.
+      const picked = valid.filter((d) => Number(d.viralScore) >= MIN_VIRAL).slice(0, maxDrafts);
+      if (valid.length && !picked.length) log(`Nothing scored ${MIN_VIRAL}+ this hour, so no draft.`);
       log(`Picked ${picked.length} stories`);
       const drafts = [];
       for (const d of picked) {
