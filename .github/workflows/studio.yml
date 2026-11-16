@@ -16,13 +16,23 @@ concurrency:
 
 jobs:
   run:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 8
     steps:
-      - uses: actions/checkout@v4
+      # GitHub occasionally fails a checkout with "repository not found" for a
+      # moment (16 Nov run #54). Try once more after a short pause.
+      - id: checkout
+        uses: actions/checkout@v5
+        continue-on-error: true
         with:
           sparse-checkout: automation
-      - uses: actions/setup-node@v4
+      - if: steps.checkout.outcome == 'failure'
+        run: sleep 20
+      - if: steps.checkout.outcome == 'failure'
+        uses: actions/checkout@v5
+        with:
+          sparse-checkout: automation
+      - uses: actions/setup-node@v5
         with:
           node-version: 22
       - run: node automation/collect.mjs
