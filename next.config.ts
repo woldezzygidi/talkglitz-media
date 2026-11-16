@@ -8,14 +8,6 @@ import type { NextConfig } from 'next';
  */
 const ARCHIVE = 'https://archive.talkglitz.media';
 
-// Paths that belong to this site. Everything else is an old WordPress address.
-// Each is anchored, because real article slugs start with words like "about" and "iconic".
-const OURS = [
-  'post/', 'topic/', 'api/', '_next/', 'demo-media/',
-  'about/?$', 'studio/?$', 'contact/?$', 'privacy/?$', 'cookies/?$', 'feed\\.xml$', 'sitemap\\.xml$', 'sitemap_index\\.xml$', 'sitemap-legacy\\.xml$', 'robots\\.txt$',
-  'icon\\.png$', 'apple-icon\\.png$', 'consent\\.js$', 'favicon\\.ico$', 'logo\\.webp$', 'og\\.png$',
-].join('|');
-
 /**
  * Content Security Policy (ISO 27001 A.8.26). What pages may load:
  * - scripts: our own, plus Google Analytics (only loaded after consent).
@@ -70,8 +62,8 @@ const config: NextConfig = {
       },
       // WordPress search (/?s=davido) goes to the archive's search.
       { source: '/', has: [{ type: 'query', key: 's' }], destination: `${ARCHIVE}/`, statusCode: 301 },
-      // Every other old address, same path on the archive.
-      { source: `/:path((?!(?:${OURS})).+)`, destination: `${ARCHIVE}/:path`, statusCode: 301 },
+      // Every other old address is handled by src/app/[...legacy]/route.ts, which finds
+      // the actual story in the path and redirects straight to it.
     ];
   },
   async headers() {
