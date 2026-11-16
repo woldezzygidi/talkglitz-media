@@ -1,5 +1,6 @@
 import { audit } from '@/lib/studio/security';
 import { machineAuthorized, unauthorized } from '@/lib/studio/auth';
+import { draftAllowance } from '@/lib/studio/limits';
 import { listDrafts, unseen } from '@/lib/studio/store';
 
 export const dynamic = 'force-dynamic';
@@ -21,5 +22,6 @@ export async function POST(req: Request) {
     .filter((d) => Date.now() - d.createdAt < RECENT_MS && d.status !== 'skipped' && d.status !== 'expired')
     .map((d) => d.cardText)
     .slice(0, 40);
-  return Response.json({ unseen: fresh, covered });
+  const allowance = await draftAllowance();
+  return Response.json({ unseen: fresh, covered, allowance });
 }

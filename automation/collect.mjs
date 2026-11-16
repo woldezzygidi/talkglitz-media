@@ -284,7 +284,8 @@ Return JSON only: {"drafts":[{
   "isVideo": true if the story is mainly about a video, clip, music video, trailer or viral skit, otherwise false
 }]}
 When two stories are equally good, prefer one marked (has picture), then one marked (full article).
-Write at most ${DRAFTS_PER_RUN} drafts. If nothing is worth posting, return {"drafts":[]}.`;
+Write at most {{MAX}} drafts. Be selective: the page posts at most 8 stories a day, often fewer, so only pick a story that is genuinely strong and new.
+If nothing is clearly worth posting, return {"drafts":[]}. Returning nothing is a good outcome.`;
 
 const FULL = `You are the social desk editor at TalkGlitz, a Nigerian entertainment and pop culture brand on Instagram (@talkglitz).
 You get one news article. Write the Instagram post that fully summarises it, so a follower knows the whole story
@@ -345,7 +346,7 @@ async function write(items, trends, covered = []) {
     ? `\n\nAlready covered in the last two days (do NOT pick these stories again, even from another outlet, unless there is a genuinely new development):\n${covered.map((c) => `- ${c}`).join('\n')}`
     : '';
   const user = `What Nigeria is searching for right now: ${trends.join(', ') || 'unknown'}${done}\n\nFresh headlines:\n${list}`;
-  const parsed = await gemini(SYSTEM, user);
+  const parsed = await gemini(SYSTEM.replace('{{MAX}}', String(maxDrafts)), user);
   return Array.isArray(parsed) ? parsed : (parsed.drafts ?? parsed.posts ?? []);
 }
 
@@ -397,6 +398,17 @@ async function gemini(system, user) {
 
 /* ── Run ──────────────────────────────────────────────────────────────── */
 
+// Ask the site how many drafts it will accept right now (paused / daily limit / spacing).
+const { allowance = { allowed: DRAFTS_PER_RUN } } = await site('/api/studio/filter', { urls: [] });
+const maxDrafts = Math.min(DRAFTS_PER_RUN, allowance.allowed ?? 0);
+if (maxDrafts <= 0) {
+  log(`No new drafts this run: ${allowance.reason ?? 'limit reached'}. Posting anything scheduled.`);
+  const due = await site('/api/studio/publish-due');
+  log(`Posted ${due.results?.filter((r) => r.ok).length ?? 0} scheduled drafts`);
+  log('Done');
+  process.exit(0);
+}
+log(`Allowed ${maxDrafts} new draft(s) this run (${allowance.usedLast24h ?? 0} in the last 24h)`);
 log('Gathering stories');
 const { items, trends } = await gather();
 log(`${items.length} fresh items`);
@@ -414,7 +426,7 @@ if (items.length) {
       return null;
     });
     if (raw) {
-      const picked = raw.filter((d) => Number.isInteger(d.index) && fresh[d.index]);
+      const picked = raw.filter((d) => Number.isInteger(d.index) && fresh[d.index]).slice(0, maxDrafts);
       log(`Picked ${picked.length} stories`);
       const drafts = [];
       for (const d of picked) {
@@ -452,6 +464,7 @@ if (items.length) {
       const res = await site('/api/studio/ingest', { drafts, seen: fresh.slice(0, 30).map((i) => i.link) });
       added = res.added;
       if (res.duplicates) log(`Dropped ${res.duplicates} as repeats of stories already drafted`);
+      if (res.overLimit) log(`Site refused ${res.overLimit} over the limit: ${res.limitReason ?? ''}`);
     }
   }
 }

@@ -1,5 +1,6 @@
 import { audit } from '@/lib/studio/security';
 import { machineAuthorized, unauthorized } from '@/lib/studio/auth';
+import { draftAllowance } from '@/lib/studio/limits';
 import { sameStory, storyKey } from '@/lib/studio/similar';
 import { addDrafts, listDrafts, markSeen } from '@/lib/studio/store';
 import type { IncomingDraft } from '@/lib/studio/types';
@@ -64,7 +65,10 @@ export async function POST(req: Request) {
     keep.push(d);
   }
 
-  const saved = await addDrafts(keep);
+  // Daily limit, pause and spacing are enforced here too, whatever the job sends.
+  const allowance = await draftAllowance();
+  const overLimit = Math.max(0, keep.length - allowance.allowed);
+  const saved = await addDrafts(keep.slice(0, allowance.allowed));
   await markSeen([...(body.seen ?? []), ...drafts.flatMap((d) => d.sources.map((s) => s.url))]);
-  return Response.json({ ok: true, added: saved.length, duplicates });
+  return Response.json({ ok: true, added: saved.length, duplicates, overLimit, limitReason: allowance.reason });
 }
