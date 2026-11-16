@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/Link';
 import type { PostSummary } from '@/lib/types';
 import { IgImage } from './IgImage';
 import { Sticker } from './Sticker';

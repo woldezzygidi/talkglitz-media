@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { pageMeta } from '@/lib/meta';
-import Link from 'next/link';
+import Link from '@/components/Link';
 import { DocPage } from '@/components/DocPage';
 import { policyUpdated, site } from '@/lib/config';
 

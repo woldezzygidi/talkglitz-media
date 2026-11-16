@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/Link';
 import { Feed } from '@/components/Feed';
 import { IgImage } from '@/components/IgImage';
 import { Sticker } from '@/components/Sticker';
