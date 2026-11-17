@@ -6,7 +6,7 @@ import { feed, site } from '@/lib/config';
 import { getPosts, postsWithTag } from '@/lib/instagram';
 import { topTags, toSummary } from '@/lib/transform';
 
-export const revalidate = 600;
+export const revalidate = 3600;
 
 type Params = { params: Promise<{ tag: string }> };
 

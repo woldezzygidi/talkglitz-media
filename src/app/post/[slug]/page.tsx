@@ -13,7 +13,7 @@ import { formatCount } from '@/lib/format';
 import { getPost, getPosts, relatedPosts } from '@/lib/instagram';
 import { idFromSlug, toSummary } from '@/lib/transform';
 
-export const revalidate = 600;
+export const revalidate = 86400; // Posts don't change once published; publishing still refreshes them on demand. Saves Vercel ISR writes.
 
 type Params = { params: Promise<{ slug: string }> };
 
