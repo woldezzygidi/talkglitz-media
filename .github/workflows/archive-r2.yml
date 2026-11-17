@@ -1,0 +1,93 @@
+# Publishes archive.talkglitz.media to Cloudflare: builds the static pages,
+# copies them to the R2 bucket, then deploys the Worker that serves them.
+# Runs when the archive changes, or by hand from the Actions tab.
+# Needs one repository secret: CLOUDFLARE_API_TOKEN (Workers R2 Storage,
+# Workers Scripts and talkglitz.media Workers Routes, all Edit).
+name: Archive to Cloudflare
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['archive/**', '.github/workflows/archive-r2.yml']
+
+concurrency:
+  group: archive-r2
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: c3820430abd1f0e741b40b2117dd42f4
+      BUCKET: talkglitz-archive
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+
+      - name: Build the archive pages
+        working-directory: archive
+        run: node build.mjs && find dist -type f | wc -l
+
+      - name: Check the token and make R2 credentials from it
+        run: |
+          set -euo pipefail
+          api=https://api.cloudflare.com/client/v4
+          auth="Authorization: Bearer $CLOUDFLARE_API_TOKEN"
+          id=$(curl -fsS "$api/user/tokens/verify" -H "$auth" | jq -r '.result.id // empty' || true)
+          [ -n "$id" ] || id=$(curl -fsS "$api/accounts/$CLOUDFLARE_ACCOUNT_ID/tokens/verify" -H "$auth" | jq -r '.result.id // empty')
+          [ -n "$id" ] || { echo "::error::The Cloudflare token was not accepted"; exit 1; }
+          # R2's S3 API takes the token ID as the key and the token's SHA-256 as the secret.
+          secret=$(printf %s "$CLOUDFLARE_API_TOKEN" | sha256sum | cut -d' ' -f1)
+          echo "::add-mask::$secret"
+          echo "AWS_ACCESS_KEY_ID=$id" >> "$GITHUB_ENV"
+          echo "AWS_SECRET_ACCESS_KEY=$secret" >> "$GITHUB_ENV"
+          # Create the bucket the first time (an "already exists" answer is fine).
+          curl -sS -X POST "$api/accounts/$CLOUDFLARE_ACCOUNT_ID/r2/buckets" -H "$auth" \
+            -H 'Content-Type: application/json' -d "{\"name\":\"$BUCKET\"}" | jq -c '{success, errors}'
+
+      - name: Copy the pages to R2
+        env:
+          AWS_DEFAULT_REGION: auto
+          AWS_REQUEST_CHECKSUM_CALCULATION: when_required
+          AWS_RESPONSE_CHECKSUM_VALIDATION: when_required
+        run: |
+          set -euo pipefail
+          aws configure set default.s3.max_concurrent_requests 64
+          aws s3 sync archive/dist "s3://$BUCKET" \
+            --endpoint-url "https://$CLOUDFLARE_ACCOUNT_ID.r2.cloudflarestorage.com" \
+            --size-only --delete --only-show-errors
+          # Pages whose size didn't change but content did are rare; re-send the HTML index pages anyway.
+          aws s3 cp archive/dist/index.html "s3://$BUCKET/index.html" \
+            --endpoint-url "https://$CLOUDFLARE_ACCOUNT_ID.r2.cloudflarestorage.com" --only-show-errors
+          aws s3 cp archive/dist/404.html "s3://$BUCKET/404.html" \
+            --endpoint-url "https://$CLOUDFLARE_ACCOUNT_ID.r2.cloudflarestorage.com" --only-show-errors
+
+      - name: Check a few pages are in R2
+        env:
+          AWS_DEFAULT_REGION: auto
+        run: |
+          set -euo pipefail
+          for k in index.html 404.html robots.txt sitemap.xml bbnaijas-whitemoney-instagram-account-hacked/index.html; do
+            aws s3api head-object --bucket "$BUCKET" --key "$k" \
+              --endpoint-url "https://$CLOUDFLARE_ACCOUNT_ID.r2.cloudflarestorage.com" > /dev/null && echo "ok $k"
+          done
+
+      - name: Deploy the Worker (takes over archive.talkglitz.media)
+        working-directory: archive/worker
+        run: npx --yes wrangler@4 deploy
+
+      - name: Check the live site
+        run: |
+          set -euo pipefail
+          sleep 20
+          for p in / /bbnaijas-whitemoney-instagram-account-hacked/ /robots.txt /no-such-page/; do
+            curl -sS -o /dev/null -w "%{http_code} $p\n" "https://archive.talkglitz.media$p"
+          done

@@ -21,5 +21,12 @@ to the same path here with a permanent 301 redirect.
 
 ## Hosting
 
-A separate Vercel project with **Root Directory** set to `archive`. It needs
-no environment variables and runs no server code.
+Served by Cloudflare: the built pages live in the R2 bucket `talkglitz-archive`
+and the Worker in `worker/` answers every request for archive.talkglitz.media
+(same trailing-slash rule, redirects and headers as `vercel.json`, which it
+replaces). `.github/workflows/archive-r2.yml` builds, uploads and deploys
+whenever this folder changes, or by hand from the Actions tab. It needs the
+`CLOUDFLARE_API_TOKEN` repository secret.
+
+The old Vercel project (Root Directory `archive`) is kept only as a fallback
+and can be paused once the Worker is live.

@@ -1,0 +1,14 @@
+# archive.talkglitz.media on Cloudflare (R2 + this Worker). Deployed by
+# .github/workflows/archive-r2.yml; no need to run wrangler by hand.
+name = "talkglitz-archive"
+main = "index.js"
+compatibility_date = "2025-09-01"
+account_id = "c3820430abd1f0e741b40b2117dd42f4"
+workers_dev = false
+routes = [
+  { pattern = "archive.talkglitz.media/*", zone_id = "993bd65e7aec006ea022cde255c660c8" },
+]
+
+[[r2_buckets]]
+binding = "ARCHIVE"
+bucket_name = "talkglitz-archive"
