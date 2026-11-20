@@ -53,6 +53,17 @@ export function StudioBoard({ initial, slots, error }: { initial: Draft[]; slots
         <p className="studio__empty">
           {tab === 'pending' ? 'Nothing waiting. The next batch of drafts arrives within the hour.' : 'Nothing here yet.'}
         </p>
+      ) : tab === 'skipped' ? (
+        <>
+          <p className="studio__note">Skipped and expired drafts are deleted for good 24 hours after they land here. Move one back to review before then to keep it.</p>
+          <ul className="studio__list">
+            {shown.map((d) => (
+              <li key={d.id}>
+                <DraftCard draft={d} onChange={update} />
+              </li>
+            ))}
+          </ul>
+        </>
       ) : (
         <ul className="studio__list">
           {shown.map((d) => (

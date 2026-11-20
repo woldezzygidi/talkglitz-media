@@ -1,12 +1,12 @@
 import { audit } from '@/lib/studio/security';
 import { machineAuthorized, unauthorized } from '@/lib/studio/auth';
 import { publishToInstagram } from '@/lib/studio/publish';
-import { dueDrafts, saveDraft } from '@/lib/studio/store';
+import { dueDrafts, purgeDiscarded, saveDraft } from '@/lib/studio/store';
 
 export const dynamic = 'force-dynamic';
 export const maxDuration = 60;
 
-/** Called by the hourly job: posts approved drafts whose time has come (at most 2 per run). */
+/** Called by the hourly job: posts approved drafts whose time has come (at most 2 per run), then clears out old skipped drafts. */
 export async function POST(req: Request) {
   if (!machineAuthorized(req)) {
     await audit('machine.auth_failed', req, { path: '/api/studio/publish-due' });
@@ -26,5 +26,13 @@ export async function POST(req: Request) {
     await saveDraft(d);
     await audit(d.status === 'published' ? 'draft.published' : 'draft.publish_failed', null, { draftId: d.id, igMediaId: d.igMediaId, via: 'schedule' });
   }
-  return Response.json({ ok: true, results });
+  // Skipped and expired drafts are deleted for good a day after they were set aside.
+  let purged = 0;
+  try {
+    purged = await purgeDiscarded();
+    if (purged) console.log(`[studio] deleted ${purged} skipped/expired draft(s)`);
+  } catch (e) {
+    console.error('[studio] clean-up failed', e);
+  }
+  return Response.json({ ok: true, results, purged });
 }

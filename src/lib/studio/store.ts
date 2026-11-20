@@ -12,6 +12,7 @@ import type { Draft, IncomingDraft } from './types';
 
 const DRAFT_TTL_MS = 24 * 3600_000; // unreviewed gist goes stale after a day
 const SEEN_TTL_S = 7 * 86_400;
+const DISCARD_AFTER_MS = 24 * 3600_000; // skipped / expired drafts are deleted for good a day later
 
 function conn() {
   const url = process.env.KV_REST_API_URL?.replace(/\/+$/, '');
@@ -114,4 +115,38 @@ export async function dueDrafts(now = Date.now()): Promise<Draft[]> {
 export async function takenSlots(now = Date.now()): Promise<number[]> {
   const [res] = (await pipeline([['ZRANGEBYSCORE', 'studio:sched', now, '+inf', 'WITHSCORES']])) as [string[]];
   return (res ?? []).filter((_, i) => i % 2 === 1).map(Number);
+}
+
+/**
+ * Permanently deletes drafts that were set aside more than a day ago:
+ * skipped or expired ones (a day after that happened) and drafts nobody
+ * reviewed at all (two days after they arrived: a day to review, a day
+ * in Skipped). Published, scheduled and failed drafts are never touched.
+ * Run by the hourly job. Returns how many were deleted.
+ */
+export async function purgeDiscarded(now = Date.now()): Promise<number> {
+  const [ids] = (await pipeline([['ZRANGE', 'studio:all', 0, -1]])) as [string[]];
+  if (!ids?.length) return 0;
+  let removed = 0;
+  for (let i = 0; i < ids.length; i += 200) {
+    const chunk = ids.slice(i, i + 200);
+    const raws = await pipeline(chunk.map((id) => ['GET', key(id)]));
+    const cmds: Cmd[] = [];
+    raws.forEach((raw, j) => {
+      const id = chunk[j];
+      if (!raw) {
+        cmds.push(['ZREM', 'studio:all', id], ['ZREM', 'studio:sched', id]); // already gone
+        return;
+      }
+      const d = JSON.parse(raw as string) as Draft;
+      const setAside = (d.status === 'skipped' || d.status === 'expired') && now - (d.updatedAt || d.createdAt) > DISCARD_AFTER_MS;
+      const neverReviewed = d.status === 'pending' && now - d.createdAt > DRAFT_TTL_MS + DISCARD_AFTER_MS;
+      if (setAside || neverReviewed) {
+        cmds.push(['DEL', key(id)], ['ZREM', 'studio:all', id], ['ZREM', 'studio:sched', id]);
+        removed++;
+      }
+    });
+    await pipeline(cmds);
+  }
+  return removed;
 }
