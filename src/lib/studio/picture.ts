@@ -72,7 +72,7 @@ async function assertPublicHost(hostname: string): Promise<void> {
  * hop is re-checked, so a link can't bounce the server into a private network
  * (SSRF, ISO 27001 A.8.28).
  */
-async function fetchLink(url: string, accept: string): Promise<Response> {
+async function fetchLink(url: string, accept: string, extra: Record<string, string> = {}): Promise<Response> {
   let current = url;
   for (let hop = 0; hop <= 4; hop++) {
     const checked = normaliseLink(current);
@@ -80,7 +80,7 @@ async function fetchLink(url: string, accept: string): Promise<Response> {
     const u = new URL(checked);
     await assertPublicHost(u.hostname);
     const res = await fetch(u, {
-      headers: { 'User-Agent': BROWSER_UA, Accept: accept, 'Accept-Language': 'en', Referer: `${u.protocol}//${u.host}/` },
+      headers: { 'User-Agent': BROWSER_UA, Accept: accept, 'Accept-Language': 'en', Referer: `${u.protocol}//${u.host}/`, ...extra },
       redirect: 'manual',
       signal: AbortSignal.timeout(9000),
       cache: 'no-store',
@@ -157,4 +157,31 @@ export async function loadPicture(raw: string | undefined): Promise<Picture | { 
   if (!bytes) return { error: 'That picture is too large (over 15 MB). Use a smaller version.' };
   if (!looksLikeImage(bytes)) return { error: 'That link doesn’t lead to a picture. Copy the picture’s own address (right-click → Copy image address).' };
   return { url: res.url && res.url.startsWith('http') ? res.url : url, bytes };
+}
+
+/**
+ * Checks a Reel video link: it must lead straight to a video file that
+ * Instagram can download (MP4 or MOV). Only the first bytes are read.
+ * Returns the final address (after redirects) or a reason it won't work.
+ */
+export async function checkVideo(raw: string | undefined): Promise<{ url: string } | { error: string }> {
+  const url = normaliseLink(raw);
+  if (!url) return { error: 'That doesn’t look like a web link. Paste the address of the video file itself (ending in .mp4 or .mov).' };
+  let res: Response;
+  try {
+    res = await fetchLink(url, 'video/mp4,video/quicktime,video/*;q=0.9,*/*;q=0.5', { Range: 'bytes=0-1023' });
+  } catch {
+    return { error: 'Couldn’t reach that video link (it timed out or the site refused).' };
+  }
+  if (!res.ok) return { error: `That site answered “${res.status}” for the video link.` };
+  const type = (res.headers.get('content-type') ?? '').toLowerCase();
+  const head = Buffer.from(await res.arrayBuffer().catch(() => new ArrayBuffer(0))).subarray(0, 16);
+  const isVideo = type.startsWith('video/') || head.subarray(4, 8).toString() === 'ftyp';
+  if (!isVideo) {
+    return {
+      error:
+        'That link is a web page, not a video file. Instagram needs the file itself: open the video, copy the video’s own address (ending in .mp4 or .mov), and paste that. YouTube, TikTok and Instagram page links won’t work.',
+    };
+  }
+  return { url: res.url && res.url.startsWith('http') ? res.url : url };
 }

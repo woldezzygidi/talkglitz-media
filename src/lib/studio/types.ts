@@ -1,3 +1,6 @@
+/** How the post goes out on Instagram. */
+export type DraftFormat = 'card' | 'carousel' | 'reel';
+
 export type DraftStatus = 'pending' | 'scheduled' | 'published' | 'skipped' | 'failed' | 'expired';
 
 export interface Source {
@@ -25,6 +28,14 @@ export interface Draft {
   imageCredit?: string;
   /** The story is mainly a video: the card gets a play badge and the caption links to it. */
   videoUrl?: string;
+  /** Picture card (default), carousel (card + extra pictures) or Reel (video, card as cover). */
+  format?: DraftFormat;
+  /** Carousel: extra pictures after the card (direct image addresses), up to 9. */
+  slides?: string[];
+  /** Reel: direct address of the video file Instagram will download. */
+  reelVideo?: string;
+  /** Reel being processed by Instagram: finished on the next run. */
+  igContainerId?: string;
   /** When it will go out (ms since epoch), once approved. */
   slot?: number;
   publishedAt?: number;

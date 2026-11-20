@@ -1,10 +1,11 @@
 import { revalidateTag } from 'next/cache';
 import { TAG_POSTS } from '@/lib/instagram';
-import { publishToInstagram } from '@/lib/studio/publish';
-import { loadPicture, normaliseLink } from '@/lib/studio/picture';
+import { publishToInstagram, StillProcessing } from '@/lib/studio/publish';
+import { checkVideo, loadPicture, normaliseLink } from '@/lib/studio/picture';
 import { audit, type AuditEvent } from '@/lib/studio/security';
 import { nextFreeSlot } from '@/lib/studio/slots';
 import { getDraft, saveDraft, takenSlots } from '@/lib/studio/store';
+import type { Draft } from '@/lib/studio/types';
 
 export const dynamic = 'force-dynamic';
 export const maxDuration = 60;
@@ -21,10 +22,15 @@ type Body = {
   videoUrl?: string;
   sourceName?: string;
   sourceUrl?: string;
+  format?: string;
+  /** Carousel pictures, one link per line. */
+  slides?: string;
+  reelVideo?: string;
 };
 
 const ACTIONS: Body['action'][] = ['save', 'schedule', 'now', 'skip', 'unschedule', 'restore', 'reuse'];
-const TEXT_FIELDS = ['cardText', 'caption', 'hashtags', 'category', 'image', 'imageCredit', 'videoUrl', 'sourceName', 'sourceUrl'] as const;
+const TEXT_FIELDS = ['cardText', 'caption', 'hashtags', 'category', 'image', 'imageCredit', 'videoUrl', 'sourceName', 'sourceUrl', 'format', 'slides', 'reelVideo'] as const;
+const FORMATS = ['card', 'carousel', 'reel'] as const;
 
 /** Reviewer actions from /studio. Protected by the studio password (see src/proxy.ts). */
 export async function POST(req: Request) {
@@ -58,6 +64,16 @@ export async function POST(req: Request) {
   if (body.imageCredit !== undefined) d.imageCredit = body.imageCredit.trim().slice(0, 60) || undefined;
   if (body.videoUrl !== undefined) d.videoUrl = normaliseLink(body.videoUrl) ?? undefined;
   if (body.image !== undefined) d.image = body.image.trim() || undefined;
+  if (body.format !== undefined) {
+    if (!(FORMATS as readonly string[]).includes(body.format)) return Response.json({ ok: false, message: 'Unknown post type.' }, { status: 400 });
+    d.format = body.format as Draft['format'];
+  }
+  if (body.slides !== undefined) {
+    const links = body.slides.split(/\s*\n\s*/).map((l) => l.trim()).filter(Boolean);
+    if (links.length > 9) return Response.json({ ok: false, message: 'A carousel can have at most 9 extra pictures (10 slides with the headline card). Nothing was saved or posted.' }, { status: 422 });
+    d.slides = links.length ? links : undefined;
+  }
+  if (body.reelVideo !== undefined) d.reelVideo = body.reelVideo.trim() || undefined;
   if (body.sourceName !== undefined || body.sourceUrl !== undefined) {
     const name = (body.sourceName ?? d.sources[0]?.name ?? '').trim().slice(0, 60);
     const rawUrl = (body.sourceUrl ?? d.sources[0]?.url ?? '').trim();
@@ -78,6 +94,29 @@ export async function POST(req: Request) {
     }
     d.image = pic.url;
     if (!d.imageCredit && pic.site) d.imageCredit = pic.site.slice(0, 60);
+  }
+
+  // Carousel pictures and Reel videos are checked the same way before anything is saved or posted.
+  const checking = body.action === 'save' || body.action === 'schedule' || body.action === 'now';
+  if (checking && d.format === 'carousel') {
+    if (!d.slides?.length) {
+      return Response.json({ ok: false, message: 'A carousel needs at least one extra picture link (one per line). Nothing was saved or posted.' }, { status: 422 });
+    }
+    const resolved: string[] = [];
+    for (const [i, link] of d.slides.entries()) {
+      const pic = await loadPicture(link);
+      if ('error' in pic) {
+        return Response.json({ ok: false, message: `Carousel picture ${i + 2}: ${pic.error} Nothing was saved or posted.` }, { status: 422 });
+      }
+      resolved.push(pic.url);
+    }
+    d.slides = resolved;
+  }
+  if (checking && d.format === 'reel') {
+    const video = await checkVideo(d.reelVideo);
+    if ('error' in video) return Response.json({ ok: false, message: `Video problem: ${video.error} Nothing was saved or posted.` }, { status: 422 });
+    if (video.url !== d.reelVideo) d.igContainerId = undefined;
+    d.reelVideo = video.url;
   }
   d.updatedAt = Date.now();
 
@@ -100,9 +139,16 @@ export async function POST(req: Request) {
     case 'now':
       try {
         const r = await publishToInstagram(d);
-        Object.assign(d, { status: 'published', publishedAt: Date.now(), slot: undefined, igMediaId: r.id, igPermalink: r.permalink, error: undefined });
+        Object.assign(d, { status: 'published', publishedAt: Date.now(), slot: undefined, igMediaId: r.id, igPermalink: r.permalink, igContainerId: undefined, error: undefined });
         revalidateTag(TAG_POSTS, 'max');
       } catch (e) {
+        if (e instanceof StillProcessing) {
+          // Instagram is still preparing the video: the hourly job posts it as soon as it's ready.
+          Object.assign(d, { status: 'scheduled', slot: Date.now(), igContainerId: e.containerId, error: undefined });
+          await saveDraft(d);
+          await audit('draft.now' as AuditEvent, req, { draftId: d.id, status: 'processing' });
+          return Response.json({ ok: true, draft: d, message: e.message });
+        }
         d.status = 'failed';
         d.error = (e as Error).message;
       }

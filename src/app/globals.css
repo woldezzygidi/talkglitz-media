@@ -1467,6 +1467,10 @@ button {
 .draft { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; padding: 1.25rem; border: 1px solid var(--line); border-radius: 8px; }
 @media (min-width: 52rem) { .draft { grid-template-columns: 18rem minmax(0, 1fr); gap: 2rem; } }
 .draft__card { width: 100%; max-width: 22rem; height: auto; aspect-ratio: 4 / 5; border-radius: 4px; background: var(--wash); }
+.draft__preview { display: grid; gap: 0.5rem; align-content: start; }
+.draft__slides { display: grid; grid-template-columns: repeat(auto-fill, minmax(4.5rem, 1fr)); gap: 0.4rem; max-width: 22rem; }
+.draft__slides img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 3px; background: var(--wash); }
+.draft__video { width: 100%; max-width: 22rem; border-radius: 4px; background: #000; }
 .draft__body { display: grid; gap: 0.85rem; align-content: start; }
 .draft__meta { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; color: var(--muted); font-size: 0.9375rem; font-weight: 600; }
 .draft__meta strong { color: var(--ink); }
@@ -1475,9 +1479,9 @@ button {
 .draft__sources { font-size: 0.9375rem; font-weight: 600; }
 .draft__field { display: grid; gap: 0.3rem; flex: 1; }
 .draft__field span { font-size: 0.875rem; font-weight: 700; }
-.draft__field input, .draft__field textarea { width: 100%; padding: 0.6rem 0.75rem; border: 1.5px solid var(--line); border-radius: 6px; background: var(--paper); color: var(--ink); font: inherit; font-size: 1rem; line-height: 1.5; }
+.draft__field input, .draft__field textarea, .draft__field select { width: 100%; padding: 0.6rem 0.75rem; border: 1.5px solid var(--line); border-radius: 6px; background: var(--paper); color: var(--ink); font: inherit; font-size: 1rem; line-height: 1.5; }
 .draft__field textarea { resize: vertical; }
-.draft__field input:focus-visible, .draft__field textarea:focus-visible { outline-offset: 0; border-color: var(--ink); }
+.draft__field input:focus-visible, .draft__field textarea:focus-visible, .draft__field select:focus-visible { outline-offset: 0; border-color: var(--ink); }
 .draft__field--small { flex: 0 0 9rem; }
 .draft__row { display: flex; flex-wrap: wrap; gap: 0.85rem; }
 .draft__actions { display: flex; flex-wrap: wrap; gap: 0.6rem; }

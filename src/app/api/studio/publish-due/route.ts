@@ -1,6 +1,6 @@
 import { audit } from '@/lib/studio/security';
 import { machineAuthorized, unauthorized } from '@/lib/studio/auth';
-import { publishToInstagram } from '@/lib/studio/publish';
+import { publishToInstagram, StillProcessing } from '@/lib/studio/publish';
 import { dueDrafts, purgeDiscarded, saveDraft } from '@/lib/studio/store';
 
 export const dynamic = 'force-dynamic';
@@ -16,9 +16,17 @@ export async function POST(req: Request) {
   for (const d of (await dueDrafts()).slice(0, 2)) {
     try {
       const r = await publishToInstagram(d);
-      Object.assign(d, { status: 'published', publishedAt: Date.now(), igMediaId: r.id, igPermalink: r.permalink, error: undefined });
+      Object.assign(d, { status: 'published', publishedAt: Date.now(), igMediaId: r.id, igPermalink: r.permalink, igContainerId: undefined, error: undefined });
       results.push({ id: d.id, ok: true });
     } catch (e) {
+      if (e instanceof StillProcessing) {
+        // A Reel Instagram is still preparing: keep it scheduled and finish it next run.
+        d.igContainerId = e.containerId;
+        d.updatedAt = Date.now();
+        await saveDraft(d);
+        results.push({ id: d.id, ok: true, processing: true });
+        continue;
+      }
       Object.assign(d, { status: 'failed', error: (e as Error).message });
       results.push({ id: d.id, ok: false, error: (e as Error).message });
     }

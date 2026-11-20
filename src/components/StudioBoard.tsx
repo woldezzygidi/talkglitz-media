@@ -85,6 +85,9 @@ function DraftCard({ draft, onChange }: { draft: Draft; onChange: (d: Draft) => 
   const [image, setImage] = useState(draft.image ?? '');
   const [imageCredit, setImageCredit] = useState(draft.imageCredit ?? '');
   const [videoUrl, setVideoUrl] = useState(draft.videoUrl ?? '');
+  const [format, setFormat] = useState(draft.format ?? 'card');
+  const [slides, setSlides] = useState((draft.slides ?? []).join('\n'));
+  const [reelVideo, setReelVideo] = useState(draft.reelVideo ?? '');
   const [sourceName, setSourceName] = useState(draft.sources[0]?.name ?? '');
   const [sourceUrl, setSourceUrl] = useState(draft.sources[0]?.url ?? '');
   const [busy, setBusy] = useState('');
@@ -99,7 +102,7 @@ function DraftCard({ draft, onChange }: { draft: Draft; onChange: (d: Draft) => 
       const res = await fetch('/api/studio/action', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ id: draft.id, action, cardText, caption, hashtags, category, image, imageCredit, videoUrl, sourceName, sourceUrl }),
+        body: JSON.stringify({ id: draft.id, action, cardText, caption, hashtags, category, image, imageCredit, videoUrl, sourceName, sourceUrl, format, slides, reelVideo }),
       });
       const json = (await res.json()) as { draft?: Draft; message?: string };
       if (json.draft) {
@@ -107,10 +110,14 @@ function DraftCard({ draft, onChange }: { draft: Draft; onChange: (d: Draft) => 
         setImage(json.draft.image ?? '');
         setImageCredit(json.draft.imageCredit ?? '');
         setVideoUrl(json.draft.videoUrl ?? '');
+        setFormat(json.draft.format ?? 'card');
+        setSlides((json.draft.slides ?? []).join('\n'));
+        setReelVideo(json.draft.reelVideo ?? '');
         setSourceName(json.draft.sources[0]?.name ?? '');
         setSourceUrl(json.draft.sources[0]?.url ?? '');
       }
       if (!res.ok) setMsg(json.message ?? 'That didn’t work. Try again.');
+      else if (json.message) setMsg(json.message);
       else if (action === 'save') setMsg('Saved.');
     } catch {
       setMsg('Couldn’t reach the server. Check your connection and try again.');
@@ -122,7 +129,20 @@ function DraftCard({ draft, onChange }: { draft: Draft; onChange: (d: Draft) => 
   return (
     <article className="draft">
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img className="draft__card" src={`/api/studio/card/${draft.id}?v=${draft.updatedAt}`} alt="" loading="lazy" width={1080} height={1350} />
+      <div className="draft__preview">
+        <img className="draft__card" src={`/api/studio/card/${draft.id}?v=${draft.updatedAt}`} alt="" loading="lazy" width={1080} height={1350} />
+        {draft.format === 'carousel' && !!draft.slides?.length && (
+          <div className="draft__slides" aria-label="Carousel pictures after the card">
+            {draft.slides.map((_, i) => (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img key={i} src={`/api/studio/slide/${draft.id}/${i}?v=${draft.updatedAt}`} alt={`Slide ${i + 2}`} loading="lazy" width={216} height={270} />
+            ))}
+          </div>
+        )}
+        {draft.format === 'reel' && draft.reelVideo && (
+          <video className="draft__video" src={draft.reelVideo} controls muted playsInline preload="metadata" poster={`/api/studio/card/${draft.id}?v=${draft.updatedAt}`} />
+        )}
+      </div>
       <div className="draft__body">
         <p className="draft__meta">
           <TimeAgo iso={new Date(draft.createdAt).toISOString()} />
@@ -185,6 +205,28 @@ function DraftCard({ draft, onChange }: { draft: Draft; onChange: (d: Draft) => 
           <span>Video link (adds a play badge and a “Watch” link to the caption)</span>
           <input value={videoUrl} type="text" inputMode="url" autoComplete="off" placeholder="https://…" onChange={(e) => setVideoUrl(e.target.value)} disabled={!editable} />
         </label>
+        <div className="draft__row">
+          <label className="draft__field draft__field--small">
+            <span>Post type</span>
+            <select value={format} onChange={(e) => setFormat(e.target.value as typeof format)} disabled={!editable}>
+              <option value="card">Picture card</option>
+              <option value="carousel">Carousel (card + more pictures)</option>
+              <option value="reel">Video (Reel)</option>
+            </select>
+          </label>
+          {format === 'carousel' && (
+            <label className="draft__field">
+              <span>Carousel pictures after the card: one link per line, up to 9 (picture addresses, or the article / Instagram post they’re from)</span>
+              <textarea value={slides} rows={4} placeholder={'https://…\nhttps://…'} onChange={(e) => setSlides(e.target.value)} disabled={!editable} />
+            </label>
+          )}
+          {format === 'reel' && (
+            <label className="draft__field">
+              <span>Video file link: the video’s own address, ending in .mp4 or .mov (not a YouTube / TikTok / Instagram page). The card above becomes the cover.</span>
+              <input value={reelVideo} type="text" inputMode="url" autoComplete="off" placeholder="https://…/video.mp4" onChange={(e) => setReelVideo(e.target.value)} disabled={!editable} />
+            </label>
+          )}
+        </div>
         {editable && (
           <p className="draft__hint">Changed the picture or headline? Press Save edits and check the preview before posting.</p>
         )}
