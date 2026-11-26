@@ -30,3 +30,21 @@ whenever this folder changes, or by hand from the Actions tab. It needs the
 
 The old Vercel project (Root Directory `archive`) is kept only as a fallback
 and can be paused once the Worker is live.
+
+## Videos and social posts
+
+The WordPress clean-up turned embeds into plain "Watch on YouTube" / "View on
+X" / "View on Instagram" links. `tools/media-check.mjs` (run by
+`.github/workflows/archive-media.yml`, monthly and by hand) checks which still
+exist and who posted them, saving `data/media.json`. `build.mjs` then shows,
+via `src/media.mjs`:
+
+- YouTube: a thumbnail that becomes the player (youtube-nocookie) when tapped,
+  credited "Video: <channel> on YouTube"; the thumbnail also becomes the
+  story's share picture.
+- X: the post's text and author, with a button for the official embed.
+- Instagram: a button that loads the official embed.
+
+Deleted or embed-disabled ones stay as plain links. `tools/wayback-pilot.mjs`
+tests recovering original pictures from the Wayback Machine (report only,
+in `reports/`).

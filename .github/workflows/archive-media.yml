@@ -1,0 +1,84 @@
+# Restores videos and social posts in archive stories, and tests picture
+# recovery from the Wayback Machine.
+#   media-check     checks which YouTube videos / X / Instagram posts still
+#                   exist and who posted them -> archive/data/media.json, then
+#                   republishes the archive so they show as players with credits.
+#   wayback-pilot   50-story test of recovering original pictures
+#                   -> reports/wayback-pilot.json (nothing published).
+# Runs by hand from the Actions tab, monthly for new deletions, and once
+# when this file or the tools change.
+name: Archive media
+
+on:
+  workflow_dispatch:
+    inputs:
+      task:
+        description: What to run
+        type: choice
+        options: [media-check, wayback-pilot, both]
+        default: media-check
+      recheck:
+        description: Check every video and post again (not just new ones)
+        type: boolean
+        default: false
+  schedule:
+    - cron: '17 3 2 * *'
+  push:
+    branches: [main]
+    paths: ['.github/workflows/archive-media.yml', 'archive/tools/media-check.mjs', 'archive/tools/wayback-pilot.mjs']
+
+concurrency:
+  group: archive-media
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  run:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      TASK: ${{ github.event_name == 'push' && 'both' || inputs.task || 'media-check' }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+
+      - name: Check videos and social posts
+        if: env.TASK != 'wayback-pilot'
+        working-directory: archive
+        run: |
+          set -euo pipefail
+          # On a full recheck, keep the old file as a fallback until the new one is written.
+          node tools/media-check.mjs ${{ inputs.recheck && '--recheck' || '' }}
+          node -e "const m=require('./data/media.json');const c=o=>[Object.values(o).filter(Boolean).length,Object.keys(o).length];console.log('available/checked  yt',c(m.yt),' x',c(m.tw),' ig',c(m.ig))"
+
+      - name: Picture recovery pilot (50 stories)
+        if: env.TASK != 'media-check'
+        working-directory: archive
+        run: node tools/wayback-pilot.mjs 50 ../reports/wayback-pilot.json
+
+      - name: Save results
+        id: save
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898208+github-actions[bot]@users.noreply.github.com'
+          git add -A archive/data/media.json reports/ 2>/dev/null || true
+          if git diff --cached --quiet; then echo "Nothing new"; exit 0; fi
+          media=$(git diff --cached --name-only | grep -c '^archive/' || true)
+          git commit -m "Archive media: update checks ($TASK)"
+          git pull --rebase origin main
+          git push origin HEAD:main
+          echo "media=$media" >> "$GITHUB_OUTPUT"
+
+      # A push made with this workflow's own token doesn't start other
+      # workflows, so ask for the archive to be republished directly.
+      - name: Republish the archive
+        if: steps.save.outputs.media != '' && steps.save.outputs.media != '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run archive-r2.yml --ref main

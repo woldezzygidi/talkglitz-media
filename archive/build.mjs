@@ -6,6 +6,8 @@ import { gunzipSync } from 'node:zlib';
 import { cpSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { createHash } from 'node:crypto';
+import { existsSync } from 'node:fs';
+import { enrich, MEDIA_SCRIPT } from './src/media.mjs';
 
 const SITE = 'https://archive.talkglitz.media';
 const MAIN = 'https://talkglitz.media';
@@ -23,6 +25,8 @@ const posts = readdirSync('data')
 // Safety net: a headline is plain text, never markup.
 for (const p of posts) p.t = p.t.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
 
+// Videos and social posts still online (made by tools/media-check.mjs).
+const media = existsSync('data/media.json') ? JSON.parse(readFileSync('data/media.json', 'utf8')) : null;
 const index = new Map(posts.map((p, i) => [p.s, i]));
 let files = 0;
 
@@ -89,7 +93,7 @@ const CSS = readFileSync('src/style.css', 'utf8');
 const CSS_FILE = `/style.${createHash('sha256').update(CSS).digest('hex').slice(0, 10)}.css`;
 const navCats = topCats.slice(0, 9).map(([s]) => s);
 
-function page({ path, title, description, body, canonical, jsonLd, robots, ogType = 'website', bodyClass = '' }) {
+function page({ path, title, description, body, canonical, jsonLd, robots, ogType = 'website', bodyClass = '', image = `${SITE}/og.png` }) {
   const url = `${SITE}${canonical ?? path}`;
   const fullTitle = title ? `${title} | TalkGlitz Archive` : 'TalkGlitz Archive: Nigerian entertainment, 2015–2026';
   return `<!doctype html>
@@ -106,7 +110,7 @@ ${robots ? `<meta name="robots" content="${robots}">` : ''}
 <meta property="og:title" content="${esc(title || 'TalkGlitz Archive')}">
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${esc(url)}">
-<meta property="og:image" content="${SITE}/og.png">
+<meta property="og:image" content="${esc(image)}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@talkglitz">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
@@ -253,6 +257,9 @@ for (let i = 0; i < posts.length; i++) {
   const desc = p.e || p.t;
   const year = y;
   const more = related(p);
+  const rich = enrich(p.h, media);
+  const ytFirst = rich.used.has('yt') ? rich.html.match(/data-yt="([\w-]{11})"/)?.[1] : null;
+  const image = ytFirst ? `https://i.ytimg.com/vi/${ytFirst}/hqdefault.jpg` : `${SITE}/og.png`;
   const minutes = Math.max(1, Math.round(p.w / 220));
 
   const jsonLd = {
@@ -263,7 +270,7 @@ for (let i = 0; i < posts.length; i++) {
     dateModified: p.m,
     mainEntityOfPage: `${SITE}/${p.s}/`,
     url: `${SITE}/${p.s}/`,
-    image: [`${SITE}/og.png`],
+    image: [image],
     articleSection: p.c.map(catName),
     keywords: p.g.map(tagName).join(', '),
     author: { '@type': 'Person', name: authorName(p.a), url: `${SITE}/author/${p.a}/` },
@@ -277,7 +284,7 @@ for (let i = 0; i < posts.length; i++) {
     <p class="story__byline">By <a href="/author/${esc(p.a)}/">${esc(authorName(p.a))}</a><span class="dot" aria-hidden="true"></span><time datetime="${p.d}">${longDate(p.d)}</time><span class="dot" aria-hidden="true"></span>${minutes} min read</p>
   </header>
   ${p.h ? `<div class="story__body">
-${p.h}
+${rich.html}
   </div>` : ''}
   ${p.g.length ? `<ul class="tags" aria-label="Tags">${p.g.slice(0, 14).map((g) => `<li><a href="/tag/${g}/">${esc(tagName(g))}</a></li>`).join('')}</ul>` : ''}
   <aside class="note">
@@ -292,11 +299,11 @@ ${more.length ? `<section class="wrap more" aria-labelledby="more-h">
   <h2 id="more-h" class="section-title">More from ${esc(catName(pc))}</h2>
   <div class="grid grid--4">${more.map((x) => card(x)).join('\n')}</div>
   <p class="more__all"><a href="/category/${catPath(pc)}/">All ${esc(catName(pc))} stories</a> <span class="dot" aria-hidden="true"></span> <a href="/${year}/${m}/">${MONTHS[Number(m) - 1]} ${year}</a></p>
-</section>` : ''}`;
+</section>` : ''}${rich.used.size ? `\n${MEDIA_SCRIPT}` : ''}`;
 
   // Posts that were almost all pictures keep their address but stay out of search results.
   const thin = p.w < 15;
-  write(`/${p.s}/`, page({ path: `/${p.s}/`, title: p.t, description: desc, body, jsonLd, ogType: 'article', bodyClass: 'is-story', robots: thin ? 'noindex, follow' : '' }));
+  write(`/${p.s}/`, page({ path: `/${p.s}/`, title: p.t, description: desc, body, jsonLd, ogType: 'article', bodyClass: 'is-story', image, robots: thin ? 'noindex, follow' : '' }));
 }
 
 /* ── Listings ─────────────────────────────────────────────────────────── */
