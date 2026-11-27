@@ -1,0 +1,22 @@
+Original photos: 23761
+Total size: 3.08 GB
+By top folder:
+  2012                         46 files      1.5 MB
+  2013                          1 files      0.0 MB
+  2015                          2 files      0.2 MB
+  2017                          1 files      0.2 MB
+  2018                        140 files     19.3 MB
+  2019                       5699 files    599.6 MB
+  2020                       7890 files    789.4 MB
+  2021                       2413 files    276.3 MB
+  2022                       2972 files    546.1 MB
+  2023                       3668 files    726.5 MB
+  2024                        227 files     47.0 MB
+  2025                         50 files     17.0 MB
+  2026                        133 files     48.1 MB
+  gravatar                     58 files      1.0 MB
+  revslider                   405 files      4.2 MB
+  tdn_pic_1.png                 1 files      0.0 MB
+  tdn_pic_2.png                 1 files      0.0 MB
+  tdn_pic_3.png                 1 files      0.1 MB
+  visualcomposer-assets        53 files      2.6 MB
