@@ -1,0 +1,17 @@
+172312	talkglitz.media/wp-content/vaultpress.2.1.1.zip
+172278	talkglitz.media/wp-content/vaultpress.2.1.zip
+4385	.wp-cli/cache/plugin/one-time-login-0.4.0.zip
+662387	logs/talkglitz.media/http/access.log.2024-08-29.gz
+245188	logs/talkglitz.media/http/access.log.2024-08-30.gz
+2876	logs/talkglitz.media/http/access.log.2024-09-06.gz
+494085	logs/talkglitz.media/http/error.log.2024-08-29.gz
+178571	logs/talkglitz.media/http/error.log.2024-08-30.gz
+1247	logs/talkglitz.media/http/error.log.2024-09-06.gz
+3062236	logs/talkglitz.media/https/access.log.2026-11-07.gz
+2948984	logs/talkglitz.media/https/access.log.2026-11-08.gz
+3186556	logs/talkglitz.media/https/access.log.2026-11-09.gz
+2981488	logs/talkglitz.media/https/access.log.2026-11-10.gz
+12146	logs/talkglitz.media/https/error.log.2026-11-07.gz
+13083	logs/talkglitz.media/https/error.log.2026-11-08.gz
+13571	logs/talkglitz.media/https/error.log.2026-11-09.gz
+23862	logs/talkglitz.media/https/error.log.2026-11-10.gz

@@ -1,0 +1,61 @@
+Missing photo names found: 1184 of 12765
+  21545  talkglitz.media/wp-content/uploads
+Archives/backups:
+3186556	logs/talkglitz.media/https/access.log.2026-11-09.gz
+3062236	logs/talkglitz.media/https/access.log.2026-11-07.gz
+2981488	logs/talkglitz.media/https/access.log.2026-11-10.gz
+2948984	logs/talkglitz.media/https/access.log.2026-11-08.gz
+662387	logs/talkglitz.media/http/access.log.2024-08-29.gz
+494085	logs/talkglitz.media/http/error.log.2024-08-29.gz
+245188	logs/talkglitz.media/http/access.log.2024-08-30.gz
+178571	logs/talkglitz.media/http/error.log.2024-08-30.gz
+172312	talkglitz.media/wp-content/vaultpress.2.1.1.zip
+172278	talkglitz.media/wp-content/vaultpress.2.1.zip
+23862	logs/talkglitz.media/https/error.log.2026-11-10.gz
+13571	logs/talkglitz.media/https/error.log.2026-11-09.gz
+13083	logs/talkglitz.media/https/error.log.2026-11-08.gz
+12146	logs/talkglitz.media/https/error.log.2026-11-07.gz
+4385	.wp-cli/cache/plugin/one-time-login-0.4.0.zip
+2876	logs/talkglitz.media/http/access.log.2024-09-06.gz
+1247	logs/talkglitz.media/http/error.log.2024-09-06.gz
+Folders:
+   18506.0 MB  302040 files  talkglitz.media/wp-content
+     121.6 MB      28 files  logs/talkglitz.media
+      85.5 MB    2730 files  talkglitz.media/wp-includes
+      10.4 MB     595 files  talkglitz.media/wp-admin
+       0.6 MB       6 files  logs/talkglitzmedia.dreamhosters.com
+       0.1 MB       1 files  talkglitz.media/wp-login.php
+       0.0 MB      21 files  talkglitz.media/.dh-diag
+       0.0 MB       2 files  .php/8.4
+       0.0 MB       2 files  .php/8.3
+       0.0 MB       2 files  .php/8.2
+       0.0 MB       2 files  .php/8.1
+       0.0 MB       2 files  .php/8.0
+       0.0 MB       2 files  .php/7.4
+       0.0 MB       2 files  .php/7.3
+       0.0 MB       2 files  .php/7.2
+       0.0 MB       2 files  .php/7.1
+       0.0 MB       2 files  .php/7.0
+       0.0 MB       2 files  .php/5.6
+       0.0 MB       1 files  talkglitzmedia.dreamhosters.com/favicon.ico
+       0.0 MB       1 files  talkglitzmedia.dreamhosters.com/favicon.gif
+       0.0 MB       1 files  talkglitz.media/xmlrpc.php
+       0.0 MB       1 files  talkglitz.media/wp-trackback.php
+       0.0 MB       1 files  talkglitz.media/wp-signup.php
+       0.0 MB       1 files  talkglitz.media/wp-settings.php
+       0.0 MB       1 files  talkglitz.media/wp-mail.php
+       0.0 MB       1 files  talkglitz.media/wp-load.php
+       0.0 MB       1 files  talkglitz.media/wp-links-opml.php
+       0.0 MB       1 files  talkglitz.media/wp-cron.php
+       0.0 MB       1 files  talkglitz.media/wp-config.php
+       0.0 MB       1 files  talkglitz.media/wp-config-sample.php
+       0.0 MB       1 files  talkglitz.media/wp-comments-post.php
+       0.0 MB       1 files  talkglitz.media/wp-blog-header.php
+       0.0 MB       1 files  talkglitz.media/wp-activate.php
+       0.0 MB       1 files  talkglitz.media/robots.txt
+       0.0 MB       1 files  talkglitz.media/readme.html
+       0.0 MB       1 files  talkglitz.media/license.txt
+       0.0 MB       1 files  talkglitz.media/index.php
+       0.0 MB       1 files  talkglitz.media/favicon.ico
+       0.0 MB       1 files  talkglitz.media/favicon.gif
+       0.0 MB       1 files  talkglitz.media/agents.txt
