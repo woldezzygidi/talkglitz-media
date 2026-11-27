@@ -32,6 +32,19 @@ const IMG = 'https://img.talkglitz.media';
 const photoLive = existsSync('data/photos-live.txt') ? new Set(readFileSync('data/photos-live.txt', 'utf8').split('\n')) : new Set();
 const photos = existsSync('data/photos.json') ? JSON.parse(readFileSync('data/photos.json', 'utf8')) : {};
 const photoOf = (slug) => { const x = photos[slug]; return x && photoLive.has(`${x[0]}.webp`) ? { src: `${IMG}/${x[0].split('/').map(encodeURIComponent).join('/')}.webp`, caption: x[1], alt: x[2] } : null; };
+// Freely licensed photos of a story's subject from Wikimedia Commons, for stories whose
+// own photo is lost (made by tools/commons-match.mjs, only used once approved into data/).
+const commons = existsSync('data/commons.json') ? JSON.parse(readFileSync('data/commons.json', 'utf8')) : {};
+const commonsOf = (slug) => {
+  const c = commons[slug];
+  if (!c) return null;
+  const licence = c.licenceUrl ? `<a href="${esc(c.licenceUrl)}" rel="noopener license" target="_blank">${esc(c.licence)}</a>` : esc(c.licence);
+  return {
+    src: c.src.split('?')[0],
+    alt: c.who,
+    credit: `${esc(c.who)}. Photo: <a href="${esc(c.page)}" rel="noopener" target="_blank">${esc(c.by)} / Wikimedia Commons</a>, ${licence}`,
+  };
+};
 const media = existsSync('data/media.json') ? JSON.parse(readFileSync('data/media.json', 'utf8')) : null;
 const index = new Map(posts.map((p, i) => [p.s, i]));
 let files = 0;
@@ -265,11 +278,11 @@ for (let i = 0; i < posts.length; i++) {
   const more = related(p);
   const rich = enrich(p.h, media);
   const ytFirst = rich.used.has('yt') ? rich.html.match(/data-yt="([\w-]{11})"/)?.[1] : null;
-  const photo = photoOf(p.s);
+  const photo = photoOf(p.s) ?? commonsOf(p.s);
   const image = photo ? photo.src : ytFirst ? `https://i.ytimg.com/vi/${ytFirst}/hqdefault.jpg` : `${SITE}/og.png`;
   const lead = photo ? `<figure class="lead">
 <img src="${photo.src}" alt="${esc(photo.alt || p.t)}" decoding="async" fetchpriority="high">
-${photo.caption ? `<figcaption>${esc(photo.caption)}</figcaption>` : ''}
+${photo.credit ? `<figcaption>${photo.credit}</figcaption>` : photo.caption ? `<figcaption>${esc(photo.caption)}</figcaption>` : ''}
 </figure>` : '';
   const minutes = Math.max(1, Math.round(p.w / 220));
 
