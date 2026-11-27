@@ -1,0 +1,123 @@
+# Original photos for archive stories, from the old WordPress files on DreamHost.
+#   survey  lists the original photos on DreamHost (no copying) ->
+#           reports/uploads-list.txt.gz and reports/uploads-survey.txt
+#   copy    copies the photos listed in archive/data/photos.json to the
+#           talkglitz-photos R2 bucket, resized for the web (WebP, max 1200px)
+# Needs secrets DREAMHOST_SFTP_PASSWORD (user dh_5ghggs) and CLOUDFLARE_API_TOKEN.
+name: Archive photos
+
+on:
+  workflow_dispatch:
+    inputs:
+      task:
+        type: choice
+        options: [survey, copy]
+        default: survey
+  push:
+    branches: [main]
+    paths: ['.github/workflows/archive-photos.yml']
+
+concurrency:
+  group: archive-photos
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  run:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    env:
+      TASK: ${{ inputs.task || 'survey' }}
+      CLOUDFLARE_ACCOUNT_ID: c3820430abd1f0e741b40b2117dd42f4
+      SRC: dh:talkglitz.media/wp-content/uploads
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+
+      - name: Connect to DreamHost
+        env:
+          DH_PASS: ${{ secrets.DREAMHOST_SFTP_PASSWORD }}
+        run: |
+          set -euo pipefail
+          curl -fsSL https://rclone.org/install.sh | sudo bash > /dev/null
+          [ -n "$DH_PASS" ] || { echo "::error::DREAMHOST_SFTP_PASSWORD is empty"; exit 1; }
+          mkdir -p ~/.config/rclone
+          obscured=$(rclone obscure "$DH_PASS")
+          echo "::add-mask::$obscured"
+          cat > ~/.config/rclone/rclone.conf <<EOF
+          [dh]
+          type = sftp
+          host = iad1-shared-b7-41.dreamhost.com
+          user = dh_5ghggs
+          port = 22
+          pass = $obscured
+          shell_type = none
+          EOF
+          rclone lsd "$SRC" | awk '{print $NF}' | tr '\n' ' '; echo
+
+      - name: Survey the original photos
+        if: env.TASK == 'survey'
+        run: |
+          set -euo pipefail
+          mkdir -p reports
+          # Every image file with its size and path; WordPress's resized copies (-300x200) left out.
+          rclone lsf -R --files-only --format sp --separator $'\t' \
+            --include '*.{jpg,jpeg,png,gif,webp,JPG,JPEG,PNG,GIF,WEBP}' "$SRC" \
+            | grep -Ev -- '-[0-9]{2,4}x[0-9]{2,4}(@2x)?\.[A-Za-z]+$' > /tmp/originals.tsv || true
+          gzip -9c /tmp/originals.tsv > reports/uploads-list.txt.gz
+          {
+            echo "Original photos: $(wc -l < /tmp/originals.tsv)"
+            echo "Total size: $(awk -F'\t' '{s+=$1} END {printf "%.2f GB", s/1e9}' /tmp/originals.tsv)"
+            echo "By top folder:"
+            awk -F'\t' '{split($2,a,"/"); n[a[1]]++; s[a[1]]+=$1} END {for (k in n) printf "  %-24s %6d files %8.1f MB\n", k, n[k], s[k]/1e6}' /tmp/originals.tsv | sort
+          } | tee reports/uploads-survey.txt
+
+      - name: Copy the matched photos to R2
+        if: env.TASK == 'copy'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          set -euo pipefail
+          api=https://api.cloudflare.com/client/v4
+          auth="Authorization: Bearer $CLOUDFLARE_API_TOKEN"
+          id=$(curl -fsS "$api/user/tokens/verify" -H "$auth" | jq -r '.result.id // empty' || true)
+          [ -n "$id" ] || id=$(curl -fsS "$api/accounts/$CLOUDFLARE_ACCOUNT_ID/tokens/verify" -H "$auth" | jq -r '.result.id // empty')
+          secret=$(printf %s "$CLOUDFLARE_API_TOKEN" | sha256sum | cut -d' ' -f1)
+          echo "::add-mask::$secret"
+          curl -sS -X POST "$api/accounts/$CLOUDFLARE_ACCOUNT_ID/r2/buckets" -H "$auth" \
+            -H 'Content-Type: application/json' -d '{"name":"talkglitz-photos"}' | jq -c '{success, errors}'
+          cat >> ~/.config/rclone/rclone.conf <<EOF
+          [r2]
+          type = s3
+          provider = Cloudflare
+          access_key_id = $id
+          secret_access_key = $secret
+          endpoint = https://$CLOUDFLARE_ACCOUNT_ID.r2.cloudflarestorage.com
+          no_check_bucket = true
+          EOF
+          # Download the originals the stories use, resize, upload.
+          node -e "const p=require('./archive/data/photos.json');console.log(Object.values(p).map(x=>x.f).filter((v,i,a)=>a.indexOf(v)===i).join('\n'))" > /tmp/want.txt
+          echo "Photos to copy: $(wc -l < /tmp/want.txt)"
+          mkdir -p /tmp/orig /tmp/web
+          rclone copy "$SRC" /tmp/orig --files-from /tmp/want.txt --transfers 8 --ignore-errors --stats 60s --stats-one-line || true
+          (cd archive && npm install --no-save --silent sharp@0.34)
+          node archive/tools/photos-resize.mjs /tmp/orig /tmp/web
+          rclone copy /tmp/web r2:talkglitz-photos --transfers 32 --size-only --stats 60s --stats-one-line \
+            --header-upload 'Cache-Control: public, max-age=31536000, immutable'
+          rclone size r2:talkglitz-photos
+
+      - name: Save the survey
+        if: env.TASK == 'survey'
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898208+github-actions[bot]@users.noreply.github.com'
+          git add reports/
+          git diff --cached --quiet && exit 0
+          git commit -m "Archive photos: survey of the original WordPress uploads"
+          git pull --rebase origin main
+          git push origin HEAD:main
