@@ -11,7 +11,7 @@ on:
     inputs:
       task:
         type: choice
-        options: [survey, copy]
+        options: [survey, copy, hunt]
         default: survey
   push:
     branches: [main]
@@ -76,6 +76,37 @@ jobs:
             echo "By top folder:"
             awk -F'\t' '{split($2,a,"/"); n[a[1]]++; s[a[1]]+=$1} END {for (k in n) printf "  %-24s %6d files %8.1f MB\n", k, n[k], s[k]/1e6}' /tmp/originals.tsv | sort
           } | tee reports/uploads-survey.txt
+
+      - name: Hunt the whole DreamHost account for the missing photos
+        if: env.TASK == 'hunt'
+        run: |
+          set -euo pipefail
+          mkdir -p reports
+          # Everything in the home folder except mail, with sizes.
+          rclone lsf -R --files-only --format sp --separator $'\t' --exclude '/Maildir/**' --exclude '/.cache/**' "dh:" > /tmp/all.tsv || true
+          echo "Files in the account: $(wc -l < /tmp/all.tsv)"
+          # Archives and database dumps anywhere (a backup could hold the old photos).
+          grep -Ei '\.(zip|tar|tgz|gz|bz2|7z|rar|sql|wpress|daf)$' /tmp/all.tsv > reports/dreamhost-archives.txt || true
+          # Photos whose names match the ones stories are missing, wherever they are.
+          node -e "
+            const fs=require('fs');
+            const want=new Set(fs.readFileSync('reports/missing-photo-names.txt','utf8').split('\n').filter(Boolean));
+            const hits=[];const dirs={};
+            for (const l of fs.readFileSync('/tmp/all.tsv','utf8').split('\n')) {
+              const [size,p]=l.split('\t'); if(!p) continue;
+              const base=p.split('/').pop().toLowerCase().replace(/-\d{2,4}x\d{2,4}(?=\.\w+$)/,'');
+              if (want.has(base)) { hits.push(size+'\t'+p); const d=p.split('/').slice(0,3).join('/'); dirs[d]=(dirs[d]||0)+1; }
+            }
+            fs.writeFileSync('reports/dreamhost-found.txt',hits.join('\n')+'\n');
+            const names=new Set(hits.map(h=>h.split('\t')[1].split('/').pop().toLowerCase().replace(/-\d{2,4}x\d{2,4}(?=\.\w+$)/,'')));
+            console.log('Missing photo names found:',names.size,'of',want.size);
+            console.log(Object.entries(dirs).sort((a,b)=>b[1]-a[1]).slice(0,30).map(x=>'  '+x[1]+'  '+x[0]).join('\n'));
+          " | tee reports/dreamhost-hunt.txt
+          echo "Archives/backups:" | tee -a reports/dreamhost-hunt.txt
+          sort -rn reports/dreamhost-archives.txt | head -40 | tee -a reports/dreamhost-hunt.txt
+          # Top-level folder sizes, to spot anything unexpected.
+          echo "Folders:" | tee -a reports/dreamhost-hunt.txt
+          awk -F'\t' '{split($2,a,"/"); k=a[1]"/"a[2]; s[k]+=$1; n[k]++} END {for (k in s) printf "%10.1f MB %7d files  %s\n", s[k]/1e6, n[k], k}' /tmp/all.tsv | sort -rn | head -40 | tee -a reports/dreamhost-hunt.txt
 
       - name: Copy the matched photos to R2
         if: env.TASK == 'copy'
