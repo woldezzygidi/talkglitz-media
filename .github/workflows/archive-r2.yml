@@ -28,13 +28,25 @@ jobs:
       BUCKET: talkglitz-archive
     steps:
       - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v5
         with:
           node-version: 24
 
       - name: Build the archive pages
         working-directory: archive
-        run: node build.mjs && find dist -type f | wc -l
+        run: |
+          set -euo pipefail
+          node build.mjs
+          # Also publish every earlier version of the stylesheet, so pages still
+          # cached from an earlier publish never lose their styles.
+          for c in $(git log --format=%H -- src/style.css); do
+            git show "$c:archive/src/style.css" > /tmp/old.css 2>/dev/null || continue
+            h=$(node -e "process.stdout.write(require('crypto').createHash('sha256').update(require('fs').readFileSync('/tmp/old.css','utf8')).digest('hex').slice(0,10))")
+            [ -f "dist/style.$h.css" ] || cp /tmp/old.css "dist/style.$h.css"
+          done
+          ls dist/style.*.css; find dist -type f | wc -l
 
       - name: Check the token and make R2 credentials from it
         run: |
@@ -61,7 +73,13 @@ jobs:
         run: |
           set -euo pipefail
           aws configure set default.s3.max_concurrent_requests 64
-          aws s3 sync archive/dist "s3://$BUCKET" \
+          # Stylesheets, scripts, fonts and pictures first, so no new page ever
+          # points at a file that isn't there yet.
+          aws s3 sync archive/dist "s3://$BUCKET" --exclude '*.html' --exclude '*.xml' \
+            --endpoint-url "https://$CLOUDFLARE_ACCOUNT_ID.r2.cloudflarestorage.com" \
+            --size-only --only-show-errors
+          # Old stylesheets are kept: pages cached before this publish still use them.
+          aws s3 sync archive/dist "s3://$BUCKET" --exclude 'style.*.css' \
             --endpoint-url "https://$CLOUDFLARE_ACCOUNT_ID.r2.cloudflarestorage.com" \
             --size-only --delete --only-show-errors
           # Pages whose size didn't change but content did are rare; re-send the HTML index pages anyway.

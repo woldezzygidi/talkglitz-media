@@ -121,7 +121,8 @@ export default {
       res = await build(new Request(cacheKey.url, request), env);
       // Keep it at the edge for a week; browsers get the shorter time set above.
       const stored = new Response(res.clone().body, res);
-      stored.headers.set('Cache-Control', 'public, max-age=604800');
+      // A missing file may appear on the next publish, so only remember a 404 briefly.
+      stored.headers.set('Cache-Control', res.status === 404 ? 'public, max-age=120' : 'public, max-age=604800');
       stored.headers.set('X-Browser-Cache-Control', res.headers.get('Cache-Control') ?? '');
       ctx.waitUntil(cache.put(cacheKey, stored));
     } else {
