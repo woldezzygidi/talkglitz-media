@@ -85,6 +85,7 @@ jobs:
           # Everything in the home folder except mail, with sizes.
           rclone lsf -R --files-only --format sp --separator $'\t' --exclude '/Maildir/**' --exclude '/.cache/**' "dh:" > /tmp/all.tsv || true
           echo "Files in the account: $(wc -l < /tmp/all.tsv)"
+          gzip -9c /tmp/all.tsv > reports/dreamhost-all.tsv.gz
           # Archives and database dumps anywhere (a backup could hold the old photos).
           grep -Ei '\.(zip|tar|tgz|gz|bz2|7z|rar|sql|wpress|daf)$' /tmp/all.tsv > reports/dreamhost-archives.txt || true
           # Photos whose names match the ones stories are missing, wherever they are.
