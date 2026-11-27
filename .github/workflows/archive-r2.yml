@@ -100,7 +100,7 @@ jobs:
 
       - name: Deploy the Worker (takes over archive.talkglitz.media)
         working-directory: archive/worker
-        run: npx --yes wrangler@4 deploy
+        run: npx --yes wrangler@4 deploy --var "BUILD:${GITHUB_SHA::12}-${GITHUB_RUN_NUMBER}"
 
       - name: Check the live site
         run: |

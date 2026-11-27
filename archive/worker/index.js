@@ -113,12 +113,13 @@ export default {
     }
     // One cache entry per address; the query string doesn't change a static page.
     const url = new URL(request.url);
-    const cacheKey = new Request(`${url.origin}${url.pathname}`, { method: 'GET' });
+    // BUILD changes on every publish, so a publish never serves pages cached before it.
+    const cacheKey = new Request(`${url.origin}${url.pathname}?v=${env.BUILD ?? '0'}`, { method: 'GET' });
     const cache = caches.default;
 
     let res = await cache.match(cacheKey);
     if (!res) {
-      res = await build(new Request(cacheKey.url, request), env);
+      res = await build(new Request(`${url.origin}${url.pathname}`, request), env);
       // Keep it at the edge for a week; browsers get the shorter time set above.
       const stored = new Response(res.clone().body, res);
       // A missing file may appear on the next publish, so only remember a 404 briefly.
