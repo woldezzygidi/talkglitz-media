@@ -26,6 +26,12 @@ const posts = readdirSync('data')
 for (const p of posts) p.t = p.t.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
 
 // Videos and social posts still online (made by tools/media-check.mjs).
+// Original lead photos from the WordPress uploads ([file, caption, alt]), served from
+// img.talkglitz.media. Only photos listed in photos-live.txt (actually uploaded) are used.
+const IMG = 'https://img.talkglitz.media';
+const photoLive = existsSync('data/photos-live.txt') ? new Set(readFileSync('data/photos-live.txt', 'utf8').split('\n')) : new Set();
+const photos = existsSync('data/photos.json') ? JSON.parse(readFileSync('data/photos.json', 'utf8')) : {};
+const photoOf = (slug) => { const x = photos[slug]; return x && photoLive.has(`${x[0]}.webp`) ? { src: `${IMG}/${x[0].split('/').map(encodeURIComponent).join('/')}.webp`, caption: x[1], alt: x[2] } : null; };
 const media = existsSync('data/media.json') ? JSON.parse(readFileSync('data/media.json', 'utf8')) : null;
 const index = new Map(posts.map((p, i) => [p.s, i]));
 let files = 0;
@@ -259,7 +265,12 @@ for (let i = 0; i < posts.length; i++) {
   const more = related(p);
   const rich = enrich(p.h, media);
   const ytFirst = rich.used.has('yt') ? rich.html.match(/data-yt="([\w-]{11})"/)?.[1] : null;
-  const image = ytFirst ? `https://i.ytimg.com/vi/${ytFirst}/hqdefault.jpg` : `${SITE}/og.png`;
+  const photo = photoOf(p.s);
+  const image = photo ? photo.src : ytFirst ? `https://i.ytimg.com/vi/${ytFirst}/hqdefault.jpg` : `${SITE}/og.png`;
+  const lead = photo ? `<figure class="lead">
+<img src="${photo.src}" alt="${esc(photo.alt || p.t)}" decoding="async" fetchpriority="high">
+${photo.caption ? `<figcaption>${esc(photo.caption)}</figcaption>` : ''}
+</figure>` : '';
   const minutes = Math.max(1, Math.round(p.w / 220));
 
   const jsonLd = {
@@ -283,6 +294,7 @@ for (let i = 0; i < posts.length; i++) {
     <h1 class="story__title">${esc(p.t)}</h1>
     <p class="story__byline">By <a href="/author/${esc(p.a)}/">${esc(authorName(p.a))}</a><span class="dot" aria-hidden="true"></span><time datetime="${p.d}">${longDate(p.d)}</time><span class="dot" aria-hidden="true"></span>${minutes} min read</p>
   </header>
+  ${lead}
   ${p.h ? `<div class="story__body">
 ${rich.html}
   </div>` : ''}

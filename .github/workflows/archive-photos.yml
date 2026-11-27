@@ -15,7 +15,7 @@ on:
         default: survey
   push:
     branches: [main]
-    paths: ['.github/workflows/archive-photos.yml']
+    paths: ['archive/data/photos.json']
 
 concurrency:
   group: archive-photos
@@ -23,13 +23,14 @@ concurrency:
 
 permissions:
   contents: write
+  actions: write
 
 jobs:
   run:
     runs-on: ubuntu-24.04
     timeout-minutes: 300
     env:
-      TASK: ${{ inputs.task || 'survey' }}
+      TASK: ${{ inputs.task || 'copy' }}
       CLOUDFLARE_ACCOUNT_ID: c3820430abd1f0e741b40b2117dd42f4
       SRC: dh:talkglitz.media/wp-content/uploads
     steps:
@@ -100,7 +101,7 @@ jobs:
           no_check_bucket = true
           EOF
           # Download the originals the stories use, resize, upload.
-          node -e "const p=require('./archive/data/photos.json');console.log(Object.values(p).map(x=>x.f).filter((v,i,a)=>a.indexOf(v)===i).join('\n'))" > /tmp/want.txt
+          node -e "const p=require('./archive/data/photos.json');console.log([...new Set(Object.values(p).map(x=>x[0]))].join('\n'))" > /tmp/want.txt
           echo "Photos to copy: $(wc -l < /tmp/want.txt)"
           mkdir -p /tmp/orig /tmp/web
           rclone copy "$SRC" /tmp/orig --files-from /tmp/want.txt --transfers 8 --ignore-errors --stats 60s --stats-one-line || true
@@ -109,15 +110,30 @@ jobs:
           rclone copy /tmp/web r2:talkglitz-photos --transfers 32 --size-only --stats 60s --stats-one-line \
             --header-upload 'Cache-Control: public, max-age=31536000, immutable'
           rclone size r2:talkglitz-photos
+          # The list of photos actually online; the archive build only uses these.
+          rclone lsf -R --files-only r2:talkglitz-photos | sort > archive/data/photos-live.txt
+          wc -l archive/data/photos-live.txt
+          # Serve the bucket at img.talkglitz.media (an "already exists" answer is fine).
+          curl -sS -X POST "$api/accounts/$CLOUDFLARE_ACCOUNT_ID/r2/buckets/talkglitz-photos/domains/custom" -H "$auth" \
+            -H 'Content-Type: application/json' \
+            -d '{"domain":"img.talkglitz.media","zoneId":"993bd65e7aec006ea022cde255c660c8","enabled":true,"minTLS":"1.2"}' | jq -c '{success, errors}'
 
-      - name: Save the survey
-        if: env.TASK == 'survey'
+      - name: Save results
+        id: save
         run: |
           set -euo pipefail
           git config user.name 'github-actions[bot]'
           git config user.email '41898208+github-actions[bot]@users.noreply.github.com'
-          git add reports/
+          git add reports/ archive/data/photos-live.txt 2>/dev/null || true
           git diff --cached --quiet && exit 0
-          git commit -m "Archive photos: survey of the original WordPress uploads"
+          git commit -m "Archive photos: $TASK results"
           git pull --rebase origin main
           git push origin HEAD:main
+          echo "pushed=1" >> "$GITHUB_OUTPUT"
+
+      # A push made with this workflow's token doesn't start other workflows.
+      - name: Republish the archive
+        if: env.TASK == 'copy' && steps.save.outputs.pushed == '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run archive-r2.yml --ref main

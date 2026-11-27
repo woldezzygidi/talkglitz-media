@@ -188,3 +188,8 @@ a{color:inherit}
 .story__body .social__ig::after{content:'';position:absolute;inset:3px;border:2.5px solid currentColor;border-radius:50%}
 .story__body .social--ig{padding:.8rem}
 .story__body .twitter-tweet,.story__body .instagram-media{margin:1.4em auto!important;max-width:100%!important}
+
+/* Original lead photo from the WordPress uploads */
+.story .lead{margin:0 0 2rem}
+.story .lead img{display:block;width:100%;height:auto;max-height:80vh;object-fit:contain;border-radius:6px;background:var(--wash)}
+.story .lead figcaption{margin-top:.5rem;color:var(--muted);font-size:.8125rem;line-height:1.4}
