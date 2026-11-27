@@ -11,11 +11,11 @@ on:
     inputs:
       task:
         type: choice
-        options: [survey, copy, hunt]
+        options: [survey, copy, hunt, commons]
         default: survey
   push:
     branches: [main]
-    paths: ['archive/data/photos.json']
+    paths: ['archive/data/photos.json', 'archive/tools/commons-match.mjs']
 
 concurrency:
   group: archive-photos
@@ -30,7 +30,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 300
     env:
-      TASK: ${{ inputs.task || 'copy' }}
+      TASK: ${{ inputs.task || (contains(join(github.event.commits.*.modified, ','), 'commons-match') || contains(join(github.event.commits.*.added, ','), 'commons-match')) && 'commons' || 'copy' }}
       CLOUDFLARE_ACCOUNT_ID: c3820430abd1f0e741b40b2117dd42f4
       SRC: dh:talkglitz.media/wp-content/uploads
     steps:
@@ -76,6 +76,11 @@ jobs:
             echo "By top folder:"
             awk -F'\t' '{split($2,a,"/"); n[a[1]]++; s[a[1]]+=$1} END {for (k in n) printf "  %-24s %6d files %8.1f MB\n", k, n[k], s[k]/1e6}' /tmp/originals.tsv | sort
           } | tee reports/uploads-survey.txt
+
+      - name: Find freely licensed photos of each story's subject (Wikimedia Commons)
+        if: env.TASK == 'commons'
+        working-directory: archive
+        run: node tools/commons-match.mjs ../reports/commons-matches.json
 
       - name: Hunt the whole DreamHost account for the missing photos
         if: env.TASK == 'hunt'
