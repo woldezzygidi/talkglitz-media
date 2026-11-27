@@ -133,7 +133,7 @@ jobs:
           no_check_bucket = true
           EOF
           # Download the originals the stories use, resize, upload.
-          node -e "const p=require('./archive/data/photos.json');console.log([...new Set(Object.values(p).map(x=>x[0]))].join('\n'))" > /tmp/want.txt
+          node -e "const fs=require('fs');const live=new Set(fs.existsSync('archive/data/photos-live.txt')?fs.readFileSync('archive/data/photos-live.txt','utf8').split('\n'):[]);const p=require('./archive/data/photos.json');console.log([...new Set(Object.values(p).map(x=>x[0]))].filter(f=>!live.has(f+'.webp')).join('\n'))" > /tmp/want.txt
           echo "Photos to copy: $(wc -l < /tmp/want.txt)"
           mkdir -p /tmp/orig /tmp/web
           rclone copy "$SRC" /tmp/orig --files-from /tmp/want.txt --transfers 8 --ignore-errors --stats 60s --stats-one-line || true
