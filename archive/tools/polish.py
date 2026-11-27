@@ -52,7 +52,8 @@ def strip_pointers(text: str) -> str:
         else:
             out.append(seg + sep)
         i += 2
-    return ''.join(out).rstrip() if text.rstrip() != text else ''.join(out)
+    # Keep the text's own leading/trailing spaces: they separate it from the next tag.
+    return ''.join(out)
 
 
 def POINTER_SUB(h: str) -> str:
@@ -85,6 +86,9 @@ def polish_body(h: str, stats: dict) -> str:
     h = re.sub(r'<p>\s*(?:<br>\s*)+', '<p>', h)
     h = EMPTY_P.sub('', h)
     h = re.sub(r'<(strong|em|b|i)>\s*</\1>', '', h)
+    # Bold/italic words typed hard against the next word in WordPress ("mum<strong>Laila</strong>said").
+    h = re.sub(r'(?<=[A-Za-z0-9])<(strong|em|b|i)>(?=[A-Za-z0-9"\'“‘])', r' <\1>', h)
+    h = re.sub(r'(?<=[A-Za-z0-9.!?"\'”’])</(strong|em|b|i)>(?=[A-Za-z0-9])', r'</\1> ', h)
     h = EMPTY_P.sub('', h)
     if h != before:
         stats['bodies touched'] += 1
