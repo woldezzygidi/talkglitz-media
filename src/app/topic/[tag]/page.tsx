@@ -6,9 +6,9 @@ import { feed, site } from '@/lib/config';
 import { getPosts, postsWithTag } from '@/lib/instagram';
 import { topTags, toSummary } from '@/lib/transform';
 
-export const revalidate = 21600;
+export const revalidate = 86400;
 /** How old the feed a topic page reads may be (see TAG_POSTS_SLOW). */
-const AGE = 21600;
+const AGE = 86400;
 
 type Params = { params: Promise<{ tag: string }> };
 
