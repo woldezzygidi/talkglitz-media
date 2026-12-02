@@ -6,12 +6,14 @@ import { feed, site } from '@/lib/config';
 import { getPosts, postsWithTag } from '@/lib/instagram';
 import { topTags, toSummary } from '@/lib/transform';
 
-export const revalidate = 3600;
+export const revalidate = 21600;
+/** How old the feed a topic page reads may be (see TAG_POSTS_SLOW). */
+const AGE = 21600;
 
 type Params = { params: Promise<{ tag: string }> };
 
 export async function generateStaticParams() {
-  const posts = await getPosts().catch(() => []);
+  const posts = await getPosts(AGE).catch(() => []);
   return topTags(posts, 20).map((tag) => ({ tag: tag.slug }));
 }
 
@@ -23,7 +25,7 @@ async function load(raw: string) {
     /* keep the raw value */
   }
   slug = slug.toLowerCase();
-  const matches = postsWithTag(await getPosts(), slug);
+  const matches = postsWithTag(await getPosts(AGE), slug);
   const label = matches[0]?.tags.find((t) => t.slug === slug)?.label ?? slug;
   return { slug, label, matches };
 }

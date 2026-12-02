@@ -13,19 +13,21 @@ import { formatCount } from '@/lib/format';
 import { getPost, getPosts, relatedPosts } from '@/lib/instagram';
 import { idFromSlug, toSummary } from '@/lib/transform';
 
-export const revalidate = 86400; // Posts don't change once published; publishing still refreshes them on demand. Saves Vercel ISR writes.
+export const revalidate = 86400; // Posts don't change once published. Saves Vercel ISR writes.
+/** How old the feed a post page reads may be (see TAG_POSTS_SLOW). */
+const AGE = 86400;
 
 type Params = { params: Promise<{ slug: string }> };
 
 /** Build the newest posts ahead of time; older ones are built on first visit, then cached. */
 export async function generateStaticParams() {
-  const posts = await getPosts().catch(() => []);
+  const posts = await getPosts(AGE).catch(() => []);
   return posts.slice(0, 24).map((post) => ({ slug: post.slug }));
 }
 
 async function load(slug: string) {
   const id = idFromSlug(slug);
-  return id ? getPost(id) : null;
+  return id ? getPost(id, AGE) : null;
 }
 
 /**
@@ -36,7 +38,7 @@ async function load(slug: string) {
 async function reposted(slug: string): Promise<string | null> {
   const base = slug.replace(/-?\d{5,}$/, '');
   if (base.length < 12) return null;
-  const posts = await getPosts().catch(() => []);
+  const posts = await getPosts(AGE).catch(() => []);
   return posts.find((p) => p.slug.startsWith(`${base}-`) && p.slug !== slug)?.slug ?? null;
 }
 
@@ -84,7 +86,7 @@ export default async function PostPage({ params }: Params) {
     notFound();
   }
 
-  const posts = await getPosts().catch(() => []);
+  const posts = await getPosts(AGE).catch(() => []);
   const position = posts.findIndex((p) => p.id === post.id);
   const newer = position > 0 ? posts[position - 1] : null;
   const older = position >= 0 && position < posts.length - 1 ? posts[position + 1] : null;

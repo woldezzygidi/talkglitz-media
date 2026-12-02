@@ -33,9 +33,14 @@ export const viewport: Viewport = {
   ],
 };
 
+/** How old the masthead's topics, Stories link and footer bio may be: a day. */
+const CHROME_AGE = 86400;
+
 export default async function RootLayout({ children }: { children: ReactNode }) {
   // If Instagram is unreachable the chrome still renders; pages decide what to do about content.
-  const [posts, stories, profile] = await Promise.all([getPosts().catch(() => []), getStories(), getProfile()]);
+  // Slow caches on purpose: every page inherits the shortest refresh time of the
+  // data it uses, and this layout is on every page (see TAG_POSTS_SLOW).
+  const [posts, stories, profile] = await Promise.all([getPosts(CHROME_AGE).catch(() => []), getStories(CHROME_AGE), getProfile(CHROME_AGE)]);
   const topics = topTags(posts, 10, posts.length > 30 ? 2 : 1);
 
   return (

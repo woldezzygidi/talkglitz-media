@@ -32,6 +32,14 @@ const MAX_POSTS = Math.min(500, Math.max(API_PAGE_SIZE, Number(process.env.IG_MA
 
 export const TAG_POSTS = 'instagram';
 export const TAG_STORIES = 'instagram-stories';
+/**
+ * Post and topic pages read the feed through this slower cache. A page's
+ * refresh time is the shortest of the data it uses, so if they shared the
+ * homepage's 10-minute feed every visited post page was rebuilt (and stored
+ * again on Vercel) every 10 minutes. Publishing doesn't clear this one either:
+ * a new post's own page is built fresh anyway.
+ */
+export const TAG_POSTS_SLOW = 'instagram-slow';
 
 const BUILDING = process.env.NEXT_PHASE === 'phase-production-build';
 
@@ -103,7 +111,8 @@ async function ig<T>(path: string, params: Record<string, string>, caching: Cach
  *    good copy of the page rather than replacing it with an empty one;
  *  - during a build it returns what it has, so a blip can't fail a deploy.
  */
-export const getPosts = cache(async (): Promise<Post[]> => {
+export const getPosts = cache(async (maxAge?: number): Promise<Post[]> => {
+  const caching = maxAge ? { revalidate: maxAge, tags: [TAG_POSTS_SLOW] } : { revalidate: feed.postsRevalidate, tags: [TAG_POSTS] };
   if (isDemoMode()) return demoMedia().map(toPost);
 
   const media: IgMedia[] = [];
@@ -116,7 +125,7 @@ export const getPosts = cache(async (): Promise<Post[]> => {
       page = await ig<IgPage<IgMedia>>(
         '/me/media',
         { fields: MEDIA_FIELDS, limit: String(API_PAGE_SIZE), ...(after ? { after } : {}) },
-        { revalidate: feed.postsRevalidate, tags: [TAG_POSTS] },
+        caching,
       );
     } catch (error) {
       console.error('[talkglitz] Instagram posts request failed:', (error as Error).message);
@@ -131,19 +140,19 @@ export const getPosts = cache(async (): Promise<Post[]> => {
   }
 
   const posts = media.slice(0, MAX_POSTS).map(toPost);
-  if (complete && posts.length > 0) lastGood.posts = posts;
+  if (complete && posts.length > 0 && !maxAge) lastGood.posts = posts;
   return posts;
 });
 
 /** One post. Falls back to a direct lookup for posts older than the cached window. */
-export const getPost = cache(async (id: string): Promise<Post | null> => {
+export const getPost = cache(async (id: string, maxAge?: number): Promise<Post | null> => {
   if (!/^\d+$/.test(id)) return null;
-  const posts = await getPosts();
+  const posts = await getPosts(maxAge);
   const found = posts.find((p) => p.id === id);
   if (found || isDemoMode()) return found ?? null;
 
   try {
-    const media = await ig<IgMedia>(`/${id}`, { fields: MEDIA_FIELDS }, { revalidate: feed.postsRevalidate, tags: [TAG_POSTS] });
+    const media = await ig<IgMedia>(`/${id}`, { fields: MEDIA_FIELDS }, maxAge ? { revalidate: maxAge, tags: [TAG_POSTS_SLOW] } : { revalidate: feed.postsRevalidate, tags: [TAG_POSTS] });
     return media.media_product_type === 'STORY' ? null : toPost(media);
   } catch (error) {
     // Code 100: Instagram has no such post (deleted, or not ours). Anything
@@ -173,7 +182,7 @@ export function relatedPosts(posts: Post[], post: Post, count: number): Post[] {
  * Stories that are live right now. Instagram only exposes them for 24 hours.
  * A failure here never takes the page down: the strip just doesn't render.
  */
-export const getStories = cache(async (): Promise<Story[]> => {
+export const getStories = cache(async (maxAge?: number): Promise<Story[]> => {
   const now = Date.now();
   const stillLive = (s: Story) => new Date(s.expiresAt).getTime() > now;
   let media: IgMedia[];
@@ -185,7 +194,7 @@ export const getStories = cache(async (): Promise<Story[]> => {
       const page = await ig<IgPage<IgMedia>>(
         '/me/stories',
         { fields: STORY_FIELDS },
-        { revalidate: feed.storiesRevalidate, tags: [TAG_STORIES] },
+        maxAge ? { revalidate: maxAge, tags: [TAG_POSTS_SLOW] } : { revalidate: feed.storiesRevalidate, tags: [TAG_STORIES] },
       );
       media = page.data;
     } catch (error) {
@@ -195,7 +204,7 @@ export const getStories = cache(async (): Promise<Story[]> => {
   }
 
   const stories = media.map(toStory).sort((a, b) => a.timestamp.localeCompare(b.timestamp));
-  if (!isDemoMode()) lastGood.stories = stories;
+  if (!isDemoMode() && !maxAge) lastGood.stories = stories;
   return stories.filter(stillLive);
 });
 
@@ -213,10 +222,10 @@ interface IgProfile {
 /** Some account types don't offer `biography`. Once Instagram says so, stop asking. */
 let bioAvailable = true;
 
-export const getProfile = cache(async (): Promise<Profile> => {
+export const getProfile = cache(async (maxAge?: number): Promise<Profile> => {
   if (isDemoMode()) return demoProfile;
 
-  const caching = { revalidate: 3600, tags: [TAG_POSTS] };
+  const caching = maxAge ? { revalidate: maxAge, tags: [TAG_POSTS_SLOW] } : { revalidate: 3600, tags: [TAG_POSTS] };
   const base = 'user_id,username,name,profile_picture_url,followers_count,media_count';
   let data: IgProfile = {};
   try {
