@@ -105,7 +105,7 @@ blogs or news sites unless attributing a single-source detail.
 Shape:
 - "title": 55–95 characters, says the news (who + what), sentence case, no clickbait, no quote marks around it.
 - "dek": one sentence, 120–200 characters, adds the key detail the title can't.
-- "body": 5–10 paragraphs, 350–750 words in total. First paragraph: the news in brief. Include a backstory
+- "body": 4–10 paragraphs, 300–700 words in total (shorter is fine when that is all that is verified). First paragraph: the news in brief. Include a backstory
   paragraph from BACKGROUND. Optional subheads as separate items like {"h": "The backstory"}.
 - "tags": 3–8 short topics (names, shows, films, songs, "Afrobeats", "Nollywood"...).
 - "people": the 1–3 people, bands or clubs the story is mainly about, full names as commonly written.
@@ -114,6 +114,11 @@ Shape:
   (non-famous) people; otherwise false.
 
 Return JSON only: {"title":"","dek":"","body":["paragraph", {"h":"subhead"}, "paragraph"],"tags":[],"people":[],"category":"","risky":false}`;
+
+const EDIT = `You are the copy editor at TalkGlitz. Fix the DRAFT so every problem listed is gone, using the SOURCES and
+BACKGROUND (B). For each problem: delete the sentence or phrase, or attribute it to the outlet or person by name, or
+rewrite it to say only what two or more sources confirm. Remove hype and interpretation. Keep everything else as it is,
+in the same JSON shape. Never add new facts. Return JSON only, the whole corrected article.`;
 
 const CHECK = `You are the fact-checker at TalkGlitz. Verify the ARTICLE against the SOURCES (independent outlets,
 numbered) and the BACKGROUND (B).
@@ -313,9 +318,15 @@ for (const p of picks) {
   let art = null;
   let problems = [];
   let claims = [];
-  for (let attempt = 0; attempt < 3 && !art; attempt++) {
-    const fix = problems.length ? `\n\nA previous draft had these problems; fix them (drop the claim if it can't be supported):\n- ${problems.join('\n- ')}` : '';
-    const draft = await gemini(WRITE, `${sourcesText}${bgText}${fix}`, { temperature: 0.6 }).catch(() => null);
+  let last = null;
+  let structural = false;
+  for (let attempt = 0; attempt < 4 && !art; attempt++) {
+    // Content problems (unsupported or hyped sentences) are fixed by an editor on the same draft;
+    // a draft that is too short or too close to a source's wording is rewritten.
+    const edit = last && problems.length && !structural;
+    const draft = edit
+      ? await gemini(EDIT, `${sourcesText}${bgText}\n\nDRAFT:\n${JSON.stringify(last)}\n\nPROBLEMS:\n- ${problems.join('\n- ')}`, { temperature: 0.2 }).catch(() => null)
+      : await gemini(WRITE, `${sourcesText}${bgText}${problems.length ? `\n\nA previous draft had these problems; avoid them:\n- ${problems.join('\n- ')}` : ''}`, { temperature: 0.6 }).catch(() => null);
     if (!draft?.title || !Array.isArray(draft.body)) { problems = ['The answer was not valid JSON in the required shape.']; continue; }
     if (draft.risky) { log(`  skip "${draft.title}": sensitive story`); break; }
     const text = plain(draft.body);
@@ -332,10 +343,12 @@ for (const p of picks) {
       ...(check.problems ?? []),
       ...thin.map((c) => `Only one source supports this, and it is stated as fact: "${String(c.claim).slice(0, 160)}". Drop it, or attribute it to the outlet/person by name.`),
       ...(!claims.length ? ['fact-check listed no claims'] : []),
-      ...(n < 300 ? [`Too short (${n} words); write 350–750 words.`] : []),
+      ...(n < 220 ? [`Too short (${n} words); write 300–700 words.`] : []),
       ...(ov.ratio > 0.06 || ov.longest >= 15 ? [`Too close to the sources' wording (${Math.round(ov.ratio * 100)}% shared phrasing, longest copied run ${ov.longest} words). Rewrite in your own words.`] : []),
     ];
-    log(`  draft ${attempt + 1} "${draft.title}": ${n} words, ${pages.length} outlets, ${claims.length} claims, overlap ${Math.round(ov.ratio * 100)}%/${ov.longest}, ${problems.length} problem(s)`);
+    last = draft;
+    structural = n < 220 || ov.ratio > 0.06 || ov.longest >= 15;
+    log(`  ${edit ? 'edit' : 'draft'} ${attempt + 1} "${draft.title}": ${n} words, ${pages.length} outlets, ${claims.length} claims, overlap ${Math.round(ov.ratio * 100)}%/${ov.longest}, ${problems.length} problem(s)`);
     for (const pr of problems) log(`      - ${pr}`);
     if (!problems.length) art = { ...draft, words: n, overlap: ov };
   }
