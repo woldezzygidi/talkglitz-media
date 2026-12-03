@@ -197,6 +197,18 @@ for (const p of pickRes.picks ?? []) log(`  ${p.score}/10 ${fresh[p.index]?.titl
 log(`${picks.length} picked`);
 
 const host = (u) => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return ''; } };
+// Outlets owned by the same company count as ONE source; aggregators that republish others count as none.
+const GROUPS = [
+  ['legit', /(^|\.)(legit\.ng|tuko\.co\.ke|yen\.com\.gh|briefly\.co\.za|kami\.com\.ph)$/],
+  ['pulse', /(^|\.)pulse\.(ng|com\.gh|co\.ke|ug)$|(^|\.)pulselive\./],
+  ['punch', /(^|\.)punchng\.com$/],
+  ['vanguard', /(^|\.)vanguardngr\.com$|(^|\.)vanguardallure\.com$/],
+  ['guardian-ng', /(^|\.)guardian\.ng$/],
+  ['nation-africa', /(^|\.)(nation\.africa|monitor\.co\.ug|thecitizen\.co\.tz)$/],
+  ['multimedia-gh', /(^|\.)(myjoyonline\.com|adomonline\.com)$/],
+];
+const AGGREGATOR = /(^|\.)(headtopics\.com|msn\.com|yahoo\.com|newsbreak\.com|opera\.news|ground\.news|newsnow\.|flipboard\.com|nigerianbulletin\.com|naijanews\.com|allafrica\.com|newsnow\.co\.uk)$/;
+const owner = (h) => GROUPS.find(([, re]) => re.test(h))?.[0] ?? h.split('.').slice(-3).join('.');
 const AGENCY = /getty|afp|reuters|associated press|\bap\b|shutterstock|alamy|istock|depositphotos|dreamstime|pexels|unsplash|pixabay|freepik/i;
 
 /** "Instagram/davido" → "davido / Instagram"; "Photo by Kola Oshalusi" → "Kola Oshalusi". */
@@ -286,10 +298,10 @@ for (const p of picks) {
     if (pages.length >= 6) break;
     const page = await articlePage(c.link);
     const h = host(page.url || c.link);
-    if (!h || h === 'news.google.com' || hosts.has(h)) continue;
+    if (!h || h === 'news.google.com' || AGGREGATOR.test(h) || hosts.has(owner(h))) continue;
     const text = (page.text?.length ?? 0) > (c.content?.length ?? 0) ? page.text : c.content;
     if (!text || text.length < 400) continue;
-    hosts.add(h);
+    hosts.add(owner(h));
     pages.push({ name: page.site || shortSite(c.source) || h, url: page.url || c.link, host: h, text, embeds: page.embeds ?? [], photos: page.photos ?? [] });
   }
   if (pages.length < 2) {
@@ -313,7 +325,7 @@ for (const p of picks) {
     if (wp) background.push(wp);
   }
 
-  const sourcesText = pages.map((s, i) => `SOURCE ${i + 1}: ${s.name} (${s.host})\n${s.text.slice(0, 6000)}`).join('\n\n');
+  const sourcesText = pages.map((s, i) => `SOURCE ${i + 1}: ${s.name} (${s.host}; independent owner)\n${s.text.slice(0, 6000)}`).join('\n\n');
   const bgText = background.length ? `\n\nBACKGROUND (B):\n${background.map((b) => `${b.name}: ${b.text}`).join('\n')}` : '\n\nBACKGROUND (B): none';
   let art = null;
   let problems = [];
