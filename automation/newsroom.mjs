@@ -232,6 +232,44 @@ async function savePicture(bytes, id) {
   return { src: `${IMG}/news/${id}.webp`, width: out.info.width, height: out.info.height };
 }
 
+const flat = (v) => String(v ?? '').toLowerCase().normalize('NFKD').replace(/[^a-z0-9]/g, '');
+
+/**
+ * Only posts the people in the story made themselves, on their own official accounts.
+ * Outlets' videos, live streams, fan pages and reposts are left out.
+ */
+async function ownEmbeds(urls, accounts) {
+  const names = accounts.map((a) => flat(a.name)).filter((n) => n.length > 2);
+  const handles = new Set(accounts.flatMap((a) => [a.x, a.instagram, a.tiktok]).filter(Boolean).map(flat));
+  const ytChannels = new Set(accounts.map((a) => a.youtube).filter(Boolean));
+  const keep = [];
+  for (const url of urls) {
+    const x = url.match(/(?:x|twitter)\.com\/(\w+)\/status\/\d+/);
+    const tt = url.match(/tiktok\.com\/@([\w.]+)\/video\/\d+/);
+    const ig = url.match(/instagram\.com\/(?:[\w.]+\/)?(?:p|reel|reels|tv)\/([\w-]{5,})/);
+    const yt = /youtube\.com|youtu\.be/.test(url);
+    let who = '';
+    try {
+      if (x) who = x[1];
+      else if (tt) who = tt[1];
+      else if (ig) {
+        const html = await (await fetch(`https://www.instagram.com/p/${ig[1]}/embed/`, { signal: AbortSignal.timeout(15000) })).text();
+        who = html.match(/class="UsernameText"[^>]*>([^<]+)</)?.[1] ?? html.match(/"username":"([\w.]+)"/)?.[1] ?? '';
+      } else if (yt) {
+        const o = await (await fetch(`https://www.youtube.com/oembed?format=json&url=${encodeURIComponent(url)}`, { signal: AbortSignal.timeout(15000) })).json();
+        if (/\blive\b/i.test(o.title ?? '')) continue;
+        const channel = o.author_url ?? '';
+        if ([...ytChannels].some((c) => channel.includes(c)) || names.includes(flat(o.author_name)) || names.some((n) => flat(channel.split('/').pop()) === n)) keep.push(url);
+        continue;
+      }
+    } catch {
+      continue;
+    }
+    if (who && (handles.has(flat(who)) || names.includes(flat(who)))) keep.push(url);
+  }
+  return keep;
+}
+
 /** The story's picture: official Instagram, then Commons, then a credited press photo. */
 async function pickPicture(art, pages, accounts, id) {
   const story = `${art.title}. ${art.dek}`;
@@ -382,7 +420,9 @@ for (const p of picks) {
   }
   const pic = await pickPicture(art, pages, accounts, id);
   for (const t of pic.tried) log(`      picture: ${t}`);
-  const embeds = [...new Set([...(pic.embed ? [pic.embed] : []), ...pages.flatMap((s) => s.embeds)])].slice(0, 4);
+  const found = [...new Set(pages.flatMap((s) => s.embeds))];
+  const embeds = [...new Set([...(pic.embed ? [pic.embed] : []), ...(await ownEmbeds(found, accounts))])].slice(0, 3);
+  if (found.length) log(`      embeds: ${embeds.length} of ${found.length} are the people's own posts`);
 
   const article = {
     id,

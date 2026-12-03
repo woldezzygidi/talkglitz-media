@@ -63,6 +63,8 @@ export async function officialAccounts(name) {
     name: x.labels?.en?.value ?? name,
     instagram: claim(x, 'P2003'),
     x: claim(x, 'P2002'),
+    tiktok: claim(x, 'P7085'),
+    youtube: claim(x, 'P2397'), // channel id
     wikipedia: x.sitelinks?.enwiki?.title ?? null,
   };
 }
