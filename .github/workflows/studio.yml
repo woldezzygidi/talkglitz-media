@@ -2,9 +2,9 @@ name: Studio, hourly drafts
 
 # Every hour at :35 (GitHub may start it a few minutes late): find stories,
 # write drafts for the Studio, and post anything approved whose slot has come.
+# Paused 3 Dec 2026: the Studio ran on Vercel, which is paused; the newsroom
+# (newsroom.yml) replaces the Instagram drafting.
 on:
-  schedule:
-    - cron: '35 * * * *'
   workflow_dispatch: {}
 
 permissions:

@@ -1,0 +1,57 @@
+# The TalkGlitz newsroom: every hour, finds the strongest new Nigerian
+# entertainment stories and publishes original, fact-checked TalkGlitz
+# articles (automation/newsroom.mjs), then rebuilds the site.
+name: Newsroom
+
+on:
+  # Hourly schedule switched on once the site shows articles (see TODO in README).
+  # schedule:
+  #   - cron: '20 * * * *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Write nothing, just show what would be published
+        type: boolean
+        default: false
+
+concurrency:
+  group: newsroom
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  run:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Find and write stories
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          DRY_RUN: ${{ inputs.dry_run && '1' || '0' }}
+        run: node automation/newsroom.mjs
+      - name: Publish
+        id: save
+        run: |
+          set -euo pipefail
+          git add content/
+          git diff --cached --quiet && { echo "Nothing new"; exit 0; }
+          new=$(git diff --cached --name-only --diff-filter=A -- content/articles | wc -l)
+          git config user.name 'TalkGlitz Newsroom'
+          git config user.email '41898208+github-actions[bot]@users.noreply.github.com'
+          git commit -qm "Newsroom: $new new article(s)"
+          git pull -q --rebase origin main
+          git push -q origin HEAD:main
+          echo "new=$new" >> "$GITHUB_OUTPUT"
+      # A push with this workflow's token doesn't start other workflows; ask for the rebuild.
+      - name: Rebuild the site
+        if: steps.save.outputs.new != '' && steps.save.outputs.new != '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run site-cloudflare.yml --ref main
