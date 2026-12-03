@@ -208,7 +208,8 @@ const GROUPS = [
   ['multimedia-gh', /(^|\.)(myjoyonline\.com|adomonline\.com)$/],
 ];
 const AGGREGATOR = /(^|\.)(headtopics\.com|msn\.com|yahoo\.com|newsbreak\.com|opera\.news|ground\.news|newsnow\.|flipboard\.com|nigerianbulletin\.com|naijanews\.com|allafrica\.com|newsnow\.co\.uk)$/;
-const owner = (h) => GROUPS.find(([, re]) => re.test(h))?.[0] ?? h.split('.').slice(-3).join('.');
+const site = (h) => { const p = h.split('.'); return p.slice(/^(co|com|org|net|gov|edu|ac)$/.test(p.at(-2)) ? -3 : -2).join('.'); };
+const owner = (h) => GROUPS.find(([, re]) => re.test(h))?.[0] ?? site(h);
 const AGENCY = /getty|afp|reuters|associated press|\bap\b|shutterstock|alamy|istock|depositphotos|dreamstime|pexels|unsplash|pixabay|freepik/i;
 
 /** "Instagram/davido" → "davido / Instagram"; "Photo by Kola Oshalusi" → "Kola Oshalusi". */
