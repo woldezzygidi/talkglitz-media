@@ -93,6 +93,11 @@ Originality:
 - Add value: bring the reports together, give the backstory from BACKGROUND, explain why it matters to
   Nigerian readers, and what is confirmed to come next.
 
+Be specific: names, numbers, chart positions, titles, dates, places. Every sentence must carry a fact or useful
+context. No filler or hype: never write things like "making waves", "cements a historic year", "proving that",
+"the sky is the limit", "breaking boundaries", "massive", "dominant force" unless a source literally supports it.
+A shorter story full of checked facts beats a longer vague one.
+
 Style: clear, lively, warm British/Nigerian English. Light Naija flavour is fine; no slang overload, no emojis,
 no hashtags, no clickbait, no questions to readers, no "stay tuned", no "in conclusion". Do not mention other
 blogs or news sites unless attributing a single-source detail.
@@ -122,7 +127,9 @@ Then list as problems:
   in BACKGROUND and not the person's own words;
 - any quote that is not word-for-word in a source;
 - any allegation stated as fact;
-- anything about a different person, event or date than the sources describe.
+- anything about a different person, event or date than the sources describe;
+- sweeping, promotional or interpretive claims the sources don't make ("historic", "proving that", "dominant",
+  "record-breaking", "shifting landscape") — list them so they can be removed.
 Ignore style and attribution wording.
 Return JSON only: {"claims":[{"claim":"","support":[1,"B"],"attributed":false}],"problems":["..."]}. Empty problems means it is publishable.`;
 
