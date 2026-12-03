@@ -359,7 +359,7 @@ export async function wikipedia(name) {
  * shows what the story is about, has no watermark/logo/brand/text overlay,
  * isn't a collage or graphic, and doesn't look AI-made.
  */
-export async function checkImage(url, story, { key = process.env.GEMINI_API_KEY, models = (process.env.VISION_MODELS || 'gemini-3.5-flash,gemini-3.8-flash,gemini-3.5-flash,gemini-3.8-flash').split(',').map((s) => s.trim()) } = {}) {
+export async function checkImage(url, story, { key = process.env.GEMINI_API_KEY, models = (process.env.VISION_MODELS || 'gemini-3.5-flash,gemini-3.8-flash,gemini-3.5-flash,gemini-3.8-flash,gemini-3.5-flash-lite').split(',').map((s) => s.trim()) } = {}) {
   let bytes, mime;
   try {
     const r = await fetch(url, { headers: { 'User-Agent': BROWSER_UA }, signal: AbortSignal.timeout(20000) });
@@ -371,6 +371,7 @@ export async function checkImage(url, story, { key = process.env.GEMINI_API_KEY,
   } catch (e) {
     return { ok: false, reason: `download failed: ${e.message}` };
   }
+  let lastError = '';
   const prompt = `You check pictures for a news site. The story: "${story}".
 Answer JSON only: {"showsSubject": true if the picture clearly shows the person(s), place or thing this story is about (not a different person, not a generic or stock scene),
 "watermarkOrLogo": true if there is ANY watermark, logo, website or brand name, channel bug, or "©/credit" text burned into the picture,
@@ -392,13 +393,14 @@ Answer JSON only: {"showsSubject": true if the picture clearly shows the person(
       });
       const j = await res.json();
       const text = (j.candidates?.[0]?.content?.parts ?? []).map((p) => p.text ?? '').join('');
-      if (!res.ok || !text) throw new Error(`${res.status}`);
+      if (!res.ok || !text) throw new Error(`${model} ${res.status} ${j.error?.message?.slice(0, 80) ?? j.candidates?.[0]?.finishReason ?? ''}`);
       const v = JSON.parse(text.replace(/^```(?:json)?|```$/g, '').trim());
       const ok = v.showsSubject === true && !v.watermarkOrLogo && !v.textOverlay && !v.collageOrGraphic && !v.aiGenerated;
       return { ok, bytes, mime, verdict: v, reason: ok ? 'passed' : v.reason || 'failed the picture rules' };
-    } catch {
+    } catch (e) {
+      lastError = e.message;
       await new Promise((r) => setTimeout(r, 8000)); // busy: wait, then the next model
     }
   }
-  return { ok: false, reason: 'picture check unavailable' };
+  return { ok: false, reason: `picture check unavailable (${lastError})` };
 }
