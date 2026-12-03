@@ -8,3 +8,9 @@ rm -rf src/app/studio src/app/api/studio src/app/api/cron src/app/api/revalidate
        src/app/api/posts src/app/api/media src/app/api/share \
        'src/app/[...legacy]' src/app/demo-media src/proxy.ts
 echo "Server-only routes removed for the static build."
+# A static build can't have a page type with no pages: until the first article
+# is published, leave the article pages out.
+if ! ls content/articles/*.json >/dev/null 2>&1; then
+  rm -rf 'src/app/news'
+  echo "No articles yet: article pages left out of this build."
+fi
