@@ -219,9 +219,10 @@ async function pickPicture(art, pages, accounts, id) {
   const story = `${art.title}. ${art.dek}`;
   const keys = words(`${art.title} ${(art.tags ?? []).join(' ')}`);
   const tried = [];
+  const keyNames = accounts.flatMap((a) => [a.name.toLowerCase(), ...a.name.toLowerCase().split(' ').filter((w) => w.length > 3)]);
   const attempt = async (cand) => {
     if (!cand.url || tried.length >= 8) return null;
-    const v = await checkImage(cand.url, story);
+    const v = await checkImage(cand.url, story, cand.label);
     tried.push(`${cand.kind} ${cand.url.slice(0, 80)}: ${v.reason}`);
     if (!v.ok) return null;
     const saved = await savePicture(v.bytes, id).catch(() => null);
@@ -239,7 +240,7 @@ async function pickPicture(art, pages, accounts, id) {
     const ranked = posts.map((p) => ({ p, n: score(p) })).sort((a, b) => b.n - a.n || Date.parse(b.p.timestamp) - Date.parse(a.p.timestamp));
     if (!embed && ranked[0]?.n >= 2) embed = ranked[0].p.permalink; // their own post about it
     for (const { p } of ranked.slice(0, 3)) {
-      const got = await attempt({ url: p.image, kind: 'instagram', who: acc.name, by: `${acc.name} / Instagram`, origin: p.permalink });
+      const got = await attempt({ url: p.image, label: `${acc.name}, from their official Instagram @${acc.instagram}. Caption: ${p.caption.slice(0, 200)}`, kind: 'instagram', who: acc.name, by: `${acc.name} / Instagram`, origin: p.permalink });
       if (got) return { photo: got, embed, tried };
     }
   }
@@ -247,7 +248,7 @@ async function pickPicture(art, pages, accounts, id) {
   for (const acc of accounts) {
     const c = await findPhoto(acc.name).catch(() => null);
     if (!c) continue;
-    const got = await attempt({ url: c.src, kind: 'commons', who: c.who, by: c.by, licence: c.licence, origin: c.page });
+    const got = await attempt({ url: c.src, label: `${c.who} (Wikimedia Commons photo linked to their Wikidata entry, file: ${decodeURIComponent(c.src.split('/').pop())})`, kind: 'commons', who: c.who, by: c.by, licence: c.licence, origin: c.page });
     if (got) return { photo: got, embed, tried };
   }
   // c. A photo printed in a source article with its owner named in the caption.
@@ -255,7 +256,8 @@ async function pickPicture(art, pages, accounts, id) {
     for (const pg of pages) {
       for (const ph of pg.photos ?? []) {
         if (AGENCY.test(ph.credit) || ph.credit.toLowerCase().includes(pg.name.toLowerCase().split(' ')[0])) continue;
-        const got = await attempt({ url: ph.src, kind: 'press', who: '', by: creditName(ph.credit), origin: pg.url });
+        if (!keyNames.some((n) => ph.caption.toLowerCase().includes(n))) continue; // the caption must name who it shows
+        const got = await attempt({ url: ph.src, label: `Caption in ${pg.name}: ${ph.caption}`, kind: 'press', who: '', by: creditName(ph.credit), origin: pg.url });
         if (got) return { photo: got, embed, tried };
       }
     }

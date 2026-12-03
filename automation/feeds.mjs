@@ -359,7 +359,7 @@ export async function wikipedia(name) {
  * shows what the story is about, has no watermark/logo/brand/text overlay,
  * isn't a collage or graphic, and doesn't look AI-made.
  */
-export async function checkImage(url, story, { key = process.env.GEMINI_API_KEY, models = (process.env.VISION_MODELS || 'gemini-3.5-flash,gemini-3.8-flash,gemini-3.5-flash,gemini-3.8-flash,gemini-3.5-flash-lite').split(',').map((s) => s.trim()) } = {}) {
+export async function checkImage(url, story, label = '', { key = process.env.GEMINI_API_KEY, models = (process.env.VISION_MODELS || 'gemini-3.5-flash,gemini-3.8-flash,gemini-3.5-flash,gemini-3.8-flash,gemini-3.5-flash-lite').split(',').map((s) => s.trim()) } = {}) {
   let bytes, mime;
   try {
     const r = await fetch(url, { headers: { 'User-Agent': BROWSER_UA }, signal: AbortSignal.timeout(20000) });
@@ -373,12 +373,17 @@ export async function checkImage(url, story, { key = process.env.GEMINI_API_KEY,
   }
   let lastError = '';
   const prompt = `You check pictures for a news site. The story: "${story}".
-Answer JSON only: {"showsSubject": true if the picture clearly shows the person(s), place or thing this story is about (not a different person, not a generic or stock scene),
-"watermarkOrLogo": true if there is ANY watermark, logo, website or brand name, channel bug, or "©/credit" text burned into the picture,
-"textOverlay": true if headline text, captions or graphics are overlaid,
-"collageOrGraphic": true if it is a collage, side-by-side split, poster, flyer, screenshot or designed graphic rather than one photograph,
-"aiGenerated": true if it looks AI-generated or illustrated,
-"who": "who or what is shown, briefly",
+This picture is labelled: "${label || 'unknown'}" (where it came from tells us who it shows; do not try to recognise faces).
+Answer JSON only:
+{"fits": true if it is a real photograph that fits the label and the story: the person/people, their performance, event,
+ artwork or place. false if it plainly contradicts the label (e.g. label is one woman but it shows a group of men, or it is
+ an object, a product, a generic scene, a meme),
+"watermarkOrLogo": true if there is ANY watermark, logo, website or brand name, channel bug, or "©/credit" text burned into the picture
+ (a brand on someone's clothing or a stage backdrop is fine),
+"textOverlay": true if headline text, captions, quotes or graphics are overlaid,
+"collageOrGraphic": true if it is a collage, side-by-side split, poster, flyer, album cover, screenshot or designed graphic rather than one photograph,
+"aiGenerated": true if it looks AI-generated, illustrated or heavily filtered,
+"who": "what is shown, briefly",
 "reason": "one short sentence"}`;
   for (const model of models) {
     try {
@@ -395,7 +400,7 @@ Answer JSON only: {"showsSubject": true if the picture clearly shows the person(
       const text = (j.candidates?.[0]?.content?.parts ?? []).map((p) => p.text ?? '').join('');
       if (!res.ok || !text) throw new Error(`${model} ${res.status} ${j.error?.message?.slice(0, 80) ?? j.candidates?.[0]?.finishReason ?? ''}`);
       const v = JSON.parse(text.replace(/^```(?:json)?|```$/g, '').trim());
-      const ok = v.showsSubject === true && !v.watermarkOrLogo && !v.textOverlay && !v.collageOrGraphic && !v.aiGenerated;
+      const ok = v.fits === true && !v.watermarkOrLogo && !v.textOverlay && !v.collageOrGraphic && !v.aiGenerated;
       return { ok, bytes, mime, verdict: v, reason: ok ? 'passed' : v.reason || 'failed the picture rules' };
     } catch (e) {
       lastError = e.message;
