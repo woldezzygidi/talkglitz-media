@@ -40,7 +40,7 @@ jobs:
         id: save
         run: |
           set -euo pipefail
-          git add content/
+          git add content/ reports/ 2>/dev/null || true
           git diff --cached --quiet && { echo "Nothing new"; exit 0; }
           new=$(git diff --cached --name-only --diff-filter=A -- content/articles | wc -l)
           git config user.name 'TalkGlitz Newsroom'

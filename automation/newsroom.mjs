@@ -222,7 +222,12 @@ for (const p of picks) {
     checks: { factCheck: 'passed', overlap: Math.round(art.overlap.ratio * 1000) / 10, longestSharedRun: art.overlap.longest },
   };
   if (!DRY) writeFileSync(new URL(`${id}.json`, ARTICLES), `${JSON.stringify(article, null, 2)}\n`);
-  else console.log(`----- DRY RUN ARTICLE -----\n${JSON.stringify(article, null, 2)}\n----- END -----`);
+  else {
+    // Dry run: keep it for review in reports/newsroom-preview/ (not on the site).
+    const dir = new URL('../reports/newsroom-preview/', import.meta.url);
+    mkdirSync(dir, { recursive: true });
+    writeFileSync(new URL(`${id}.json`, dir), `${JSON.stringify(article, null, 2)}\n`);
+  }
   log(`PUBLISHED ${article.slug}${photo ? ` (photo: ${photo.who})` : ''}${embeds.length ? ` (${embeds.length} embeds)` : ''}`);
   made++;
 }
