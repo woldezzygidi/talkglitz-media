@@ -1,0 +1,22 @@
+# Redirects for talkglitz.media on Cloudflare (was next.config.ts redirects()).
+/feed /feed.xml 301
+/feed/ /feed.xml 301
+/about-us /about 301
+/about-us/ /about 301
+/contact-us/ /contact 301
+/contact/ /contact 301
+/advertise/ /contact 301
+/advertise-with-us/ /contact 301
+/privacy-policy/ /privacy 301
+/privacy/ /privacy 301
+/cookie-policy/ /cookies 301
+/cookies/ /cookies 301
+/post-sitemap* /sitemap-legacy.xml 301
+/page-sitemap* /sitemap-legacy.xml 301
+/category-sitemap* /sitemap-legacy.xml 301
+/post_tag-sitemap* /sitemap-legacy.xml 301
+/tag-sitemap* /sitemap-legacy.xml 301
+/author-sitemap* /sitemap-legacy.xml 301
+/attachment-sitemap* /sitemap-legacy.xml 301
+/web-story-sitemap* /sitemap-legacy.xml 301
+/news-sitemap* /sitemap-legacy.xml 301

@@ -14,7 +14,8 @@ type Params = { params: Promise<{ tag: string }> };
 
 export async function generateStaticParams() {
   const posts = await getPosts(AGE).catch(() => []);
-  return topTags(posts, 20).map((tag) => ({ tag: tag.slug }));
+  // The Cloudflare build is plain files, so it builds every topic page.
+  return topTags(posts, process.env.STATIC_EXPORT === '1' ? 5000 : 20, 1).map((tag) => ({ tag: tag.slug }));
 }
 
 async function load(raw: string) {

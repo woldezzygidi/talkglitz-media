@@ -1,0 +1,112 @@
+# Builds talkglitz.media from Instagram as plain files and publishes it on
+# Cloudflare (Vercel's free plan paused the site in Dec 2026).
+# Runs on a timer so new posts appear, when the site's code changes, and by hand.
+# Secrets: CLOUDFLARE_API_TOKEN, and either KV_REST_API_URL + KV_REST_API_TOKEN
+# (the Studio's Upstash store, which keeps the refreshed Instagram token) or
+# IG_ACCESS_TOKEN (+ IG_USER_ID for a Facebook "EAA…" token).
+name: Site to Cloudflare
+
+on:
+  workflow_dispatch: {}
+  schedule:
+    - cron: '7,37 * * * *'
+  push:
+    branches: [main]
+    paths: ['src/**', 'public/**', 'site/**', 'next.config.ts', 'package.json', 'package-lock.json', '.github/workflows/site-cloudflare.yml']
+
+concurrency:
+  group: site-cloudflare
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      NEXT_TELEMETRY_DISABLED: '1'
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+
+      - name: Get the Instagram token
+        env:
+          KV_URL: ${{ secrets.KV_REST_API_URL }}
+          KV_TOKEN: ${{ secrets.KV_REST_API_TOKEN }}
+          IG_TOKEN_SECRET: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_USER_ID_SECRET: ${{ secrets.IG_USER_ID }}
+        run: |
+          set -euo pipefail
+          token=""
+          if [ -n "${KV_URL:-}" ] && [ -n "${KV_TOKEN:-}" ]; then
+            stored=$(curl -fsS "${KV_URL%/}/get/talkglitz:ig-token" -H "Authorization: Bearer $KV_TOKEN" | jq -r '.result // empty')
+            if [ -n "$stored" ]; then
+              token=$(printf %s "$stored" | jq -r '.token // empty')
+              expires=$(printf %s "$stored" | jq -r '.expiresAt // empty')
+              echo "Token from the Studio store (expires $expires)."
+              # Instagram Login tokens last 60 days; refresh when under 30 left (what Vercel's weekly cron did).
+              left=$(( ( $(date -d "$expires" +%s) - $(date +%s) ) / 86400 ))
+              if [ "$left" -lt 30 ] && [[ "$token" == IGAA* ]]; then
+                fresh=$(curl -fsS "https://graph.instagram.com/refresh_access_token?grant_type=ig_refresh_token&access_token=$token" || true)
+                new=$(printf %s "$fresh" | jq -r '.access_token // empty'); secs=$(printf %s "$fresh" | jq -r '.expires_in // empty')
+                if [ -n "$new" ] && [ -n "$secs" ]; then
+                  echo "::add-mask::$new"
+                  value=$(printf %s "$stored" | jq -c --arg t "$new" --arg e "$(date -u -d "+$secs seconds" +%Y-%m-%dT%H:%M:%S.000Z)" '.token=$t | .expiresAt=$e')
+                  jq -n --arg v "$value" '["SET","talkglitz:ig-token",$v]' | curl -fsS -X POST "${KV_URL%/}" -H "Authorization: Bearer $KV_TOKEN" -H 'Content-Type: application/json' -d @- > /dev/null
+                  token=$new; echo "Token refreshed: good for $((secs / 86400)) more days."
+                fi
+              fi
+            fi
+          fi
+          [ -n "$token" ] || token="${IG_TOKEN_SECRET:-}"
+          [ -n "$token" ] || { echo "::error::No Instagram token: add KV_REST_API_URL/KV_REST_API_TOKEN or IG_ACCESS_TOKEN as repository secrets."; exit 1; }
+          echo "::add-mask::$token"
+          echo "IG_ACCESS_TOKEN=$token" >> "$GITHUB_ENV"
+          echo "Token type: ${token:0:4}…"
+          if [[ "$token" == EAA* ]]; then
+            uid="${IG_USER_ID_SECRET:-}"
+            [ -n "$uid" ] || uid=$(curl -fsS "https://graph.facebook.com/v22.0/me/accounts?fields=instagram_business_account&access_token=$token" | jq -r '[.data[].instagram_business_account.id // empty][0] // empty')
+            [ -n "$uid" ] || { echo "::error::Facebook token but no Instagram account id (add IG_USER_ID)."; exit 1; }
+            echo "IG_USER_ID=$uid" >> "$GITHUB_ENV"
+          fi
+
+      - name: Build the site as plain files
+        run: |
+          set -euo pipefail
+          ./site/prepare.sh
+          STATIC_EXPORT=1 NEXT_PUBLIC_SITE_URL=https://talkglitz.media npx next build
+          posts=$(jq '.posts | length' out/api/site-index.json)
+          echo "Posts in this build: $posts"
+          # Never publish an empty site because Instagram had a bad moment.
+          [ "$posts" -ge 10 ] || { echo "::error::Only $posts posts came back from Instagram; keeping the live site as it is."; exit 1; }
+          cp site/_headers site/_redirects out/
+
+      - uses: actions/cache@v4
+        with:
+          path: .share-cache
+          key: share-${{ github.run_id }}
+          restore-keys: share-
+
+      - name: Make the share pictures
+        run: node site/share-images.mjs out .share-cache
+
+      - name: Publish on Cloudflare
+        working-directory: site
+        run: |
+          set -euo pipefail
+          find ../out -type f | wc -l
+          npx --yes wrangler@4 deploy
+
+      - name: Check the live site
+        run: |
+          sleep 10
+          for p in / /about /feed.xml /sitemap.xml "/api/posts?offset=12"; do
+            curl -sS -o /dev/null -w "%{http_code} $p\n" "https://talkglitz.media$p"
+          done

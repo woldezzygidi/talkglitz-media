@@ -22,7 +22,8 @@ type Params = { params: Promise<{ slug: string }> };
 /** Build the newest posts ahead of time; older ones are built on first visit, then cached. */
 export async function generateStaticParams() {
   const posts = await getPosts(AGE).catch(() => []);
-  return posts.slice(0, 24).map((post) => ({ slug: post.slug }));
+  // The Cloudflare build is plain files, so it builds every post page.
+  return (process.env.STATIC_EXPORT === '1' ? posts : posts.slice(0, 24)).map((post) => ({ slug: post.slug }));
 }
 
 async function load(slug: string) {

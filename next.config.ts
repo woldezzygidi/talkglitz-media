@@ -84,4 +84,16 @@ const config: NextConfig = {
   },
 };
 
-export default config;
+/**
+ * Cloudflare build (STATIC_EXPORT=1, see .github/workflows/site-cloudflare.yml):
+ * plain files, rebuilt from Instagram by GitHub and served by Cloudflare.
+ * Redirects and headers then live in site/_redirects and site/_headers.
+ */
+const staticConfig: NextConfig = {
+  output: 'export',
+  images: { unoptimized: true },
+  poweredByHeader: false,
+  reactStrictMode: true,
+};
+
+export default process.env.STATIC_EXPORT === '1' ? staticConfig : config;
