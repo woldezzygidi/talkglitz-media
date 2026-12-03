@@ -274,7 +274,7 @@ export async function gemini(system, user, { key = process.env.GEMINI_API_KEY, m
           contents: [{ role: 'user', parts: [{ text: user }] }],
           generationConfig: { responseMimeType: 'application/json', temperature },
         }),
-        signal: AbortSignal.timeout(50_000),
+        signal: AbortSignal.timeout(120_000),
       });
       const text = await res.text();
       let json = {};
