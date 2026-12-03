@@ -65,7 +65,19 @@ jobs:
               fi
             fi
           fi
-          [ -n "$token" ] || token="${IG_TOKEN_SECRET:-}"
+          # A token pasted into the IG_ACCESS_TOKEN secret wins over the stored one when it is
+          # new (different seed), and is saved in the store so it gets refreshed from then on.
+          if [ -n "${IG_TOKEN_SECRET:-}" ]; then
+            seed=$(printf %s "$IG_TOKEN_SECRET" | sha256sum | cut -c1-16)
+            if [ -z "$token" ] || [ "$(printf %s "${stored:-}" | jq -r '.seed // empty' 2>/dev/null)" != "$seed" ]; then
+              token="$IG_TOKEN_SECRET"
+              if [ -n "${KV_URL:-}" ] && [ -n "${KV_TOKEN:-}" ] && [[ "$token" == IGAA* ]]; then
+                value=$(jq -cn --arg t "$token" --arg s "$seed" --arg e "$(date -u -d '+59 days' +%Y-%m-%dT%H:%M:%S.000Z)" '{token:$t, seed:$s, expiresAt:$e}')
+                jq -n --arg v "$value" '["SET","talkglitz:ig-token",$v]' | curl -fsS -X POST "${KV_URL%/}" -H "Authorization: Bearer $KV_TOKEN" -H 'Content-Type: application/json' -d @- > /dev/null
+                echo "New token from the IG_ACCESS_TOKEN secret saved to the store; it will be refreshed automatically."
+              fi
+            fi
+          fi
           [ -n "$token" ] || { echo "::error::No Instagram token: add KV_REST_API_URL/KV_REST_API_TOKEN or IG_ACCESS_TOKEN as repository secrets."; exit 1; }
           echo "::add-mask::$token"
           echo "IG_ACCESS_TOKEN=$token" >> "$GITHUB_ENV"
