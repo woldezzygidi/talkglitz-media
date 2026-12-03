@@ -389,7 +389,7 @@ for (const p of picks) {
     slug: `${slugify(art.title)}-${id.slice(-6)}`,
     title: art.title.trim(),
     dek: String(art.dek ?? '').trim(),
-    body: art.body,
+    body: art.body.map((b) => (typeof b === 'string' ? b.replace(/\*{1,2}([^*]+)\*{1,2}/g, '$1').trim() : b)),
     category: art.category || 'Celebrity',
     tags: (art.tags ?? []).slice(0, 8),
     people: (art.people ?? []).slice(0, 3),
