@@ -1,0 +1,195 @@
+{
+  "id": "20261203-34c86d",
+  "slug": "asake-dominates-spotify-wrapped-2026-as-nigeria-s-most-streamed-artist-34c86d",
+  "title": "Asake dominates Spotify Wrapped 2026 as Nigeria’s most-streamed artist",
+  "dek": "The YBNL star claims the top spot on home turf with a massive streaming run, while Tems leads continental export charts.",
+  "body": [
+    "Asake has officially been crowned Nigeria's most-streamed artist for 2026, leading the latest year-end data released by streaming giant Spotify. The singer's remarkable commercial run saw him dominate the charts, featuring prominently across multiple categories and securing a massive share of the country's most-listened-to tracks.",
+    "Spotify's year-end figures highlight a booming domestic music scene, noting that local music consumption in Nigeria rose by 44 percent over the past year. Behind Asake, fellow heavyweights Wizkid and Seyi Vibez claimed the second and third positions on the artist rankings, while emerging acts Fola and Mavo rounded out the top five.",
+    {
+      "h": "A chart-topping catalogue"
+    },
+    "Asake's latest milestone builds upon a stellar career trajectory that began with his breakout in 2022. Following his early momentum under Olamide's YBNL Nation and the release of his debut EP Ololade Asake, the singer has consistently delivered chart-dominating projects. His musical footprint in 2026 extended across multiple collaborative and solo releases, with his studio albums and joint projects with Wizkid heavily circulating among fans.",
+    "Beyond his home country, Nigerian music continues to make aggressive waves globally. Grammy-winning singer Tems emerged as a dominant force on international platforms, leading as the most-exported Nigerian artist on Spotify and capturing top streaming milestones on Apple Music across Africa. Her ongoing global appeal underscores the ever-expanding reach of African sounds.",
+    {
+      "h": "Shifting tastes and new voices"
+    },
+    "The 2026 data also points to a shifting landscape within Nigerian pop culture, as younger listeners aged around 25 actively embrace new blood. Rising acts like Mavo and Fola made significant debuts in the top rankings, proving that the audience appetite for fresh homegrown sounds is higher than ever.",
+    "With streaming numbers continuing to climb and African artists breaking boundaries across international markets, the close of 2026 cements another historic year for the continent's vibrant music industry."
+  ],
+  "category": "Music",
+  "tags": [
+    "Asake",
+    "Wizkid",
+    "Tems",
+    "Afrobeats",
+    "Spotify Wrapped",
+    "Apple Music",
+    "Seyi Vibez"
+  ],
+  "people": [
+    "Asake",
+    "Wizkid",
+    "Tems"
+  ],
+  "sources": [
+    {
+      "name": "BBC News Pidgin",
+      "url": "https://www.bbc.com/pidgin/articles/cm0rk45xvjero.amp"
+    },
+    {
+      "name": "DNE Africa",
+      "url": "https://africa.dailynewsegypt.com/spotify-wrapped-2026-africa/"
+    },
+    {
+      "name": "3News",
+      "url": "https://3news.com/showbiz/music/spotify-wrapped-2026-ghana-black-sherif-most-streamed"
+    },
+    {
+      "name": "The Lagos Review",
+      "url": "https://thelagosreview.ng/asake-tops-spotify-nigerias-2026-streaming-chart/"
+    },
+    {
+      "name": "Punch Newspapers",
+      "url": "https://punchng.com/tems-emerges-apple-musics-most-streamed-artiste-in-africa-for-2026/"
+    },
+    {
+      "name": "Arise News",
+      "url": "https://www.arise.tv/tems-emerges-as-africas-most-streamed-artiste-on-apple-music-in-2026/"
+    },
+    {
+      "name": "Wikipedia: Asake",
+      "url": "https://en.wikipedia.org/wiki/Asake"
+    },
+    {
+      "name": "Wikipedia: Wizkid",
+      "url": "https://en.wikipedia.org/wiki/Wizkid"
+    },
+    {
+      "name": "Wikipedia: Seyi Vibez",
+      "url": "https://en.wikipedia.org/wiki/Seyi_Vibez"
+    }
+  ],
+  "photo": null,
+  "embeds": [
+    "https://www.youtube.com/watch?v=1tYNoWenZBo",
+    "https://www.youtube.com/watch?v=p1uG49yAmBI"
+  ],
+  "publishedAt": "2026-12-03T22:58:51.244Z",
+  "words": 300,
+  "checks": {
+    "factCheck": "passed",
+    "outlets": 6,
+    "claims": 11,
+    "claimsWithTwoOrMoreSources": 9,
+    "overlap": 0,
+    "longestSharedRun": 0,
+    "picture": "none passed"
+  },
+  "review": {
+    "claims": [
+      {
+        "claim": "Asake has officially been crowned Nigeria's most-streamed artist for 2026, leading the latest year-end data released by streaming giant Spotify.",
+        "support": [
+          1,
+          2,
+          4
+        ],
+        "attributed": false
+      },
+      {
+        "claim": "Spotify's year-end figures highlight a booming domestic music scene, noting that local music consumption in Nigeria rose by 44 percent over the past year.",
+        "support": [
+          1,
+          2
+        ],
+        "attributed": true
+      },
+      {
+        "claim": "Behind Asake, fellow heavyweights Wizkid and Seyi Vibez claimed the second and third positions on the artist rankings, while emerging acts Fola and Mavo rounded out the top five.",
+        "support": [
+          1,
+          2
+        ],
+        "attributed": false
+      },
+      {
+        "claim": "Asake's latest milestone builds upon a stellar career trajectory that began with his breakout in 2022.",
+        "support": [
+          4,
+          "B"
+        ],
+        "attributed": false
+      },
+      {
+        "claim": "Following his early momentum under Olamide's YBNL Nation and the release of his debut EP Ololade Asake, the singer has consistently delivered chart-dominating projects.",
+        "support": [
+          4,
+          "B"
+        ],
+        "attributed": false
+      },
+      {
+        "claim": "His musical footprint in 2026 extended across multiple collaborative and solo releases, with his studio albums and joint projects with Wizkid heavily circulating among fans.",
+        "support": [
+          1,
+          2,
+          4
+        ],
+        "attributed": false
+      },
+      {
+        "claim": "Grammy-winning singer Tems emerged as a dominant force on international platforms, leading as the most-exported Nigerian artist on Spotify and capturing top streaming milestones on Apple Music across Africa.",
+        "support": [
+          1,
+          2,
+          5,
+          6
+        ],
+        "attributed": false
+      },
+      {
+        "claim": "Her ongoing global appeal underscores the ever-expanding reach of African sounds.",
+        "support": [
+          1,
+          2,
+          5,
+          6
+        ],
+        "attributed": false
+      },
+      {
+        "claim": "The 2026 data also points to a shifting landscape within Nigerian pop culture, as younger listeners aged around 25 actively embrace new blood.",
+        "support": [
+          1,
+          2
+        ],
+        "attributed": false
+      },
+      {
+        "claim": "Rising acts like Mavo and Fola made significant debuts in the top rankings, proving that the audience appetite for fresh homegrown sounds is higher than ever.",
+        "support": [
+          1,
+          2
+        ],
+        "attributed": false
+      },
+      {
+        "claim": "With streaming numbers continuing to climb and African artists breaking boundaries across international markets, the close of 2026 cements another historic year for the continent's vibrant music industry.",
+        "support": [
+          1,
+          2
+        ],
+        "attributed": false
+      }
+    ],
+    "pictureLog": [
+      "instagram @mrmoney: 0 recent posts",
+      "instagram @wizkidayo: 0 recent posts",
+      "instagram: no official handle on record for Seyi Vibez",
+      "commons https://upload.wikimedia.org/wikipedia/commons/7/77/Asake_performing_in_a_Toront: picture check unavailable",
+      "commons https://upload.wikimedia.org/wikipedia/commons/0/0a/Wizkid_at_Iyanya%27s_album_l: picture check unavailable",
+      "commons https://upload.wikimedia.org/wikipedia/commons/4/48/Seyi_Vibez.jpg: picture check unavailable"
+    ]
+  }
+}

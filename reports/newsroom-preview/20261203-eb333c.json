@@ -1,0 +1,211 @@
+{
+  "id": "20261203-eb333c",
+  "slug": "davido-pays-emotional-tribute-to-late-ugandan-music-icon-jose-chameleone-eb333c",
+  "title": "Davido pays emotional tribute to late Ugandan music icon Jose Chameleone",
+  "dek": "The Nigerian superstar recalled how the late East African legend personally drove him around Kampala during his very first visit.",
+  "body": [
+    "Nigerian Afrobeats heavyweight David Adeleke, popularly known as Davido, has joined millions of fans and artists across the African continent in mourning the death of legendary Ugandan singer Jose Chameleone. The East African music icon passed away at the age of 47 in Kampala.",
+    {
+      "h": "A personal touch from a legend"
+    },
+    "Taking to social media to share his grief, Davido posted a heartfelt tribute recounting the uncommon humility Chameleone showed him during his very first trip to Uganda. The Nigerian star revealed that rather than delegating the task or assigning a driver, the veteran musician got behind the wheel himself to drive Davido and his team around the city, ensuring they felt completely at home.",
+    "Writing on X, Davido shared, \"Rest in peace my brother @JChameleone … u drove me around urself and showed me and my team so much love on my first trip to Uganda. I’ll never forget I almost cried when I was leaving cuz we wanted to stay! Rest well Legend!!\" He also posted a similar sentiment on his Instagram story alongside a photograph of them together, reflecting the deep cross-continental bonds within African music.",
+    {
+      "h": "A towering legacy across Africa"
+    },
+    "Born Joseph Mayanja, Jose Chameleone was widely celebrated as one of East Africa's most influential musical exports, blending Afrobeat, reggae, dancehall, and traditional sounds over a career spanning nearly three decades. His sudden passing in Kampala came just days before he was scheduled to host a major milestone concert celebrating twenty-five years in the music industry.",
+    "For Nigerian music fans, Davido's fond recollection highlights the collaborative spirit and mutual respect that unites artists across different regions of the continent. Davido, who rose to prominence with breakout hits like \"Dami Duro\" and his debut album *Omo Baba Olowo*, remains a dominant force in global Afrobeats, making such continental connections a core part of the culture's expansive history."
+  ],
+  "category": "Music",
+  "tags": [
+    "Davido",
+    "Jose Chameleone",
+    "Afrobeats",
+    "Uganda",
+    "Music"
+  ],
+  "people": [
+    "Davido",
+    "Jose Chameleone"
+  ],
+  "sources": [
+    {
+      "name": "Punch Newspapers",
+      "url": "https://punchng.com/davido-mourns-ugandan-music-star-jose-chameleone/"
+    },
+    {
+      "name": "Tuko.co.ke",
+      "url": "https://www.tuko.co.ke/world/africa/648753-davido-honours-jose-chameleone-recalls-musician-chauffeured-trip-uganda/"
+    },
+    {
+      "name": "Briefly",
+      "url": "https://briefly.co.za/entertainment/celebrities/260907-davido-mourns-jose-chameleon-recalls-trip-uganda-emotional-post/"
+    },
+    {
+      "name": "Yen.com.gh",
+      "url": "https://yen.com.gh/people/316843-davido-sends-touching-tribute-jose-chameleone-ugandan-stars-death/"
+    },
+    {
+      "name": "Legit.ng",
+      "url": "https://www.legit.ng/entertainment/celebrities/1744586-davido-sends-touching-message-jose-chameleone-death/"
+    },
+    {
+      "name": "Head Topics",
+      "url": "https://ng.headtopics.com/news/davido-mourns-ugandan-music-star-jose-chameleone-90419584"
+    },
+    {
+      "name": "Wikipedia: Davido",
+      "url": "https://en.wikipedia.org/wiki/Davido"
+    },
+    {
+      "name": "Wikipedia: Jose Chameleone",
+      "url": "https://en.wikipedia.org/wiki/Jose_Chameleone"
+    }
+  ],
+  "photo": null,
+  "embeds": [
+    "https://x.com/davido/status/2128459805316837626"
+  ],
+  "publishedAt": "2026-12-03T23:04:31.982Z",
+  "words": 309,
+  "checks": {
+    "factCheck": "passed",
+    "outlets": 6,
+    "claims": 12,
+    "claimsWithTwoOrMoreSources": 11,
+    "overlap": 0,
+    "longestSharedRun": 0,
+    "picture": "none passed"
+  },
+  "review": {
+    "claims": [
+      {
+        "claim": "Davido pays emotional tribute to late Ugandan music icon Jose Chameleone",
+        "support": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "attributed": false
+      },
+      {
+        "claim": "The Nigerian superstar recalled how the late East African legend personally drove him around Kampala during his very first visit.",
+        "support": [
+          1,
+          2,
+          3,
+          6
+        ],
+        "attributed": false
+      },
+      {
+        "claim": "Nigerian Afrobeats heavyweight David Adeleke, popularly known as Davido, has joined millions of fans and artists across the African continent in mourning the death of legendary Ugandan singer Jose Chameleone.",
+        "support": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "attributed": false
+      },
+      {
+        "claim": "The East African music icon passed away at the age of 47 in Kampala.",
+        "support": [
+          1,
+          4,
+          5,
+          6
+        ],
+        "attributed": false
+      },
+      {
+        "claim": "Taking to social media to share his grief, Davido posted a heartfelt tribute recounting the uncommon humility Chameleone showed him during his very first trip to Uganda.",
+        "support": [
+          1,
+          2,
+          3,
+          6
+        ],
+        "attributed": false
+      },
+      {
+        "claim": "The Nigerian star revealed that rather than delegating the task or assigning a driver, the veteran musician got behind the wheel himself to drive Davido and his team around the city, ensuring they felt completely at home.",
+        "support": [
+          1,
+          2,
+          3,
+          6
+        ],
+        "attributed": false
+      },
+      {
+        "claim": "\"Rest in peace my brother @JChameleone … u drove me around urself and showed me and my team so much love on my first trip to Uganda. I’ll never forget I almost cried when I was leaving cuz we wanted to stay! Rest well Legend!!\"",
+        "support": [
+          1,
+          2,
+          3,
+          6
+        ],
+        "attributed": true
+      },
+      {
+        "claim": "He also posted a similar sentiment on his Instagram story alongside a photograph of them together, reflecting the deep cross-continental bonds within African music.",
+        "support": [
+          2,
+          4,
+          5
+        ],
+        "attributed": false
+      },
+      {
+        "claim": "Born Joseph Mayanja, Jose Chameleone was widely celebrated as one of East Africa's most influential musical exports, blending Afrobeat, reggae, dancehall, and traditional sounds over a career spanning nearly three decades.",
+        "support": [
+          1,
+          2
+        ],
+        "attributed": false
+      },
+      {
+        "claim": "His sudden passing in Kampala came just days before he was scheduled to host a major milestone concert celebrating twenty-five years in the music industry.",
+        "support": [
+          1,
+          4,
+          5
+        ],
+        "attributed": false
+      },
+      {
+        "claim": "For Nigerian music fans, Davido's fond recollection highlights the collaborative spirit and mutual respect that unites artists across different regions of the continent.",
+        "support": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "attributed": false
+      },
+      {
+        "claim": "Davido, who rose to prominence with breakout hits like \"Dami Duro\" and his debut album *Omo Baba Olowo*, remains a dominant force in global Afrobeats, making such continental connections a core part of the culture's expansive history.",
+        "support": [
+          "B"
+        ],
+        "attributed": false
+      }
+    ],
+    "pictureLog": [
+      "instagram @davido: 0 recent posts",
+      "instagram: no official handle on record for Jose Chameleone",
+      "commons https://upload.wikimedia.org/wikipedia/commons/7/77/Davido_2024_%28cropped%29.jp: picture check unavailable",
+      "commons https://upload.wikimedia.org/wikipedia/commons/4/42/Jose_Chameleone.webp: picture check unavailable",
+      "press https://cdn.tuko.co.ke/images/1120/c4272d299c600d8a.jpeg?v=1: picture check unavailable",
+      "press https://cdn.briefly.co.za/images/1120/6370246d43b11895.jpeg?v=1: picture check unavailable",
+      "press https://cdn.yen.com.gh/images/1120/be7c6643816601af.jpeg?v=1: picture check unavailable",
+      "press https://cdn.legit.ng/images/1120/f341dcf835d1d9fe.jpeg?v=1: picture check unavailable"
+    ]
+  }
+}
