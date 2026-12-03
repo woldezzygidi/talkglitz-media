@@ -44,6 +44,9 @@ jobs:
           MAX_PER_DAY: '6'
           MAX_PER_RUN: '1'
         run: node automation/newsroom.mjs
+      # Pictures for articles added by hand (media-pending/news) go up the same way.
+      - name: Collect pictures added by hand
+        run: if ls media-pending/news/* >/dev/null 2>&1; then mkdir -p media-out/news && cp media-pending/news/* media-out/news/ && git rm -rq media-pending; fi
       - name: Upload the pictures to R2 (img.talkglitz.media/news/…)
         if: hashFiles('media-out/news/*') != ''
         env:
@@ -68,6 +71,7 @@ jobs:
           git add content/ reports/ 2>/dev/null || true
           git diff --cached --quiet && { echo "Nothing new"; exit 0; }
           new=$(git diff --cached --name-only --diff-filter=A -- content/articles | wc -l)
+          [ "$new" -gt 0 ] || ! git diff --cached --quiet -- media-pending || new=1
           git config user.name 'TalkGlitz Newsroom'
           git config user.email '41898208+github-actions[bot]@users.noreply.github.com'
           git commit -qm "Newsroom: $new new article(s)"

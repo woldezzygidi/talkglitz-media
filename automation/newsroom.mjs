@@ -345,7 +345,11 @@ for (const p of picks) {
     const text = plain(draft.body);
     const n = wordCount(text);
     const ov = overlap(`${draft.title}\n${draft.dek}\n${text}`, [...pages.map((s) => s.text), ...background.map((b) => b.text)]);
-    const check = await gemini(CHECK, `SOURCES:\n${sourcesText}${bgText}\n\nARTICLE:\n${draft.title}\n${draft.dek}\n${text}`, { temperature: 0 }).catch(() => ({ problems: ['fact-check unavailable'] }));
+    let check = null;
+    for (let t = 0; t < 2 && !(check?.claims?.length); t++) {
+      // An answer with no claims listed is a failed check, not a pass: ask again.
+      check = await gemini(CHECK, `SOURCES:\n${sourcesText}${bgText}\n\nARTICLE:\n${draft.title}\n${draft.dek}\n${text}`, { temperature: 0 }).catch(() => ({ problems: ['fact-check unavailable'] }));
+    }
     claims = check.claims ?? [];
     // The two-source rule, enforced here too: a plain statement needs 2+ outlets, or the background.
     const thin = claims.filter((c) => {
