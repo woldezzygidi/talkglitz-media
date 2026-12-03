@@ -9,7 +9,7 @@ name: Site to Cloudflare
 on:
   workflow_dispatch: {}
   schedule:
-    - cron: '7,37 * * * *'
+    - cron: '7 */2 * * *'
   push:
     branches: [main]
     paths: ['src/**', 'public/**', 'site/**', 'next.config.ts', 'package.json', 'package-lock.json', '.github/workflows/site-cloudflare.yml']
