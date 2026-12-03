@@ -6,14 +6,24 @@ import { Stories } from '@/components/Stories';
 import { TimeAgo } from '@/components/TimeAgo';
 import { feed, site } from '@/lib/config';
 import { getPosts, getProfile, getStories } from '@/lib/instagram';
+import { articleSummary, getArticles } from '@/lib/articles';
+import { photoCredit } from '@/lib/articles';
 import { toSummary } from '@/lib/transform';
+import type { PostSummary } from '@/lib/types';
 
 // Re-read Instagram at most every five minutes (stories move fastest).
 export const revalidate = 300;
 
 export default async function HomePage() {
   const [posts, stories, profile] = await Promise.all([getPosts(), getStories(), getProfile()]);
-  const [lead, ...rest] = posts;
+  const articles = getArticles();
+  // Newest first: the newsroom's articles, then the saved Instagram posts.
+  const all: PostSummary[] = [...articles.map(articleSummary), ...posts.map(toSummary)].sort(
+    (a, b) => Date.parse(b.timestamp) - Date.parse(a.timestamp),
+  );
+  const leadArticle = articles[0] && all[0]?.id === articles[0].id ? articles[0] : null;
+  const lead = leadArticle ? null : posts.find((p) => p.id === all[0]?.id) ?? null;
+  const rest = all.slice(1);
 
   // Tells search engines who publishes the site and links it to the Instagram account.
   const jsonLd = {
@@ -45,7 +55,35 @@ export default async function HomePage() {
     <>
       <Stories stories={stories} handle={profile.username} avatar={profile.avatar} />
 
-      {lead ? (
+      {leadArticle ? (
+        <section className="lead wrap" aria-labelledby="lead-title">
+          <div className="lead__head">
+            <p className="lead__meta">
+              <span className="sticker">{leadArticle.category}</span>
+              <TimeAgo iso={leadArticle.publishedAt} />
+            </p>
+            <h1 id="lead-title" className="lead__title">
+              <Link href={`/news/${leadArticle.slug}`}>{leadArticle.title}</Link>
+            </h1>
+          </div>
+          {leadArticle.photo && (
+            <figure className="lead__media lead__media--photo">
+              <Link href={`/news/${leadArticle.slug}`} tabIndex={-1} aria-hidden="true">
+                <IgImage src={leadArticle.photo.src} fallback="/og.png" alt="" className="lead__img" eager />
+              </Link>
+              <figcaption className="credit">
+                {photoCredit(leadArticle.photo)}
+              </figcaption>
+            </figure>
+          )}
+          <div className="lead__tail">
+            {leadArticle.dek && <p className="lead__excerpt">{leadArticle.dek}</p>}
+            <Link href={`/news/${leadArticle.slug}`} className="btn btn--solid" aria-label={`Read the story: ${leadArticle.title}`}>
+              Read the story
+            </Link>
+          </div>
+        </section>
+      ) : lead ? (
         <section className="lead wrap" aria-labelledby="lead-title">
           <div className="lead__head">
             <p className="lead__meta">
@@ -84,7 +122,7 @@ export default async function HomePage() {
           <h2 id="latest-heading" className="section-title">
             Latest gist
           </h2>
-          <Feed initial={rest.slice(0, feed.pageSize).map(toSummary)} total={posts.length} startOffset={1} />
+          <Feed initial={rest.slice(0, feed.pageSize)} total={all.length} startOffset={1} />
         </section>
       )}
 

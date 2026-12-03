@@ -78,6 +78,9 @@ jobs:
               fi
             fi
           fi
+          if [ -z "$token" ] && [ -f content/instagram/media.json ]; then
+            echo "No Instagram token needed: the site uses the saved Instagram posts (content/instagram)."; exit 0
+          fi
           [ -n "$token" ] || { echo "::error::No Instagram token: add KV_REST_API_URL/KV_REST_API_TOKEN or IG_ACCESS_TOKEN as repository secrets."; exit 1; }
           echo "::add-mask::$token"
           echo "IG_ACCESS_TOKEN=$token" >> "$GITHUB_ENV"

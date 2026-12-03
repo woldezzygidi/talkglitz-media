@@ -6,7 +6,8 @@ import './globals.css';
 import { Footer } from '@/components/Footer';
 import { Masthead } from '@/components/Masthead';
 import { site } from '@/lib/config';
-import { getPosts, getProfile, getStories } from '@/lib/instagram';
+import { getArticles } from '@/lib/articles';
+import { fromSnapshot, getPosts, getProfile, getStories } from '@/lib/instagram';
 import { isDemoMode } from '@/lib/token';
 import { topTags } from '@/lib/transform';
 
@@ -41,7 +42,9 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
   // Slow caches on purpose: every page inherits the shortest refresh time of the
   // data it uses, and this layout is on every page (see TAG_POSTS_SLOW).
   const [posts, stories, profile] = await Promise.all([getPosts(CHROME_AGE).catch(() => []), getStories(CHROME_AGE), getProfile(CHROME_AGE)]);
-  const topics = topTags(posts, 10, posts.length > 30 ? 2 : 1);
+  // The newsroom's articles first (newest), then the saved Instagram posts.
+  const items = [...getArticles(), ...posts];
+  const topics = topTags(items, 10, items.length > 30 ? 2 : 1);
 
   return (
     <html lang="en-NG">
@@ -49,7 +52,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
         <a className="skip" href="#main">
           Skip to content
         </a>
-        {isDemoMode() && (
+        {isDemoMode() && !fromSnapshot() && (
           <p className="demo-note">
             Demo mode. These are sample posts. Add your Instagram token to show @{site.handle}.
           </p>

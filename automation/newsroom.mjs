@@ -1,25 +1,34 @@
-// The TalkGlitz newsroom. Runs hourly on GitHub Actions (.github/workflows/newsroom.yml).
+// The TalkGlitz newsroom. Runs on GitHub Actions (.github/workflows/newsroom.yml).
 //
 // 1. Reads Nigerian entertainment feeds, Google News and Google Trends (sources.json).
 // 2. Gemini picks the strongest new stories (buzz across outlets, trending searches).
-// 3. For each, reads every outlet's article on it and writes an ORIGINAL TalkGlitz
-//    article from those facts, credited to them, with links.
-// 4. Checks before publishing, and drops the story if any fails:
-//      - a second Gemini pass confirms every claim is in the sources;
+// 3. Reports each one: finds every outlet covering it (Google News search), reads up
+//    to 6 of them, and adds background on the people from Wikipedia.
+//    A story needs at least 2 independent outlets, or it waits.
+// 4. Writes an ORIGINAL TalkGlitz article in its own voice. Only facts confirmed by
+//    2+ outlets (or the person's own words, or the background) are stated plainly;
+//    a single-outlet detail is left out or clearly attributed.
+// 5. Checks before publishing, and drops the story if any fails:
+//      - a fact-check pass maps every claim to the sources that support it;
 //      - no copied passages (8-word overlap with the sources, outside quotes);
 //      - not about crimes/allegations against private people, deaths, minors or health claims;
 //      - long enough to be worth reading.
-// 5. Adds a freely licensed Commons photo of the person (credited) and the
-//    people's own Instagram / X / YouTube posts found in the sources, to embed.
-// 6. Saves it as content/articles/<id>.json. The workflow commits it and rebuilds the site.
+// 6. Picture, checked by eye (Gemini vision) for relevance, no watermark/logo/brand/
+//    text, no collage, nothing AI-made, and always with a named owner:
+//      a. the person's official Instagram (handle from Wikidata), credited to them;
+//      b. a freely licensed Wikimedia Commons photo, credited to the photographer;
+//      c. a photo in a source article whose caption names the owner (not agencies).
+//    It is resized and saved to R2 (img.talkglitz.media/news/<id>.webp).
+//    The people's own Instagram / X / YouTube / TikTok posts are embedded to play on the page.
+// 7. Saves it as content/articles/<id>.json. The workflow commits it and rebuilds the site.
 //
-// At most MAX_PER_DAY articles a day and MAX_PER_RUN an hour.
-// Needs GEMINI_API_KEY. DRY_RUN=1 writes nothing.
+// At most MAX_PER_DAY articles a day and MAX_PER_RUN a run.
+// Needs GEMINI_API_KEY (and IG_ACCESS_TOKEN for Instagram pictures). DRY_RUN=1 publishes nothing.
 
 import { readFileSync, writeFileSync, readdirSync, mkdirSync, existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
-import { addSignals, articlePage, gather, gemini, log, words } from './feeds.mjs';
-import { findPhoto } from './photos.mjs';
+import { addSignals, articlePage, checkImage, coverage, gather, gemini, log, words, wikipedia } from './feeds.mjs';
+import { findPhoto, instagramPosts, officialAccounts } from './photos.mjs';
 
 const ROOT = new URL('../content/', import.meta.url);
 const ARTICLES = new URL('articles/', ROOT);
@@ -28,6 +37,9 @@ const MAX_PER_DAY = Number(process.env.MAX_PER_DAY || 6);
 const MAX_PER_RUN = Number(process.env.MAX_PER_RUN || 2);
 const MIN_SCORE = Number(process.env.MIN_SCORE || 8);
 const DRY = process.env.DRY_RUN === '1';
+const FAIR_USE = process.env.FAIR_USE !== '0'; // press photos with a named owner (step 6c)
+const MEDIA_DIR = process.env.MEDIA_DIR || 'media-out'; // uploaded to R2 by the workflow
+const IMG = 'https://img.talkglitz.media';
 if (!process.env.GEMINI_API_KEY) throw new Error('GEMINI_API_KEY is not set.');
 
 const cfg = JSON.parse(readFileSync(new URL('./sources.json', import.meta.url)));
@@ -63,28 +75,33 @@ anything about minors; medical or health claims; rumours from unnamed sources; s
 Return JSON only: {"picks":[{"index": <item number>, "score": <1-10>, "why": "one line of evidence"}]}
 At most {{MAX}} picks with score {{MIN}} or more. Returning {"picks":[]} is a good outcome when nothing is strong.`;
 
-const WRITE = `You are a staff writer at TalkGlitz (talkglitz.media), a Nigerian entertainment and pop culture news site.
-Write an ORIGINAL news article from the source articles given. They are your only facts.
+const WRITE = `You are a senior writer at TalkGlitz (talkglitz.media), a Nigerian entertainment and pop culture news site.
+Write an ORIGINAL TalkGlitz news story. You are given several outlets' reports (SOURCE n) and BACKGROUND
+on the people. Every TalkGlitz story is our own reporting, in our own voice, and every claim must be verifiable.
 
-Accuracy, no exceptions:
-- Use ONLY facts stated in the sources. Never add names, numbers, dates, places, quotes or details that are not there.
-- Attribute claims: "according to Pulse Nigeria", "she wrote on Instagram", "BellaNaija reported".
-- Allegations stay allegations ("reportedly", "alleged"). Never state as fact that a named person did wrong.
-- Direct quotes: only short ones copied exactly from the sources, in quotation marks, with who said them.
+What you may state:
+- A fact reported by AT LEAST TWO different SOURCES: state it plainly in our voice, no attribution needed.
+- The person's own words (what they posted or said, e.g. an Instagram caption or interview quote):
+  attribute to them ("Davido wrote on Instagram", "she told ..."), quoted exactly if in quotation marks.
+- BACKGROUND facts (career, earlier releases, awards, history): use them for backstory and context.
+- A detail only ONE source reports: leave it out, unless it is essential, then attribute it to that outlet by name.
+- Allegations, rumours and disputes: always attributed and framed as claims, never as fact.
+- Never add anything that is in none of the materials: no guessed numbers, dates, places, reactions or quotes.
 
-Originality, no exceptions:
-- Your own structure and your own sentences. Do not copy or lightly reword the sources' sentences.
-- Add value: bring the outlets' facts together, give useful context that IS in the sources (earlier releases,
-  what happened before, what happens next), and explain why it matters to Nigerian readers.
+Originality:
+- Your own angle, structure and sentences. Never copy or lightly reword a source's sentences.
+- Add value: bring the reports together, give the backstory from BACKGROUND, explain why it matters to
+  Nigerian readers, and what is confirmed to come next.
 
 Style: clear, lively, warm British/Nigerian English. Light Naija flavour is fine; no slang overload, no emojis,
-no hashtags, no clickbait, no questions to readers, no "stay tuned", no "in conclusion".
+no hashtags, no clickbait, no questions to readers, no "stay tuned", no "in conclusion". Do not mention other
+blogs or news sites unless attributing a single-source detail.
 
 Shape:
-- "title": 55–95 characters, says the news (who + what), sentence case, no clickbait, no quotes marks around it.
+- "title": 55–95 characters, says the news (who + what), sentence case, no clickbait, no quote marks around it.
 - "dek": one sentence, 120–200 characters, adds the key detail the title can't.
-- "body": 4–9 paragraphs, 280–650 words in total. First paragraph: the news in brief. Optional subheads as
-  separate items like {"h": "What happens next"} only if the article is long.
+- "body": 5–10 paragraphs, 350–750 words in total. First paragraph: the news in brief. Include a backstory
+  paragraph from BACKGROUND. Optional subheads as separate items like {"h": "The backstory"}.
 - "tags": 3–8 short topics (names, shows, films, songs, "Afrobeats", "Nollywood"...).
 - "people": the 1–3 people, bands or clubs the story is mainly about, full names as commonly written.
 - "category": one of Music, Celebrity, Nollywood, Reality TV, Style, Sport, Viral, Culture, Business.
@@ -93,11 +110,19 @@ Shape:
 
 Return JSON only: {"title":"","dek":"","body":["paragraph", {"h":"subhead"}, "paragraph"],"tags":[],"people":[],"category":"","risky":false}`;
 
-const CHECK = `You are the fact-checker at TalkGlitz. Compare the ARTICLE with the SOURCES.
-List every claim in the article (names, numbers, dates, titles, quotes, events, who-said-what) that is NOT
-supported by the sources, and every quote that is not word-for-word in the sources. Ignore style, opinion-free
-context sentences that follow directly from the sources, and attributions like "according to X".
-Return JSON only: {"problems":["..."]}. An empty list means the article is fully supported.`;
+const CHECK = `You are the fact-checker at TalkGlitz. Verify the ARTICLE against the SOURCES (independent outlets,
+numbered) and the BACKGROUND (B).
+Go through the article sentence by sentence and list every factual claim (names, numbers, dates, titles, places,
+events, quotes, who-said-what). For each, give the ids of the materials that support it, e.g. [1,3] or ["B"].
+Then list as problems:
+- any claim supported by nothing;
+- any claim stated plainly (not attributed to an outlet or person) that only ONE source supports and that is not
+  in BACKGROUND and not the person's own words;
+- any quote that is not word-for-word in a source;
+- any allegation stated as fact;
+- anything about a different person, event or date than the sources describe.
+Ignore style and attribution wording.
+Return JSON only: {"claims":[{"claim":"","support":[1,"B"]}],"problems":["..."]}. Empty problems means it is publishable.`;
 
 /* ── Helpers ──────────────────────────────────────────────────────────── */
 
@@ -157,54 +182,155 @@ const picks = (pickRes.picks ?? []).filter((p) => Number.isInteger(p.index) && f
 for (const p of pickRes.picks ?? []) log(`  ${p.score}/10 ${fresh[p.index]?.title?.slice(0, 80) ?? '?'}`);
 log(`${picks.length} picked`);
 
+const host = (u) => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return ''; } };
+const AGENCY = /getty|afp|reuters|associated press|\bap\b|shutterstock|alamy|istock|depositphotos|dreamstime|pexels|unsplash|pixabay|freepik/i;
+
+/** "Instagram/davido" → "davido / Instagram"; "Photo by Kola Oshalusi" → "Kola Oshalusi". */
+function creditName(c) {
+  const m = c.match(/^(instagram|x|twitter|facebook|tiktok)\s*\/\s*@?(.+)$/i);
+  if (m) return `${m[2].trim()} / ${m[1].toLowerCase() === 'twitter' || m[1].toLowerCase() === 'x' ? 'X' : m[1][0].toUpperCase() + m[1].slice(1).toLowerCase()}`;
+  return c.replace(/^(?:by|photo by)\s+/i, '').trim();
+}
+
+/** Resizes a checked picture and puts it where the workflow uploads it from. */
+async function savePicture(bytes, id) {
+  const sharp = (await import('sharp')).default;
+  const img = sharp(bytes).rotate();
+  const meta = await img.metadata();
+  if ((meta.width ?? 0) < 600) return null;
+  const out = await img.resize({ width: 1600, withoutEnlargement: true }).webp({ quality: 82 }).toBuffer({ resolveWithObject: true });
+  const dir = DRY ? 'reports/newsroom-preview' : `${MEDIA_DIR}/news`;
+  mkdirSync(dir, { recursive: true });
+  writeFileSync(`${dir}/${id}.webp`, out.data);
+  return { src: `${IMG}/news/${id}.webp`, width: out.info.width, height: out.info.height };
+}
+
+/** The story's picture: official Instagram, then Commons, then a credited press photo. */
+async function pickPicture(art, pages, accounts, id) {
+  const story = `${art.title}. ${art.dek}`;
+  const keys = words(`${art.title} ${(art.tags ?? []).join(' ')}`);
+  const tried = [];
+  const attempt = async (cand) => {
+    if (!cand.url || tried.length >= 8) return null;
+    const v = await checkImage(cand.url, story);
+    tried.push(`${cand.kind} ${cand.url.slice(0, 80)}: ${v.reason}`);
+    if (!v.ok) return null;
+    const saved = await savePicture(v.bytes, id).catch(() => null);
+    if (!saved) { tried.push('  too small or unreadable'); return null; }
+    return { ...saved, who: cand.who, by: cand.by, kind: cand.kind, licence: cand.licence ?? '', origin: cand.origin, shows: v.verdict?.who ?? '' };
+  };
+  let embed = null;
+  // a. Their official Instagram: posts about this story first, then the newest.
+  for (const acc of accounts) {
+    if (!acc.instagram) continue;
+    const posts = (await instagramPosts(acc.instagram)).filter((p) => p.image && now - Date.parse(p.timestamp) < 120 * 86400_000);
+    const score = (p) => { let n = 0; const w = words(p.caption); for (const k of keys) if (w.has(k)) n++; return n; };
+    const ranked = posts.map((p) => ({ p, n: score(p) })).sort((a, b) => b.n - a.n || Date.parse(b.p.timestamp) - Date.parse(a.p.timestamp));
+    if (!embed && ranked[0]?.n >= 2) embed = ranked[0].p.permalink; // their own post about it
+    for (const { p } of ranked.slice(0, 3)) {
+      const got = await attempt({ url: p.image, kind: 'instagram', who: acc.name, by: `${acc.name} / Instagram`, origin: p.permalink });
+      if (got) return { photo: got, embed, tried };
+    }
+  }
+  // b. Free photo on Wikimedia Commons.
+  for (const acc of accounts) {
+    const c = await findPhoto(acc.name).catch(() => null);
+    if (!c) continue;
+    const got = await attempt({ url: c.src, kind: 'commons', who: c.who, by: c.by, licence: c.licence, origin: c.page });
+    if (got) return { photo: got, embed, tried };
+  }
+  // c. A photo printed in a source article with its owner named in the caption.
+  if (FAIR_USE) {
+    for (const pg of pages) {
+      for (const ph of pg.photos ?? []) {
+        if (AGENCY.test(ph.credit) || ph.credit.toLowerCase().includes(pg.name.toLowerCase().split(' ')[0])) continue;
+        const got = await attempt({ url: ph.src, kind: 'press', who: '', by: creditName(ph.credit), origin: pg.url });
+        if (got) return { photo: got, embed, tried };
+      }
+    }
+  }
+  return { photo: null, embed, tried };
+}
+
 let made = 0;
+const report = [];
 for (const p of picks) {
   if (made >= allowed) break;
   const item = fresh[p.index];
-  // Read the story from every outlet that has it (up to 4), so the article draws on all of them.
-  const copies = [item, ...sameStory(item, items)].slice(0, 4);
+  // Report it: every outlet we already have on it, plus Google News coverage.
+  const more = await coverage(item.title);
+  const copies = [item, ...sameStory(item, items), ...sameStory(item, more), ...more.filter((m) => {
+    const w = words(m.title); let n = 0; for (const k of words(item.title)) if (w.has(k)) n++; return n >= 3;
+  })];
   const pages = [];
+  const hosts = new Set();
   for (const c of copies) {
+    if (pages.length >= 6) break;
     const page = await articlePage(c.link);
+    const h = host(page.url || c.link);
+    if (!h || h === 'news.google.com' || hosts.has(h)) continue;
     const text = (page.text?.length ?? 0) > (c.content?.length ?? 0) ? page.text : c.content;
-    if (text && text.length > 400) pages.push({ name: page.site || c.source, url: page.url || c.link, text, embeds: page.embeds ?? [] });
+    if (!text || text.length < 400) continue;
+    hosts.add(h);
+    pages.push({ name: page.site || c.source, url: page.url || c.link, host: h, text, embeds: page.embeds ?? [], photos: page.photos ?? [] });
+  }
+  if (pages.length < 2) {
+    log(`  wait "${item.title.slice(0, 60)}": only ${pages.length} outlet(s) readable, need 2 independent ones`);
+    continue; // not marked seen: tried again next run as more outlets report it
   }
   for (const c of copies) seen[c.link] = now;
-  if (!pages.length) { log(`  skip "${item.title.slice(0, 60)}": couldn't read any source article`); continue; }
 
-  const sourcesText = pages.map((s, i) => `SOURCE ${i + 1}: ${s.name} (${s.url})\n${s.text.slice(0, 7000)}`).join('\n\n');
+  // Background on the people in the headline (Wikipedia), and their official accounts.
+  const guess = await gemini('Return JSON only: {"people":["full names of the 1-3 famous people, bands or clubs this news is about"]}', `${item.title}\n${item.summary ?? ''}`, { temperature: 0 }).catch(() => ({ people: [] }));
+  const accounts = [];
+  const background = [];
+  for (const name of (guess.people ?? []).slice(0, 3)) {
+    const acc = await officialAccounts(name).catch(() => null);
+    if (acc) accounts.push(acc);
+    const wp = await wikipedia(acc?.wikipedia ?? name);
+    if (wp) background.push(wp);
+  }
+
+  const sourcesText = pages.map((s, i) => `SOURCE ${i + 1}: ${s.name} (${s.host})\n${s.text.slice(0, 6000)}`).join('\n\n');
+  const bgText = background.length ? `\n\nBACKGROUND (B):\n${background.map((b) => `${b.name}: ${b.text}`).join('\n')}` : '\n\nBACKGROUND (B): none';
   let art = null;
   let problems = [];
-  for (let attempt = 0; attempt < 2 && !art; attempt++) {
-    const fix = problems.length ? `\n\nA previous draft had these problems; avoid them:\n- ${problems.join('\n- ')}` : '';
-    const draft = await gemini(WRITE, `${sourcesText}${fix}`, { temperature: 0.7 }).catch(() => null);
+  let claims = [];
+  for (let attempt = 0; attempt < 3 && !art; attempt++) {
+    const fix = problems.length ? `\n\nA previous draft had these problems; fix them (drop the claim if it can't be supported):\n- ${problems.join('\n- ')}` : '';
+    const draft = await gemini(WRITE, `${sourcesText}${bgText}${fix}`, { temperature: 0.6 }).catch(() => null);
     if (!draft?.title || !Array.isArray(draft.body)) { problems = ['The answer was not valid JSON in the required shape.']; continue; }
     if (draft.risky) { log(`  skip "${draft.title}": sensitive story`); break; }
     const text = plain(draft.body);
     const n = wordCount(text);
-    const ov = overlap(`${draft.title}\n${draft.dek}\n${text}`, pages.map((s) => s.text));
-    const check = await gemini(CHECK, `SOURCES:\n${sourcesText}\n\nARTICLE:\n${draft.title}\n${draft.dek}\n${text}`, { temperature: 0 }).catch(() => ({ problems: ['fact-check unavailable'] }));
+    const ov = overlap(`${draft.title}\n${draft.dek}\n${text}`, [...pages.map((s) => s.text), ...background.map((b) => b.text)]);
+    const check = await gemini(CHECK, `SOURCES:\n${sourcesText}${bgText}\n\nARTICLE:\n${draft.title}\n${draft.dek}\n${text}`, { temperature: 0 }).catch(() => ({ problems: ['fact-check unavailable'] }));
+    claims = check.claims ?? [];
     problems = [
       ...(check.problems ?? []),
-      ...(n < 250 ? [`Too short (${n} words); write 280–650 words.`] : []),
+      ...(!claims.length ? ['fact-check listed no claims'] : []),
+      ...(n < 300 ? [`Too short (${n} words); write 350–750 words.`] : []),
       ...(ov.ratio > 0.06 || ov.longest >= 15 ? [`Too close to the sources' wording (${Math.round(ov.ratio * 100)}% shared phrasing, longest copied run ${ov.longest} words). Rewrite in your own words.`] : []),
     ];
-    log(`  draft ${attempt + 1} "${draft.title}": ${n} words, overlap ${Math.round(ov.ratio * 100)}%/${ov.longest}, ${problems.length} problem(s)`);
+    log(`  draft ${attempt + 1} "${draft.title}": ${n} words, ${pages.length} outlets, ${claims.length} claims, overlap ${Math.round(ov.ratio * 100)}%/${ov.longest}, ${problems.length} problem(s)`);
     for (const pr of problems) log(`      - ${pr}`);
     if (!problems.length) art = { ...draft, words: n, overlap: ov };
   }
   if (!art) { log(`  dropped "${item.title.slice(0, 60)}"`); continue; }
 
-  // Pictures: a credited free photo of the main person; their own posts to embed.
-  let photo = null;
-  for (const name of art.people ?? []) {
-    photo = await findPhoto(name).catch(() => null);
-    if (photo) break;
-  }
-  const embeds = [...new Set(pages.flatMap((s) => s.embeds))].slice(0, 4);
-
   const at = new Date();
   const id = `${at.toISOString().slice(0, 10).replace(/-/g, '')}-${createHash('sha1').update(art.title).digest('hex').slice(0, 6)}`;
+
+  // Make sure every person in the final article is covered for pictures too.
+  for (const name of art.people ?? []) {
+    if (accounts.some((a) => a.name.toLowerCase() === name.toLowerCase())) continue;
+    const acc = await officialAccounts(name).catch(() => null);
+    if (acc) accounts.push(acc);
+  }
+  const pic = await pickPicture(art, pages, accounts, id);
+  for (const t of pic.tried) log(`      picture: ${t}`);
+  const embeds = [...new Set([...(pic.embed ? [pic.embed] : []), ...pages.flatMap((s) => s.embeds)])].slice(0, 4);
+
   const article = {
     id,
     slug: `${slugify(art.title)}-${id.slice(-6)}`,
@@ -214,21 +340,26 @@ for (const p of picks) {
     category: art.category || 'Celebrity',
     tags: (art.tags ?? []).slice(0, 8),
     people: (art.people ?? []).slice(0, 3),
-    sources: pages.map((s) => ({ name: s.name, url: s.url })),
-    photo,
+    sources: [...pages.map((s) => ({ name: s.name, url: s.url })), ...background.map((b) => ({ name: b.name, url: b.url }))],
+    photo: pic.photo,
     embeds,
     publishedAt: at.toISOString(),
     words: art.words,
-    checks: { factCheck: 'passed', overlap: Math.round(art.overlap.ratio * 1000) / 10, longestSharedRun: art.overlap.longest },
+    checks: {
+      factCheck: 'passed',
+      outlets: pages.length,
+      claims: claims.length,
+      claimsWithTwoOrMoreSources: claims.filter((c) => (c.support ?? []).filter((x) => x !== 'B').length >= 2).length,
+      overlap: Math.round(art.overlap.ratio * 1000) / 10,
+      longestSharedRun: art.overlap.longest,
+      picture: pic.photo ? `${pic.photo.kind}: ${pic.photo.shows}` : 'none passed',
+    },
   };
-  if (!DRY) writeFileSync(new URL(`${id}.json`, ARTICLES), `${JSON.stringify(article, null, 2)}\n`);
-  else {
-    // Dry run: keep it for review in reports/newsroom-preview/ (not on the site).
-    const dir = new URL('../reports/newsroom-preview/', import.meta.url);
-    mkdirSync(dir, { recursive: true });
-    writeFileSync(new URL(`${id}.json`, dir), `${JSON.stringify(article, null, 2)}\n`);
-  }
-  log(`PUBLISHED ${article.slug}${photo ? ` (photo: ${photo.who})` : ''}${embeds.length ? ` (${embeds.length} embeds)` : ''}`);
+  if (DRY) article.review = { claims, pictureLog: pic.tried };
+  const dir = DRY ? new URL('../reports/newsroom-preview/', import.meta.url) : ARTICLES;
+  mkdirSync(dir, { recursive: true });
+  writeFileSync(new URL(`${id}.json`, dir), `${JSON.stringify(article, null, 2)}\n`);
+  log(`${DRY ? 'PREVIEW' : 'PUBLISHED'} ${article.slug}${pic.photo ? ` (photo: ${pic.photo.by})` : ' (no photo)'}${embeds.length ? ` (${embeds.length} embeds)` : ''}`);
   made++;
 }
 

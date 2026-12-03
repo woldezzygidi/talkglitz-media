@@ -1,4 +1,5 @@
 import { site } from '@/lib/config';
+import { getArticles } from '@/lib/articles';
 import { getPosts } from '@/lib/instagram';
 
 export const revalidate = 600;
@@ -8,6 +9,21 @@ const escape = (s: string) =>
 
 export async function GET() {
   const posts = (await getPosts().catch(() => [])).slice(0, 40);
+
+  const stories = getArticles()
+    .slice(0, 40)
+    .map((a) => ({
+      at: a.publishedAt,
+      xml: `    <item>
+      <title>${escape(a.title)}</title>
+      <link>${site.url}/news/${a.slug}</link>
+      <guid isPermaLink="true">${site.url}/news/${a.slug}</guid>
+      <pubDate>${new Date(a.publishedAt).toUTCString()}</pubDate>
+      <description>${escape(a.dek || a.title)}</description>
+      <category>${escape(a.category)}</category>
+${a.tags.map((t) => `      <category>${escape(t.label)}</category>`).join('\n')}
+    </item>`,
+    }));
 
   const items = posts
     .map((post) => {
@@ -21,6 +37,11 @@ export async function GET() {
 ${post.tags.map((t) => `      <category>${escape(t.label)}</category>`).join('\n')}
     </item>`;
     })
+    .map((xml, i) => ({ at: posts[i].timestamp, xml }))
+    .concat(stories)
+    .sort((a, b) => Date.parse(b.at) - Date.parse(a.at))
+    .slice(0, 40)
+    .map((x) => x.xml)
     .join('\n');
 
   const xml = `<?xml version="1.0" encoding="UTF-8"?>

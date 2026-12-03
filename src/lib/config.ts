@@ -11,7 +11,7 @@ export const site = {
   url: (process.env.NEXT_PUBLIC_SITE_URL || 'https://talkglitz.media').replace(/\/+$/, ''),
   instagramUrl: `https://www.instagram.com/${handle}/`,
   description:
-    'Nigerian celebrity gist, music, film and pop culture from TalkGlitz, the moment it lands on our Instagram.',
+    'Nigerian celebrity news, music, Nollywood and pop culture: original reporting from TalkGlitz.',
   locale: 'en-NG',
   timeZone: 'Africa/Lagos',
   contactEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL || '',

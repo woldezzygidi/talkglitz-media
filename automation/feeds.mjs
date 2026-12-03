@@ -82,6 +82,18 @@ export function articleFromHtml(html = '') {
   return paras.join('\n').slice(0, 9000);
 }
 
+/** "Brand Icon Image - Latest Brand, Tech and Business News" → "Brand Icon Image". */
+export const shortSite = (name = '') => name.split(/\s+[-|–—:]\s+/)[0].trim().slice(0, 60);
+
+/** The owner named in a photo caption ("Photo: X", "Credit: X", "Image: X / Getty", "© X", "(Instagram/davido)"). */
+export function photoCredit(caption = '') {
+  const m =
+    caption.match(/(?:photo|image|picture|pic|credit|courtesy|source)s?\s*(?:credit)?\s*[:\-–]\s*([^|\n]{2,80})/i) ||
+    caption.match(/©\s*([^|\n]{2,80})/) ||
+    caption.match(/\(((?:instagram|x|twitter|facebook)\s*\/\s*@?[\w.]{2,40})\)/i);
+  return m ? m[1].replace(/[.)\s]+$/, '').trim() : '';
+}
+
 /** From the article page: its social-preview picture, site name, any video it embeds, and the article text. */
 export async function articlePage(url) {
   if (/news\.google\.com/.test(new URL(url).host)) {
@@ -112,7 +124,16 @@ export async function articlePage(url) {
         ].filter((u) => !/instagram\.com\/(?:p|reel)\/(?:embed|explore)/i.test(u)),
       ),
     ].slice(0, 6);
-    return { url, image: /^https:\/\//.test(image) ? image : '', site, video, embeds, text: articleFromHtml(html) };
+    // Photos in the article with the credit printed under them (figcaption / "Photo: …").
+    // A photo whose owner isn't stated is never used: it can't be credited.
+    const photos = [];
+    for (const f of html.matchAll(/<figure[\s\S]*?<\/figure>/gi)) {
+      const src = (f[0].match(/<img[^>]+(?:data-src|data-lazy-src|src)=["'](https:[^"']+)["']/i)?.[1] ?? '').replace(/&amp;/g, '&');
+      const cap = decode(f[0].match(/<figcaption[^>]*>([\s\S]*?)<\/figcaption>/i)?.[1] ?? '');
+      const credit = photoCredit(cap);
+      if (src && credit && !/logo|icon|avatar|gravatar|banner|ads?\//i.test(src)) photos.push({ src, caption: cap.slice(0, 300), credit });
+    }
+    return { url, image: /^https:\/\//.test(image) ? image : '', site: shortSite(site), video, embeds, photos: photos.slice(0, 6), text: articleFromHtml(html) };
   } catch {
     return {};
   }
@@ -299,4 +320,82 @@ export async function gemini(system, user, { key = process.env.GEMINI_API_KEY, m
     }
   }
   throw lastErr;
+}
+
+
+/** Every outlet Google News has on a story (last few days), as feed items. */
+export async function coverage(title) {
+  const key = [...words(title)].slice(0, 7).join(' ');
+  if (!key) return [];
+  try {
+    const xml = await get(`https://news.google.com/rss/search?q=${encodeURIComponent(`${key} when:4d`)}&hl=en-NG&gl=NG&ceid=NG:en`);
+    return parseFeed(xml, 'Google News').slice(0, 20);
+  } catch {
+    return [];
+  }
+}
+
+/** Background on a person/band/club from Wikipedia (the article's intro), or null. */
+export async function wikipedia(name) {
+  try {
+    const r = await fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(name.replace(/ /g, '_'))}?redirect=true`, {
+      headers: { 'User-Agent': 'TalkGlitzNewsroom/1.0 (https://talkglitz.media)' },
+      signal: AbortSignal.timeout(15000),
+    });
+    if (!r.ok) return null;
+    const j = await r.json();
+    if (j.type !== 'standard' || !j.extract) return null;
+    return { name: `Wikipedia: ${j.title}`, url: j.content_urls?.desktop?.page ?? '', text: j.extract };
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Looks at a picture with Gemini and says whether it may illustrate the story:
+ * shows what the story is about, has no watermark/logo/brand/text overlay,
+ * isn't a collage or graphic, and doesn't look AI-made.
+ */
+export async function checkImage(url, story, { key = process.env.GEMINI_API_KEY, models = (process.env.NEWSROOM_MODELS || 'gemini-3.5-flash,gemini-3.8-flash').split(',').map((s) => s.trim()) } = {}) {
+  let bytes, mime;
+  try {
+    const r = await fetch(url, { headers: { 'User-Agent': BROWSER_UA }, signal: AbortSignal.timeout(20000) });
+    if (!r.ok) return { ok: false, reason: `download ${r.status}` };
+    mime = (r.headers.get('content-type') || 'image/jpeg').split(';')[0];
+    if (!/^image\/(jpeg|png|webp)$/.test(mime)) return { ok: false, reason: `not a photo (${mime})` };
+    bytes = Buffer.from(await r.arrayBuffer());
+    if (bytes.length < 15000) return { ok: false, reason: 'too small' };
+  } catch (e) {
+    return { ok: false, reason: `download failed: ${e.message}` };
+  }
+  const prompt = `You check pictures for a news site. The story: "${story}".
+Answer JSON only: {"showsSubject": true if the picture clearly shows the person(s), place or thing this story is about (not a different person, not a generic or stock scene),
+"watermarkOrLogo": true if there is ANY watermark, logo, website or brand name, channel bug, or "©/credit" text burned into the picture,
+"textOverlay": true if headline text, captions or graphics are overlaid,
+"collageOrGraphic": true if it is a collage, side-by-side split, poster, flyer, screenshot or designed graphic rather than one photograph,
+"aiGenerated": true if it looks AI-generated or illustrated,
+"who": "who or what is shown, briefly",
+"reason": "one short sentence"}`;
+  for (const model of models) {
+    try {
+      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
+        method: 'POST',
+        headers: { 'x-goog-api-key': key, 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          contents: [{ role: 'user', parts: [{ inline_data: { mime_type: mime, data: bytes.toString('base64') } }, { text: prompt }] }],
+          generationConfig: { responseMimeType: 'application/json', temperature: 0 },
+        }),
+        signal: AbortSignal.timeout(60000),
+      });
+      const j = await res.json();
+      const text = (j.candidates?.[0]?.content?.parts ?? []).map((p) => p.text ?? '').join('');
+      if (!res.ok || !text) throw new Error(`${res.status}`);
+      const v = JSON.parse(text.replace(/^```(?:json)?|```$/g, '').trim());
+      const ok = v.showsSubject === true && !v.watermarkOrLogo && !v.textOverlay && !v.collageOrGraphic && !v.aiGenerated;
+      return { ok, bytes, mime, verdict: v, reason: ok ? 'passed' : v.reason || 'failed the picture rules' };
+    } catch {
+      /* next model */
+    }
+  }
+  return { ok: false, reason: 'picture check unavailable' };
 }

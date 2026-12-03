@@ -28,7 +28,7 @@ export function Footer({ bio }: { bio: string }) {
           </ul>
         </nav>
         <p className="foot__fine">
-          © {new Date().getFullYear()} {site.legalName}. Every post on this site is published first on our Instagram, @{site.handle}.
+          © {new Date().getFullYear()} {site.legalName}. Original Nigerian entertainment news since 2015. Follow us on Instagram, @{site.handle}.
         </p>
       </div>
     </footer>

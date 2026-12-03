@@ -39,7 +39,13 @@ export interface Post {
 export type PostSummary = Pick<
   Post,
   'id' | 'slug' | 'kind' | 'title' | 'excerpt' | 'timestamp' | 'cover' | 'coverFallback'
-> & { slideCount: number };
+> & {
+  slideCount: number;
+  /** Where the card links; Instagram posts default to /post/{slug}. */
+  href?: string;
+  /** A section label shown on the card instead of the media sticker (articles). */
+  label?: string;
+};
 
 export interface Story {
   id: string;

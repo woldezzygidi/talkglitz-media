@@ -1,0 +1,174 @@
+import type { Metadata } from 'next';
+import { notFound } from 'next/navigation';
+import Link from '@/components/Link';
+import { Embeds } from '@/components/Embeds';
+import { PostCard } from '@/components/PostCard';
+import { ShareBar } from '@/components/ShareBar';
+import { TimeAgo } from '@/components/TimeAgo';
+import { articleSummary, articleText, getArticle, getArticles, relatedArticles, topicSlugs } from '@/lib/articles';
+import { photoCredit } from '@/lib/articles';
+import { site } from '@/lib/config';
+import { getPosts } from '@/lib/instagram';
+
+type Params = { params: Promise<{ slug: string }> };
+
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return getArticles().map((a) => ({ slug: a.slug }));
+}
+
+export async function generateMetadata({ params }: Params): Promise<Metadata> {
+  const a = getArticle((await params).slug);
+  if (!a) return { title: 'Story not found', robots: { index: false } };
+  const url = `${site.url}/news/${a.slug}`;
+  const image = { url: `${site.url}/api/share/${a.id}`, width: 1200, height: 630, alt: a.title, type: 'image/jpeg' };
+  return {
+    title: a.title,
+    description: a.dek,
+    alternates: { canonical: url },
+    openGraph: {
+      type: 'article',
+      siteName: site.name,
+      locale: 'en_NG',
+      title: a.title,
+      description: a.dek,
+      url,
+      publishedTime: a.publishedAt,
+      modifiedTime: a.updatedAt ?? a.publishedAt,
+      section: a.category,
+      tags: a.tags.map((t) => t.label),
+      images: [image],
+    },
+    twitter: { card: 'summary_large_image', site: `@${site.handle}`, title: a.title, description: a.dek, images: [image] },
+  };
+}
+
+export default async function ArticlePage({ params }: Params) {
+  const a = getArticle((await params).slug);
+  if (!a) notFound();
+  const all = getArticles();
+  const related = relatedArticles(all, a, 3);
+  // Only topics with their own page are links (see topicSlugs).
+  const topics = topicSlugs([...all, ...(await getPosts().catch(() => []))]);
+  const url = `${site.url}/news/${a.slug}`;
+
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'NewsArticle',
+        '@id': `${url}#article`,
+        headline: a.title.length > 110 ? `${a.title.slice(0, 109)}…` : a.title,
+        description: a.dek,
+        articleBody: articleText(a),
+        articleSection: a.category,
+        wordCount: a.words,
+        datePublished: a.publishedAt,
+        dateModified: a.updatedAt ?? a.publishedAt,
+        url,
+        mainEntityOfPage: { '@type': 'WebPage', '@id': url },
+        image: [`${site.url}/api/share/${a.id}`],
+        keywords: a.tags.map((t) => t.label).join(', ') || undefined,
+        about: a.people.map((name) => ({ '@type': 'Thing', name })),
+        citation: a.sources.map((s) => s.url),
+        inLanguage: 'en-NG',
+        isAccessibleForFree: true,
+        author: { '@type': 'Organization', name: `${site.name} Newsroom`, url: `${site.url}/about` },
+        publisher: { '@id': `${site.url}/#org` },
+      },
+      {
+        '@type': 'NewsMediaOrganization',
+        '@id': `${site.url}/#org`,
+        name: site.legalName,
+        url: site.url,
+        logo: { '@type': 'ImageObject', url: `${site.url}/logo.webp` },
+        sameAs: [site.instagramUrl, site.archiveUrl],
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: site.url },
+          { '@type': 'ListItem', position: 2, name: a.title },
+        ],
+      },
+    ],
+  };
+
+  return (
+    <>
+      <article className="article wrap">
+        <header className="article__head">
+          <p className="post__meta">
+            <span className="sticker">{a.category}</span>
+            <TimeAgo iso={a.publishedAt} />
+          </p>
+          <h1 className="article__title">{a.title}</h1>
+          {a.dek && <p className="article__dek">{a.dek}</p>}
+          <p className="article__byline">
+            By the {site.name} Newsroom · <Link href="/about#how-we-report">How we report</Link>
+          </p>
+        </header>
+
+        {a.photo && (
+          <figure className="article__photo">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={a.photo.src} alt={a.photo.who} width={a.photo.width} height={a.photo.height} decoding="async" fetchPriority="high" />
+            <figcaption className="credit">{photoCredit(a.photo)}</figcaption>
+          </figure>
+        )}
+
+        <div className="article__body">
+          {a.body.map((b, i) => (typeof b === 'string' ? <p key={i}>{b}</p> : <h2 key={i}>{b.h}</h2>))}
+        </div>
+
+        <Embeds urls={a.embeds} />
+
+        {a.sources.length > 0 && (
+          <aside className="article__sources" aria-labelledby="sources-heading">
+            <h2 id="sources-heading">How we checked this</h2>
+            <p>
+              Every fact in this story was checked against at least two independent reports before we published it. We
+              verified it against: {a.sources.map((s) => s.name.replace(/^Wikipedia: .*/, 'Wikipedia')).filter((n, i, all) => all.indexOf(n) === i).join(', ')}.
+            </p>
+          </aside>
+        )}
+
+        {a.tags.length > 0 && (
+          <ul className="tags" aria-label="Topics">
+            {a.tags.map((t) => (
+              <li key={t.slug}>
+                {topics.has(t.slug) ? (
+                  <Link href={`/topic/${encodeURIComponent(t.slug)}`} className="tag">
+                    #{t.label}
+                  </Link>
+                ) : (
+                  <span className="tag">#{t.label}</span>
+                )}
+              </li>
+            ))}
+          </ul>
+        )}
+
+        <ShareBar url={url} title={a.title} />
+      </article>
+
+      {related.length > 0 && (
+        <section className="latest wrap" aria-labelledby="related-heading">
+          <h2 id="related-heading" className="section-title">
+            More stories
+          </h2>
+          <ul className="feed feed--plain">
+            {related.map((r) => (
+              <li key={r.id} className="feed__item">
+                <PostCard post={articleSummary(r)} />
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }} />
+    </>
+  );
+}

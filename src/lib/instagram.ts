@@ -12,12 +12,32 @@
  * wait on Instagram and the account stays far inside its rate limits.
  */
 
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { cache } from 'react';
 import { feed, site } from './config';
 import { demoMedia, demoProfile, demoStories } from './demo';
 import { getAccessToken, graphOrigin, isDemoMode, isFacebookToken } from './token';
 import { toPost, toStory } from './transform';
 import type { IgMedia, IgPage, Post, Profile, Story } from './types';
+
+/**
+ * Since December 2026 the site publishes its own articles; the Instagram posts
+ * were saved once (site/snapshot-instagram.mjs) to content/instagram/, with
+ * their pictures and videos on img.talkglitz.media. When that snapshot exists
+ * it is used instead of asking Instagram, and no token is needed.
+ */
+function readSnapshot<T>(file: string): T | null {
+  try {
+    return JSON.parse(readFileSync(join(process.cwd(), 'content', 'instagram', file), 'utf8')) as T;
+  } catch {
+    return null;
+  }
+}
+const SNAPSHOT = readSnapshot<IgMedia[]>('media.json');
+const SNAPSHOT_PROFILE = readSnapshot<IgProfile>('profile.json');
+/** True when the saved Instagram posts are used instead of the live feed. */
+export const fromSnapshot = () => SNAPSHOT !== null;
 
 const version = process.env.IG_API_VERSION?.trim();
 const IG_USER_ID = process.env.IG_USER_ID?.trim() || '';
@@ -113,6 +133,7 @@ async function ig<T>(path: string, params: Record<string, string>, caching: Cach
  */
 export const getPosts = cache(async (maxAge?: number): Promise<Post[]> => {
   const caching = maxAge ? { revalidate: maxAge, tags: [TAG_POSTS_SLOW] } : { revalidate: feed.postsRevalidate, tags: [TAG_POSTS] };
+  if (SNAPSHOT) return SNAPSHOT.filter((m) => m.media_product_type !== 'STORY').map(toPost);
   if (isDemoMode()) return demoMedia().map(toPost);
 
   const media: IgMedia[] = [];
@@ -149,7 +170,7 @@ export const getPost = cache(async (id: string, maxAge?: number): Promise<Post |
   if (!/^\d+$/.test(id)) return null;
   const posts = await getPosts(maxAge);
   const found = posts.find((p) => p.id === id);
-  if (found || isDemoMode()) return found ?? null;
+  if (found || isDemoMode() || SNAPSHOT) return found ?? null;
 
   try {
     const media = await ig<IgMedia>(`/${id}`, { fields: MEDIA_FIELDS }, maxAge ? { revalidate: maxAge, tags: [TAG_POSTS_SLOW] } : { revalidate: feed.postsRevalidate, tags: [TAG_POSTS] });
@@ -183,6 +204,7 @@ export function relatedPosts(posts: Post[], post: Post, count: number): Post[] {
  * A failure here never takes the page down: the strip just doesn't render.
  */
 export const getStories = cache(async (maxAge?: number): Promise<Story[]> => {
+  if (SNAPSHOT) return [];
   const now = Date.now();
   const stillLive = (s: Story) => new Date(s.expiresAt).getTime() > now;
   let media: IgMedia[];
@@ -223,6 +245,17 @@ interface IgProfile {
 let bioAvailable = true;
 
 export const getProfile = cache(async (maxAge?: number): Promise<Profile> => {
+  if (SNAPSHOT) {
+    const d = SNAPSHOT_PROFILE ?? {};
+    return {
+      username: d.username ?? site.handle,
+      name: d.name ?? site.name,
+      bio: d.biography ?? '',
+      avatar: d.profile_picture_url ?? null,
+      followers: d.followers_count ?? null,
+      mediaCount: d.media_count ?? null,
+    };
+  }
   if (isDemoMode()) return demoProfile;
 
   const caching = maxAge ? { revalidate: maxAge, tags: [TAG_POSTS_SLOW] } : { revalidate: 3600, tags: [TAG_POSTS] };
@@ -270,6 +303,11 @@ export async function freshMediaUrl(id: string, index: number, poster: boolean):
   const [posts, stories] = await Promise.all([getPosts().catch(() => [] as Post[]), getStories()]);
   const known = posts.some((p) => p.id === id) || stories.some((s) => s.id === id);
   if (!known) return null;
+  if (SNAPSHOT) {
+    const post = posts.find((p) => p.id === id);
+    const slide = post?.slides[index] ?? post?.slides[0];
+    return (poster ? slide?.poster : slide?.src) ?? slide?.poster ?? null;
+  }
 
   if (isDemoMode()) {
     const post = posts.find((p) => p.id === id);

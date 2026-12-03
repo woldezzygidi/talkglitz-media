@@ -11,6 +11,7 @@ import { TimeAgo } from '@/components/TimeAgo';
 import { site } from '@/lib/config';
 import { formatCount } from '@/lib/format';
 import { getPost, getPosts, relatedPosts } from '@/lib/instagram';
+import { getArticles, topicSlugs } from '@/lib/articles';
 import { idFromSlug, toSummary } from '@/lib/transform';
 
 export const revalidate = 86400; // Posts don't change once published. Saves Vercel ISR writes.
@@ -92,6 +93,8 @@ export default async function PostPage({ params }: Params) {
   const newer = position > 0 ? posts[position - 1] : null;
   const older = position >= 0 && position < posts.length - 1 ? posts[position + 1] : null;
   const related = relatedPosts(posts, post, 3);
+  // Only topics with their own page are links (see topicSlugs).
+  const topics = topicSlugs([...getArticles(), ...posts]);
   const url = `${site.url}/post/${post.slug}`;
 
   const org = { '@type': 'NewsMediaOrganization', '@id': `${site.url}/#org`, name: site.legalName, url: site.url, logo: { '@type': 'ImageObject', url: `${site.url}/logo.webp` }, sameAs: [site.instagramUrl] };
@@ -156,9 +159,13 @@ export default async function PostPage({ params }: Params) {
             <ul className="tags" aria-label="Topics">
               {post.tags.map((tag) => (
                 <li key={tag.slug}>
-                  <Link href={`/topic/${encodeURIComponent(tag.slug)}`} className="tag">
-                    #{tag.label}
-                  </Link>
+                  {topics.has(tag.slug) ? (
+                    <Link href={`/topic/${encodeURIComponent(tag.slug)}`} className="tag">
+                      #{tag.label}
+                    </Link>
+                  ) : (
+                    <span className="tag">#{tag.label}</span>
+                  )}
                 </li>
               ))}
             </ul>

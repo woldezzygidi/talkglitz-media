@@ -1490,3 +1490,92 @@ button {
 .draft__msg { min-height: 1.4em; font-size: 0.9375rem; font-weight: 600; color: var(--muted); }
 .draft__hint { font-size: 0.875rem; color: var(--muted); }
 .draft__field--small { flex: 0 0 13rem; }
+
+/* ── Articles (the newsroom's own stories) ─────────────────────────────── */
+
+.article {
+  max-width: 46rem;
+  padding-block: clamp(1.5rem, 4vw, 3rem);
+}
+.article__title {
+  font-size: clamp(2rem, 1.3rem + 3vw, 3.5rem);
+  font-stretch: 75%;
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.012em;
+  overflow-wrap: anywhere;
+  margin: 0.5rem 0 0.75rem;
+  text-wrap: balance;
+}
+.article__dek {
+  font-size: clamp(1.15rem, 2.4vw, 1.35rem);
+  line-height: 1.45;
+  color: var(--muted);
+  margin: 0 0 1rem;
+}
+.article__byline {
+  font-size: 0.9rem;
+  color: var(--muted);
+  margin: 0 0 1.5rem;
+}
+.article__byline a { color: inherit; }
+.article__photo { margin: 0 0 1.75rem; }
+.article__photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 34rem;
+  object-fit: cover;
+  border-radius: var(--radius-media);
+  background: var(--wash);
+}
+.credit {
+  margin-top: 0.45rem;
+  font-size: 0.8rem;
+  line-height: 1.4;
+  color: var(--muted);
+}
+.credit a { color: inherit; }
+.article__body {
+  font-size: clamp(1.06rem, 1.6vw, 1.15rem);
+  line-height: 1.7;
+}
+.article__body p { margin: 0 0 1.15em; }
+.article__body h2 {
+  font-size: 1.35rem;
+  line-height: 1.2;
+  margin: 1.8em 0 0.6em;
+}
+.article__sources {
+  margin: 2rem 0 1.5rem;
+  padding: 1rem 1.15rem;
+  border-left: 4px solid var(--tv-yellow);
+  background: var(--wash);
+  border-radius: var(--radius-media);
+  font-size: 0.95rem;
+}
+.article__sources h2 { font-size: 1rem; margin: 0 0 0.25rem; }
+.article__sources p { margin: 0 0 0.4rem; color: var(--muted); }
+.article__sources ul { margin: 0; padding-left: 1.1rem; }
+.article__sources a { color: inherit; }
+
+.lead__media--photo { margin: 0; }
+.lead__media--photo .credit { padding-inline: 0.1rem; }
+
+/* Official embeds of the people's own posts, playing on the page. */
+.embeds { display: grid; gap: 1.5rem; margin: 2rem 0; }
+.embed { margin: 0; }
+.embed__frame {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  border-radius: var(--radius-media);
+  background: #000;
+}
+.embed--instagram .embed__frame,
+.embed--x .embed__frame,
+.embed--tiktok .embed__frame { aspect-ratio: auto; max-width: 34rem; margin-inline: auto; background: var(--wash); }
+.embed--x .embed__frame { max-width: 34rem; background: transparent; }
+.embed--tiktok .embed__frame { max-width: 22rem; }
+.embed .credit { text-align: center; }
