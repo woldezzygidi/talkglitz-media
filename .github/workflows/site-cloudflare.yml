@@ -83,7 +83,8 @@ jobs:
           echo "IG_ACCESS_TOKEN=$token" >> "$GITHUB_ENV"
           echo "Token type: ${token:0:4}…"
           if [[ "$token" == EAA* ]]; then
-            uid="${IG_USER_ID_SECRET:-}"
+            # @talkglitz's Instagram account id (shown in the Meta app's token table; not a secret).
+            uid="${IG_USER_ID_SECRET:-17841402010188718}"
             [ -n "$uid" ] || uid=$(curl -fsS "https://graph.facebook.com/v22.0/me/accounts?fields=instagram_business_account&access_token=$token" | jq -r '[.data[].instagram_business_account.id // empty][0] // empty')
             [ -n "$uid" ] || { echo "::error::Facebook token but no Instagram account id (add IG_USER_ID)."; exit 1; }
             echo "IG_USER_ID=$uid" >> "$GITHUB_ENV"
