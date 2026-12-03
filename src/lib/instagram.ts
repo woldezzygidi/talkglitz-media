@@ -226,7 +226,8 @@ export const getProfile = cache(async (maxAge?: number): Promise<Profile> => {
   if (isDemoMode()) return demoProfile;
 
   const caching = maxAge ? { revalidate: maxAge, tags: [TAG_POSTS_SLOW] } : { revalidate: 3600, tags: [TAG_POSTS] };
-  const base = 'user_id,username,name,profile_picture_url,followers_count,media_count';
+  // Graph ("EAA…") tokens call the account `id`; Instagram Login tokens call it `user_id`.
+  const base = `${process.env.IG_ACCESS_TOKEN?.trim().startsWith('EAA') ? 'id' : 'user_id'},username,name,profile_picture_url,followers_count,media_count`;
   let data: IgProfile = {};
   try {
     if (bioAvailable) {
