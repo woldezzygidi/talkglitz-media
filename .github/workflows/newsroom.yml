@@ -4,9 +4,10 @@
 name: Newsroom
 
 on:
-  # Hourly schedule switched on once the site shows articles (see TODO in README).
-  # schedule:
-  #   - cron: '20 * * * *'
+  # Every 4 hours (01:20, 05:20 … 21:20 UTC), one story a run: up to 6 a day,
+  # within the private repo's 2,000 free Actions minutes a month.
+  schedule:
+    - cron: '20 1-23/4 * * *'
   workflow_dispatch:
     inputs:
       dry_run:
@@ -40,6 +41,8 @@ jobs:
           IG_USER_ID: ${{ secrets.IG_USER_ID || '17841402010188718' }}
           DRY_RUN: ${{ inputs.dry_run && '1' || '0' }}
           MEDIA_DIR: media-out
+          MAX_PER_DAY: '6'
+          MAX_PER_RUN: '1'
         run: node automation/newsroom.mjs
       - name: Upload the pictures to R2 (img.talkglitz.media/news/…)
         if: hashFiles('media-out/news/*') != ''

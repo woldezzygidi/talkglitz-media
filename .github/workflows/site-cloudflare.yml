@@ -1,6 +1,7 @@
 # Builds talkglitz.media from Instagram as plain files and publishes it on
 # Cloudflare (Vercel's free plan paused the site in Dec 2026).
-# Runs on a timer so new posts appear, when the site's code changes, and by hand.
+# Runs when the newsroom publishes (it asks for a rebuild), when the site's code
+# changes, and by hand. (No timer since Dec 2026: Instagram posts are a saved snapshot.)
 # Secrets: CLOUDFLARE_API_TOKEN, and either KV_REST_API_URL + KV_REST_API_TOKEN
 # (the Studio's Upstash store, which keeps the refreshed Instagram token) or
 # IG_ACCESS_TOKEN (+ IG_USER_ID for a Facebook "EAA…" token).
@@ -8,8 +9,6 @@ name: Site to Cloudflare
 
 on:
   workflow_dispatch: {}
-  schedule:
-    - cron: '7 */2 * * *'
   push:
     branches: [main]
     paths: ['src/**', 'public/**', 'site/**', 'next.config.ts', 'package.json', 'package-lock.json', '.github/workflows/site-cloudflare.yml']
