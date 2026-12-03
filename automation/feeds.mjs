@@ -83,7 +83,10 @@ export function articleFromHtml(html = '') {
 }
 
 /** "Brand Icon Image - Latest Brand, Tech and Business News" → "Brand Icon Image". */
-export const shortSite = (name = '') => name.split(/\s+[-|–—:]\s+/)[0].trim().slice(0, 60);
+export const shortSite = (name = '') => {
+  const n = name.split(/\s+[-|–—:]\s+/)[0].trim().slice(0, 60);
+  return /\b(icon|logo|image|favicon|home ?page)\b/i.test(n) ? '' : n;
+};
 
 /** The owner named in a photo caption ("Photo: X", "Credit: X", "Image: X / Getty", "© X", "(Instagram/davido)"). */
 export function photoCredit(caption = '') {
@@ -356,7 +359,7 @@ export async function wikipedia(name) {
  * shows what the story is about, has no watermark/logo/brand/text overlay,
  * isn't a collage or graphic, and doesn't look AI-made.
  */
-export async function checkImage(url, story, { key = process.env.GEMINI_API_KEY, models = (process.env.NEWSROOM_MODELS || 'gemini-3.5-flash,gemini-3.8-flash').split(',').map((s) => s.trim()) } = {}) {
+export async function checkImage(url, story, { key = process.env.GEMINI_API_KEY, models = (process.env.VISION_MODELS || 'gemini-3.5-flash,gemini-3.8-flash,gemini-3.5-flash,gemini-3.8-flash').split(',').map((s) => s.trim()) } = {}) {
   let bytes, mime;
   try {
     const r = await fetch(url, { headers: { 'User-Agent': BROWSER_UA }, signal: AbortSignal.timeout(20000) });
@@ -394,7 +397,7 @@ Answer JSON only: {"showsSubject": true if the picture clearly shows the person(
       const ok = v.showsSubject === true && !v.watermarkOrLogo && !v.textOverlay && !v.collageOrGraphic && !v.aiGenerated;
       return { ok, bytes, mime, verdict: v, reason: ok ? 'passed' : v.reason || 'failed the picture rules' };
     } catch {
-      /* next model */
+      await new Promise((r) => setTimeout(r, 8000)); // busy: wait, then the next model
     }
   }
   return { ok: false, reason: 'picture check unavailable' };

@@ -110,7 +110,10 @@ export async function instagramPosts(handle, { token = process.env.IG_ACCESS_TOK
   try {
     const r = await fetch(`https://graph.facebook.com/v22.0/${me}?fields=${encodeURIComponent(fields)}&access_token=${encodeURIComponent(token)}`, { signal: AbortSignal.timeout(30000) });
     const j = await r.json();
-    if (!r.ok) return [];
+    if (!r.ok) {
+      console.log(`      instagram @${handle}: ${j.error?.message ?? r.status}`);
+      return [];
+    }
     return (j.business_discovery?.media?.data ?? []).map((m) => {
       const first = m.media_type === 'CAROUSEL_ALBUM' ? m.children?.data?.find((c) => c.media_type === 'IMAGE') : null;
       return {
@@ -122,7 +125,8 @@ export async function instagramPosts(handle, { token = process.env.IG_ACCESS_TOK
         image: first?.media_url ?? (m.media_type === 'VIDEO' ? m.thumbnail_url : m.media_url) ?? null,
       };
     });
-  } catch {
+  } catch (e) {
+    console.log(`      instagram @${handle}: ${e.message}`);
     return [];
   }
 }

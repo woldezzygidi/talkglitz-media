@@ -27,7 +27,7 @@
 
 import { readFileSync, writeFileSync, readdirSync, mkdirSync, existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
-import { addSignals, articlePage, checkImage, coverage, gather, gemini, log, words, wikipedia } from './feeds.mjs';
+import { addSignals, articlePage, checkImage, coverage, gather, gemini, log, shortSite, words, wikipedia } from './feeds.mjs';
 import { findPhoto, instagramPosts, officialAccounts } from './photos.mjs';
 
 const ROOT = new URL('../content/', import.meta.url);
@@ -113,7 +113,9 @@ Return JSON only: {"title":"","dek":"","body":["paragraph", {"h":"subhead"}, "pa
 const CHECK = `You are the fact-checker at TalkGlitz. Verify the ARTICLE against the SOURCES (independent outlets,
 numbered) and the BACKGROUND (B).
 Go through the article sentence by sentence and list every factual claim (names, numbers, dates, titles, places,
-events, quotes, who-said-what). For each, give the ids of the materials that support it, e.g. [1,3] or ["B"].
+events, quotes, who-said-what). For each, give the ids of the materials that support it, e.g. [1,3] or ["B"], and say whether the article
+attributes it ("attributed": true when the sentence names the outlet or person it comes from, e.g. "Punch reported",
+"she wrote on Instagram", "Spotify said").
 Then list as problems:
 - any claim supported by nothing;
 - any claim stated plainly (not attributed to an outlet or person) that only ONE source supports and that is not
@@ -122,7 +124,7 @@ Then list as problems:
 - any allegation stated as fact;
 - anything about a different person, event or date than the sources describe.
 Ignore style and attribution wording.
-Return JSON only: {"claims":[{"claim":"","support":[1,"B"]}],"problems":["..."]}. Empty problems means it is publishable.`;
+Return JSON only: {"claims":[{"claim":"","support":[1,"B"],"attributed":false}],"problems":["..."]}. Empty problems means it is publishable.`;
 
 /* ── Helpers ──────────────────────────────────────────────────────────── */
 
@@ -222,8 +224,10 @@ async function pickPicture(art, pages, accounts, id) {
   let embed = null;
   // a. Their official Instagram: posts about this story first, then the newest.
   for (const acc of accounts) {
-    if (!acc.instagram) continue;
-    const posts = (await instagramPosts(acc.instagram)).filter((p) => p.image && now - Date.parse(p.timestamp) < 120 * 86400_000);
+    if (!acc.instagram) { tried.push(`instagram: no official handle on record for ${acc.name}`); continue; }
+    const all = await instagramPosts(acc.instagram);
+    tried.push(`instagram @${acc.instagram}: ${all.length} recent posts`);
+    const posts = all.filter((p) => p.image && now - Date.parse(p.timestamp) < 120 * 86400_000);
     const score = (p) => { let n = 0; const w = words(p.caption); for (const k of keys) if (w.has(k)) n++; return n; };
     const ranked = posts.map((p) => ({ p, n: score(p) })).sort((a, b) => b.n - a.n || Date.parse(b.p.timestamp) - Date.parse(a.p.timestamp));
     if (!embed && ranked[0]?.n >= 2) embed = ranked[0].p.permalink; // their own post about it
@@ -253,7 +257,7 @@ async function pickPicture(art, pages, accounts, id) {
 }
 
 let made = 0;
-const report = [];
+const covered = published.filter((a) => now - Date.parse(a.publishedAt) < 3 * 86400_000).map((a) => new Set((a.sources ?? []).map((s) => s.url)));
 for (const p of picks) {
   if (made >= allowed) break;
   const item = fresh[p.index];
@@ -272,13 +276,17 @@ for (const p of picks) {
     const text = (page.text?.length ?? 0) > (c.content?.length ?? 0) ? page.text : c.content;
     if (!text || text.length < 400) continue;
     hosts.add(h);
-    pages.push({ name: page.site || c.source, url: page.url || c.link, host: h, text, embeds: page.embeds ?? [], photos: page.photos ?? [] });
+    pages.push({ name: page.site || shortSite(c.source) || h, url: page.url || c.link, host: h, text, embeds: page.embeds ?? [], photos: page.photos ?? [] });
   }
   if (pages.length < 2) {
     log(`  wait "${item.title.slice(0, 60)}": only ${pages.length} outlet(s) readable, need 2 independent ones`);
     continue; // not marked seen: tried again next run as more outlets report it
   }
   for (const c of copies) seen[c.link] = now;
+  // Same story as one already written (this run or the last 3 days)? Shared reports give it away.
+  const urls = new Set(pages.map((s) => s.url));
+  const dup = covered.find((set) => [...set].filter((u) => urls.has(u)).length >= 2);
+  if (dup) { log(`  skip "${item.title.slice(0, 60)}": same story as an article already written`); continue; }
 
   // Background on the people in the headline (Wikipedia), and their official accounts.
   const guess = await gemini('Return JSON only: {"people":["full names of the 1-3 famous people, bands or clubs this news is about"]}', `${item.title}\n${item.summary ?? ''}`, { temperature: 0 }).catch(() => ({ people: [] }));
@@ -306,8 +314,14 @@ for (const p of picks) {
     const ov = overlap(`${draft.title}\n${draft.dek}\n${text}`, [...pages.map((s) => s.text), ...background.map((b) => b.text)]);
     const check = await gemini(CHECK, `SOURCES:\n${sourcesText}${bgText}\n\nARTICLE:\n${draft.title}\n${draft.dek}\n${text}`, { temperature: 0 }).catch(() => ({ problems: ['fact-check unavailable'] }));
     claims = check.claims ?? [];
+    // The two-source rule, enforced here too: a plain statement needs 2+ outlets, or the background.
+    const thin = claims.filter((c) => {
+      const sup = (c.support ?? []).map(String);
+      return !sup.includes('B') && new Set(sup).size < 2 && !c.attributed;
+    });
     problems = [
       ...(check.problems ?? []),
+      ...thin.map((c) => `Only one source supports this, and it is stated as fact: "${String(c.claim).slice(0, 160)}". Drop it, or attribute it to the outlet/person by name.`),
       ...(!claims.length ? ['fact-check listed no claims'] : []),
       ...(n < 300 ? [`Too short (${n} words); write 350–750 words.`] : []),
       ...(ov.ratio > 0.06 || ov.longest >= 15 ? [`Too close to the sources' wording (${Math.round(ov.ratio * 100)}% shared phrasing, longest copied run ${ov.longest} words). Rewrite in your own words.`] : []),
@@ -359,6 +373,7 @@ for (const p of picks) {
   const dir = DRY ? new URL('../reports/newsroom-preview/', import.meta.url) : ARTICLES;
   mkdirSync(dir, { recursive: true });
   writeFileSync(new URL(`${id}.json`, dir), `${JSON.stringify(article, null, 2)}\n`);
+  covered.push(urls);
   log(`${DRY ? 'PREVIEW' : 'PUBLISHED'} ${article.slug}${pic.photo ? ` (photo: ${pic.photo.by})` : ' (no photo)'}${embeds.length ? ` (${embeds.length} embeds)` : ''}`);
   made++;
 }
