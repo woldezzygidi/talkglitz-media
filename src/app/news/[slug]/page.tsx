@@ -106,7 +106,7 @@ export default async function ArticlePage({ params }: Params) {
           <h1 className="article__title">{a.title}</h1>
           {a.dek && <p className="article__dek">{a.dek}</p>}
           <p className="article__byline">
-            By the {site.name} Newsroom · <Link href="/about#how-we-report">How we report</Link>
+            By the {site.name} Newsroom
           </p>
         </header>
 
@@ -123,16 +123,6 @@ export default async function ArticlePage({ params }: Params) {
         </div>
 
         <Embeds urls={a.embeds} />
-
-        {a.sources.length > 0 && (
-          <aside className="article__sources" aria-labelledby="sources-heading">
-            <h2 id="sources-heading">How we checked this</h2>
-            <p>
-              Every fact in this story was checked against at least two independent reports before we published it. We
-              verified it against: {a.sources.map((s) => s.name.replace(/^Wikipedia: .*/, 'Wikipedia')).filter((n, i, all) => all.indexOf(n) === i).join(', ')}.
-            </p>
-          </aside>
-        )}
 
         {a.tags.length > 0 && (
           <ul className="tags" aria-label="Topics">

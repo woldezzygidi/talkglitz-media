@@ -47,10 +47,6 @@ export default async function AboutPage() {
           records. A separate check maps every claim to its evidence and stops anything that isn’t supported.
         </li>
         <li>
-          <strong>Open about our checks.</strong> Every article lists the reporting it was verified against, under “How we
-          checked this”.
-        </li>
-        <li>
           <strong>Our own words.</strong> Articles are checked against the sources so that none copies their writing.
         </li>
         <li>
