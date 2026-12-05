@@ -209,7 +209,8 @@ for (const [i, sg] of segs.entries()) {
 }
 // Join the lines with short crossfades, plus a silent track (add a trending sound in TikTok).
 const day = new Date().toISOString().slice(0, 10);
-const name = `${day}-${a.id.slice(-6)}.mp4`;
+// A new name for every render: the files are cached for a year, so a re-made video must not reuse a name.
+const name = `${day}-${a.id.slice(-6)}-${new Date().toISOString().slice(11, 16).replace(':', '')}.mp4`;
 const video = join(OUT, name);
 const inputs = segFiles.flatMap((x) => ['-i', x.file]);
 let chain = '';
