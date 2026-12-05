@@ -297,7 +297,7 @@ async function savePicture(bytes, id) {
   const sharp = (await import('sharp')).default;
   const img = sharp(bytes).rotate();
   const meta = await img.metadata();
-  if ((meta.width ?? 0) < 600) return null;
+  if ((meta.width ?? 0) < 450) return null;
   const out = await img.resize({ width: 1600, withoutEnlargement: true }).webp({ quality: 82 }).toBuffer({ resolveWithObject: true });
   const dir = DRY ? 'reports/newsroom-preview' : `${MEDIA_DIR}/news`;
   mkdirSync(dir, { recursive: true });
@@ -549,7 +549,10 @@ for (const p of picks) {
   }
   const found = [...new Set(pages.flatMap((s) => s.embeds))];
   const own = SENSITIVE ? [] : await ownEmbeds(found, accounts);
-  if (tipPage?.own && !own.some((o) => o.url === tipPage.own.url)) own.unshift(tipPage.own);
+  // The tip's post is embedded only when it is the person's own (not a blog or fan account sharing it).
+  const flatName = (v) => String(v ?? '').toLowerCase().replace(/[^a-z0-9]/g, '');
+  const posterIsSubject = tipPage?.own && accounts.some((acc) => [acc.x, acc.instagram, acc.name].filter(Boolean).map(flatName).includes(flatName(tipPage.own.who)));
+  if (posterIsSubject && !own.some((o) => o.url === tipPage.own.url)) own.unshift(tipPage.own);
   const pic = await pickPicture(art, pages, accounts, id, own);
   for (const t of pic.tried) log(`      picture: ${t}`);
   const embeds = SENSITIVE ? [] : [...new Set([...(pic.embed ? [pic.embed] : []), ...own.map((o) => o.url)])].slice(0, 3);

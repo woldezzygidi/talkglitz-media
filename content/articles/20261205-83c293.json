@@ -57,17 +57,40 @@
     }
   ],
   "photo": {
-    "src": "https://img.talkglitz.media/news/20261205-83c293.webp",
-    "width": 640,
-    "height": 640,
-    "who": "Paul Adefarasin",
-    "by": "TalkGlitz",
-    "kind": "library",
+    "src": "https://img.talkglitz.media/news/20261205-83c293-q1.webp",
+    "width": 540,
+    "height": 763,
+    "who": "Qing Madi",
+    "by": "Qing Madi",
+    "kind": "press",
     "licence": "",
-    "origin": "archive:pastor-paul-adefarasin-apologizes-to-lagos-state-govt-rebuke-congregation-at-the-experience",
-    "shows": "Paul Adefarasin speaking on stage with a microphone"
+    "origin": "editor:q1",
+    "shows": "Qing Madi"
   },
-  "gallery": [],
+  "gallery": [
+    {
+      "src": "https://img.talkglitz.media/news/20261205-83c293-q2.webp",
+      "width": 568,
+      "height": 757,
+      "who": "Qing Madi",
+      "by": "Qing Madi",
+      "kind": "press",
+      "licence": "",
+      "origin": "editor:q2",
+      "shows": "Qing Madi"
+    },
+    {
+      "src": "https://img.talkglitz.media/news/20261205-83c293.webp",
+      "width": 640,
+      "height": 640,
+      "who": "Paul Adefarasin",
+      "by": "TalkGlitz",
+      "kind": "library",
+      "licence": "",
+      "origin": "archive:pastor-paul-adefarasin-apologizes-to-lagos-state-govt-rebuke-congregation-at-the-experience",
+      "shows": "Paul Adefarasin speaking on stage with a microphone"
+    }
+  ],
   "clips": [
     {
       "src": "https://video.twimg.com/amplify_video/2129049812020408320/vid/avc1/576x344/26U5IwgmkZsty5-P.mp4",
@@ -76,9 +99,7 @@
       "origin": "https://x.com/AlbumTalksHQ/status/2129050118204936500"
     }
   ],
-  "embeds": [
-    "https://x.com/AlbumTalksHQ/status/2129050118204936500"
-  ],
+  "embeds": [],
   "publishedAt": "2026-12-05T21:39:25.310Z",
   "words": 198,
   "checks": {
@@ -89,6 +110,5 @@
     "overlap": 0,
     "longestSharedRun": 0,
     "picture": "library: Paul Adefarasin speaking on stage with a microphone"
-  },
-  "pin": "https://img.talkglitz.media/pins/20261205-83c293.jpg"
+  }
 }
