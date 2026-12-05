@@ -462,19 +462,23 @@ for (const p of picks) {
   }
 
   const sourcesText = pages.map((s, i) => `SOURCE ${i + 1}: ${s.name} (${s.own ? 'the post itself: primary evidence of what it says and shows' : `${s.host}; independent owner`})\n${s.text.slice(0, 6000)}`).join('\n\n');
+  const outlets = pages.filter((x) => !x.own);
+  const single = outlets.length === 1
+    ? `\n\nIMPORTANT: only ONE outlet (${outlets[0].name}) reports most of these details. Attribute every detail that comes only from it, in the sentence itself ("${outlets[0].name} reports that...", "according to ${outlets[0].name}..."), including in the title and dek if they carry such a detail. What the post itself shows can be stated as what the person posted. Lists of names (cast, crew) must be rewritten in your own order and wording, not copied.`
+    : '';
   const bgText = background.length ? `\n\nBACKGROUND (B):\n${background.map((b) => `${b.name}: ${b.text}`).join('\n')}` : '\n\nBACKGROUND (B): none';
   let art = null;
   let problems = [];
   let claims = [];
   let last = null;
   let structural = false;
-  for (let attempt = 0; attempt < 4 && !art; attempt++) {
+  for (let attempt = 0; attempt < (TIP ? 5 : 4) && !art; attempt++) {
     // Content problems (unsupported or hyped sentences) are fixed by an editor on the same draft;
     // a draft that is too short or too close to a source's wording is rewritten.
     const edit = last && problems.length && !structural;
     const draft = edit
       ? await gemini(EDIT, `${sourcesText}${bgText}\n\nDRAFT:\n${JSON.stringify(last)}\n\nPROBLEMS:\n- ${problems.join('\n- ')}`, { temperature: 0.2 }).catch(() => null)
-      : await gemini(WRITE, `${sourcesText}${bgText}${problems.length ? `\n\nA previous draft had these problems; avoid them:\n- ${problems.join('\n- ')}` : ''}`, { temperature: 0.6 }).catch(() => null);
+      : await gemini(WRITE, `${sourcesText}${bgText}${single}${problems.length ? `\n\nA previous draft had these problems; avoid them:\n- ${problems.join('\n- ')}` : ''}`, { temperature: 0.6 }).catch(() => null);
     if (!draft?.title || !Array.isArray(draft.body)) { problems = ['The answer was not valid JSON in the required shape.']; continue; }
     if (draft.risky) { log(`  skip "${draft.title}": sensitive story`); break; }
     const text = plain(draft.body);
