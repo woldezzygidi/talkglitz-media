@@ -18,6 +18,14 @@ on:
         description: A story to develop (a star's own X/Instagram post, or a news link)
         type: string
         default: ''
+      photo_file:
+        description: A picture for the tip, already in the repo (e.g. automation/editor-photos/x.png)
+        type: string
+        default: ''
+      photo_by:
+        description: Who the picture is credited to
+        type: string
+        default: ''
       sensitive:
         description: The editor approves a sensitive tip (written as the public figure's own account)
         type: boolean
@@ -53,6 +61,8 @@ jobs:
           MAX_PER_RUN: '1'
           TIP_URL: ${{ inputs.tip_url }}
           TIP_SENSITIVE: ${{ inputs.sensitive && '1' || '0' }}
+          TIP_PHOTO_FILE: ${{ inputs.photo_file }}
+          TIP_PHOTO_BY: ${{ inputs.photo_by }}
         run: node automation/newsroom.mjs
       # Pictures for articles added by hand (media-pending/news) go up the same way.
       - name: Collect pictures added by hand

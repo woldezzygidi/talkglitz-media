@@ -367,6 +367,16 @@ async function pickPicture(art, pages, accounts, id, own = []) {
     if (p) got.push(p);
   };
   let embed = null;
+  // 0. A picture the editor sent with the tip (TIP_PHOTO_FILE, credited to TIP_PHOTO_BY): still checked.
+  if (process.env.TIP_PHOTO_FILE && existsSync(process.env.TIP_PHOTO_FILE)) {
+    const bytes = readFileSync(process.env.TIP_PHOTO_FILE);
+    const v = await checkImage(bytes, story, `${(art.people ?? [])[0] ?? ''}, a photo supplied by the TalkGlitz editor`);
+    tried.push(`editor's photo: ${v.reason}`);
+    if (v.ok) {
+      const saved = await savePicture(bytes, id).catch(() => null);
+      if (saved) got.push({ ...saved, who: (art.people ?? [])[0] ?? '', by: v.signedBy || process.env.TIP_PHOTO_BY || 'TalkGlitz', kind: 'press', licence: '', origin: 'editor', shows: v.verdict?.who ?? '' });
+    }
+  }
   // a. The people's own posts that the story is about (found in the source articles).
   for (const post of own.filter((o) => o.platform === 'X' || o.platform === 'Instagram')) {
     const acc = accounts.find((a) => [a.x, a.instagram].filter(Boolean).map(flat).includes(flat(post.who)) || flat(a.name) === flat(post.who));
