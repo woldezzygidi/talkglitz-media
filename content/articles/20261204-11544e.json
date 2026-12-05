@@ -42,7 +42,17 @@
       "url": "https://en.wikipedia.org/wiki/Wizkid"
     }
   ],
-  "photo": null,
+  "photo": {
+    "src": "https://img.talkglitz.media/news/20261204-11544e.webp",
+    "width": 1570,
+    "height": 2048,
+    "who": "Wizkid",
+    "by": "Muhammed amine benloulou",
+    "kind": "commons",
+    "licence": "CC BY-SA 4.0",
+    "origin": "https://commons.wikimedia.org/wiki/File:Wizkid_in_Canex_-_Algiers_2025.jpg",
+    "shows": "Wizkid on stage"
+  },
   "embeds": [],
   "publishedAt": "2026-12-04T23:58:25.123Z",
   "words": 319,
@@ -55,5 +65,30 @@
     "longestSharedRun": 12,
     "picture": "none passed"
   },
+  "gallery": [
+    {
+      "src": "https://img.talkglitz.media/news/20261204-11544e-1.webp",
+      "width": 879,
+      "height": 1314,
+      "who": "Wizkid",
+      "by": "Muhammed amine benloulou",
+      "kind": "commons",
+      "licence": "CC BY-SA 4.0",
+      "origin": "https://commons.wikimedia.org/wiki/File:Wizkid_in_Canex_-_Algiers_2025_(cropped).jpg",
+      "shows": "Wizkid holding a microphone on stage"
+    },
+    {
+      "src": "https://img.talkglitz.media/news/20261204-11544e-2.webp",
+      "width": 720,
+      "height": 720,
+      "who": "Wizkid",
+      "by": "TalkGlitz",
+      "kind": "library",
+      "licence": "",
+      "origin": "https://www.instagram.com/tv/Cflb6MvKYtg/",
+      "shows": "Davido and a female fan on stage"
+    }
+  ],
+  "updatedAt": "2026-12-05T18:06:32.276Z",
   "pin": "https://img.talkglitz.media/pins/20261204-11544e.jpg"
 }
