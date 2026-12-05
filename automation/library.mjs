@@ -58,6 +58,19 @@ function search(name, limit) {
   const key = flat(name);
   if (key.length < 4) return [];
   const out = [];
+  // Pictures already used on TalkGlitz stories about this person (including ones the editor supplied).
+  const dir = join(ROOT, 'content/articles');
+  if (existsSync(dir)) {
+    for (const f of readdirSync(dir).filter((x) => x.endsWith('.json'))) {
+      const a = JSON.parse(readFileSync(join(dir, f), 'utf8'));
+      if (a.unpublished) continue;
+      for (const p of [a.photo, ...(a.gallery ?? [])].filter(Boolean)) {
+        if (flat(p.who) === key || (flat(p.who) === '' && (a.people ?? []).some((n) => flat(n) === key))) {
+          out.push({ url: p.src, by: p.by, label: `${name}, picture from TalkGlitz's story "${a.title}" (${p.shows ?? ''})`, origin: `article:${a.id}:${p.src}` });
+        }
+      }
+    }
+  }
   for (const m of [...ig].sort((a, b) => Date.parse(b.timestamp) - Date.parse(a.timestamp))) {
     if (!flat(m.caption).includes(key)) continue;
     const by = ownerFrom(m.caption);

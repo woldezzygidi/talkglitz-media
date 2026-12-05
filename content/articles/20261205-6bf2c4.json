@@ -1,4 +1,6 @@
 {
+  "id": "20261205-6bf2c4",
+  "slug": "francis-odega-explains-why-he-now-rejects-kissing-and-romance-roles-in-nollywood-6bf2c4",
   "title": "Francis Odega explains why he now rejects kissing and romance roles in Nollywood",
   "dek": "The veteran comic actor says fatherhood and personal boundaries mean he turns down scripts with bedroom scenes.",
   "body": [
@@ -13,6 +15,7 @@
     "The actor defended the value of supporting characters, arguing that screen time does not determine an actor's impact. \"There is no small role in a script. Just one line that you deliver in a movie can give you an award. You can play 159 scenes and I play three scenes, and if I play mine well, I can win the award and you will not,\" he said.",
     "Francis Odega rose to widespread prominence after a clip of his performance went viral on the internet, bringing him international recognition and endorsement deals. He added that he remains deeply passionate about his craft and would choose acting again if given another chance to live."
   ],
+  "category": "Nollywood",
   "tags": [
     "Francis Odega",
     "Nollywood",
@@ -21,18 +24,6 @@
   "people": [
     "Francis Odega"
   ],
-  "category": "Nollywood",
-  "risky": false,
-  "words": 343,
-  "overlap": {
-    "ratio": 0.046875,
-    "longest": 13,
-    "copied": [
-      "characters including a lover boy a father a houseboy and a gateman he",
-      "humorously claimed to have featured in about 8 001 gateman roles",
-      "he no longer accepts movie roles involving kissing romance"
-    ]
-  },
   "sources": [
     {
       "name": "Legit.ng",
@@ -51,10 +42,39 @@
       "url": "https://punchng.com/why-i-reject-kissing-bedroom-scenes-in-movies-francis-odega/"
     }
   ],
-  "heldAt": "2026-12-05T21:47:27.541Z",
-  "pictureLog": [
-    "instagram: no official handle on record for Francis Odega",
-    "library https://img.talkglitz.media/2024/09/ezgif-2-1f07980780.jpg.webp: The picture shows Gary Neville, but the story is about Francis Odega. [watermarkOrLogo]",
-    "press https://cdn.legit.ng/images/1120/e3501babf63148da.jpeg?v=1: The image is a collage showing the actor Francis Odega in two different poses. [collageOrGraphic]"
-  ]
+  "photo": {
+    "src": "https://img.talkglitz.media/news/20261205-26c361-a.webp",
+    "width": 627,
+    "height": 417,
+    "who": "Francis Odega",
+    "by": "Film still",
+    "kind": "press",
+    "licence": "",
+    "origin": "supplied by the TalkGlitz editor",
+    "shows": "Francis Odega in his \"Gerrout\" role"
+  },
+  "gallery": [
+    {
+      "src": "https://img.talkglitz.media/news/20261205-26c361.webp",
+      "width": 1280,
+      "height": 720,
+      "who": "Francis Odega",
+      "by": "THE FLICK ONLINE / YouTube",
+      "kind": "press",
+      "licence": "",
+      "origin": "https://www.youtube.com/watch?v=CG5EqyQgkW0",
+      "shows": "actor Francis Odega"
+    }
+  ],
+  "clips": [],
+  "embeds": [],
+  "publishedAt": "2026-12-05T21:51:37.000Z",
+  "words": 343,
+  "checks": {
+    "factCheck": "passed",
+    "outlets": 4,
+    "overlap": 4.7,
+    "longestSharedRun": 13,
+    "picture": "reused from TalkGlitz story 26c361 (editor-supplied still)"
+  }
 }
