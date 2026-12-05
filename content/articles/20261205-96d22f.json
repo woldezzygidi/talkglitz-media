@@ -43,7 +43,17 @@
       "url": "https://en.wikipedia.org/wiki/Femi_Adebayo"
     }
   ],
-  "photo": null,
+  "photo": {
+    "src": "https://img.talkglitz.media/news/20261205-96d22f.webp",
+    "width": 864,
+    "height": 1080,
+    "who": "Femi Adebayo",
+    "by": "TalkGlitz",
+    "kind": "library",
+    "licence": "",
+    "origin": "archive:jubilation-as-king-of-thieves-tops-list-of-highest-grossing-nollywood-movies-in-2022",
+    "shows": "Femi Adebayo standing indoors"
+  },
   "embeds": [],
   "publishedAt": "2026-12-05T16:20:43.781Z",
   "words": 287,
@@ -56,5 +66,19 @@
     "longestSharedRun": 9,
     "picture": "none passed"
   },
+  "gallery": [
+    {
+      "src": "https://img.talkglitz.media/news/20261205-96d22f-1.webp",
+      "width": 788,
+      "height": 444,
+      "who": "Femi Adebayo",
+      "by": "TalkGlitz",
+      "kind": "library",
+      "licence": "",
+      "origin": "archive:the-survival-of-jelili-a-new-plot-to-femi-adebayos-hit-comic-film-jelili",
+      "shows": "Femi Adebayo in costume on a film set with a camera crew"
+    }
+  ],
+  "updatedAt": "2026-12-05T17:55:00.123Z",
   "pin": "https://img.talkglitz.media/pins/20261205-96d22f.jpg"
 }
