@@ -1567,3 +1567,16 @@ button {
 .embed--x .embed__frame { max-width: 34rem; background: transparent; }
 .embed--tiktok .embed__frame { max-width: 22rem; }
 .embed .credit { text-align: center; }
+
+/* TikTok queue (unlisted helper page). */
+.tq__list { list-style: none; padding: 0; margin: 1.5rem 0 3rem; display: grid; gap: 2rem; }
+.tq__item { display: grid; grid-template-columns: minmax(0, 15rem) 1fr; gap: 1.5rem; align-items: start; }
+.tq__video { width: 100%; aspect-ratio: 9 / 16; border-radius: var(--radius-media); background: #000; }
+.tq__day, .tq__label, .tq__meta { color: var(--muted); font-size: 0.85rem; margin: 0 0 0.35rem; }
+.tq__label { text-transform: uppercase; letter-spacing: 0.04em; margin-top: 0.75rem; }
+.tq__title { font-size: 1.25rem; margin: 0 0 0.25rem; }
+.tq__caption { margin: 0 0 0.75rem; white-space: pre-wrap; }
+.tq__actions { display: flex; gap: 0.6rem; flex-wrap: wrap; margin-bottom: 0.75rem; }
+.tq__btn { display: inline-block; padding: 0.6rem 1rem; border-radius: 999px; border: 2px solid var(--ink); color: var(--ink); background: transparent; font: inherit; font-weight: 700; text-decoration: none; cursor: pointer; }
+.tq__btn--solid { background: var(--ink); color: var(--paper); }
+@media (max-width: 40rem) { .tq__item { grid-template-columns: 1fr; } .tq__video { max-width: 20rem; } }

@@ -47,30 +47,28 @@ jobs:
       # Pictures for articles added by hand (media-pending/news) go up the same way.
       - name: Collect pictures added by hand
         run: if ls media-pending/news/* >/dev/null 2>&1; then mkdir -p media-out/news && cp media-pending/news/* media-out/news/ && git rm -rq media-pending; fi
-      - name: Upload the pictures to R2 (img.talkglitz.media/news/…)
-        if: hashFiles('media-out/news/*') != ''
+      # Pinterest images (1000×1500) for any article that doesn't have one yet.
+      - name: Make Pinterest images
+        run: |
+          if grep -L '"pin":' content/articles/*.json 2>/dev/null | grep -q .; then
+            npm install --no-save --no-audit --no-fund playwright@1.56
+            npx playwright install --with-deps chromium >/dev/null
+            node automation/pins.mjs
+          fi
+      - name: Upload pictures to R2 (img.talkglitz.media)
+        if: hashFiles('media-out/**') != ''
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: c3820430abd1f0e741b40b2117dd42f4
-          AWS_DEFAULT_REGION: auto
-          AWS_REQUEST_CHECKSUM_CALCULATION: when_required
-          AWS_RESPONSE_CHECKSUM_VALIDATION: when_required
         run: |
-          set -euo pipefail
-          api=https://api.cloudflare.com/client/v4
-          id=$(curl -fsS "$api/user/tokens/verify" -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" | jq -r '.result.id // empty' || true)
-          [ -n "$id" ] || id=$(curl -fsS "$api/accounts/$CLOUDFLARE_ACCOUNT_ID/tokens/verify" -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" | jq -r '.result.id // empty')
-          secret=$(printf %s "$CLOUDFLARE_API_TOKEN" | sha256sum | cut -d' ' -f1); echo "::add-mask::$secret"
-          AWS_ACCESS_KEY_ID=$id AWS_SECRET_ACCESS_KEY=$secret aws s3 cp media-out/news "s3://talkglitz-photos/news" --recursive \
-            --endpoint-url "https://$CLOUDFLARE_ACCOUNT_ID.r2.cloudflarestorage.com" --only-show-errors \
-            --content-type image/webp --cache-control 'public, max-age=31536000, immutable'
+          automation/upload-r2.sh media-out/news news image/webp
+          automation/upload-r2.sh media-out/pins pins image/jpeg
       - name: Publish
         id: save
         run: |
           set -euo pipefail
           git add content/ reports/ 2>/dev/null || true
           git diff --cached --quiet && { echo "Nothing new"; exit 0; }
-          new=$(git diff --cached --name-only --diff-filter=A -- content/articles | wc -l)
+          new=$(git diff --cached --name-only -- content/articles | wc -l)
           [ "$new" -gt 0 ] || git diff --cached --quiet -- media-pending || new=1
           git config user.name 'TalkGlitz Newsroom'
           git config user.email '41898208+github-actions[bot]@users.noreply.github.com'

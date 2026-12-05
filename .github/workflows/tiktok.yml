@@ -1,0 +1,60 @@
+# A TikTok video for @talkglitz every afternoon, from the day's best TalkGlitz story
+# (automation/tiktok.mjs). Ready by about 4:45pm UK time for posting at 7–8pm;
+# it appears on talkglitz.media/news/tiktok-queue/ with its caption.
+name: TikTok video
+
+on:
+  schedule:
+    - cron: '23 16 * * *'
+  workflow_dispatch:
+    inputs:
+      article:
+        description: Article id to use (leave empty to let it pick)
+        type: string
+        default: ''
+
+concurrency:
+  group: newsroom
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  video:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Install the video tools
+        run: |
+          which ffmpeg || { sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; }
+          npm install --no-save --no-audit --no-fund playwright@1.56
+          npx playwright install --with-deps chromium >/dev/null
+      - name: Make the video
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          MEDIA_DIR: media-out
+        run: node automation/tiktok.mjs ${{ inputs.article }}
+      - name: Upload to R2 (img.talkglitz.media/tiktok/…)
+        if: hashFiles('media-out/tiktok/*') != ''
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: automation/upload-r2.sh media-out/tiktok tiktok video/mp4 attachment
+      - name: Save and rebuild the queue page
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git add content/tiktok
+          git diff --cached --quiet && { echo "No video today"; exit 0; }
+          git config user.name 'TalkGlitz Newsroom'
+          git config user.email '41898208+github-actions[bot]@users.noreply.github.com'
+          git commit -qm "TikTok video for $(date -u +%F)"
+          git pull -q --rebase origin main
+          git push -q origin HEAD:main
+          gh workflow run site-cloudflare.yml --ref main

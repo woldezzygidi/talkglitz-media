@@ -16,7 +16,7 @@ export async function GET() {
     .slice(0, 50)
     .map((a) => {
       const url = `${site.url}/news/${a.slug}`;
-      const image = a.photo?.src ?? `${site.url}/api/share/${a.id}`;
+      const image = a.pin ?? a.photo?.src ?? `${site.url}/api/share/${a.id}`;
       const credit = a.photo ? ` ${photoCredit(a.photo)}.` : '';
       return `    <item>
       <title>${escape(a.title)}</title>
@@ -25,7 +25,7 @@ export async function GET() {
       <pubDate>${new Date(a.publishedAt).toUTCString()}</pubDate>
       <description>${escape(`${a.dek || a.title}${credit}`)}</description>
       <category>${escape(a.category)}</category>
-      <enclosure url="${escape(image)}" type="${a.photo ? 'image/webp' : 'image/jpeg'}" length="0" />
+      <enclosure url="${escape(image)}" type="${!a.pin && a.photo ? 'image/webp' : 'image/jpeg'}" length="0" />
       <media:content url="${escape(image)}" medium="image" />
     </item>`;
     })

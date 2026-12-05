@@ -47,6 +47,8 @@ export interface Article {
   embeds: string[];
   publishedAt: string;
   updatedAt?: string;
+  /** 1000×1500 Pinterest image (automation/pins.mjs). */
+  pin?: string;
   words: number;
 }
 
