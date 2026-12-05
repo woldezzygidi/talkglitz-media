@@ -29,7 +29,8 @@ const used = new Set(all.flatMap(({ a }) => [a.photo, ...(a.gallery ?? [])].filt
 async function save(bytes, name) {
   const sharp = (await import('sharp')).default;
   const img = sharp(bytes).rotate();
-  if (((await img.metadata()).width ?? 0) < 600) return null;
+  const w = (await img.metadata()).width ?? 0;
+  if (w < 450) { log(`   too narrow (${w}px)`); return null; }
   const out = await img.resize({ width: 1600, withoutEnlargement: true }).webp({ quality: 82 }).toBuffer({ resolveWithObject: true });
   writeFileSync(join(OUT, `${name}.webp`), out.data);
   return { src: `${IMG}/news/${name}.webp`, width: out.info.width, height: out.info.height };
@@ -45,7 +46,7 @@ for (const { f, a } of todo) {
     const v = await checkImage(c.url, story, c.label);
     log(`   ${c.kind} ${c.url.slice(0, 90)}: ${v.reason}`);
     if (!v.ok) return;
-    const saved = await save(v.bytes, got.length ? `${a.id}-${got.length}` : a.id).catch(() => null);
+    const saved = await save(v.bytes, got.length ? `${a.id}-${got.length}` : a.id).catch((e) => { log(`   could not save: ${e.message}`); return null; });
     if (!saved) return;
     used.add(c.origin);
     got.push({ ...saved, who: c.who, by: c.by, kind: c.kind, licence: c.licence ?? '', origin: c.origin, shows: v.verdict?.who ?? '' });

@@ -367,7 +367,7 @@ export async function checkImage(url, story, label = '', { key = process.env.GEM
     mime = (r.headers.get('content-type') || 'image/jpeg').split(';')[0];
     if (!/^image\/(jpeg|png|webp)$/.test(mime)) return { ok: false, reason: `not a photo (${mime})` };
     bytes = Buffer.from(await r.arrayBuffer());
-    if (bytes.length < 15000) return { ok: false, reason: 'too small' };
+    if (bytes.length < 8000) return { ok: false, reason: 'too small' };
   } catch (e) {
     return { ok: false, reason: `download failed: ${e.message}` };
   }
