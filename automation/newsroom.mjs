@@ -64,10 +64,20 @@ const recent = published
 const PICK = `You are the news editor of TalkGlitz (talkglitz.media), a Nigerian entertainment and pop culture news site.
 From the fresh headlines, pick the stories most worth a full TalkGlitz article right now.
 
-Score each candidate 1–10 for how much Nigerian readers will want it, using the evidence given:
-strong: several outlets covering it, a trending Google search, a top-tier name (Davido, Wizkid, Burna Boy, Tiwa Savage,
-Rema, Asake, Tems, Ayra Starr, Funke Akindele, BBNaija stars and the like), a first/record/big number, a real development.
-weak: one outlet, minor names, routine announcements, press releases, events listings, lifestyle tips, listicles.
+Score each candidate 1–10 for how much Nigerian readers will want to read and share it.
+What our readers engage with most (TalkGlitz's own Pinterest and Instagram history):
+- stars speaking for themselves: a celebrity revealing, explaining, responding, celebrating or clapping back,
+  in their own words (posts, interviews) — "Omah Lay reveals why he dropped out of school" kind of story;
+- personal milestones and life news of famous people: weddings, babies, birthdays, new homes, cars, gifts, new looks;
+- BBNaija and reality TV stars; Nollywood actors and new films; skit makers; music stars;
+- big moments: firsts, records, awards (Headies, AMVCA, Grammys), major releases, tours, Detty December shows;
+- style: red carpets, owambe and wedding fashion of famous people.
+strong: several outlets covering it, a trending Google search, a well-known name, a real development or a quote worth reading.
+weak: one outlet, minor names, routine announcements (arrivals, sightings, "set to perform"), press releases,
+event listings, lifestyle tips, listicles, chart round-ups when we already covered charts recently.
+
+Variety: readers come for a mix. Prefer a different category and different people from the "Already published" list; do not pick a story about the same person or topic as one published in the last 2 days
+unless it is a genuinely new, big development.
 
 Never pick: hard politics; crime, arrests or allegations involving private people; deaths of private people;
 anything about minors; medical or health claims; rumours from unnamed sources; sponsored content.
@@ -278,6 +288,7 @@ async function pickPicture(art, pages, accounts, id) {
   const keyNames = accounts.flatMap((a) => [a.name.toLowerCase(), ...a.name.toLowerCase().split(' ').filter((w) => w.length > 3)]);
   const attempt = async (cand) => {
     if (!cand.url || tried.length >= 8) return null;
+    if (usedPhotos.has(cand.origin) || usedPhotos.has(cand.url)) { tried.push(`${cand.kind}: already used on a recent story`); return null; }
     const v = await checkImage(cand.url, story, cand.label);
     tried.push(`${cand.kind} ${cand.url.slice(0, 80)}: ${v.reason}`);
     if (!v.ok) return null;
@@ -322,6 +333,8 @@ async function pickPicture(art, pages, accounts, id) {
 }
 
 let made = 0;
+// Pictures used in the last 14 days: a new story gets a different one.
+const usedPhotos = new Set(published.filter((a) => now - Date.parse(a.publishedAt) < 14 * 86400_000).flatMap((a) => [a.photo?.origin, a.photo?.page].filter(Boolean)));
 const covered = published.filter((a) => now - Date.parse(a.publishedAt) < 3 * 86400_000).map((a) => new Set((a.sources ?? []).map((s) => s.url)));
 for (const p of picks) {
   if (made >= allowed) break;
