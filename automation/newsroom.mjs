@@ -192,6 +192,9 @@ function overlap(article, sources) {
   return { ratio: a.length > 8 ? hits / (a.length - 7) : 0, longest, copied: spans.sort((x, y) => y.length - x.length).slice(0, 4) };
 }
 
+/** Undo escapes the model sometimes leaves in its text ("\\u201c" → "“"). */
+const clean = (s) => String(s ?? '').replace(/\\u([0-9a-fA-F]{4})/g, (_, h) => String.fromCharCode(parseInt(h, 16))).replace(/\\n/g, ' ').trim();
+
 const wordCount = (s) => s.split(/\s+/).filter(Boolean).length;
 
 /** Other outlets' copies of the same story (same key words), to read and credit too. */
@@ -568,9 +571,9 @@ for (const p of picks) {
   const article = {
     id,
     slug: `${slugify(art.title)}-${id.slice(-6)}`,
-    title: art.title.trim(),
-    dek: String(art.dek ?? '').trim(),
-    body: art.body.map((b) => (typeof b === 'string' ? b.replace(/\*{1,2}([^*]+)\*{1,2}/g, '$1').trim() : b)),
+    title: clean(art.title),
+    dek: clean(art.dek ?? ''),
+    body: art.body.map((b) => (typeof b === 'string' ? clean(b.replace(/\*{1,2}([^*]+)\*{1,2}/g, '$1')) : { h: clean(b.h) })),
     category: art.category || 'Celebrity',
     tags: (art.tags ?? []).slice(0, 8),
     people: (art.people ?? []).slice(0, 3),
