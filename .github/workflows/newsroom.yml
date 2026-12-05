@@ -18,6 +18,10 @@ on:
         description: A story to develop (a star's own X/Instagram post, or a news link)
         type: string
         default: ''
+      sensitive:
+        description: The editor approves a sensitive tip (written as the public figure's own account)
+        type: boolean
+        default: false
 
 concurrency:
   group: newsroom
@@ -48,6 +52,7 @@ jobs:
           MAX_PER_DAY: '10'
           MAX_PER_RUN: '1'
           TIP_URL: ${{ inputs.tip_url }}
+          TIP_SENSITIVE: ${{ inputs.sensitive && '1' || '0' }}
         run: node automation/newsroom.mjs
       # Pictures for articles added by hand (media-pending/news) go up the same way.
       - name: Collect pictures added by hand

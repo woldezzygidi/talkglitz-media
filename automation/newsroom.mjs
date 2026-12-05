@@ -206,6 +206,15 @@ const host = (u) => { try { return new URL(u).hostname.replace(/^www\./, ''); } 
 // Several links (space-separated) about the same story: the first leads, the rest are read as sources.
 const TIP_ALL = (process.env.TIP_URL ?? '').trim().split(/\s+/).filter(Boolean);
 const TIP = TIP_ALL[0];
+// A sensitive tip the editor has approved (an accusation, a private person involved): written strictly as the
+// named person's own account, the other person never identified, nothing embedded that could show them.
+const SENSITIVE = process.env.TIP_SENSITIVE === '1';
+const SENSITIVE_RULES = `\n\nSENSITIVE STORY (approved by the editor), extra rules:
+- Tell it as the named public figure's own account: every claim about what happened is attributed to them ("Bassey said", "he recalled").
+- Never state an accusation, a crime or anything supernatural as fact; never call the other person a criminal or "juju man" in our own voice (quote it only as the public figure's words).
+- Never name, describe in identifying detail, or speculate about the private person involved.
+- Say plainly when the clip or interview is old or resurfaced, and when it was first told, if the sources say so.
+- Set "risky": false (the editor has approved it under these rules).`;
 let items = [];
 let trends = [];
 let fresh = [];
@@ -478,9 +487,9 @@ for (const p of picks) {
     const edit = last && problems.length && !structural;
     const draft = edit
       ? await gemini(EDIT, `${sourcesText}${bgText}\n\nDRAFT:\n${JSON.stringify(last)}\n\nPROBLEMS:\n- ${problems.join('\n- ')}`, { temperature: 0.2 }).catch(() => null)
-      : await gemini(WRITE, `${sourcesText}${bgText}${single}${problems.length ? `\n\nA previous draft had these problems; avoid them:\n- ${problems.join('\n- ')}` : ''}`, { temperature: 0.6 }).catch(() => null);
+      : await gemini(WRITE, `${sourcesText}${bgText}${single}${SENSITIVE ? SENSITIVE_RULES : ''}${problems.length ? `\n\nA previous draft had these problems; avoid them:\n- ${problems.join('\n- ')}` : ''}`, { temperature: 0.6 }).catch(() => null);
     if (!draft?.title || !Array.isArray(draft.body)) { problems = ['The answer was not valid JSON in the required shape.']; continue; }
-    if (draft.risky) { log(`  skip "${draft.title}": sensitive story`); break; }
+    if (draft.risky && !SENSITIVE) { log(`  skip "${draft.title}": sensitive story`); break; }
     const text = plain(draft.body);
     const n = wordCount(text);
     const ov = overlap(`${draft.title}\n${draft.dek}\n${text}`, [...pages.map((s) => s.text), ...background.map((b) => b.text)]);
@@ -521,11 +530,11 @@ for (const p of picks) {
     if (acc) accounts.push(acc);
   }
   const found = [...new Set(pages.flatMap((s) => s.embeds))];
-  const own = await ownEmbeds(found, accounts);
+  const own = SENSITIVE ? [] : await ownEmbeds(found, accounts);
   if (tipPage?.own && !own.some((o) => o.url === tipPage.own.url)) own.unshift(tipPage.own);
   const pic = await pickPicture(art, pages, accounts, id, own);
   for (const t of pic.tried) log(`      picture: ${t}`);
-  const embeds = [...new Set([...(pic.embed ? [pic.embed] : []), ...own.map((o) => o.url)])].slice(0, 3);
+  const embeds = SENSITIVE ? [] : [...new Set([...(pic.embed ? [pic.embed] : []), ...own.map((o) => o.url)])].slice(0, 3);
   if (!pic.photo) {
     // A story without a picture isn't published.
     log(`  held "${art.title}": no credited picture passed the checks`);
