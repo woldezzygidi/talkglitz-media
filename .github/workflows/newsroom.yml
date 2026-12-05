@@ -4,10 +4,10 @@
 name: Newsroom
 
 on:
-  # Every 4 hours (01:20, 05:20 … 21:20 UTC), one story a run: up to 6 a day,
-  # within the private repo's 2,000 free Actions minutes a month.
+  # Every hour at :17, one story a run, up to 10 a day. (The repo is public, so
+  # Actions minutes are free; hourly also makes up for runs GitHub skips when busy.)
   schedule:
-    - cron: '20 1-23/4 * * *'
+    - cron: '17 * * * *'
   workflow_dispatch:
     inputs:
       dry_run:
@@ -41,7 +41,7 @@ jobs:
           IG_USER_ID: ${{ secrets.IG_USER_ID || '17841402010188718' }}
           DRY_RUN: ${{ inputs.dry_run && '1' || '0' }}
           MEDIA_DIR: media-out
-          MAX_PER_DAY: '6'
+          MAX_PER_DAY: '10'
           MAX_PER_RUN: '1'
         run: node automation/newsroom.mjs
       # Pictures for articles added by hand (media-pending/news) go up the same way.

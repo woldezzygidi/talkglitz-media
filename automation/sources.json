@@ -30,32 +30,12 @@
       "url": "https://nollywoodreinvented.com/feed"
     },
     {
-      "name": "Pulse Nigeria",
-      "url": "https://www.pulse.ng/rss"
-    },
-    {
       "name": "Daily Post",
       "url": "https://dailypost.ng/category/entertainment/feed/"
     },
     {
       "name": "Information Nigeria",
       "url": "https://www.informationng.com/feed"
-    },
-    {
-      "name": "The Nation",
-      "url": "https://thenationonlineng.net/category/entertainment/feed/"
-    },
-    {
-      "name": "Guardian Life",
-      "url": "https://guardian.ng/life/feed/"
-    },
-    {
-      "name": "Tribune",
-      "url": "https://tribuneonlineng.com/category/entertainment/feed/"
-    },
-    {
-      "name": "Nollywood Post",
-      "url": "https://nollywoodpost.com/feed/"
     }
   ],
   "googleNews": [

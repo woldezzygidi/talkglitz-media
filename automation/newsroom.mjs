@@ -71,7 +71,8 @@ What our readers engage with most (TalkGlitz's own Pinterest and Instagram histo
 - personal milestones and life news of famous people: weddings, babies, birthdays, new homes, cars, gifts, new looks;
 - BBNaija and reality TV stars; Nollywood actors and new films; skit makers; music stars;
 - big moments: firsts, records, awards (Headies, AMVCA, Grammys), major releases, tours, Detty December shows;
-- style: red carpets, owambe and wedding fashion of famous people.
+- style: red carpets, runway, owambe and wedding fashion of famous people;
+- viral moments: a trending sound, dance, skit or clip explained — who is behind it and where it came from.
 strong: several outlets covering it, a trending Google search, a well-known name, a real development or a quote worth reading.
 weak: one outlet, minor names, routine announcements (arrivals, sightings, "set to perform"), press releases,
 event listings, lifestyle tips, listicles, chart round-ups when we already covered charts recently.
