@@ -14,7 +14,7 @@ export interface ArticlePhoto {
   width?: number;
   height?: number;
   /** instagram: the person's official account; commons: free licence; press: owner named by the outlet. */
-  kind?: 'instagram' | 'x' | 'commons' | 'press';
+  kind?: 'instagram' | 'x' | 'commons' | 'press' | 'library';
   /** The picture's owner, shown as the credit (never a link). */
   by: string;
   licence?: string;

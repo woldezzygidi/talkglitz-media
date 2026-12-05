@@ -29,6 +29,7 @@ import { readFileSync, writeFileSync, readdirSync, mkdirSync, existsSync } from 
 import { createHash } from 'node:crypto';
 import { addSignals, articlePage, checkImage, coverage, gather, gemini, log, shortSite, words, wikipedia } from './feeds.mjs';
 import { findPhoto, instagramPosts, officialAccounts, postMedia } from './photos.mjs';
+import { libraryPhotos } from './library.mjs';
 
 const ROOT = new URL('../content/', import.meta.url);
 const ARTICLES = new URL('articles/', ROOT);
@@ -356,7 +357,14 @@ async function pickPicture(art, pages, accounts, id, own = []) {
     if (!c) continue;
     await add({ url: c.src, label: `${c.who} (Wikimedia Commons photo linked to their Wikidata entry, file: ${decodeURIComponent(c.src.split('/').pop())})`, kind: 'commons', who: c.who, by: c.by, licence: c.licence, origin: c.page });
   }
-  // c. A photo printed in a source article with its owner named in the caption.
+  // c. TalkGlitz's own library: the saved @talkglitz Instagram posts and the old site's photos.
+  for (const acc of accounts) {
+    for (const c of libraryPhotos(acc.name, 8)) {
+      if (got.length >= 2) break;
+      await add({ url: c.url, label: c.label, kind: 'library', who: acc.name, by: c.by, origin: c.origin });
+    }
+  }
+  // d. A photo printed in a source article with its owner named in the caption.
   if (FAIR_USE && !got.length) {
     for (const pg of pages) {
       for (const ph of pg.photos ?? []) {

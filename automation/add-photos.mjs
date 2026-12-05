@@ -4,12 +4,14 @@
 // logo, text, collage or AI look) and must have a named owner. Order:
 //   1. the people's own posts embedded in the article (Instagram / X);
 //   2. freely licensed Wikimedia Commons photos of them (Wikidata's photo, then a file search);
-//   3. photos in the source articles whose caption names the person and the owner (not agencies).
+//   3. TalkGlitz's own library (saved @talkglitz Instagram posts, the old site's photos);
+//   4. photos in the source articles whose caption names the person and the owner (not agencies).
 // Saves to media-out/news/<id>[-n].webp (the workflow uploads them) and updates the article.
 import { readdirSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { articlePage, checkImage, log } from './feeds.mjs';
 import { commonsSearch, findPhoto, postMedia } from './photos.mjs';
+import { libraryPhotos } from './library.mjs';
 
 const ROOT = new URL('..', import.meta.url).pathname;
 const ARTICLES = join(ROOT, 'content/articles');
@@ -61,7 +63,14 @@ for (const { f, a } of todo) {
     const cands = [await findPhoto(name).catch(() => null), ...(await commonsSearch(name).catch(() => []))].filter(Boolean);
     for (const c of cands) await tryOne({ url: c.src, kind: 'commons', who: c.who, by: c.by, licence: c.licence, origin: c.page, label: `${c.who} (Wikimedia Commons, file: ${decodeURIComponent(c.page.split('File:').pop() ?? '')})` });
   }
-  // 3. Credited photos in the source articles.
+  // 3. TalkGlitz's own library (saved Instagram posts and the old site's photos).
+  for (const name of people) {
+    for (const c of libraryPhotos(name, 10)) {
+      if (got.length >= 3) break;
+      await tryOne({ url: c.url, kind: 'library', who: name, by: c.by, origin: c.origin, label: c.label });
+    }
+  }
+  // 4. Credited photos in the source articles.
   if (!got.length) {
     const names = people.flatMap((n) => [n.toLowerCase(), ...n.toLowerCase().split(' ').filter((w) => w.length > 3)]);
     for (const s of (a.sources ?? []).filter((s) => !/wikipedia/i.test(s.name)).slice(0, 6)) {
