@@ -40,6 +40,13 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           MEDIA_DIR: media-out
         run: node automation/tiktok.mjs ${{ inputs.article }}
+      - name: Keep a copy with the run (for uploading by hand)
+        if: hashFiles('media-out/tiktok/*') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: tiktok-video
+          path: media-out/tiktok/*.mp4
+          retention-days: 7
       - name: Upload to R2 (img.talkglitz.media/tiktok/…)
         if: hashFiles('media-out/tiktok/*') != ''
         env:
