@@ -49,15 +49,16 @@
     }
   ],
   "photo": {
-    "src": "https://img.talkglitz.media/2023/04/Jade-Osiberu-Nigerian-filmmaker.jpeg.webp",
+    "url": "https://img.talkglitz.media/2023/04/Jade-Osiberu-Nigerian-filmmaker.jpeg.webp",
+    "src": "https://img.talkglitz.media/news/20261205-a9fa49.webp",
     "width": 1080,
     "height": 1349,
     "who": "Jáde Osiberu",
     "by": "Aham Ibeleme",
     "kind": "library",
     "licence": "",
-    "origin": "archive:jade-osiberu",
-    "shows": "Jade Osiberu, studio portrait"
+    "origin": "archive:jade-osiberu-announces-upcoming-projects-after-the-success-of-gangs-of-lagos",
+    "shows": "film director Jade Osiberu posing in a patterned top and red trousers"
   },
   "gallery": [],
   "clips": [
@@ -84,5 +85,6 @@
     "longestSharedRun": 9,
     "picture": "library: Akorede Ajayi sitting in a chair wearing glasses and a blue shirt"
   },
+  "updatedAt": "2026-12-05T20:39:29.757Z",
   "pin": "https://img.talkglitz.media/pins/20261205-a9fa49.jpg"
 }
