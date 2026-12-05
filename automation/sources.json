@@ -36,6 +36,18 @@
     {
       "name": "Information Nigeria",
       "url": "https://www.informationng.com/feed"
+    },
+    {
+      "name": "MyJoyOnline Entertainment",
+      "url": "https://www.myjoyonline.com/entertainment/feed/"
+    },
+    {
+      "name": "GhanaWeb Entertainment",
+      "url": "https://www.ghanaweb.com/GhanaHomePage/entertainment/rss"
+    },
+    {
+      "name": "Ghana Music",
+      "url": "https://www.ghanamusic.com/feed/"
     }
   ],
   "googleNews": [
@@ -44,7 +56,8 @@
     "\"Funke Akindele\" OR \"Toyin Abraham\" OR \"Mercy Eke\" OR \"Regina Daniels\" OR Portable OR \"Nigerian skit\"",
     "BBNaija OR \"Big Brother Naija\" OR \"reality star\" Nigeria",
     "Nollywood actress OR actor reveals OR celebrates OR wedding OR baby",
-    "\"Detty December\" OR Headies OR AMVCA OR \"Afrobeats\" award"
+    "\"Detty December\" OR Headies OR AMVCA OR \"Afrobeats\" award",
+    "Sarkodie OR \"Shatta Wale\" OR \"Stonebwoy\" OR \"Black Sherif\" OR \"King Promise\" OR Diamond Platnumz OR \"Tyla\""
   ],
   "googleTrendsGeo": "NG"
 }
