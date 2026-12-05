@@ -361,7 +361,8 @@ export async function wikipedia(name) {
  */
 export async function checkImage(url, story, label = '', { key = process.env.GEMINI_API_KEY, models = (process.env.VISION_MODELS || 'gemini-3.5-flash,gemini-3.8-flash,gemini-3.5-flash,gemini-3.8-flash,gemini-3.5-flash-lite').split(',').map((s) => s.trim()) } = {}) {
   let bytes, mime;
-  try {
+  if (Buffer.isBuffer(url)) { bytes = url; mime = 'image/jpeg'; } // a panel cut from a stacked picture
+  else try {
     const r = await fetch(url, { headers: { 'User-Agent': BROWSER_UA }, signal: AbortSignal.timeout(20000) });
     if (!r.ok) return { ok: false, reason: `download ${r.status}` };
     mime = (r.headers.get('content-type') || 'image/jpeg').split(';')[0];
@@ -404,6 +405,13 @@ Answer JSON only:
       if (!res.ok || !text) throw new Error(`${model} ${res.status} ${j.error?.message?.slice(0, 80) ?? j.candidates?.[0]?.finishReason ?? ''}`);
       const v = JSON.parse(text.replace(/^```(?:json)?|```$/g, '').trim());
       const ok = v.fits === true && !v.faceCut && (!v.watermarkOrLogo || (v.markIsPersonName === true && !!v.markText)) && !v.textOverlay && !v.collageOrGraphic && !v.aiGenerated;
+      if (!ok && v.collageOrGraphic && !Buffer.isBuffer(url) && !v.watermarkOrLogo && !v.textOverlay) {
+        // Stills stacked into one picture: check each panel on its own and keep the first good one.
+        for (const panel of (await splitStack(bytes).catch(() => [])).slice(0, 3)) {
+          const pv = await checkImage(panel, story, label, { key, models });
+          if (pv.ok) return { ...pv, reason: 'passed (one panel of a stacked picture)' };
+        }
+      }
       const flags = ['watermarkOrLogo', 'textOverlay', 'collageOrGraphic', 'aiGenerated', 'faceCut'].filter((k) => v[k]).join(', ');
       // A photographer's own signature on the picture: allowed, and they get the credit.
       const signedBy = v.watermarkOrLogo && v.markIsPersonName ? String(v.markText).replace(/^(©|photo:?|by)\s*/i, '').trim().replace(/\b\w/g, (c) => c.toUpperCase()) : '';
@@ -439,4 +447,44 @@ export async function readImageText(url, { key = process.env.GEMINI_API_KEY } = 
     /* none */
   }
   return '';
+}
+
+/**
+ * A tall picture made of stills stacked on top of each other (common in film promo posts):
+ * finds the hard horizontal seams and returns each panel as its own JPEG, or [] if it isn't one.
+ */
+export async function splitStack(bytes) {
+  const sharp = (await import('sharp')).default;
+  const img = sharp(bytes).rotate();
+  const { width = 0, height = 0 } = await img.metadata();
+  if (!width || height < width * 0.9) return [];
+  const W = 200;
+  const H = Math.round((height / width) * W);
+  const { data } = await img.clone().resize(W, H).greyscale().raw().toBuffer({ resolveWithObject: true });
+  const diff = [];
+  for (let y = 1; y < H; y++) {
+    let d = 0;
+    for (let x = 0; x < W; x++) d += Math.abs(data[y * W + x] - data[(y - 1) * W + x]);
+    diff.push({ y, d: d / W });
+  }
+  const sorted = diff.map((r) => r.d).sort((a, b) => a - b);
+  const median = sorted[Math.floor(sorted.length / 2)] || 1;
+  // Seams: rows far sharper than normal, at least 15% of the height apart.
+  const seams = [];
+  for (const r of [...diff].sort((a, b) => b.d - a.d)) {
+    if (r.d < median * 6 || r.d < 20) break;
+    if (r.y < H * 0.15 || r.y > H * 0.85 || seams.some((s) => Math.abs(s - r.y) < H * 0.15)) continue;
+    seams.push(r.y);
+    if (seams.length >= 3) break;
+  }
+  if (!seams.length) return [];
+  const cuts = [0, ...seams.sort((a, b) => a - b).map((y) => Math.round((y / H) * height)), height];
+  const panels = [];
+  for (let i = 0; i < cuts.length - 1; i++) {
+    const top = cuts[i] + 2;
+    const h = cuts[i + 1] - cuts[i] - 4;
+    if (h < width * 0.3) continue;
+    panels.push(await sharp(bytes).rotate().extract({ left: 0, top, width, height: h }).jpeg({ quality: 90 }).toBuffer());
+  }
+  return panels.length >= 2 ? panels : [];
 }
