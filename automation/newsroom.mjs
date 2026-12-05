@@ -358,10 +358,10 @@ async function pickPicture(art, pages, accounts, id, own = []) {
     await add({ url: c.src, label: `${c.who} (Wikimedia Commons photo linked to their Wikidata entry, file: ${decodeURIComponent(c.src.split('/').pop())})`, kind: 'commons', who: c.who, by: c.by, licence: c.licence, origin: c.page });
   }
   // c. TalkGlitz's own library: the saved @talkglitz Instagram posts and the old site's photos.
-  for (const acc of accounts) {
-    for (const c of libraryPhotos(acc.name, 8)) {
+  for (const name of [...new Set([...accounts.map((x) => x.name), ...(art.people ?? [])])]) {
+    for (const c of libraryPhotos(name, 8)) {
       if (got.length >= 2) break;
-      await add({ url: c.url, label: c.label, kind: 'library', who: acc.name, by: c.by, origin: c.origin });
+      await add({ url: c.url, label: c.label, kind: 'library', who: name, by: c.by, origin: c.origin });
     }
   }
   // d. A photo printed in a source article with its owner named in the caption.

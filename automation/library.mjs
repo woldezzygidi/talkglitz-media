@@ -42,6 +42,14 @@ function load() {
  * `by` is the owner named in the caption when there is one, otherwise TalkGlitz.
  */
 export function libraryPhotos(name, limit = 12) {
+  const found = search(name, limit);
+  // Nothing under the full name: try a distinctive surname ("Odega"), which the old site often used alone.
+  const last = String(name).trim().split(/\s+/).pop();
+  if (!found.length && String(name).includes(' ') && last.length >= 5) return search(last, limit).map((c) => ({ ...c, label: `${name} (matched by surname "${last}"): ${c.label}` }));
+  return found;
+}
+
+function search(name, limit) {
   load();
   const key = flat(name);
   if (key.length < 4) return [];

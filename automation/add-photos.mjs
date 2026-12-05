@@ -10,7 +10,7 @@
 import { readdirSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { articlePage, checkImage, log } from './feeds.mjs';
-import { commonsSearch, findPhoto, postMedia } from './photos.mjs';
+import { commonsSearch, findPhoto, officialAccounts, postMedia } from './photos.mjs';
 import { libraryPhotos } from './library.mjs';
 
 const ROOT = new URL('..', import.meta.url).pathname;
@@ -39,7 +39,12 @@ async function save(bytes, name) {
 for (const { f, a } of todo) {
   log(`== ${a.title}`);
   const story = `${a.title}. ${a.dek}`;
-  const people = a.people?.length ? a.people : [];
+  // Their best-known names too (Wikidata label): "Ayodeji Ibrahim Balogun" is searched as "Wizkid".
+  const people = [];
+  for (const n of a.people ?? []) {
+    const acc = await officialAccounts(n).catch(() => null);
+    for (const x of [acc?.name, n]) if (x && !people.includes(x)) people.push(x);
+  }
   const got = [];
   const tryOne = async (c) => {
     if (got.length >= 3 || used.has(c.origin)) return;
