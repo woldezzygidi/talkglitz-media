@@ -137,7 +137,8 @@ Shape:
 
 Return JSON only: {"title":"","dek":"","body":["paragraph", {"h":"subhead"}, "paragraph"],"tags":[],"people":[],"category":"","risky":false}`;
 
-const EDIT = `You are the copy editor at TalkGlitz. Fix the DRAFT so every problem listed is gone, using the SOURCES and
+const EDIT = `You are the copy editor at TalkGlitz. Fix the DRAFT so every problem listed is gone (rephrase any copied
+wording completely in fresh words and a different sentence order, keeping the facts), using the SOURCES and
 BACKGROUND (B). For each problem: delete the sentence or phrase, or attribute it to the outlet or person by name, or
 rewrite it to say only what two or more sources confirm. Remove hype and interpretation. Keep everything else as it is,
 in the same JSON shape. Never add new facts. Return JSON only, the whole corrected article.`;
@@ -177,11 +178,15 @@ function overlap(article, sources) {
   const grams = new Set();
   for (let i = 0; i + 8 <= src.length; i++) grams.add(src.slice(i, i + 8).join(' '));
   const a = toks(article);
-  let hits = 0, run = 0, longest = 0;
+  let hits = 0, run = 0, longest = 0, start = -1;
+  const spans = [];
   for (let i = 0; i + 8 <= a.length; i++) {
-    if (grams.has(a.slice(i, i + 8).join(' '))) { hits++; run++; longest = Math.max(longest, run + 7); } else run = 0;
+    if (grams.has(a.slice(i, i + 8).join(' '))) { if (!run) start = i; hits++; run++; longest = Math.max(longest, run + 7); }
+    else { if (run) spans.push(a.slice(start, start + run + 7).join(' ')); run = 0; }
   }
-  return { ratio: a.length > 8 ? hits / (a.length - 7) : 0, longest };
+  if (run) spans.push(a.slice(start, start + run + 7).join(' '));
+  // The copied phrases, longest first, so the writer knows exactly what to rephrase.
+  return { ratio: a.length > 8 ? hits / (a.length - 7) : 0, longest, copied: spans.sort((x, y) => y.length - x.length).slice(0, 4) };
 }
 
 const wordCount = (s) => s.split(/\s+/).filter(Boolean).length;
@@ -368,13 +373,13 @@ async function pickPicture(art, pages, accounts, id, own = []) {
   };
   let embed = null;
   // 0. A picture the editor sent with the tip (TIP_PHOTO_FILE, credited to TIP_PHOTO_BY): still checked.
-  if (process.env.TIP_PHOTO_FILE && existsSync(process.env.TIP_PHOTO_FILE)) {
-    const bytes = readFileSync(process.env.TIP_PHOTO_FILE);
+  for (const file of (process.env.TIP_PHOTO_FILE ?? '').split(',').map((x) => x.trim()).filter((x) => x && existsSync(x))) {
+    const bytes = readFileSync(file);
     const v = await checkImage(bytes, story, `${(art.people ?? [])[0] ?? ''}, a photo supplied by the TalkGlitz editor`);
     tried.push(`editor's photo: ${v.reason}`);
     if (v.ok) {
-      const saved = await savePicture(bytes, id).catch(() => null);
-      if (saved) got.push({ ...saved, who: (art.people ?? [])[0] ?? '', by: v.signedBy || process.env.TIP_PHOTO_BY || 'TalkGlitz', kind: 'press', licence: '', origin: 'editor', shows: v.verdict?.who ?? '' });
+      const saved = await savePicture(bytes, got.length ? `${id}-${got.length}` : id).catch(() => null);
+      if (saved) got.push({ ...saved, who: (art.people ?? [])[0] ?? '', by: v.signedBy || process.env.TIP_PHOTO_BY || 'TalkGlitz', kind: 'press', licence: '', origin: `editor:${file}`, shows: v.verdict?.who ?? '' });
     }
   }
   // a. The people's own posts that the story is about (found in the source articles).
@@ -520,10 +525,10 @@ for (const p of picks) {
       ...thin.map((c) => `Only one source supports this, and it is stated as fact: "${String(c.claim).slice(0, 160)}". Drop it, or attribute it to the outlet/person by name.`),
       ...(!claims.length ? ['fact-check listed no claims'] : []),
       ...(n < (TIP ? 150 : 220) ? [`Too short (${n} words); write ${TIP ? '200' : '300'}–700 words.`] : []),
-      ...(ov.ratio > 0.06 || ov.longest >= 15 ? [`Too close to the sources' wording (${Math.round(ov.ratio * 100)}% shared phrasing, longest copied run ${ov.longest} words). Rewrite in your own words.`] : []),
+      ...(ov.ratio > 0.06 || ov.longest >= 15 ? [`Too close to the sources' wording (${Math.round(ov.ratio * 100)}% shared phrasing, longest copied run ${ov.longest} words). Rewrite in your own words, especially: ${ov.copied.map((c) => `"${c}"`).join('; ')}.`] : []),
     ];
     last = draft;
-    structural = n < (TIP ? 150 : 220) || ov.ratio > 0.06 || ov.longest >= 15;
+    structural = n < (TIP ? 150 : 220) || ov.ratio > 0.25;
     log(`  ${edit ? 'edit' : 'draft'} ${attempt + 1} "${draft.title}": ${n} words, ${pages.length} outlets, ${claims.length} claims, overlap ${Math.round(ov.ratio * 100)}%/${ov.longest}, ${problems.length} problem(s)`);
     for (const pr of problems) log(`      - ${pr}`);
     if (!problems.length) art = { ...draft, words: n, overlap: ov };
