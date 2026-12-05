@@ -42,7 +42,17 @@
       "url": "https://en.wikipedia.org/wiki/Francis_Odega"
     }
   ],
-  "photo": null,
+  "photo": {
+    "src": "https://img.talkglitz.media/news/20261205-26c361.webp",
+    "width": 1280,
+    "height": 720,
+    "who": "Francis Odega",
+    "by": "THE FLICK ONLINE / YouTube",
+    "kind": "press",
+    "licence": "",
+    "origin": "https://www.youtube.com/watch?v=CG5EqyQgkW0",
+    "shows": "actor Francis Odega"
+  },
   "gallery": [],
   "clips": [],
   "embeds": [],
@@ -57,7 +67,6 @@
     "longestSharedRun": 10,
     "picture": "none passed"
   },
-  "pin": "https://img.talkglitz.media/pins/20261205-26c361.jpg",
-  "unpublished": true,
-  "unpublishedReason": "No credited picture found (Dec 2026); held until one is."
+  "updatedAt": "2026-12-05T18:23:34.482Z",
+  "pin": "https://img.talkglitz.media/pins/20261205-26c361.jpg"
 }
