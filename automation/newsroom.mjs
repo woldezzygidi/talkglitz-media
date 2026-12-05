@@ -203,7 +203,9 @@ const host = (u) => { try { return new URL(u).hostname.replace(/^www\./, ''); } 
 
 // A tip from the editor (TIP_URL: a star's own X or Instagram post, or a news link) skips the
 // search and the pick: it is reported, written and checked the same way, and published whatever the daily count.
-const TIP = process.env.TIP_URL?.trim();
+// Several links (space-separated) about the same story: the first leads, the rest are read as sources.
+const TIP_ALL = (process.env.TIP_URL ?? '').trim().split(/\s+/).filter(Boolean);
+const TIP = TIP_ALL[0];
 let items = [];
 let trends = [];
 let fresh = [];
@@ -420,8 +422,8 @@ for (const p of picks) {
   if (made >= allowed && !TIP) break;
   const item = fresh[p.index];
   // Report it: every outlet we already have on it, plus Google News coverage.
-  const more = await coverage(item.search || item.title);
-  const copies = [item, ...sameStory(item, items), ...sameStory(item, more), ...more.filter((m) => {
+  const more = [...TIP_ALL.slice(1).map((link) => ({ title: item.title, link, source: host(link), content: '' })), ...(await coverage(item.search || item.title))];
+  const copies = [item, ...(TIP ? more.slice(0, TIP_ALL.length - 1) : []), ...sameStory(item, items), ...sameStory(item, more), ...more.filter((m) => {
     const w = words(m.title); let n = 0; for (const k of words(item.title)) if (w.has(k)) n++; return n >= 3;
   })];
   const pages = tipPage ? [tipPage] : [];
