@@ -305,6 +305,8 @@ async function pickPicture(art, pages, accounts, id, own = []) {
   const attempt = async (cand) => {
     if (!cand.url || tried.length >= 14) return null;
     if (usedPhotos.has(cand.origin) || usedPhotos.has(cand.url)) { tried.push(`${cand.kind}: already used on a recent story`); return null; }
+    const key = (o) => String(o ?? '').replace(/^.*File:/, '').replace(/[_ ]?\((cropped|crop)[^)]*\)/i, '').replace(/\.\w+$/, '').toLowerCase();
+    if (got.some((g) => key(g.origin) === key(cand.origin))) return null; // same photo, another crop
     const v = await checkImage(cand.url, story, cand.label);
     tried.push(`${cand.kind} ${cand.url.slice(0, 80)}: ${v.reason}`);
     if (!v.ok) return null;
@@ -482,6 +484,11 @@ for (const p of picks) {
   const pic = await pickPicture(art, pages, accounts, id, own);
   for (const t of pic.tried) log(`      picture: ${t}`);
   const embeds = [...new Set([...(pic.embed ? [pic.embed] : []), ...own.map((o) => o.url)])].slice(0, 3);
+  if (!pic.photo) {
+    // A story without a picture isn't published.
+    log(`  held "${art.title}": no credited picture passed the checks`);
+    continue;
+  }
   if (found.length) log(`      embeds: ${embeds.length} of ${found.length} are the people's own posts`);
 
   const article = {

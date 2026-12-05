@@ -21,6 +21,10 @@ const AGENCY = /getty|afp|reuters|associated press|\bap\b|shutterstock|alamy|ist
 const flat = (v) => String(v ?? '').toLowerCase().normalize('NFKD').replace(/[^a-z0-9]/g, '');
 mkdirSync(OUT, { recursive: true });
 
+/** "File:X_(cropped).jpg" and "File:X.jpg" are the same photo. */
+const photoKey = (o) => String(o ?? '').replace(/^.*File:/, '').replace(/[_ ]?\((cropped|crop)[^)]*\)/i, '').replace(/\.\w+$/, '').toLowerCase();
+
+
 const all = readdirSync(ARTICLES).filter((f) => f.endsWith('.json')).map((f) => ({ f, a: JSON.parse(readFileSync(join(ARTICLES, f), 'utf8')) }));
 const ids = process.argv.slice(2);
 const todo = ids.length ? all.filter(({ a }) => ids.includes(a.id)) : all.filter(({ a }) => !a.photo);
@@ -47,7 +51,7 @@ for (const { f, a } of todo) {
   }
   const got = [];
   const tryOne = async (c) => {
-    if (got.length >= 3 || used.has(c.origin)) return;
+    if (got.length >= 3 || used.has(c.origin) || got.some((g) => photoKey(g.origin) === photoKey(c.origin))) return;
     const v = await checkImage(c.url, story, c.label);
     log(`   ${c.kind} ${c.url.slice(0, 90)}: ${v.reason}`);
     if (!v.ok) return;
