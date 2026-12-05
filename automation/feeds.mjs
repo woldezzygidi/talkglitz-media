@@ -383,6 +383,7 @@ Answer JSON only:
 "textOverlay": true if headline text, captions, quotes or graphics are overlaid,
 "collageOrGraphic": true if it is a collage, side-by-side split, poster, flyer, album cover, screenshot or designed graphic rather than one photograph,
 "aiGenerated": true if it looks AI-generated, illustrated or heavily filtered,
+"faceCut": true if the main person's face is cut off by the edge of the picture (forehead/eyes/mouth missing),
 "who": "what is shown, briefly",
 "reason": "one short sentence"}`;
   for (const model of models) {
@@ -400,7 +401,7 @@ Answer JSON only:
       const text = (j.candidates?.[0]?.content?.parts ?? []).map((p) => p.text ?? '').join('');
       if (!res.ok || !text) throw new Error(`${model} ${res.status} ${j.error?.message?.slice(0, 80) ?? j.candidates?.[0]?.finishReason ?? ''}`);
       const v = JSON.parse(text.replace(/^```(?:json)?|```$/g, '').trim());
-      const ok = v.fits === true && !v.watermarkOrLogo && !v.textOverlay && !v.collageOrGraphic && !v.aiGenerated;
+      const ok = v.fits === true && !v.faceCut && !v.watermarkOrLogo && !v.textOverlay && !v.collageOrGraphic && !v.aiGenerated;
       return { ok, bytes, mime, verdict: v, reason: ok ? 'passed' : v.reason || 'failed the picture rules' };
     } catch (e) {
       lastError = e.message;

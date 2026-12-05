@@ -439,6 +439,7 @@ button {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: 50% 22%;
 }
 
 .lead__meta,
@@ -594,6 +595,7 @@ button {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: 50% 22%;
 }
 
 .card__sticker {
@@ -1525,7 +1527,8 @@ button {
   width: 100%;
   height: auto;
   max-height: 34rem;
-  object-fit: cover;
+  /* Never crop: a tall photo is shown whole (with side space), so faces stay in. */
+  object-fit: contain;
   border-radius: var(--radius-media);
   background: var(--wash);
 }
