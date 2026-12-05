@@ -538,6 +538,8 @@ for (const p of picks) {
   if (!pic.photo) {
     // A story without a picture isn't published.
     log(`  held "${art.title}": no credited picture passed the checks`);
+    mkdirSync('reports/newsroom-held', { recursive: true });
+    writeFileSync(`reports/newsroom-held/${id}.json`, `${JSON.stringify({ ...art, sources: pages.map((x) => ({ name: x.name, url: x.url })), heldAt: new Date().toISOString(), pictureLog: pic.tried }, null, 2)}\n`);
     continue;
   }
   if (found.length) log(`      embeds: ${embeds.length} of ${found.length} are the people's own posts`);

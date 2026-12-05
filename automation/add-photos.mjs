@@ -54,14 +54,14 @@ for (const { f, a } of todo) {
   }
   const got = [];
   const tryOne = async (c) => {
-    if (got.length >= 3 || used.has(c.origin) || got.some((g) => photoKey(g.origin) === photoKey(c.origin))) return;
+    if (got.length >= 4 || used.has(c.origin) || got.some((g) => photoKey(g.origin) === photoKey(c.origin) && !/(x|twitter|instagram)\.com\//.test(c.origin)) || got.some((g) => g.url === c.url)) return;
     const v = await checkImage(c.url, story, c.label);
     log(`   ${c.kind} ${c.url.slice(0, 90)}: ${v.reason}`);
     if (!v.ok) return;
     const saved = await save(v.bytes, got.length ? `${a.id}-${got.length}` : a.id).catch((e) => { log(`   could not save: ${e.message}`); return null; });
     if (!saved) return;
-    used.add(c.origin);
-    got.push({ ...saved, who: c.who, by: v.signedBy || c.by, kind: c.kind, licence: c.licence ?? '', origin: c.origin, shows: v.verdict?.who ?? '' });
+    if (!/(x|twitter|instagram)\.com\//.test(c.origin)) used.add(c.origin);
+    got.push({ url: c.url, ...saved, who: c.who, by: v.signedBy || c.by, kind: c.kind, licence: c.licence ?? '', origin: c.origin, shows: v.verdict?.who ?? '' });
   };
   // 0. A picture the editor found. A YouTube thumbnail is credited to its channel.
   if (given[a.id]) {
@@ -85,7 +85,7 @@ for (const { f, a } of todo) {
     const platform = /instagram/.test(url) ? 'Instagram' : 'X';
     const name = people[0] ?? m?.[1] ?? '';
     const media = await postMedia(url);
-    for (const ph of media.photos.slice(0, 2)) await tryOne({ url: ph, kind: platform === 'X' ? 'x' : 'instagram', who: name, by: `${name} / ${platform}`, origin: url, label: `${name}, from their own ${platform} post` });
+    for (const ph of media.photos.slice(0, 4)) await tryOne({ url: ph, kind: platform === 'X' ? 'x' : 'instagram', who: name, by: `${name} / ${platform}`, origin: url, label: `${name}, from their own ${platform} post` });
   }
   // 2. Commons.
   for (const name of people) {
