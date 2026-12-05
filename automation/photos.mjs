@@ -191,3 +191,27 @@ export async function commonsSearch(name, limit = 6) {
   }
   return out;
 }
+
+/** What a post says: {platform, handle, name, text, date, photos, videos}, or null. */
+export async function postText(url) {
+  const x = url.match(/(?:x|twitter)\.com\/\w+\/status\/(\d+)/);
+  const ig = url.match(/instagram\.com\/(?:[\w.]+\/)?(?:p|reel|reels|tv)\/([\w-]{5,})/);
+  try {
+    if (x) {
+      const token = ((Number(x[1]) / 1e15) * Math.PI).toString(36).replace(/(0+|\.)/g, '');
+      const j = await (await fetch(`https://cdn.syndication.twimg.com/tweet-result?id=${x[1]}&lang=en&token=${token}`, { signal: AbortSignal.timeout(15000) })).json();
+      const media = await postMedia(url);
+      return { platform: 'X', handle: j.user?.screen_name ?? '', name: j.user?.name ?? '', text: String(j.text ?? '').replace(/https:\/\/t\.co\/\w+/g, '').trim(), date: j.created_at ? new Date(j.created_at).toUTCString().slice(0, 16) : '', ...media };
+    }
+    if (ig) {
+      const html = await (await fetch(`https://www.instagram.com/p/${ig[1]}/embed/captioned/`, { headers: { 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130 Safari/537.36' }, signal: AbortSignal.timeout(15000) })).text();
+      const handle = html.match(/class="UsernameText"[^>]*>([^<]+)</)?.[1] ?? '';
+      const caption = (html.match(/<div class="Caption"[^>]*>([\s\S]*?)<div class="CaptionComments"/)?.[1] ?? '').replace(/<[^>]+>/g, ' ').replace(/&#?\w+;/g, ' ').replace(/\s+/g, ' ').trim();
+      const media = await postMedia(url);
+      return { platform: 'Instagram', handle, name: handle, text: caption.replace(new RegExp(`^${handle}\\s*`), ''), date: '', ...media };
+    }
+  } catch {
+    /* unreadable */
+  }
+  return null;
+}

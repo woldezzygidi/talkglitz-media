@@ -27,8 +27,8 @@
 
 import { readFileSync, writeFileSync, readdirSync, mkdirSync, existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
-import { addSignals, articlePage, checkImage, coverage, gather, gemini, log, shortSite, words, wikipedia } from './feeds.mjs';
-import { findPhoto, instagramPosts, officialAccounts, postMedia } from './photos.mjs';
+import { addSignals, articlePage, checkImage, coverage, gather, gemini, log, readImageText, shortSite, words, wikipedia } from './feeds.mjs';
+import { findPhoto, instagramPosts, officialAccounts, postMedia, postText } from './photos.mjs';
 import { libraryPhotos } from './library.mjs';
 
 const ROOT = new URL('../content/', import.meta.url);
@@ -194,13 +194,42 @@ function sameStory(item, all) {
   });
 }
 
+const host = (u) => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return ''; } };
+
 /* ── Run ──────────────────────────────────────────────────────────────── */
 
+// A tip from the editor (TIP_URL: a star's own X or Instagram post, or a news link) skips the
+// search and the pick: it is reported, written and checked the same way, and published whatever the daily count.
+const TIP = process.env.TIP_URL?.trim();
+let items = [];
+let trends = [];
+let fresh = [];
+let picks = [];
+let tipPage = null;
+if (TIP) {
+  const isPost = /(?:x|twitter)\.com\/\w+\/status\/\d+|instagram\.com\/(?:[\w.]+\/)?(?:p|reel|tv)\//.test(TIP);
+  if (isPost) {
+    const post = await postText(TIP);
+    if (!post) throw new Error(`Could not read ${TIP}`);
+    // Text inside the post's pictures (charts, flyers, screenshots) is part of what they said.
+    const seenText = [];
+    for (const ph of post.photos.slice(0, 4)) { const t = await readImageText(ph); if (t) seenText.push(t); }
+    const text = `${post.name} (@${post.handle}) posted on ${post.platform}${post.date ? ` on ${post.date}` : ''}: "${post.text}"${seenText.length ? `\nText shown in the post's pictures: ${seenText.join(' | ')}` : ''}${post.videos.length ? `\nThe post includes a video.` : ''}`;
+    tipPage = { name: `${post.name}'s own post on ${post.platform} (@${post.handle})`, url: TIP, host: post.platform === 'X' ? 'x.com' : 'instagram.com', text, embeds: [TIP], photos: [], own: { url: TIP, who: post.handle, platform: post.platform } };
+    const q = await gemini('Return JSON only: {"title":"a plain news headline for this post, 8-14 words","search":"4-7 words to search news coverage of it"}', text, { temperature: 0 }).catch(() => ({}));
+    fresh = [{ title: q.title || `${post.name}: ${post.text}`.slice(0, 120), link: TIP, source: tipPage.name, summary: text.slice(0, 600), content: text, search: q.search }];
+  } else {
+    const pg = await articlePage(TIP);
+    fresh = [{ title: pg.title || TIP, link: TIP, source: pg.site || host(TIP), summary: (pg.text ?? '').slice(0, 600), content: pg.text ?? '' }];
+  }
+  picks = [{ index: 0, score: 10 }];
+  log(`Tip: ${fresh[0].title}`);
+} else {
 log(`Published in the last 24h: ${lastDay.length}/${MAX_PER_DAY}. This run may publish ${Math.max(0, allowed)}.`);
 if (allowed <= 0) process.exit(0);
 
-const { items, trends } = await gather(cfg, 18);
-const fresh = addSignals(items.filter((i) => !seen[i.link]), items, trends);
+({ items, trends } = await gather(cfg, 18));
+fresh = addSignals(items.filter((i) => !seen[i.link]), items, trends);
 log(`${items.length} fresh items, ${fresh.length} not seen before`);
 if (!fresh.length) process.exit(0);
 
@@ -214,11 +243,11 @@ const pickRes = await gemini(PICK.replace('{{MAX}}', String(allowed + 2)).replac
   return null;
 });
 if (!pickRes) process.exit(0);
-const picks = (pickRes.picks ?? []).filter((p) => Number.isInteger(p.index) && fresh[p.index] && Number(p.score) >= MIN_SCORE);
+picks = (pickRes.picks ?? []).filter((p) => Number.isInteger(p.index) && fresh[p.index] && Number(p.score) >= MIN_SCORE);
 for (const p of pickRes.picks ?? []) log(`  ${p.score}/10 ${fresh[p.index]?.title?.slice(0, 80) ?? '?'}`);
 log(`${picks.length} picked`);
 
-const host = (u) => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return ''; } };
+}
 // Outlets owned by the same company count as ONE source; aggregators that republish others count as none.
 const GROUPS = [
   ['legit', /(^|\.)(legit\.ng|tuko\.co\.ke|yen\.com\.gh|briefly\.co\.za|kami\.com\.ph)$/],
@@ -385,16 +414,16 @@ let made = 0;
 const usedPhotos = new Set(published.filter((a) => now - Date.parse(a.publishedAt) < 14 * 86400_000).flatMap((a) => [a.photo?.origin, a.photo?.page].filter(Boolean)));
 const covered = published.filter((a) => now - Date.parse(a.publishedAt) < 3 * 86400_000).map((a) => new Set((a.sources ?? []).map((s) => s.url)));
 for (const p of picks) {
-  if (made >= allowed) break;
+  if (made >= allowed && !TIP) break;
   const item = fresh[p.index];
   // Report it: every outlet we already have on it, plus Google News coverage.
-  const more = await coverage(item.title);
+  const more = await coverage(item.search || item.title);
   const copies = [item, ...sameStory(item, items), ...sameStory(item, more), ...more.filter((m) => {
     const w = words(m.title); let n = 0; for (const k of words(item.title)) if (w.has(k)) n++; return n >= 3;
   })];
-  const pages = [];
-  const hosts = new Set();
-  for (const c of copies) {
+  const pages = tipPage ? [tipPage] : [];
+  const hosts = new Set(tipPage ? ['own-post'] : []);
+  for (const c of tipPage ? copies.slice(1) : copies) {
     if (pages.length >= 6) break;
     const page = await articlePage(c.link);
     const h = host(page.url || c.link);
@@ -404,18 +433,20 @@ for (const p of picks) {
     hosts.add(owner(h));
     pages.push({ name: page.site || shortSite(c.source) || h, url: page.url || c.link, host: h, text, embeds: page.embeds ?? [], photos: page.photos ?? [] });
   }
-  if (pages.length < 2) {
+  // A star's own post is a primary source: with it, one outlet is enough (and anything only the post
+  // says is attributed to them by the two-source rule below).
+  if (pages.length < (tipPage ? 1 : 2)) {
     log(`  wait "${item.title.slice(0, 60)}": only ${pages.length} outlet(s) readable, need 2 independent ones`);
     continue; // not marked seen: tried again next run as more outlets report it
   }
   for (const c of copies) seen[c.link] = now;
   // Same story as one already written (this run or the last 3 days)? Shared reports give it away.
   const urls = new Set(pages.map((s) => s.url));
-  const dup = covered.find((set) => [...set].filter((u) => urls.has(u)).length >= 2);
+  const dup = !TIP && covered.find((set) => [...set].filter((u) => urls.has(u)).length >= 2);
   if (dup) { log(`  skip "${item.title.slice(0, 60)}": same story as an article already written`); continue; }
 
   // Background on the people in the headline (Wikipedia), and their official accounts.
-  const guess = await gemini('Return JSON only: {"people":["full names of the 1-3 famous people, bands or clubs this news is about"]}', `${item.title}\n${item.summary ?? ''}`, { temperature: 0 }).catch(() => ({ people: [] }));
+  const guess = await gemini('Return JSON only: {"people":["full names of the 1-3 famous people, bands or clubs this news is about"]}', `${item.title}\n${item.summary ?? ''}\n${item.source ?? ''}`, { temperature: 0 }).catch(() => ({ people: [] }));
   const accounts = [];
   const background = [];
   for (const name of (guess.people ?? []).slice(0, 3)) {
@@ -425,7 +456,7 @@ for (const p of picks) {
     if (wp) background.push(wp);
   }
 
-  const sourcesText = pages.map((s, i) => `SOURCE ${i + 1}: ${s.name} (${s.host}; independent owner)\n${s.text.slice(0, 6000)}`).join('\n\n');
+  const sourcesText = pages.map((s, i) => `SOURCE ${i + 1}: ${s.name} (${s.own ? 'their own words' : `${s.host}; independent owner`})\n${s.text.slice(0, 6000)}`).join('\n\n');
   const bgText = background.length ? `\n\nBACKGROUND (B):\n${background.map((b) => `${b.name}: ${b.text}`).join('\n')}` : '\n\nBACKGROUND (B): none';
   let art = null;
   let problems = [];
@@ -481,6 +512,7 @@ for (const p of picks) {
   }
   const found = [...new Set(pages.flatMap((s) => s.embeds))];
   const own = await ownEmbeds(found, accounts);
+  if (tipPage?.own && !own.some((o) => o.url === tipPage.own.url)) own.unshift(tipPage.own);
   const pic = await pickPicture(art, pages, accounts, id, own);
   for (const t of pic.tried) log(`      picture: ${t}`);
   const embeds = [...new Set([...(pic.embed ? [pic.embed] : []), ...own.map((o) => o.url)])].slice(0, 3);

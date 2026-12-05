@@ -136,7 +136,7 @@ export async function articlePage(url) {
       const credit = photoCredit(cap);
       if (src && credit && !/logo|icon|avatar|gravatar|banner|ads?\//i.test(src)) photos.push({ src, caption: cap.slice(0, 300), credit });
     }
-    return { url, image: /^https:\/\//.test(image) ? image : '', site: shortSite(site), video, embeds, photos: photos.slice(0, 6), text: articleFromHtml(html) };
+    return { url, title: decode(meta('og:title') || ''), image: /^https:\/\//.test(image) ? image : '', site: shortSite(site), video, embeds, photos: photos.slice(0, 6), text: articleFromHtml(html) };
   } catch {
     return {};
   }
@@ -409,4 +409,29 @@ Answer JSON only:
     }
   }
   return { ok: false, reason: `picture check unavailable (${lastError})` };
+}
+
+/** The words shown in a picture (a chart, flyer or screenshot), transcribed by Gemini, or ''. */
+export async function readImageText(url, { key = process.env.GEMINI_API_KEY } = {}) {
+  try {
+    const r = await fetch(url, { headers: { 'User-Agent': BROWSER_UA }, signal: AbortSignal.timeout(20000) });
+    if (!r.ok) return '';
+    const mime = (r.headers.get('content-type') || 'image/jpeg').split(';')[0];
+    const data = Buffer.from(await r.arrayBuffer()).toString('base64');
+    for (const model of ['gemini-3.5-flash', 'gemini-3.8-flash', 'gemini-3.5-flash-lite']) {
+      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
+        method: 'POST',
+        headers: { 'x-goog-api-key': key, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ contents: [{ role: 'user', parts: [{ inline_data: { mime_type: mime, data } }, { text: 'Transcribe all readable text in this picture exactly, in reading order, as one line separated by " / ". Then, after " || ", one short sentence describing what the picture shows. No other words.' }] }], generationConfig: { temperature: 0 } }),
+        signal: AbortSignal.timeout(60000),
+      }).catch(() => null);
+      const j = await res?.json().catch(() => null);
+      const t = (j?.candidates?.[0]?.content?.parts ?? []).map((p) => p.text ?? '').join('').trim();
+      if (t) return t.slice(0, 1200);
+      await new Promise((r2) => setTimeout(r2, 5000));
+    }
+  } catch {
+    /* none */
+  }
+  return '';
 }

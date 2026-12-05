@@ -14,6 +14,10 @@ on:
         description: Write nothing, just show what would be published
         type: boolean
         default: false
+      tip_url:
+        description: A story to develop (a star's own X/Instagram post, or a news link)
+        type: string
+        default: ''
 
 concurrency:
   group: newsroom
@@ -43,6 +47,7 @@ jobs:
           MEDIA_DIR: media-out
           MAX_PER_DAY: '10'
           MAX_PER_RUN: '1'
+          TIP_URL: ${{ inputs.tip_url }}
         run: node automation/newsroom.mjs
       # Pictures for articles added by hand (media-pending/news) go up the same way.
       - name: Collect pictures added by hand
