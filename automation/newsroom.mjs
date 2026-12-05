@@ -28,7 +28,7 @@
 import { readFileSync, writeFileSync, readdirSync, mkdirSync, existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { addSignals, articlePage, checkImage, coverage, gather, gemini, log, shortSite, words, wikipedia } from './feeds.mjs';
-import { findPhoto, instagramPosts, officialAccounts } from './photos.mjs';
+import { findPhoto, instagramPosts, officialAccounts, postMedia } from './photos.mjs';
 
 const ROOT = new URL('../content/', import.meta.url);
 const ARTICLES = new URL('articles/', ROOT);
@@ -289,40 +289,6 @@ async function ownEmbeds(urls, accounts) {
     if (who && (handles.has(flat(who)) || names.includes(flat(who)))) keep.push({ url, who, platform: x ? 'X' : tt ? 'TikTok' : 'Instagram' });
   }
   return keep;
-}
-
-/**
- * The photos and videos in someone's own post (X via its public embed data, Instagram via
- * its embed page). Returns {photos: [url], videos: [{src, poster}]}.
- */
-async function postMedia(url) {
-  const out = { photos: [], videos: [] };
-  try {
-    const x = url.match(/(?:x|twitter)\.com\/\w+\/status\/(\d+)/);
-    const ig = url.match(/instagram\.com\/(?:[\w.]+\/)?(?:p|reel|reels|tv)\/([\w-]{5,})/);
-    if (x) {
-      const token = ((Number(x[1]) / 1e15) * Math.PI).toString(36).replace(/(0+|\.)/g, '');
-      const j = await (await fetch(`https://cdn.syndication.twimg.com/tweet-result?id=${x[1]}&lang=en&token=${token}`, { signal: AbortSignal.timeout(15000) })).json();
-      for (const m of j.mediaDetails ?? []) {
-        if (m.type === 'photo') out.photos.push(`${m.media_url_https}?name=large`);
-        else {
-          const v = (m.video_info?.variants ?? []).filter((v) => v.content_type === 'video/mp4').sort((a, b) => (b.bitrate ?? 0) - (a.bitrate ?? 0))[0];
-          if (v) out.videos.push({ src: v.url, poster: m.media_url_https });
-        }
-      }
-    } else if (ig) {
-      const html = await (await fetch(`https://www.instagram.com/p/${ig[1]}/embed/captioned/`, { headers: { 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130 Safari/537.36' }, signal: AbortSignal.timeout(15000) })).text();
-      for (const tag of html.match(/<img[^>]+class="EmbeddedMediaImage"[^>]*>/g) ?? []) {
-        const src = tag.match(/src="([^"]+)"/)?.[1];
-        if (src) out.photos.push(src.replace(/&amp;/g, '&'));
-      }
-      const video = html.match(/"video_url":"([^"]+)"/)?.[1];
-      if (video) out.videos.push({ src: JSON.parse(`"${video}"`), poster: out.photos[0] ?? null });
-    }
-  } catch {
-    /* no media */
-  }
-  return out;
 }
 
 /**

@@ -1,0 +1,62 @@
+# Finds credited pictures for published articles that have none (or for the ids given),
+# uploads them and rebuilds the site. Run by hand from the Actions tab.
+name: Add photos to articles
+
+on:
+  workflow_dispatch:
+    inputs:
+      ids:
+        description: Article ids, space-separated (empty = every article without a photo)
+        type: string
+        default: ''
+
+concurrency:
+  group: newsroom
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  photos:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Install the picture tools
+        run: |
+          npm install --no-save --no-audit --no-fund sharp@0.34 playwright@1.56
+          npx playwright install --with-deps chromium >/dev/null
+      - name: Find pictures
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          MEDIA_DIR: media-out
+        run: node automation/add-photos.mjs ${{ inputs.ids }}
+      - name: Pinterest images for the updated articles
+        env:
+          MEDIA_DIR: media-out
+        run: node automation/pins.mjs
+      - name: Upload to R2
+        if: hashFiles('media-out/**') != ''
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          automation/upload-r2.sh media-out/news news image/webp
+          automation/upload-r2.sh media-out/pins pins image/jpeg
+      - name: Save and rebuild
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git add content/articles
+          git diff --cached --quiet && { echo "No changes"; exit 0; }
+          git config user.name 'TalkGlitz Newsroom'
+          git config user.email '41898208+github-actions[bot]@users.noreply.github.com'
+          git commit -qm "Photos added to articles"
+          git pull -q --rebase origin main
+          git push -q origin HEAD:main
+          gh workflow run site-cloudflare.yml --ref main

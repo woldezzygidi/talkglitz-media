@@ -1,0 +1,85 @@
+// Finds credited pictures for articles already published without enough of them.
+//   node automation/add-photos.mjs [article-id ...]     (no ids: every article with no photo)
+// Same rules as the newsroom: each picture is checked by eye (fits the story, no watermark,
+// logo, text, collage or AI look) and must have a named owner. Order:
+//   1. the people's own posts embedded in the article (Instagram / X);
+//   2. freely licensed Wikimedia Commons photos of them (Wikidata's photo, then a file search);
+//   3. photos in the source articles whose caption names the person and the owner (not agencies).
+// Saves to media-out/news/<id>[-n].webp (the workflow uploads them) and updates the article.
+import { readdirSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { join, resolve } from 'node:path';
+import { articlePage, checkImage, log } from './feeds.mjs';
+import { commonsSearch, findPhoto, postMedia } from './photos.mjs';
+
+const ROOT = new URL('..', import.meta.url).pathname;
+const ARTICLES = join(ROOT, 'content/articles');
+const OUT = join(resolve(ROOT, process.env.MEDIA_DIR || 'media-out'), 'news');
+const IMG = 'https://img.talkglitz.media';
+const AGENCY = /getty|afp|reuters|associated press|\bap\b|shutterstock|alamy|istock|depositphotos|dreamstime|pexels|unsplash|pixabay|freepik/i;
+const flat = (v) => String(v ?? '').toLowerCase().normalize('NFKD').replace(/[^a-z0-9]/g, '');
+mkdirSync(OUT, { recursive: true });
+
+const all = readdirSync(ARTICLES).filter((f) => f.endsWith('.json')).map((f) => ({ f, a: JSON.parse(readFileSync(join(ARTICLES, f), 'utf8')) }));
+const ids = process.argv.slice(2);
+const todo = ids.length ? all.filter(({ a }) => ids.includes(a.id)) : all.filter(({ a }) => !a.photo);
+const used = new Set(all.flatMap(({ a }) => [a.photo, ...(a.gallery ?? [])].filter(Boolean).map((p) => p.origin ?? p.page)));
+
+async function save(bytes, name) {
+  const sharp = (await import('sharp')).default;
+  const img = sharp(bytes).rotate();
+  if (((await img.metadata()).width ?? 0) < 600) return null;
+  const out = await img.resize({ width: 1600, withoutEnlargement: true }).webp({ quality: 82 }).toBuffer({ resolveWithObject: true });
+  writeFileSync(join(OUT, `${name}.webp`), out.data);
+  return { src: `${IMG}/news/${name}.webp`, width: out.info.width, height: out.info.height };
+}
+
+for (const { f, a } of todo) {
+  log(`== ${a.title}`);
+  const story = `${a.title}. ${a.dek}`;
+  const people = a.people?.length ? a.people : [];
+  const got = [];
+  const tryOne = async (c) => {
+    if (got.length >= 3 || used.has(c.origin)) return;
+    const v = await checkImage(c.url, story, c.label);
+    log(`   ${c.kind} ${c.url.slice(0, 90)}: ${v.reason}`);
+    if (!v.ok) return;
+    const saved = await save(v.bytes, got.length ? `${a.id}-${got.length}` : a.id).catch(() => null);
+    if (!saved) return;
+    used.add(c.origin);
+    got.push({ ...saved, who: c.who, by: c.by, kind: c.kind, licence: c.licence ?? '', origin: c.origin, shows: v.verdict?.who ?? '' });
+  };
+  // 1. Their own posts in the article.
+  for (const url of a.embeds ?? []) {
+    const m = url.match(/(?:x|twitter)\.com\/(\w+)\//) ?? url.match(/instagram\.com\/([\w.]+)\/(?:p|reel)\//);
+    const platform = /instagram/.test(url) ? 'Instagram' : 'X';
+    const name = people[0] ?? m?.[1] ?? '';
+    const media = await postMedia(url);
+    for (const ph of media.photos.slice(0, 2)) await tryOne({ url: ph, kind: platform === 'X' ? 'x' : 'instagram', who: name, by: `${name} / ${platform}`, origin: url, label: `${name}, from their own ${platform} post` });
+  }
+  // 2. Commons.
+  for (const name of people) {
+    const cands = [await findPhoto(name).catch(() => null), ...(await commonsSearch(name).catch(() => []))].filter(Boolean);
+    for (const c of cands) await tryOne({ url: c.src, kind: 'commons', who: c.who, by: c.by, licence: c.licence, origin: c.page, label: `${c.who} (Wikimedia Commons, file: ${decodeURIComponent(c.page.split('File:').pop() ?? '')})` });
+  }
+  // 3. Credited photos in the source articles.
+  if (!got.length) {
+    const names = people.flatMap((n) => [n.toLowerCase(), ...n.toLowerCase().split(' ').filter((w) => w.length > 3)]);
+    for (const s of (a.sources ?? []).filter((s) => !/wikipedia/i.test(s.name)).slice(0, 6)) {
+      const pg = await articlePage(s.url).catch(() => null);
+      for (const ph of pg?.photos ?? []) {
+        if (AGENCY.test(ph.credit) || !names.some((n) => ph.caption.toLowerCase().includes(n) || flat(ph.credit).includes(flat(n)))) continue;
+        const credit = ph.credit.replace(/^(instagram|x|twitter)\s*\/\s*@?(.+)$/i, (_, p, h) => `${h} / ${/^(x|twitter)$/i.test(p) ? 'X' : 'Instagram'}`);
+        await tryOne({ url: ph.src, kind: 'press', who: people[0] ?? '', by: credit, origin: s.url, label: `Caption in ${s.name}: ${ph.caption}` });
+        if (got.length) break;
+      }
+      if (got.length) break;
+    }
+  }
+  if (!got.length) { log('   nothing passed'); continue; }
+  a.photo = got[0];
+  a.gallery = got.slice(1);
+  delete a.pin; // re-made with the new photo
+  a.updatedAt = new Date().toISOString();
+  writeFileSync(join(ARTICLES, f), `${JSON.stringify(a, null, 2)}\n`);
+  log(`   saved ${got.length} picture(s): ${got.map((g) => g.by).join(' | ')}`);
+}

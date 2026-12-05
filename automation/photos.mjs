@@ -132,3 +132,62 @@ export async function instagramPosts(handle, { token = process.env.IG_ACCESS_TOK
     return [];
   }
 }
+
+/**
+ * The photos and videos in someone's own post (X via its public embed data, Instagram via
+ * its embed page). Returns {photos: [url], videos: [{src, poster}]}.
+ */
+export async function postMedia(url) {
+  const out = { photos: [], videos: [] };
+  try {
+    const x = url.match(/(?:x|twitter)\.com\/\w+\/status\/(\d+)/);
+    const ig = url.match(/instagram\.com\/(?:[\w.]+\/)?(?:p|reel|reels|tv)\/([\w-]{5,})/);
+    if (x) {
+      const token = ((Number(x[1]) / 1e15) * Math.PI).toString(36).replace(/(0+|\.)/g, '');
+      const j = await (await fetch(`https://cdn.syndication.twimg.com/tweet-result?id=${x[1]}&lang=en&token=${token}`, { signal: AbortSignal.timeout(15000) })).json();
+      for (const m of j.mediaDetails ?? []) {
+        if (m.type === 'photo') out.photos.push(`${m.media_url_https}?name=large`);
+        else {
+          const v = (m.video_info?.variants ?? []).filter((v) => v.content_type === 'video/mp4').sort((a, b) => (b.bitrate ?? 0) - (a.bitrate ?? 0))[0];
+          if (v) out.videos.push({ src: v.url, poster: m.media_url_https });
+        }
+      }
+    } else if (ig) {
+      const html = await (await fetch(`https://www.instagram.com/p/${ig[1]}/embed/captioned/`, { headers: { 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130 Safari/537.36' }, signal: AbortSignal.timeout(15000) })).text();
+      for (const tag of html.match(/<img[^>]+class="EmbeddedMediaImage"[^>]*>/g) ?? []) {
+        const src = tag.match(/src="([^"]+)"/)?.[1];
+        if (src) out.photos.push(src.replace(/&amp;/g, '&'));
+      }
+      const video = html.match(/"video_url":"([^"]+)"/)?.[1];
+      if (video) out.videos.push({ src: JSON.parse(`"${video}"`), poster: out.photos[0] ?? null });
+    }
+  } catch {
+    /* no media */
+  }
+  return out;
+}
+
+
+/**
+ * More freely licensed Commons photos of a person, found by searching file names
+ * for every word of their name. Each has a named author. Returns findPhoto-shaped results.
+ */
+export async function commonsSearch(name, limit = 6) {
+  const words = norm(name).split(' ').filter(Boolean);
+  if (!words.length) return [];
+  const s = await api(`https://commons.wikimedia.org/w/api.php?action=query&format=json&list=search&srnamespace=6&srlimit=20&srsearch=${encodeURIComponent(`intitle:"${name}"`)}`);
+  const titles = (s?.query?.search ?? []).map((x) => x.title).filter((t) => words.every((w) => norm(t).includes(w)) && /\.(jpe?g|png|webp)$/i.test(t));
+  if (!titles.length) return [];
+  const ii = await api(`https://commons.wikimedia.org/w/api.php?action=query&format=json&prop=imageinfo&iiprop=url|extmetadata|size&iiurlwidth=1600&titles=${encodeURIComponent(titles.slice(0, 15).join('|'))}`);
+  const out = [];
+  for (const pg of Object.values(ii?.query?.pages ?? {})) {
+    const info = pg.imageinfo?.[0];
+    const m = info?.extmetadata ?? {};
+    const licence = m.LicenseShortName?.value ?? '';
+    const by = strip(m.Artist?.value).slice(0, 120);
+    if (!info || !by || !FREE.test(licence) || m.NonFree?.value === 'true' || (info.width ?? 0) < 600) continue;
+    out.push({ who: name, src: String(info.thumburl ?? info.url).split('?')[0], width: info.thumbwidth ?? info.width, height: info.thumbheight ?? info.height, page: info.descriptionurl, by, licence, licenceUrl: m.LicenseUrl?.value ?? '' });
+    if (out.length >= limit) break;
+  }
+  return out;
+}
