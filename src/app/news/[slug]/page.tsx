@@ -1,3 +1,4 @@
+import { Fragment } from 'react';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Link from '@/components/Link';
@@ -119,7 +120,22 @@ export default async function ArticlePage({ params }: Params) {
         )}
 
         <div className="article__body">
-          {a.body.map((b, i) => (typeof b === 'string' ? <p key={i}>{b}</p> : <h2 key={i}>{b.h}</h2>))}
+          {a.body.map((b, i) => {
+            // Extra pictures sit between paragraphs: after the 2nd, 4th and 6th.
+            const extra = i > 0 && i % 2 === 0 ? a.gallery?.[i / 2 - 1] : undefined;
+            return (
+              <Fragment key={i}>
+                {extra && (
+                  <figure className="article__photo article__photo--inline">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={extra.src} alt={extra.who} width={extra.width} height={extra.height} loading="lazy" decoding="async" />
+                    <figcaption className="credit">{photoCredit(extra)}</figcaption>
+                  </figure>
+                )}
+                {typeof b === 'string' ? <p>{b}</p> : <h2>{b.h}</h2>}
+              </Fragment>
+            );
+          })}
         </div>
 
         <Embeds urls={a.embeds} />

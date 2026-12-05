@@ -14,7 +14,7 @@ export interface ArticlePhoto {
   width?: number;
   height?: number;
   /** instagram: the person's official account; commons: free licence; press: owner named by the outlet. */
-  kind?: 'instagram' | 'commons' | 'press';
+  kind?: 'instagram' | 'x' | 'commons' | 'press';
   /** The picture's owner, shown as the credit (never a link). */
   by: string;
   licence?: string;
@@ -47,6 +47,10 @@ export interface Article {
   embeds: string[];
   publishedAt: string;
   updatedAt?: string;
+  /** More pictures, mostly from the people's own posts. */
+  gallery?: ArticlePhoto[];
+  /** Videos from the people's own posts (used for TikTok). */
+  clips?: { src: string; poster?: string | null; by: string; origin: string }[];
   /** 1000×1500 Pinterest image (automation/pins.mjs). */
   pin?: string;
   words: number;

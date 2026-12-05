@@ -1580,3 +1580,4 @@ button {
 .tq__btn { display: inline-block; padding: 0.6rem 1rem; border-radius: 999px; border: 2px solid var(--ink); color: var(--ink); background: transparent; font: inherit; font-weight: 700; text-decoration: none; cursor: pointer; }
 .tq__btn--solid { background: var(--ink); color: var(--paper); }
 @media (max-width: 40rem) { .tq__item { grid-template-columns: 1fr; } .tq__video { max-width: 20rem; } }
+.article__photo--inline { margin: 1.75rem 0; }

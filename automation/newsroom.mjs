@@ -280,34 +280,95 @@ async function ownEmbeds(urls, accounts) {
         const o = await (await fetch(`https://www.youtube.com/oembed?format=json&url=${encodeURIComponent(url)}`, { signal: AbortSignal.timeout(15000) })).json();
         if (/\blive\b/i.test(o.title ?? '')) continue;
         const channel = o.author_url ?? '';
-        if ([...ytChannels].some((c) => channel.includes(c)) || names.includes(flat(o.author_name)) || names.some((n) => flat(channel.split('/').pop()) === n)) keep.push(url);
+        if ([...ytChannels].some((c) => channel.includes(c)) || names.includes(flat(o.author_name)) || names.some((n) => flat(channel.split('/').pop()) === n)) keep.push({ url, who: o.author_name, platform: 'YouTube' });
         continue;
       }
     } catch {
       continue;
     }
-    if (who && (handles.has(flat(who)) || names.includes(flat(who)))) keep.push(url);
+    if (who && (handles.has(flat(who)) || names.includes(flat(who)))) keep.push({ url, who, platform: x ? 'X' : tt ? 'TikTok' : 'Instagram' });
   }
   return keep;
 }
 
-/** The story's picture: official Instagram, then Commons, then a credited press photo. */
-async function pickPicture(art, pages, accounts, id) {
+/**
+ * The photos and videos in someone's own post (X via its public embed data, Instagram via
+ * its embed page). Returns {photos: [url], videos: [{src, poster}]}.
+ */
+async function postMedia(url) {
+  const out = { photos: [], videos: [] };
+  try {
+    const x = url.match(/(?:x|twitter)\.com\/\w+\/status\/(\d+)/);
+    const ig = url.match(/instagram\.com\/(?:[\w.]+\/)?(?:p|reel|reels|tv)\/([\w-]{5,})/);
+    if (x) {
+      const token = ((Number(x[1]) / 1e15) * Math.PI).toString(36).replace(/(0+|\.)/g, '');
+      const j = await (await fetch(`https://cdn.syndication.twimg.com/tweet-result?id=${x[1]}&lang=en&token=${token}`, { signal: AbortSignal.timeout(15000) })).json();
+      for (const m of j.mediaDetails ?? []) {
+        if (m.type === 'photo') out.photos.push(`${m.media_url_https}?name=large`);
+        else {
+          const v = (m.video_info?.variants ?? []).filter((v) => v.content_type === 'video/mp4').sort((a, b) => (b.bitrate ?? 0) - (a.bitrate ?? 0))[0];
+          if (v) out.videos.push({ src: v.url, poster: m.media_url_https });
+        }
+      }
+    } else if (ig) {
+      const html = await (await fetch(`https://www.instagram.com/p/${ig[1]}/embed/captioned/`, { headers: { 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130 Safari/537.36' }, signal: AbortSignal.timeout(15000) })).text();
+      for (const tag of html.match(/<img[^>]+class="EmbeddedMediaImage"[^>]*>/g) ?? []) {
+        const src = tag.match(/src="([^"]+)"/)?.[1];
+        if (src) out.photos.push(src.replace(/&amp;/g, '&'));
+      }
+      const video = html.match(/"video_url":"([^"]+)"/)?.[1];
+      if (video) out.videos.push({ src: JSON.parse(`"${video}"`), poster: out.photos[0] ?? null });
+    }
+  } catch {
+    /* no media */
+  }
+  return out;
+}
+
+/**
+ * The story's pictures (up to 4): first from the people's own posts (Instagram/X) in the story,
+ * then their official Instagram, Commons, and last a press photo whose caption names its owner.
+ * Also collects the videos in their own posts (used by the TikTok video).
+ */
+async function pickPicture(art, pages, accounts, id, own = []) {
   const story = `${art.title}. ${art.dek}`;
   const keys = words(`${art.title} ${(art.tags ?? []).join(' ')}`);
   const tried = [];
   const keyNames = accounts.flatMap((a) => [a.name.toLowerCase(), ...a.name.toLowerCase().split(' ').filter((w) => w.length > 3)]);
   const attempt = async (cand) => {
-    if (!cand.url || tried.length >= 8) return null;
+    if (!cand.url || tried.length >= 14) return null;
     if (usedPhotos.has(cand.origin) || usedPhotos.has(cand.url)) { tried.push(`${cand.kind}: already used on a recent story`); return null; }
     const v = await checkImage(cand.url, story, cand.label);
     tried.push(`${cand.kind} ${cand.url.slice(0, 80)}: ${v.reason}`);
     if (!v.ok) return null;
-    const saved = await savePicture(v.bytes, id).catch(() => null);
+    const saved = await savePicture(v.bytes, got.length ? `${id}-${got.length}` : id).catch(() => null);
     if (!saved) { tried.push('  too small or unreadable'); return null; }
+    usedPhotos.add(cand.url);
     return { ...saved, who: cand.who, by: cand.by, kind: cand.kind, licence: cand.licence ?? '', origin: cand.origin, shows: v.verdict?.who ?? '' };
   };
+  const got = [];
+  const clips = [];
+  const done = () => ({ photo: got[0] ?? null, gallery: got.slice(1), clips, embed, tried });
+  const add = async (cand) => {
+    if (got.length >= 4) return;
+    const p = await attempt(cand);
+    if (p) got.push(p);
+  };
   let embed = null;
+  // a. The people's own posts that the story is about (found in the source articles).
+  for (const post of own.filter((o) => o.platform === 'X' || o.platform === 'Instagram')) {
+    const acc = accounts.find((a) => [a.x, a.instagram].filter(Boolean).map(flat).includes(flat(post.who)) || flat(a.name) === flat(post.who));
+    const name = acc?.name ?? post.who;
+    const media = await postMedia(post.url);
+    tried.push(`${post.platform} post by @${post.who}: ${media.photos.length} photo(s), ${media.videos.length} video(s)`);
+    for (const v of media.videos.slice(0, 2)) clips.push({ src: v.src, poster: v.poster, by: `${name} / ${post.platform}`, origin: post.url });
+    for (const ph of media.photos.slice(0, 2)) {
+      await add({ url: ph, label: `${name}, from their own ${post.platform} post (@${post.who})`, kind: post.platform === 'X' ? 'x' : 'instagram', who: name, by: `${name} / ${post.platform}`, origin: post.url });
+    }
+    if (!media.photos.length && media.videos[0]?.poster) {
+      await add({ url: media.videos[0].poster, label: `${name}, a still from their own ${post.platform} video (@${post.who})`, kind: post.platform === 'X' ? 'x' : 'instagram', who: name, by: `${name} / ${post.platform}`, origin: post.url });
+    }
+  }
   // a. Their official Instagram: posts about this story first, then the newest.
   for (const acc of accounts) {
     if (!acc.instagram) { tried.push(`instagram: no official handle on record for ${acc.name}`); continue; }
@@ -318,29 +379,29 @@ async function pickPicture(art, pages, accounts, id) {
     const ranked = posts.map((p) => ({ p, n: score(p) })).sort((a, b) => b.n - a.n || Date.parse(b.p.timestamp) - Date.parse(a.p.timestamp));
     if (!embed && ranked[0]?.n >= 2) embed = ranked[0].p.permalink; // their own post about it
     for (const { p } of ranked.slice(0, 3)) {
-      const got = await attempt({ url: p.image, label: `${acc.name}, from their official Instagram @${acc.instagram}. Caption: ${p.caption.slice(0, 200)}`, kind: 'instagram', who: acc.name, by: `${acc.name} / Instagram`, origin: p.permalink });
-      if (got) return { photo: got, embed, tried };
+      if (got.length >= 2) break;
+      await add({ url: p.image, label: `${acc.name}, from their official Instagram @${acc.instagram}. Caption: ${p.caption.slice(0, 200)}`, kind: 'instagram', who: acc.name, by: `${acc.name} / Instagram`, origin: p.permalink });
     }
   }
   // b. Free photo on Wikimedia Commons.
   for (const acc of accounts) {
+    if (got.length >= 2) break;
     const c = await findPhoto(acc.name).catch(() => null);
     if (!c) continue;
-    const got = await attempt({ url: c.src, label: `${c.who} (Wikimedia Commons photo linked to their Wikidata entry, file: ${decodeURIComponent(c.src.split('/').pop())})`, kind: 'commons', who: c.who, by: c.by, licence: c.licence, origin: c.page });
-    if (got) return { photo: got, embed, tried };
+    await add({ url: c.src, label: `${c.who} (Wikimedia Commons photo linked to their Wikidata entry, file: ${decodeURIComponent(c.src.split('/').pop())})`, kind: 'commons', who: c.who, by: c.by, licence: c.licence, origin: c.page });
   }
   // c. A photo printed in a source article with its owner named in the caption.
-  if (FAIR_USE) {
+  if (FAIR_USE && !got.length) {
     for (const pg of pages) {
       for (const ph of pg.photos ?? []) {
         if (AGENCY.test(ph.credit) || ph.credit.toLowerCase().includes(pg.name.toLowerCase().split(' ')[0])) continue;
         if (!keyNames.some((n) => ph.caption.toLowerCase().includes(n))) continue; // the caption must name who it shows
-        const got = await attempt({ url: ph.src, label: `Caption in ${pg.name}: ${ph.caption}`, kind: 'press', who: '', by: creditName(ph.credit), origin: pg.url });
-        if (got) return { photo: got, embed, tried };
+        if (got.length) break;
+        await add({ url: ph.src, label: `Caption in ${pg.name}: ${ph.caption}`, kind: 'press', who: '', by: creditName(ph.credit), origin: pg.url });
       }
     }
   }
-  return { photo: null, embed, tried };
+  return done();
 }
 
 let made = 0;
@@ -442,10 +503,11 @@ for (const p of picks) {
     const acc = await officialAccounts(name).catch(() => null);
     if (acc) accounts.push(acc);
   }
-  const pic = await pickPicture(art, pages, accounts, id);
-  for (const t of pic.tried) log(`      picture: ${t}`);
   const found = [...new Set(pages.flatMap((s) => s.embeds))];
-  const embeds = [...new Set([...(pic.embed ? [pic.embed] : []), ...(await ownEmbeds(found, accounts))])].slice(0, 3);
+  const own = await ownEmbeds(found, accounts);
+  const pic = await pickPicture(art, pages, accounts, id, own);
+  for (const t of pic.tried) log(`      picture: ${t}`);
+  const embeds = [...new Set([...(pic.embed ? [pic.embed] : []), ...own.map((o) => o.url)])].slice(0, 3);
   if (found.length) log(`      embeds: ${embeds.length} of ${found.length} are the people's own posts`);
 
   const article = {
@@ -459,6 +521,8 @@ for (const p of picks) {
     people: (art.people ?? []).slice(0, 3),
     sources: [...pages.map((s) => ({ name: s.name, url: s.url })), ...background.map((b) => ({ name: b.name, url: b.url }))],
     photo: pic.photo,
+    gallery: pic.gallery,
+    clips: pic.clips,
     embeds,
     publishedAt: at.toISOString(),
     words: art.words,
