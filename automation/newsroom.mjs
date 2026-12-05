@@ -157,6 +157,9 @@ Then list as problems:
 - anything about a different person, event or date than the sources describe;
 - sweeping, promotional or interpretive claims the sources don't make ("historic", "proving that", "dominant",
   "record-breaking", "shifting landscape") — list them so they can be removed.
+A SOURCE described as "the post itself" is enough evidence of what that post says and shows: a claim about who said
+what in it needs only that source, as long as the article attributes it to the speaker ("X said", "X wrote").
+Check carefully that the article names the right speaker (the account that shared a clip may not be the one speaking).
 Ignore style and attribution wording.
 Return JSON only: {"claims":[{"claim":"","support":[1,"B"],"attributed":false}],"problems":["..."]}. Empty problems means it is publishable.`;
 
@@ -214,9 +217,9 @@ if (TIP) {
     // Text inside the post's pictures (charts, flyers, screenshots) is part of what they said.
     const seenText = [];
     for (const ph of post.photos.slice(0, 4)) { const t = await readImageText(ph); if (t) seenText.push(t); }
-    const text = `${post.name} (@${post.handle}) posted on ${post.platform}${post.date ? ` on ${post.date}` : ''}: "${post.text}"${seenText.length ? `\nText shown in the post's pictures: ${seenText.join(' | ')}` : ''}${post.videos.length ? `\nThe post includes a video.` : ''}`;
-    tipPage = { name: `${post.name}'s own post on ${post.platform} (@${post.handle})`, url: TIP, host: post.platform === 'X' ? 'x.com' : 'instagram.com', text, embeds: [TIP], photos: [], own: { url: TIP, who: post.handle, platform: post.platform } };
-    const q = await gemini('Return JSON only: {"title":"a plain news headline for this post, 8-14 words","search":"4-7 words to search news coverage of it"}', text, { temperature: 0 }).catch(() => ({}));
+    const text = `${post.name} (@${post.handle}) posted on ${post.platform}${post.date ? ` on ${post.date}` : ''}: "${post.text}"${seenText.length ? `\nText shown in the post's pictures: ${seenText.join(' | ')}` : ''}${post.videos.length ? `\nThe post includes a video.` : ''}\nNote: the account that posted may be sharing someone else's words or clip; the post text says who is speaking (e.g. "X says").`;
+    tipPage = { name: `a post on ${post.platform} by ${post.name} (@${post.handle})`, url: TIP, host: post.platform === 'X' ? 'x.com' : 'instagram.com', text, embeds: [TIP], photos: [], own: { url: TIP, who: post.handle, platform: post.platform } };
+    const q = await gemini('Return JSON only: {"title":"a plain news headline for this post, 8-14 words, naming the person who is actually speaking or acting in it (not the account that shared it, unless it is them)","search":"4-7 words to search news coverage of it, with that person\'s name"}', text, { temperature: 0 }).catch(() => ({}));
     fresh = [{ title: q.title || `${post.name}: ${post.text}`.slice(0, 120), link: TIP, source: tipPage.name, summary: text.slice(0, 600), content: text, search: q.search }];
   } else {
     const pg = await articlePage(TIP);
@@ -456,7 +459,7 @@ for (const p of picks) {
     if (wp) background.push(wp);
   }
 
-  const sourcesText = pages.map((s, i) => `SOURCE ${i + 1}: ${s.name} (${s.own ? 'their own words' : `${s.host}; independent owner`})\n${s.text.slice(0, 6000)}`).join('\n\n');
+  const sourcesText = pages.map((s, i) => `SOURCE ${i + 1}: ${s.name} (${s.own ? 'the post itself: primary evidence of what it says and shows' : `${s.host}; independent owner`})\n${s.text.slice(0, 6000)}`).join('\n\n');
   const bgText = background.length ? `\n\nBACKGROUND (B):\n${background.map((b) => `${b.name}: ${b.text}`).join('\n')}` : '\n\nBACKGROUND (B): none';
   let art = null;
   let problems = [];
@@ -484,17 +487,18 @@ for (const p of picks) {
     // The two-source rule, enforced here too: a plain statement needs 2+ outlets, or the background.
     const thin = claims.filter((c) => {
       const sup = (c.support ?? []).map(String);
+      if (tipPage && sup.includes('1') && c.attributed) return false; // what the post says, attributed to the speaker
       return !sup.includes('B') && new Set(sup).size < 2 && !c.attributed;
     });
     problems = [
       ...(check.problems ?? []),
       ...thin.map((c) => `Only one source supports this, and it is stated as fact: "${String(c.claim).slice(0, 160)}". Drop it, or attribute it to the outlet/person by name.`),
       ...(!claims.length ? ['fact-check listed no claims'] : []),
-      ...(n < 220 ? [`Too short (${n} words); write 300–700 words.`] : []),
+      ...(n < (TIP ? 150 : 220) ? [`Too short (${n} words); write ${TIP ? '200' : '300'}–700 words.`] : []),
       ...(ov.ratio > 0.06 || ov.longest >= 15 ? [`Too close to the sources' wording (${Math.round(ov.ratio * 100)}% shared phrasing, longest copied run ${ov.longest} words). Rewrite in your own words.`] : []),
     ];
     last = draft;
-    structural = n < 220 || ov.ratio > 0.06 || ov.longest >= 15;
+    structural = n < (TIP ? 150 : 220) || ov.ratio > 0.06 || ov.longest >= 15;
     log(`  ${edit ? 'edit' : 'draft'} ${attempt + 1} "${draft.title}": ${n} words, ${pages.length} outlets, ${claims.length} claims, overlap ${Math.round(ov.ratio * 100)}%/${ov.longest}, ${problems.length} problem(s)`);
     for (const pr of problems) log(`      - ${pr}`);
     if (!problems.length) art = { ...draft, words: n, overlap: ov };
