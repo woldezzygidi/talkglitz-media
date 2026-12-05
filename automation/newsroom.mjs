@@ -486,7 +486,7 @@ for (const p of picks) {
     // a draft that is too short or too close to a source's wording is rewritten.
     const edit = last && problems.length && !structural;
     const draft = edit
-      ? await gemini(EDIT, `${sourcesText}${bgText}\n\nDRAFT:\n${JSON.stringify(last)}\n\nPROBLEMS:\n- ${problems.join('\n- ')}`, { temperature: 0.2 }).catch(() => null)
+      ? await gemini(EDIT, `${sourcesText}${bgText}${SENSITIVE ? SENSITIVE_RULES : ''}\n\nDRAFT:\n${JSON.stringify(last)}\n\nPROBLEMS:\n- ${problems.join('\n- ')}`, { temperature: 0.2 }).catch(() => null)
       : await gemini(WRITE, `${sourcesText}${bgText}${single}${SENSITIVE ? SENSITIVE_RULES : ''}${problems.length ? `\n\nA previous draft had these problems; avoid them:\n- ${problems.join('\n- ')}` : ''}`, { temperature: 0.6 }).catch(() => null);
     if (!draft?.title || !Array.isArray(draft.body)) { problems = ['The answer was not valid JSON in the required shape.']; continue; }
     if (draft.risky && !SENSITIVE) { log(`  skip "${draft.title}": sensitive story`); break; }
