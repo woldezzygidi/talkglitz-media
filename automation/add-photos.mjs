@@ -26,7 +26,10 @@ const photoKey = (o) => String(o ?? '').replace(/^.*File:/, '').replace(/[_ ]?\(
 
 
 const all = readdirSync(ARTICLES).filter((f) => f.endsWith('.json')).map((f) => ({ f, a: JSON.parse(readFileSync(join(ARTICLES, f), 'utf8')) }));
-const ids = process.argv.slice(2);
+// "id" finds pictures; "id=https://…" tries that picture first (e.g. one the editor found).
+const args = process.argv.slice(2);
+const ids = args.map((x) => x.split('=')[0]);
+const given = Object.fromEntries(args.filter((x) => x.includes('=')).map((x) => [x.slice(0, x.indexOf('=')), x.slice(x.indexOf('=') + 1)]));
 const todo = ids.length ? all.filter(({ a }) => ids.includes(a.id)) : all.filter(({ a }) => !a.photo);
 const used = new Set(all.flatMap(({ a }) => [a.photo, ...(a.gallery ?? [])].filter(Boolean).map((p) => p.origin ?? p.page)));
 
@@ -60,6 +63,22 @@ for (const { f, a } of todo) {
     used.add(c.origin);
     got.push({ ...saved, who: c.who, by: c.by, kind: c.kind, licence: c.licence ?? '', origin: c.origin, shows: v.verdict?.who ?? '' });
   };
+  // 0. A picture the editor found. A YouTube thumbnail is credited to its channel.
+  if (given[a.id]) {
+    const url = given[a.id];
+    let by = process.env.PHOTO_BY || new URL(url).hostname.replace(/^www\./, '');
+    const yt = url.match(/ytimg\.com\/vi\/([\w-]{11})\//);
+    if (yt) {
+      const o = await (await fetch(`https://www.youtube.com/oembed?format=json&url=${encodeURIComponent(`https://www.youtube.com/watch?v=${yt[1]}`)}`)).json().catch(() => ({}));
+      if (o.author_name) by = `${o.author_name} / YouTube`;
+      // The full-size frame when there is one.
+      for (const size of ['maxresdefault', 'sddefault']) {
+        const r = await fetch(url.replace(/\/[\w]+default\.jpg/, `/${size}.jpg`)).catch(() => null);
+        if (r?.ok && Number(r.headers.get('content-length') ?? 0) > 20000) { given[a.id] = url.replace(/\/[\w]+default\.jpg/, `/${size}.jpg`); break; }
+      }
+    }
+    await tryOne({ url: given[a.id], kind: 'press', who: people[0] ?? '', by, origin: yt ? `https://www.youtube.com/watch?v=${yt[1]}` : url, label: `${people[0] ?? ''}, picture chosen by the editor (${by})` });
+  }
   // 1. Their own posts in the article.
   for (const url of a.embeds ?? []) {
     const m = url.match(/(?:x|twitter)\.com\/(\w+)\//) ?? url.match(/instagram\.com\/([\w.]+)\/(?:p|reel)\//);
@@ -98,6 +117,7 @@ for (const { f, a } of todo) {
   a.photo = got[0];
   a.gallery = got.slice(1);
   delete a.pin; // re-made with the new photo
+  if (a.unpublished && a.unpublishedReason?.startsWith('No credited picture')) { delete a.unpublished; delete a.unpublishedReason; } // held only for want of a picture
   a.updatedAt = new Date().toISOString();
   writeFileSync(join(ARTICLES, f), `${JSON.stringify(a, null, 2)}\n`);
   log(`   saved ${got.length} picture(s): ${got.map((g) => g.by).join(' | ')}`);
