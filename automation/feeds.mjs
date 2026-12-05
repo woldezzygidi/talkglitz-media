@@ -383,6 +383,8 @@ Answer JSON only:
 "textOverlay": true if headline text, captions, quotes or graphics are overlaid,
 "collageOrGraphic": true if it is a collage, side-by-side split, poster, flyer, album cover, screenshot or designed graphic rather than one photograph,
 "aiGenerated": true if it looks AI-generated, illustrated or heavily filtered,
+"markText": "the exact text of any watermark/logo/signature on the picture, or empty",
+"markIsPersonName": true if the ONLY mark is a person's name or signature (a photographer crediting their work), not a brand, website, blog, channel or company,
 "faceCut": true if the main person's face is cut off by the edge of the picture (forehead/eyes/mouth missing),
 "who": "what is shown, briefly",
 "reason": "one short sentence"}`;
@@ -401,8 +403,11 @@ Answer JSON only:
       const text = (j.candidates?.[0]?.content?.parts ?? []).map((p) => p.text ?? '').join('');
       if (!res.ok || !text) throw new Error(`${model} ${res.status} ${j.error?.message?.slice(0, 80) ?? j.candidates?.[0]?.finishReason ?? ''}`);
       const v = JSON.parse(text.replace(/^```(?:json)?|```$/g, '').trim());
-      const ok = v.fits === true && !v.faceCut && !v.watermarkOrLogo && !v.textOverlay && !v.collageOrGraphic && !v.aiGenerated;
-      return { ok, bytes, mime, verdict: v, reason: ok ? 'passed' : v.reason || 'failed the picture rules' };
+      const ok = v.fits === true && !v.faceCut && (!v.watermarkOrLogo || (v.markIsPersonName === true && !!v.markText)) && !v.textOverlay && !v.collageOrGraphic && !v.aiGenerated;
+      const flags = ['watermarkOrLogo', 'textOverlay', 'collageOrGraphic', 'aiGenerated', 'faceCut'].filter((k) => v[k]).join(', ');
+      // A photographer's own signature on the picture: allowed, and they get the credit.
+      const signedBy = v.watermarkOrLogo && v.markIsPersonName ? String(v.markText).replace(/^(©|photo:?|by)\s*/i, '').trim().replace(/\b\w/g, (c) => c.toUpperCase()) : '';
+      return { ok, bytes, mime, verdict: v, signedBy, reason: ok ? `passed${signedBy ? ` (signed by ${signedBy})` : ''}` : `${v.reason || 'failed the picture rules'}${flags ? ` [${flags}]` : ''}` };
     } catch (e) {
       lastError = e.message;
       await new Promise((r) => setTimeout(r, 8000)); // busy: wait, then the next model

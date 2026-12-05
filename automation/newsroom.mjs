@@ -347,7 +347,7 @@ async function pickPicture(art, pages, accounts, id, own = []) {
     const saved = await savePicture(v.bytes, got.length ? `${id}-${got.length}` : id).catch(() => null);
     if (!saved) { tried.push('  too small or unreadable'); return null; }
     usedPhotos.add(cand.url);
-    return { ...saved, who: cand.who, by: cand.by, kind: cand.kind, licence: cand.licence ?? '', origin: cand.origin, shows: v.verdict?.who ?? '' };
+    return { ...saved, who: cand.who, by: v.signedBy || cand.by, kind: cand.kind, licence: cand.licence ?? '', origin: cand.origin, shows: v.verdict?.who ?? '' };
   };
   const got = [];
   const clips = [];

@@ -45,7 +45,11 @@ export function libraryPhotos(name, limit = 12) {
   const found = search(name, limit);
   // Nothing under the full name: try a distinctive surname ("Odega"), which the old site often used alone.
   const last = String(name).trim().split(/\s+/).pop();
-  if (!found.length && String(name).includes(' ') && last.length >= 5) return search(last, limit).map((c) => ({ ...c, label: `${name} (matched by surname "${last}"): ${c.label}` }));
+  if (!found.length && String(name).includes(' ') && last.length >= 5) {
+    const bySurname = search(last, 10);
+    // Only a rare surname is safe ("Odega"); a common one ("Ajayi") would bring in other people.
+    if (bySurname.length <= 3) return bySurname.map((c) => ({ ...c, label: `${name} (matched by surname "${last}"): ${c.label}` }));
+  }
   return found;
 }
 

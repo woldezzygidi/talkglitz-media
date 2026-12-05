@@ -61,7 +61,7 @@ for (const { f, a } of todo) {
     const saved = await save(v.bytes, got.length ? `${a.id}-${got.length}` : a.id).catch((e) => { log(`   could not save: ${e.message}`); return null; });
     if (!saved) return;
     used.add(c.origin);
-    got.push({ ...saved, who: c.who, by: c.by, kind: c.kind, licence: c.licence ?? '', origin: c.origin, shows: v.verdict?.who ?? '' });
+    got.push({ ...saved, who: c.who, by: v.signedBy || c.by, kind: c.kind, licence: c.licence ?? '', origin: c.origin, shows: v.verdict?.who ?? '' });
   };
   // 0. A picture the editor found. A YouTube thumbnail is credited to its channel.
   if (given[a.id]) {
