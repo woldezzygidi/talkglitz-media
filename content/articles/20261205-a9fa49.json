@@ -49,18 +49,43 @@
     }
   ],
   "photo": {
-    "url": "https://img.talkglitz.media/2023/04/Jade-Osiberu-Nigerian-filmmaker.jpeg.webp",
+    "url": "https://pbs.twimg.com/media/HYyqH4uXQAAOOWK.jpg?name=large",
     "src": "https://img.talkglitz.media/news/20261205-a9fa49.webp",
     "width": 1080,
-    "height": 1349,
+    "height": 450,
     "who": "Jáde Osiberu",
-    "by": "Aham Ibeleme",
-    "kind": "library",
+    "by": "Jáde Osiberu / X",
+    "kind": "x",
     "licence": "",
-    "origin": "archive:jade-osiberu-announces-upcoming-projects-after-the-success-of-gangs-of-lagos",
-    "shows": "film director Jade Osiberu posing in a patterned top and red trousers"
+    "origin": "https://x.com/jadeosiberu/status/2129263834083058010",
+    "shows": "A man in a 1970s-style outfit wearing sunglasses and smoking a pipe"
   },
-  "gallery": [],
+  "gallery": [
+    {
+      "url": "https://pbs.twimg.com/media/HYyqH4nXoAA3Amj.jpg?name=large",
+      "src": "https://img.talkglitz.media/news/20261205-a9fa49-1.webp",
+      "width": 1080,
+      "height": 450,
+      "who": "Jáde Osiberu",
+      "by": "Jáde Osiberu / X",
+      "kind": "x",
+      "licence": "",
+      "origin": "https://x.com/jadeosiberu/status/2129263834083058010",
+      "shows": "An actor in period costume with a beret looking to the side"
+    },
+    {
+      "url": "https://pbs.twimg.com/media/HYyqH4aXMAECUj3.jpg?name=large",
+      "src": "https://img.talkglitz.media/news/20261205-a9fa49-2.webp",
+      "width": 1080,
+      "height": 450,
+      "who": "Jáde Osiberu",
+      "by": "Jáde Osiberu / X",
+      "kind": "x",
+      "licence": "",
+      "origin": "https://x.com/jadeosiberu/status/2129263834083058010",
+      "shows": "Several people dancing at a party in a 1970s setting."
+    }
+  ],
   "clips": [
     {
       "src": "https://video.twimg.com/amplify_video/2129121391223992320/vid/avc1/2160x3840/x8bPR8MAUN07I8Ie.mp4",
@@ -85,6 +110,6 @@
     "longestSharedRun": 9,
     "picture": "library: Akorede Ajayi sitting in a chair wearing glasses and a blue shirt"
   },
-  "updatedAt": "2026-12-05T20:39:29.757Z",
+  "updatedAt": "2026-12-05T21:01:51.895Z",
   "pin": "https://img.talkglitz.media/pins/20261205-a9fa49.jpg"
 }
