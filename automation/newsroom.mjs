@@ -395,7 +395,7 @@ async function pickPicture(art, pages, accounts, id, own = []) {
     for (const pg of pages) {
       for (const ph of pg.photos ?? []) {
         if (AGENCY.test(ph.credit) || ph.credit.toLowerCase().includes(pg.name.toLowerCase().split(' ')[0])) continue;
-        if (!keyNames.some((n) => ph.caption.toLowerCase().includes(n))) continue; // the caption must name who it shows
+        if (!keyNames.some((n) => ph.caption.toLowerCase().includes(n) || flat(ph.credit).includes(flat(n)))) continue; // the caption or credit (e.g. Instagram/francisodega) must name who it shows
         if (got.length) break;
         await add({ url: ph.src, label: `Caption in ${pg.name}: ${ph.caption}`, kind: 'press', who: '', by: creditName(ph.credit), origin: pg.url });
       }
