@@ -173,7 +173,10 @@ const plain = (body) => body.map((b) => (typeof b === 'string' ? b : b.h ?? ''))
 
 /** Share of the article's 8-word runs (outside quotes) also found in the sources, and the longest shared run. */
 function overlap(article, sources) {
-  const toks = (s) => s.toLowerCase().replace(/[“”"][^“”"]{0,400}[“”"]/g, ' ').split(/[^a-z0-9']+/).filter(Boolean);
+  // Quotes and lists of names (line-ups, cast lists) are the same in every report: they don't count as copying.
+  const NAME = "[A-Z][\\w'’.-]*(?:\\s+[A-Z][\\w'’.-]*)*";
+  const names = new RegExp(`(?:${NAME}\\s*(?:,|\\band\\b|&)\\s*){2,}${NAME}`, 'g');
+  const toks = (s) => s.replace(names, ' ').toLowerCase().replace(/[“”"][^“”"]{0,400}[“”"]/g, ' ').split(/[^a-z0-9']+/).filter(Boolean);
   const src = toks(sources.join('\n'));
   const grams = new Set();
   for (let i = 0; i + 8 <= src.length; i++) grams.add(src.slice(i, i + 8).join(' '));
