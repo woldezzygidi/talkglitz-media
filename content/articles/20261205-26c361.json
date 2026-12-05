@@ -43,17 +43,29 @@
     }
   ],
   "photo": {
-    "src": "https://img.talkglitz.media/news/20261205-26c361.webp",
-    "width": 1280,
-    "height": 720,
+    "src": "https://img.talkglitz.media/news/20261205-26c361-a.webp",
+    "width": 627,
+    "height": 417,
     "who": "Francis Odega",
-    "by": "THE FLICK ONLINE / YouTube",
+    "by": "Film still",
     "kind": "press",
     "licence": "",
-    "origin": "https://www.youtube.com/watch?v=CG5EqyQgkW0",
-    "shows": "actor Francis Odega"
+    "origin": "supplied by the TalkGlitz editor",
+    "shows": "Francis Odega in his \"Gerrout\" role"
   },
-  "gallery": [],
+  "gallery": [
+    {
+      "src": "https://img.talkglitz.media/news/20261205-26c361.webp",
+      "width": 1280,
+      "height": 720,
+      "who": "Francis Odega",
+      "by": "THE FLICK ONLINE / YouTube",
+      "kind": "press",
+      "licence": "",
+      "origin": "https://www.youtube.com/watch?v=CG5EqyQgkW0",
+      "shows": "actor Francis Odega"
+    }
+  ],
   "clips": [],
   "embeds": [],
   "publishedAt": "2026-12-05T16:57:48.868Z",
@@ -67,6 +79,5 @@
     "longestSharedRun": 10,
     "picture": "none passed"
   },
-  "updatedAt": "2026-12-05T18:23:34.482Z",
-  "pin": "https://img.talkglitz.media/pins/20261205-26c361.jpg"
+  "updatedAt": "2026-12-05T18:23:34.482Z"
 }
