@@ -1584,3 +1584,7 @@ button {
 .tq__btn--solid { background: var(--ink); color: var(--paper); }
 @media (max-width: 40rem) { .tq__item { grid-template-columns: 1fr; } .tq__video { max-width: 20rem; } }
 .article__photo--inline { margin: 1.75rem 0; }
+.article__more { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin: 2rem 0; }
+.article__more .article__photo--grid { margin: 0; }
+.article__more .article__photo--grid img { aspect-ratio: 4 / 5; height: auto; }
+@media (min-width: 900px) { .article__more { grid-template-columns: repeat(3, minmax(0, 1fr)); } }

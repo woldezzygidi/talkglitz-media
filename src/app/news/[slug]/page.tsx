@@ -138,6 +138,22 @@ export default async function ArticlePage({ params }: Params) {
           })}
         </div>
 
+        {/* Pictures beyond the ones placed between paragraphs: a grid after the story. */}
+        {(() => {
+          const more = a.gallery?.slice(Math.floor((a.body.length - 1) / 2)) ?? [];
+          return more.length ? (
+            <section className="article__more" aria-label="More pictures">
+              {more.map((g) => (
+                <figure key={g.src} className="article__photo article__photo--grid">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={g.src} alt={g.who} width={g.width} height={g.height} loading="lazy" decoding="async" />
+                  <figcaption className="credit">{photoCredit(g)}</figcaption>
+                </figure>
+              ))}
+            </section>
+          ) : null;
+        })()}
+
         <Embeds urls={a.embeds} />
 
         {a.tags.length > 0 && (
