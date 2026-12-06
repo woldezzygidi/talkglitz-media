@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Link from '@/components/Link';
 import { Embeds } from '@/components/Embeds';
+import { PhotoViewer } from '@/components/PhotoViewer';
 import { PostCard } from '@/components/PostCard';
 import { ShareBar } from '@/components/ShareBar';
 import { TimeAgo } from '@/components/TimeAgo';
@@ -154,6 +155,7 @@ export default async function ArticlePage({ params }: Params) {
           ) : null;
         })()}
 
+        <PhotoViewer />
         <Embeds urls={a.embeds} />
 
         {a.tags.length > 0 && (
