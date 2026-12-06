@@ -127,6 +127,14 @@
     {
       "name": "Liquorose on X",
       "url": "https://x.com/LiquoroseAfije_/status/2129701303903490221"
+    },
+    {
+      "name": "The Executive VA on X (Ini Dima-Okojie)",
+      "url": "https://x.com/yourfavartgirl/status/2129674733935358338"
+    },
+    {
+      "name": "Bluethopia on X",
+      "url": "https://x.com/blue_thopia/status/2129658241479061609"
     }
   ],
   "embeds": [
@@ -346,6 +354,28 @@
       "shows": "Meshkiey"
     },
     {
+      "src": "https://pbs.twimg.com/media/HY4YJmXWsAAIJy6?format=jpg&name=large",
+      "width": 1086,
+      "height": 1360,
+      "who": "Ini Dima-Okojie at The Four premiere",
+      "by": "Ini Dima-Okojie / Instagram",
+      "kind": "x",
+      "licence": "",
+      "origin": "https://x.com/yourfavartgirl/status/2129674733935358338",
+      "shows": "Ini Dima-Okojie"
+    },
+    {
+      "src": "https://pbs.twimg.com/media/HY4YWzyWUAAPfjB?format=jpg&name=large",
+      "width": 1086,
+      "height": 1360,
+      "who": "Bluethopia at The Four premiere",
+      "by": "Bluethopia / X",
+      "kind": "x",
+      "licence": "",
+      "origin": "https://x.com/blue_thopia/status/2129658241479061609",
+      "shows": "Bluethopia"
+    },
+    {
       "src": "https://pbs.twimg.com/media/HY4OBoGXIAAGROg?format=jpg&name=large",
       "width": 1086,
       "height": 1360,
@@ -412,7 +442,7 @@
       "shows": ""
     },
     {
-      "src": "https://pbs.twimg.com/media/HY4YJmXWsAAIJy6?format=jpg&name=large",
+      "src": "https://pbs.twimg.com/media/HY4YOPAWIAAzA0X?format=jpg&name=large",
       "width": 1086,
       "height": 1360,
       "who": "Guest look 7 at The Four premiere",
@@ -423,7 +453,7 @@
       "shows": ""
     },
     {
-      "src": "https://pbs.twimg.com/media/HY4YOPAWIAAzA0X?format=jpg&name=large",
+      "src": "https://pbs.twimg.com/media/HY4YTuBXUAAvV8w?format=jpg&name=large",
       "width": 1086,
       "height": 1360,
       "who": "Guest look 8 at The Four premiere",
@@ -434,7 +464,7 @@
       "shows": ""
     },
     {
-      "src": "https://pbs.twimg.com/media/HY4YTuBXUAAvV8w?format=jpg&name=large",
+      "src": "https://pbs.twimg.com/media/HY4YU1aXcAAStbG?format=jpg&name=large",
       "width": 1086,
       "height": 1360,
       "who": "Guest look 9 at The Four premiere",
@@ -445,7 +475,7 @@
       "shows": ""
     },
     {
-      "src": "https://pbs.twimg.com/media/HY4YU1aXcAAStbG?format=jpg&name=large",
+      "src": "https://pbs.twimg.com/media/HY4YgWxWMAAG24p?format=jpg&name=large",
       "width": 1086,
       "height": 1360,
       "who": "Guest look 10 at The Four premiere",
@@ -456,32 +486,10 @@
       "shows": ""
     },
     {
-      "src": "https://pbs.twimg.com/media/HY4YWzyWUAAPfjB?format=jpg&name=large",
-      "width": 1086,
-      "height": 1360,
-      "who": "Guest look 11 at The Four premiere",
-      "by": "MAY (@munahtee) on X",
-      "kind": "x",
-      "licence": "",
-      "origin": "https://x.com/munahtee/status/2129637402599911787",
-      "shows": ""
-    },
-    {
-      "src": "https://pbs.twimg.com/media/HY4YgWxWMAAG24p?format=jpg&name=large",
-      "width": 1086,
-      "height": 1360,
-      "who": "Guest look 12 at The Four premiere",
-      "by": "MAY (@munahtee) on X",
-      "kind": "x",
-      "licence": "",
-      "origin": "https://x.com/munahtee/status/2129637402599911787",
-      "shows": ""
-    },
-    {
       "src": "https://pbs.twimg.com/media/HY4ItQEXgAAMaYU?format=jpg&name=large",
       "width": 1086,
       "height": 1360,
-      "who": "Guest look 13 at The Four premiere",
+      "who": "Guest look 11 at The Four premiere",
       "by": "Deji Oluokun",
       "kind": "x",
       "licence": "",
@@ -492,7 +500,7 @@
       "src": "https://pbs.twimg.com/media/HY4ItR9XwAEns2p?format=jpg&name=large",
       "width": 1086,
       "height": 1360,
-      "who": "Guest look 14 at The Four premiere",
+      "who": "Guest look 12 at The Four premiere",
       "by": "Deji Oluokun",
       "kind": "x",
       "licence": "",
@@ -503,7 +511,7 @@
       "src": "https://pbs.twimg.com/media/HY4ItQFXQAAUtaZ?format=jpg&name=large",
       "width": 1086,
       "height": 1360,
-      "who": "Guest look 15 at The Four premiere",
+      "who": "Guest look 13 at The Four premiere",
       "by": "Deji Oluokun",
       "kind": "x",
       "licence": "",
@@ -514,7 +522,7 @@
       "src": "https://pbs.twimg.com/media/HY4ItQDW8AAh2t_?format=jpg&name=large",
       "width": 1086,
       "height": 1360,
-      "who": "Guest look 16 at The Four premiere",
+      "who": "Guest look 14 at The Four premiere",
       "by": "Deji Oluokun",
       "kind": "x",
       "licence": "",
@@ -525,7 +533,7 @@
       "src": "https://pbs.twimg.com/media/HY4ItQIWsAA2B3X?format=jpg&name=large",
       "width": 1086,
       "height": 1360,
-      "who": "Guest look 17 at The Four premiere",
+      "who": "Guest look 15 at The Four premiere",
       "by": "Deji Oluokun",
       "kind": "x",
       "licence": "",
@@ -536,7 +544,7 @@
       "src": "https://pbs.twimg.com/media/HY4ItQPW8AApPpa?format=jpg&name=large",
       "width": 1086,
       "height": 1360,
-      "who": "Guest look 18 at The Four premiere",
+      "who": "Guest look 16 at The Four premiere",
       "by": "Deji Oluokun",
       "kind": "x",
       "licence": "",
@@ -547,7 +555,7 @@
       "src": "https://pbs.twimg.com/media/HY4VqsBW0AEp3DN?format=jpg&name=large",
       "width": 1086,
       "height": 1360,
-      "who": "Guest look 19 at The Four premiere",
+      "who": "Guest look 17 at The Four premiere",
       "by": "MR. CHARISMA (@Adedamola54263) on X",
       "kind": "x",
       "licence": "",
@@ -558,7 +566,7 @@
       "src": "https://pbs.twimg.com/media/HY4Vr9vWUAAYtpl?format=jpg&name=large",
       "width": 1086,
       "height": 1360,
-      "who": "Guest look 20 at The Four premiere",
+      "who": "Guest look 18 at The Four premiere",
       "by": "MR. CHARISMA (@Adedamola54263) on X",
       "kind": "x",
       "licence": "",
@@ -569,7 +577,7 @@
       "src": "https://pbs.twimg.com/media/HY4V3cYXIAAf6rU?format=jpg&name=large",
       "width": 1086,
       "height": 1360,
-      "who": "Guest look 21 at The Four premiere",
+      "who": "Guest look 19 at The Four premiere",
       "by": "MR. CHARISMA (@Adedamola54263) on X",
       "kind": "x",
       "licence": "",
@@ -580,7 +588,7 @@
       "src": "https://pbs.twimg.com/media/HY4V50kWYAAGiDL?format=jpg&name=large",
       "width": 1086,
       "height": 1360,
-      "who": "Guest look 22 at The Four premiere",
+      "who": "Guest look 20 at The Four premiere",
       "by": "MR. CHARISMA (@Adedamola54263) on X",
       "kind": "x",
       "licence": "",
@@ -599,7 +607,7 @@
     "Akindele arrived with her three co-leads, Bisola Aiyeola, Waje and Chioma Akpotha, in a Rolls-Royce Cullinan. Fans watching the clips singled out her own gown, with \"The Four\" beaded into it.",
     "Toke Makinwa went for a short Ankara dress with a red gele and matching heels. \"For FOUR… Congratulations,\" she wrote, adding that the outfit was put together for her in less than 24 hours.",
     "Comedian Kamo State came with his wife in matching outfits cut from the film's print. \"My Queen, my mother,\" he wrote to Akindele. \"You've worked so hard to make this film… YOU ARE THE BLUEPRINT.\"",
-    "Other guests included Eniola Badmus, Uche Jombo, Shaffy Bello, Wumi Toriola, Bidemi Kosoko, Zainab Balogun, Priscilla Ojo, Ruth Kadiri, Kiekie, Papaya Ex, Liquorose, Nini, Itele D Icon, Kemz Mama, Uzee Usman, Oyin Oshikoya, Temi Nkem Chigbue, Irewole Olaniyan, Chimsom Chuka, Sheba Gamde, OAP Sweet Ope and the rapper Vector. Cast members Uzor Arukwe, Mide Iwasokun and Kola Omotoso were there too.",
+    "Other guests included Eniola Badmus, Uche Jombo, Shaffy Bello, Wumi Toriola, Bidemi Kosoko, Zainab Balogun, Priscilla Ojo, Ruth Kadiri, Kiekie, Ini Dima-Okojie, Bluethopia, Papaya Ex, Liquorose, Nini, Itele D Icon, Kemz Mama, Uzee Usman, Oyin Oshikoya, Temi Nkem Chigbue, Irewole Olaniyan, Chimsom Chuka, Sheba Gamde, OAP Sweet Ope and the rapper Vector. Cast members Uzor Arukwe, Mide Iwasokun and Kola Omotoso were there too.",
     {
       "h": "In cinemas on Friday"
     },
