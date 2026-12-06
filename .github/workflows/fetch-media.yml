@@ -1,0 +1,36 @@
+# Downloads pictures by URL (space-separated) and keeps them as a build artifact,
+# for editing work done outside GitHub (e.g. a TikTok reel). Run by hand.
+name: Fetch media
+
+on:
+  workflow_dispatch:
+    inputs:
+      urls:
+        description: Picture URLs, space-separated
+        type: string
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  fetch:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Download
+        env:
+          URLS: ${{ inputs.urls }}
+        run: |
+          mkdir media
+          n=0
+          for u in $URLS; do
+            n=$((n+1))
+            curl -fsSL --max-time 60 -o "media/$(printf %02d $n).jpg" "$u" || echo "failed: $u"
+          done
+          ls -la media
+      - uses: actions/upload-artifact@v4
+        with:
+          name: media
+          path: media
+          retention-days: 2
