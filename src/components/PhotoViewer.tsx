@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 
 /**
  * Tap or click any picture in a story to see it full size, with its caption.
@@ -43,9 +44,10 @@ export function PhotoViewer() {
 
   if (index === null || !list[index]) return null;
   const p = list[index];
-  return (
+  // Rendered straight into <body>, so no styling on the article can hide or clip it.
+  return createPortal(
     <div
-      className="viewer"
+      className="photoview"
       role="dialog"
       aria-modal="true"
       aria-label={p.alt}
@@ -56,21 +58,22 @@ export function PhotoViewer() {
         if (Math.abs(dx) > 50) setIndex((i) => (i === null ? i : (i + (dx < 0 ? 1 : -1) + list.length) % list.length));
       }}
     >
-      <button className="viewer__close" aria-label="Close" onClick={() => setIndex(null)}>×</button>
+      <button className="photoview__close" aria-label="Close" onClick={() => setIndex(null)}>×</button>
       {list.length > 1 && (
         <>
-          <button className="viewer__nav viewer__nav--prev" aria-label="Previous picture" onClick={() => setIndex((index - 1 + list.length) % list.length)}>‹</button>
-          <button className="viewer__nav viewer__nav--next" aria-label="Next picture" onClick={() => setIndex((index + 1) % list.length)}>›</button>
+          <button className="photoview__nav photoview__nav--prev" aria-label="Previous picture" onClick={() => setIndex((index - 1 + list.length) % list.length)}>‹</button>
+          <button className="photoview__nav photoview__nav--next" aria-label="Next picture" onClick={() => setIndex((index + 1) % list.length)}>›</button>
         </>
       )}
-      <figure className="viewer__figure">
+      <figure className="photoview__figure">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={p.src} alt={p.alt} />
         <figcaption>
           {p.caption}
-          {list.length > 1 && <span className="viewer__count"> · {index + 1} of {list.length}</span>}
+          {list.length > 1 && <span className="photoview__count"> · {index + 1} of {list.length}</span>}
         </figcaption>
       </figure>
-    </div>
+    </div>,
+    document.body,
   );
 }
