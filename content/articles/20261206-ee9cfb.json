@@ -42,29 +42,15 @@
     }
   ],
   "photo": {
-    "src": "https://img.talkglitz.media/news/20261206-ee9cfb.webp",
-    "width": 580,
-    "height": 684,
-    "who": "Adekunle Gold",
-    "by": "NdaniTV",
-    "kind": "commons",
-    "licence": "CC BY-SA 2.5",
-    "origin": "https://commons.wikimedia.org/wiki/File:Adekunle_Gold_from_Lagos_state.png",
-    "shows": "Adekunle Gold singing into a microphone on stage"
+    "src": "https://pbs.twimg.com/media/HFfQsjbX0AANOFM?format=jpg&name=large",
+    "who": "Adekunle Gold & Simi",
+    "by": "Adekunle Gold & Simi",
+    "kind": "press",
+    "licence": "",
+    "origin": "https://pbs.twimg.com/media/HFfQsjbX0AANOFM?format=jpg&name=large",
+    "shows": "Adekunle Gold & Simi"
   },
-  "gallery": [
-    {
-      "src": "https://img.talkglitz.media/news/20261206-ee9cfb-1.webp",
-      "width": 640,
-      "height": 640,
-      "who": "Simi",
-      "by": "Ndanitv",
-      "kind": "commons",
-      "licence": "CC BY 3.0",
-      "origin": "https://commons.wikimedia.org/wiki/File:Simi_singer_from_Nigeria_born_1988_at_NdaniTV_session.png",
-      "shows": "Simi performing live into a microphone"
-    }
-  ],
+  "gallery": [],
   "clips": [],
   "embeds": [
     "https://x.com/PulseNigeria247/status/2129579111660040202"
@@ -79,6 +65,5 @@
     "overlap": 1.4,
     "longestSharedRun": 10,
     "picture": "commons: Adekunle Gold singing into a microphone on stage"
-  },
-  "pin": "https://img.talkglitz.media/pins/20261206-ee9cfb.jpg"
+  }
 }

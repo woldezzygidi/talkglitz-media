@@ -46,13 +46,29 @@
   "id": "20261206-46b4db",
   "slug": "18-year-old-raheem-badoo-animashaun-beats-jake-jon-cleary-in-riyadh-to-go-21-0-46b4db",
   "publishedAt": "2026-12-06T15:26:32.000Z",
-  "photo": null,
-  "gallery": [],
+  "photo": {
+    "src": "https://pbs.twimg.com/media/HY2c1P5WgAAYO3v?format=jpg&name=large",
+    "who": "Raheem Animashaun",
+    "by": "Zuffa Boxing",
+    "kind": "press",
+    "licence": "",
+    "origin": "https://pbs.twimg.com/media/HY2c1P5WgAAYO3v?format=jpg&name=large",
+    "shows": "Raheem Animashaun"
+  },
+  "gallery": [
+    {
+      "src": "https://pbs.twimg.com/media/HYmVNJCbsAA-Dg-?format=jpg&name=large",
+      "who": "Raheem Animashaun at the weigh-in",
+      "by": "Zuffa Boxing",
+      "kind": "press",
+      "licence": "",
+      "origin": "https://pbs.twimg.com/media/HYmVNJCbsAA-Dg-?format=jpg&name=large",
+      "shows": "Raheem Animashaun at the weigh-in"
+    }
+  ],
   "clips": [],
   "words": 249,
   "checks": {
     "factCheck": "researched and checked by the TalkGlitz editor (Claude) against the sources listed"
-  },
-  "unpublished": true,
-  "unpublishedReason": "No credited picture yet (written by the editor); add-photos publishes it."
+  }
 }

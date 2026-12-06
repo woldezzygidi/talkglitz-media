@@ -51,36 +51,19 @@
   "slug": "desmond-elliot-campaigns-for-barakat-odunuga-bakare-the-rival-who-beat-him-in-su-2c8b8c",
   "publishedAt": "2026-12-06T15:37:16.000Z",
   "photo": {
-    "url": "https://upload.wikimedia.org/wikipedia/commons/b/b7/Desmond_Elliot.jpg",
-    "src": "https://img.talkglitz.media/news/20261206-2c8b8c.webp",
-    "width": 683,
-    "height": 1024,
+    "src": "https://pbs.twimg.com/media/HY3H9CAWcAAEuvL?format=jpg&name=large",
     "who": "Desmond Elliot",
-    "by": "AMEYAW DEBRAH .Com",
-    "kind": "commons",
-    "licence": "CC BY 3.0",
-    "origin": "https://commons.wikimedia.org/wiki/File:Desmond_Elliot.jpg",
-    "shows": "Desmond Elliot holding an award on stage"
+    "by": "Desmond Elliot",
+    "kind": "press",
+    "licence": "",
+    "origin": "https://pbs.twimg.com/media/HY3H9CAWcAAEuvL?format=jpg&name=large",
+    "shows": "Desmond Elliot"
   },
-  "gallery": [
-    {
-      "url": "https://img.talkglitz.media/2020/07/97524543_550379775668634_1611383280025452240_n-1.jpg.webp",
-      "src": "https://img.talkglitz.media/news/20261206-2c8b8c-1.webp",
-      "width": 1080,
-      "height": 1080,
-      "who": "Desmond Elliot",
-      "by": "TalkGlitz",
-      "kind": "library",
-      "licence": "",
-      "origin": "archive:covid-19-nollywood-actor-desmond-elliot-partners-with-crowdfunding-platform-to-aid-health-workers",
-      "shows": "Desmond Elliot wearing a face mask and speaking at a podium"
-    }
-  ],
+  "gallery": [],
   "clips": [],
   "words": 209,
   "checks": {
     "factCheck": "researched and checked by the TalkGlitz editor (Claude) against the sources listed"
   },
-  "updatedAt": "2026-12-06T15:53:00.923Z",
-  "pin": "https://img.talkglitz.media/pins/20261206-2c8b8c.jpg"
+  "updatedAt": "2026-12-06T15:53:00.923Z"
 }
