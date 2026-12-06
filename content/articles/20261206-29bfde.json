@@ -56,13 +56,62 @@
     "In February, when fans mocked Blanco over a clip from his podcast, Gomez answered with a video of the two of them and wrote that she falls \"more and more in love\" with him every day.",
     "Gomez and Blanco married in Santa Barbara, California, in September 2025. Until either of them says otherwise, treat any \"Selena went live\" divorce post as fake."
   ],
-  "gallery": [],
+  "gallery": [
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/3/30/Selena_Gomez_2008.jpg",
+      "src": "https://img.talkglitz.media/news/20261206-29bfde-1.webp",
+      "width": 1158,
+      "height": 1974,
+      "who": "Selena Gomez",
+      "by": "Jennifer",
+      "kind": "commons",
+      "licence": "CC BY-SA 1.0",
+      "origin": "https://commons.wikimedia.org/wiki/File:Selena_Gomez_2008.jpg",
+      "shows": "Selena Gomez"
+    },
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/5/50/Selena_Gomez_Live_on_Good_Morning_America_01_%28cropped%29_2.jpg",
+      "src": "https://img.talkglitz.media/news/20261206-29bfde-2.webp",
+      "width": 896,
+      "height": 1444,
+      "who": "Selena Gomez",
+      "by": "dephisticate",
+      "kind": "commons",
+      "licence": "CC BY 2.0",
+      "origin": "https://commons.wikimedia.org/wiki/File:Selena_Gomez_Live_on_Good_Morning_America_01_(cropped)_2.jpg",
+      "shows": "Selena Gomez holding a microphone and singing"
+    },
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/0/06/Selena_Gomez_December_2010.jpg",
+      "src": "https://img.talkglitz.media/news/20261206-29bfde-3.webp",
+      "width": 1600,
+      "height": 2280,
+      "who": "Selena Gomez",
+      "by": "Mikey Hennessy",
+      "kind": "commons",
+      "licence": "CC BY 3.0",
+      "origin": "https://commons.wikimedia.org/wiki/File:Selena_Gomez_December_2010.jpg",
+      "shows": "Selena Gomez holding a microphone"
+    }
+  ],
   "clips": [],
   "words": 377,
   "publishedAt": "2026-12-06T22:37:10.000Z",
-  "unpublished": true,
-  "unpublishedReason": "No credited picture yet",
   "checks": {
     "factCheck": "researched and checked by the TalkGlitz editor (Claude) against the sources listed"
-  }
+  },
+  "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/8/81/Selena_Gomez_at_the_2024_Toronto_International_Film_Festival_10_%28cropped%29.jpg",
+    "src": "https://img.talkglitz.media/news/20261206-29bfde.webp",
+    "width": 1551,
+    "height": 2090,
+    "who": "Selena Gomez",
+    "by": "Frank Sun",
+    "kind": "commons",
+    "licence": "CC BY-SA 4.0",
+    "origin": "https://commons.wikimedia.org/wiki/File:Selena_Gomez_at_the_2024_Toronto_International_Film_Festival_10_(cropped).jpg",
+    "shows": "Selena Gomez"
+  },
+  "updatedAt": "2026-12-06T22:40:36.735Z",
+  "pin": "https://img.talkglitz.media/pins/20261206-29bfde.jpg"
 }
