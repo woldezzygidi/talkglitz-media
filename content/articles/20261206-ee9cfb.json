@@ -42,13 +42,15 @@
     }
   ],
   "photo": {
-    "src": "https://pbs.twimg.com/media/HFfQsjbX0AANOFM?format=jpg&name=large",
+    "src": "https://img.talkglitz.media/news/20261206-ee9cfb-m0.webp",
     "who": "Adekunle Gold & Simi",
     "by": "Adekunle Gold & Simi",
     "kind": "press",
     "licence": "",
     "origin": "https://pbs.twimg.com/media/HFfQsjbX0AANOFM?format=jpg&name=large",
-    "shows": "Adekunle Gold & Simi"
+    "shows": "Adekunle Gold & Simi",
+    "width": 1080,
+    "height": 1237
   },
   "gallery": [],
   "clips": [],
@@ -65,5 +67,6 @@
     "overlap": 1.4,
     "longestSharedRun": 10,
     "picture": "commons: Adekunle Gold singing into a microphone on stage"
-  }
+  },
+  "pin": "https://img.talkglitz.media/pins/20261206-ee9cfb.jpg"
 }

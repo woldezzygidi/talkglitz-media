@@ -34,18 +34,21 @@
   "slug": "ayo-maff-smashes-a-car-windscreen-to-close-his-highstar-concert-8df41d",
   "publishedAt": "2026-12-06T15:37:16.000Z",
   "photo": {
-    "src": "https://pbs.twimg.com/media/HNfoif9X0AAhSkX?format=jpg&name=large",
+    "src": "https://img.talkglitz.media/news/20261206-8df41d-m0.webp",
     "who": "Ayo Maff",
     "by": "Ayo Maff",
     "kind": "press",
     "licence": "",
     "origin": "https://pbs.twimg.com/media/HNfoif9X0AAhSkX?format=jpg&name=large",
-    "shows": "Ayo Maff"
+    "shows": "Ayo Maff",
+    "width": 1024,
+    "height": 902
   },
   "gallery": [],
   "clips": [],
   "words": 187,
   "checks": {
     "factCheck": "researched and checked by the TalkGlitz editor (Claude) against the sources listed"
-  }
+  },
+  "pin": "https://img.talkglitz.media/pins/20261206-8df41d.jpg"
 }

@@ -53,13 +53,15 @@
   "slug": "phyna-says-she-never-got-the-50-million-prize-for-beating-nkechi-blessing-cb9deb",
   "publishedAt": "2026-12-06T15:37:16.000Z",
   "photo": {
-    "src": "https://pbs.twimg.com/media/HTmE46fWcAEJH_c?format=jpg&name=large",
+    "src": "https://img.talkglitz.media/news/20261206-cb9deb-m0.webp",
     "who": "Phyna",
     "by": "Phyna",
     "kind": "press",
     "licence": "",
     "origin": "https://pbs.twimg.com/media/HTmE46fWcAEJH_c?format=jpg&name=large",
-    "shows": "Phyna"
+    "shows": "Phyna",
+    "width": 1536,
+    "height": 2048
   },
   "gallery": [],
   "clips": [],
@@ -67,5 +69,6 @@
   "checks": {
     "factCheck": "researched and checked by the TalkGlitz editor (Claude) against the sources listed"
   },
-  "updatedAt": "2026-12-06T16:00:32.128Z"
+  "updatedAt": "2026-12-06T16:00:32.128Z",
+  "pin": "https://img.talkglitz.media/pins/20261206-cb9deb.jpg"
 }

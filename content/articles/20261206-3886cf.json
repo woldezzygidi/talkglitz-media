@@ -47,13 +47,15 @@
   "slug": "rema-and-selena-gomez-s-calm-down-passes-2-billion-spotify-streams-3886cf",
   "publishedAt": "2026-12-06T15:26:32.000Z",
   "photo": {
-    "src": "https://pbs.twimg.com/media/F0BKj_wWwAI2K6p?format=jpg&name=large",
+    "src": "https://img.talkglitz.media/news/20261206-3886cf-m0.webp",
     "who": "Rema & Selena Gomez",
     "by": "Rema & Selena Gomez",
     "kind": "press",
     "licence": "",
     "origin": "https://pbs.twimg.com/media/F0BKj_wWwAI2K6p?format=jpg&name=large",
-    "shows": "Rema & Selena Gomez"
+    "shows": "Rema & Selena Gomez",
+    "width": 637,
+    "height": 481
   },
   "gallery": [],
   "clips": [],
@@ -61,5 +63,6 @@
   "checks": {
     "factCheck": "researched and checked by the TalkGlitz editor (Claude) against the sources listed"
   },
-  "updatedAt": "2026-12-06T15:43:55.890Z"
+  "updatedAt": "2026-12-06T15:43:55.890Z",
+  "pin": "https://img.talkglitz.media/pins/20261206-3886cf.jpg"
 }
