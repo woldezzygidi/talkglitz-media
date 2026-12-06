@@ -87,17 +87,17 @@ for (const { f, a } of todo) {
     const media = await postMedia(url);
     for (const ph of media.photos.slice(0, 4)) await tryOne({ url: ph, kind: platform === 'X' ? 'x' : 'instagram', who: name, by: `${name} / ${platform}`, origin: url, label: `${name}, from their own ${platform} post` });
   }
-  // 2. Commons.
-  for (const name of people) {
+  // 2–3. For each person in turn (the story's main person first): Commons, then TalkGlitz's library.
+  // The lead picture must be of the main person; others only fill the gallery.
+  for (const [i, name] of people.entries()) {
+    if (i > 0 && !got.length) break; // no picture of the main person: don't lead with someone else
     const cands = [await findPhoto(name).catch(() => null), ...(await commonsSearch(name).catch(() => []))].filter(Boolean);
     for (const c of cands) await tryOne({ url: c.src, kind: 'commons', who: c.who, by: c.by, licence: c.licence, origin: c.page, label: `${c.who} (Wikimedia Commons, file: ${decodeURIComponent(c.page.split('File:').pop() ?? '')})` });
-  }
-  // 3. TalkGlitz's own library (saved Instagram posts and the old site's photos).
-  for (const name of people) {
     for (const c of libraryPhotos(name, 10)) {
       if (got.length >= 3) break;
       await tryOne({ url: c.url, kind: 'library', who: name, by: c.by, origin: c.origin, label: c.label });
     }
+    if (got.length >= 2) break;
   }
   // 4. Credited photos in the source articles.
   if (!got.length) {

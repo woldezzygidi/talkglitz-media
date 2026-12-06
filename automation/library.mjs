@@ -71,8 +71,12 @@ function search(name, limit) {
       }
     }
   }
+  // Whole words only: "Rema" must not match "remains" or "supreme"; "#BurnaBoy" matches "Burna Boy".
+  const words = String(name).trim().split(/\s+/).map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+  const re = new RegExp(`(^|[^\\p{L}\\p{N}])(${words.join('\\s+')}|#?${words.join('')})(?=$|[^\\p{L}\\p{N}])`, 'iu');
+  const named = (text) => re.test(String(text ?? ''));
   for (const m of [...ig].sort((a, b) => Date.parse(b.timestamp) - Date.parse(a.timestamp))) {
-    if (!flat(m.caption).includes(key)) continue;
+    if (!named(m.caption)) continue;
     const by = ownerFrom(m.caption);
     // In a carousel the later slides are usually the plain photos; the first is often a designed card.
     const kids = (m.children?.data ?? []).filter((c) => c.media_type === 'IMAGE' && c.media_url).map((c) => c.media_url);
@@ -80,7 +84,7 @@ function search(name, limit) {
     for (const url of imgs.filter((u) => u && u.startsWith(IMG))) out.push({ url, by, label: `${name}, from TalkGlitz's own Instagram post: ${String(m.caption).slice(0, 160)}`, origin: m.permalink ?? url });
     if (out.length >= limit) return out.slice(0, limit);
   }
-  for (const p of archive.filter((p) => flat(`${p.title} ${p.tags.join(' ')}`).includes(key)).sort((a, b) => Date.parse(b.date) - Date.parse(a.date))) {
+  for (const p of archive.filter((p) => named(p.title) || p.tags.some((t) => flat(t) === key)).sort((a, b) => Date.parse(b.date) - Date.parse(a.date))) {
     out.push({ url: p.src, by: ownerFrom(p.caption), label: `${name}, photo from TalkGlitz's story "${p.title}"${p.caption ? ` (caption: ${p.caption})` : ''}`, origin: `archive:${p.slug}` });
     if (out.length >= limit) break;
   }

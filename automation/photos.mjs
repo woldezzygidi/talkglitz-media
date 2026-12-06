@@ -69,6 +69,9 @@ export async function officialAccounts(name) {
   };
 }
 
+/** "derivative work: X (talk) File.jpg: Jennifer" → "Jennifer"; "Mikey Hennessy at https://…" → "Mikey Hennessy". */
+const cleanCredit = (by) => by.replace(/^.*derivative work:.*?\.(?:jpe?g|png)\s*:\s*/i, '').replace(/\s+(?:at|from|on)\s+https?:\/\/\S+/gi, '').replace(/https?:\/\/\S+/g, '').replace(/\((?:talk|contribs)\)/gi, '').replace(/\s+/g, ' ').trim();
+
 const cache = new Map();
 
 /** A credited, freely licensed Commons photo of `name`, or null. The owner must be named. */
@@ -83,7 +86,7 @@ export async function findPhoto(name) {
     const info = Object.values(ii?.query?.pages ?? {})[0]?.imageinfo?.[0];
     const m = info?.extmetadata ?? {};
     const licence = m.LicenseShortName?.value ?? '';
-    const by = strip(m.Artist?.value).slice(0, 120);
+    const by = cleanCredit(strip(m.Artist?.value)).slice(0, 80);
     if (info && by && FREE.test(licence) && m.NonFree?.value !== 'true') {
       found = {
         who: pick.labels.en.value,
@@ -184,7 +187,7 @@ export async function commonsSearch(name, limit = 6) {
     const info = pg.imageinfo?.[0];
     const m = info?.extmetadata ?? {};
     const licence = m.LicenseShortName?.value ?? '';
-    const by = strip(m.Artist?.value).slice(0, 120);
+    const by = cleanCredit(strip(m.Artist?.value)).slice(0, 80);
     if (!info || !by || !FREE.test(licence) || m.NonFree?.value === 'true' || (info.width ?? 0) < 600) continue;
     out.push({ who: name, src: String(info.thumburl ?? info.url).split('?')[0], width: info.thumbwidth ?? info.width, height: info.thumbheight ?? info.height, page: info.descriptionurl, by, licence, licenceUrl: m.LicenseUrl?.value ?? '' });
     if (out.length >= limit) break;
