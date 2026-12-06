@@ -30,7 +30,9 @@ const all = readdirSync(ARTICLES).filter((f) => f.endsWith('.json')).map((f) => 
 // Ids start each entry; a credit after "|" may contain spaces.
 const args = [...process.argv.slice(2), process.env.IDS ?? ''].join(' ').trim().split(/\s+(?=\d{8}-[0-9a-f]{6}\b)/).filter(Boolean);
 const ids = args.map((x) => x.split('=')[0]);
-const given = Object.fromEntries(args.filter((x) => x.includes('=')).map((x) => [x.slice(0, x.indexOf('=')), x.slice(x.indexOf('=') + 1)]));
+// Several pictures for one story: repeat the id ("id=url1|Credit id=url2|Credit").
+const given = {};
+for (const x of args.filter((y) => y.includes('='))) (given[x.slice(0, x.indexOf('='))] ??= []).push(x.slice(x.indexOf('=') + 1));
 const todo = ids.length ? all.filter(({ a }) => ids.includes(a.id)) : all.filter(({ a }) => !a.photo);
 const used = new Set(all.flatMap(({ a }) => [a.photo, ...(a.gallery ?? [])].filter(Boolean).map((p) => p.origin ?? p.page)));
 
@@ -65,22 +67,22 @@ for (const { f, a } of todo) {
     got.push({ url: c.url, ...saved, who: c.who, by: v.signedBy || c.by, kind: c.kind, licence: c.licence ?? '', origin: c.origin, shows: v.verdict?.who ?? '' });
   };
   // 0. A picture the editor found. A YouTube thumbnail is credited to its channel.
-  if (given[a.id]) {
-    // "id=url|Credit name" sets the credit for that picture.
-    const [url, credit] = given[a.id].split('|');
-    given[a.id] = url;
+  for (const entry of given[a.id] ?? []) {
+    // "url|Credit name" sets the credit for that picture.
+    let [url, credit] = entry.split('|');
     let by = credit || process.env.PHOTO_BY || new URL(url).hostname.replace(/^www\./, '');
     const yt = url.match(/ytimg\.com\/vi\/([\w-]{11})\//);
+    const origin = yt ? `https://www.youtube.com/watch?v=${yt[1]}` : url;
     if (yt) {
-      const o = await (await fetch(`https://www.youtube.com/oembed?format=json&url=${encodeURIComponent(`https://www.youtube.com/watch?v=${yt[1]}`)}`)).json().catch(() => ({}));
+      const o = await (await fetch(`https://www.youtube.com/oembed?format=json&url=${encodeURIComponent(origin)}`)).json().catch(() => ({}));
       if (o.author_name && !credit) by = `${o.author_name} / YouTube`;
       // The full-size frame when there is one.
       for (const size of ['maxresdefault', 'sddefault']) {
         const r = await fetch(url.replace(/\/[\w]+default\.jpg/, `/${size}.jpg`)).catch(() => null);
-        if (r?.ok && Number(r.headers.get('content-length') ?? 0) > 20000) { given[a.id] = url.replace(/\/[\w]+default\.jpg/, `/${size}.jpg`); break; }
+        if (r?.ok && Number(r.headers.get('content-length') ?? 0) > 20000) { url = url.replace(/\/[\w]+default\.jpg/, `/${size}.jpg`); break; }
       }
     }
-    await tryOne({ url: given[a.id], kind: 'press', who: people[0] ?? '', by, origin: yt ? `https://www.youtube.com/watch?v=${yt[1]}` : url, label: `${people[0] ?? ''}, picture chosen by the editor (${by})` });
+    await tryOne({ url, kind: 'press', who: people[0] ?? '', by, origin, label: `${people[0] ?? ''}, picture chosen by the editor (${by}); sponsor logos on a backdrop or ring are part of the scene` });
   }
   // 1. Their own posts in the article.
   for (const url of a.embeds ?? []) {
