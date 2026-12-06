@@ -26,6 +26,12 @@ export interface ArticlePhoto {
 
 /** The credit line under a picture: the owner's name, no links. */
 export function photoCredit(p: ArticlePhoto): string {
+  // Name who is in the picture first ("Raheem Animashaun. Photo: Zuffa Boxing"), unless the credit already does.
+  const who = p.who && !p.by.toLowerCase().includes(p.who.toLowerCase().split(/[ &]/)[0]) ? `${p.who}. ` : '';
+  return who + creditLine(p);
+}
+
+function creditLine(p: ArticlePhoto): string {
   const kind = p.kind ?? 'commons';
   if (kind === 'commons') return `Photo: ${p.by} / Wikimedia Commons${p.licence ? ` (${p.licence})` : ''}`;
   return `Photo: ${p.by}`;

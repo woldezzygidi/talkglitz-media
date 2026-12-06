@@ -76,7 +76,8 @@ function search(name, limit) {
   const re = new RegExp(`(^|[^\\p{L}\\p{N}])(${words.join('\\s+')}|#?${words.join('')})(?=$|[^\\p{L}\\p{N}])`, 'iu');
   const named = (text) => re.test(String(text ?? ''));
   for (const m of [...ig].sort((a, b) => Date.parse(b.timestamp) - Date.parse(a.timestamp))) {
-    if (!named(m.caption)) continue;
+    // The person must be the post's subject: named in its headline (first line), not just mentioned further down.
+    if (!named(String(m.caption ?? '').split('\n')[0])) continue;
     const by = ownerFrom(m.caption);
     // In a carousel the later slides are usually the plain photos; the first is often a designed card.
     const kids = (m.children?.data ?? []).filter((c) => c.media_type === 'IMAGE' && c.media_url).map((c) => c.media_url);

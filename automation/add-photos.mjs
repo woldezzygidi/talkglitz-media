@@ -82,8 +82,12 @@ for (const { f, a } of todo) {
         if (r?.ok && Number(r.headers.get('content-length') ?? 0) > 20000) { url = url.replace(/\/[\w]+default\.jpg/, `/${size}.jpg`); break; }
       }
     }
-    await tryOne({ url, kind: 'press', who: people[0] ?? '', by, origin, label: `${people[0] ?? ''}, picture chosen by the editor (${by}); sponsor logos on a backdrop or ring are part of the scene` });
+    // Who is in it: the credit when it names the people (e.g. "Rema & Selena Gomez"), else the main person.
+    const who = credit && !/\/|boxing|news|tv|media|records|studios?/i.test(credit) ? credit : people[0] ?? '';
+    await tryOne({ url, kind: 'press', who, by, origin, label: `${people[0] ?? ''}, picture chosen by the editor (${by}); sponsor logos on a backdrop or ring are part of the scene` });
   }
+  // The editor chose the pictures: use only those.
+  if (given[a.id]?.length) { /* fall through to saving */ } else {
   // 1. Their own posts in the article.
   for (const url of a.embeds ?? []) {
     const m = url.match(/(?:x|twitter)\.com\/(\w+)\//) ?? url.match(/instagram\.com\/([\w.]+)\/(?:p|reel)\//);
@@ -117,6 +121,7 @@ for (const { f, a } of todo) {
       }
       if (got.length) break;
     }
+  }
   }
   if (!got.length) { log('   nothing passed'); continue; }
   a.photo = got[0];
