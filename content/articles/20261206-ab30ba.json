@@ -63,7 +63,7 @@
   ],
   "gallery": [
     {
-      "src": "https://pbs.twimg.com/media/HY20kgNXoAANYwY?format=jpg&name=large",
+      "src": "https://img.talkglitz.media/news/20261206-ab30ba-m1.webp",
       "width": 1264,
       "height": 1568,
       "who": "Kim Kardashian, Lewis Hamilton & Chicago West in the Ferrari garage",
@@ -74,7 +74,7 @@
       "shows": "Kim Kardashian, Lewis Hamilton, Chicago West"
     },
     {
-      "src": "https://pbs.twimg.com/media/HY20kgJXsAAfpMU?format=jpg&name=large",
+      "src": "https://img.talkglitz.media/news/20261206-ab30ba-m2.webp",
       "width": 1264,
       "height": 1568,
       "who": "Lewis Hamilton helps Kim Kardashian out of his Ferrari",
@@ -85,7 +85,7 @@
       "shows": "Kim Kardashian, Lewis Hamilton"
     },
     {
-      "src": "https://pbs.twimg.com/media/HY20kgIXgAADWPA?format=jpg&name=large",
+      "src": "https://img.talkglitz.media/news/20261206-ab30ba-m3.webp",
       "width": 1264,
       "height": 1568,
       "who": "Kim Kardashian & Lewis Hamilton with Saint, Chicago and Psalm in the Ferrari garage",
@@ -96,7 +96,7 @@
       "shows": "Kim Kardashian, Lewis Hamilton, Saint, Chicago, Psalm West"
     },
     {
-      "src": "https://pbs.twimg.com/media/HY20kgPWgAA0TZt?format=jpg&name=large",
+      "src": "https://img.talkglitz.media/news/20261206-ab30ba-m4.webp",
       "width": 1264,
       "height": 1568,
       "who": "Lewis Hamilton & Kim Kardashian with her children before the race",
@@ -113,7 +113,7 @@
     "factCheck": "researched and checked by the TalkGlitz editor (Claude) against the sources listed"
   },
   "photo": {
-    "src": "https://pbs.twimg.com/media/HY2vCfQXUAAXx8o?format=jpg&name=large",
+    "src": "https://img.talkglitz.media/news/20261206-ab30ba-m0.webp",
     "width": 1080,
     "height": 1238,
     "who": "Kim Kardashian & Lewis Hamilton in the Ferrari garage",
@@ -123,5 +123,6 @@
     "origin": "https://pbs.twimg.com/media/HY2vCfQXUAAXx8o",
     "shows": "Kim Kardashian & Lewis Hamilton"
   },
-  "publishedAt": "2026-12-06T18:02:27.000Z"
+  "publishedAt": "2026-12-06T18:02:27.000Z",
+  "pin": "https://img.talkglitz.media/pins/20261206-ab30ba.jpg"
 }

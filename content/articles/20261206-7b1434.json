@@ -67,9 +67,9 @@
     "factCheck": "researched and checked by the TalkGlitz editor (Claude) against the sources listed"
   },
   "photo": {
-    "src": "https://pbs.twimg.com/media/HY3ynovWEAAKb8A?format=jpg&name=large",
-    "width": 1638,
-    "height": 2048,
+    "src": "https://img.talkglitz.media/news/20261206-7b1434-m0.webp",
+    "width": 1600,
+    "height": 2000,
     "who": "Zlatan Ibile at the Eko Open in Lagos",
     "by": "Nigeria Tennis Live",
     "kind": "press",
@@ -77,5 +77,6 @@
     "origin": "https://x.com/naijatennislive/status/2129624989053686032",
     "shows": "Zlatan Ibile"
   },
-  "publishedAt": "2026-12-06T19:02:09.000Z"
+  "publishedAt": "2026-12-06T19:02:09.000Z",
+  "pin": "https://img.talkglitz.media/pins/20261206-7b1434.jpg"
 }

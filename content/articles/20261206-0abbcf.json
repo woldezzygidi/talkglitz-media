@@ -49,28 +49,32 @@
   "slug": "shawn-faqua-and-akwa-ugoo-are-expecting-their-first-child-0abbcf",
   "publishedAt": "2026-12-06T17:17:55.000Z",
   "photo": {
-    "src": "https://pbs.twimg.com/media/HY3PJjuX0AABW9F?format=jpg&name=large",
+    "src": "https://img.talkglitz.media/news/20261206-0abbcf-m0.webp",
     "who": "Shawn Faqua & Akwa Ugoo in their baby announcement photos",
     "by": "Lucasugo Weddings",
     "kind": "press",
     "licence": "",
     "origin": "https://pbs.twimg.com/media/HY3PJjuX0AABW9F?format=jpg&name=large",
-    "shows": "Shawn Faqua & Akwa Ugoo in their baby announcement photos"
+    "shows": "Shawn Faqua & Akwa Ugoo in their baby announcement photos",
+    "width": 1200,
+    "height": 1500
   },
   "gallery": [
     {
-      "src": "https://pbs.twimg.com/media/HY3PKMXWEAAhnUq?format=jpg&name=large",
+      "src": "https://img.talkglitz.media/news/20261206-0abbcf-m1.webp",
       "who": "Akwa Ugoo in the announcement shoot",
       "by": "Lucasugo Weddings",
       "kind": "press",
       "licence": "",
       "origin": "https://pbs.twimg.com/media/HY3PKMXWEAAhnUq?format=jpg&name=large",
-      "shows": "Akwa Ugoo in the announcement shoot"
+      "shows": "Akwa Ugoo in the announcement shoot",
+      "width": 1536,
+      "height": 2048
     },
     {
-      "src": "https://www.bellanaija.com/wp-content/uploads/2025/10/SaveClip.App_566521875_18510507364067807_5171541607690926202_n.jpg",
-      "width": 960,
-      "height": 1279,
+      "src": "https://img.talkglitz.media/news/20261206-0abbcf-m2.webp",
+      "width": 1440,
+      "height": 1919,
       "who": "Shawn Faqua & Akwa Ugoo at their wedding in October 2025",
       "by": "Lucasugo Weddings",
       "kind": "press",
@@ -83,5 +87,6 @@
   "words": 180,
   "checks": {
     "factCheck": "researched and checked by the TalkGlitz editor (Claude) against the sources listed"
-  }
+  },
+  "pin": "https://img.talkglitz.media/pins/20261206-0abbcf.jpg"
 }

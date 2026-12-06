@@ -41,7 +41,7 @@
     "https://x.com/carter8f/status/2129605516615692797"
   ],
   "photo": {
-    "src": "https://pbs.twimg.com/media/HYjPve8XcAACMHq?format=jpg&name=large",
+    "src": "https://img.talkglitz.media/news/20261206-2c0266-m0.webp",
     "width": 1206,
     "height": 1478,
     "who": "Odumodublvck",
@@ -69,5 +69,6 @@
   "words": 300,
   "checks": {
     "factCheck": "researched and checked by the TalkGlitz editor (Claude) against the sources listed"
-  }
+  },
+  "pin": "https://img.talkglitz.media/pins/20261206-2c0266.jpg"
 }

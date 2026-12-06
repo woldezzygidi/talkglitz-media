@@ -39,7 +39,7 @@
     "https://x.com/itzclifford12/status/2129482201159127432"
   ],
   "photo": {
-    "src": "https://pbs.twimg.com/media/HYnL9e_WYAAfIru?format=jpg&name=large",
+    "src": "https://img.talkglitz.media/news/20261206-f9d1bb-m0.webp",
     "width": 1170,
     "height": 1463,
     "who": "Banky W & Adesua Etomi",
@@ -67,5 +67,6 @@
   "words": 266,
   "checks": {
     "factCheck": "researched and checked by the TalkGlitz editor (Claude) against the sources listed"
-  }
+  },
+  "pin": "https://img.talkglitz.media/pins/20261206-f9d1bb.jpg"
 }

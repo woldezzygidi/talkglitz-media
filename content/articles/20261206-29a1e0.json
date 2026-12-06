@@ -44,13 +44,15 @@
     "https://x.com/DAMIADENUGA/status/2129560038733713442"
   ],
   "photo": {
-    "src": "https://pbs.twimg.com/media/HYckjVPWoAAYCiw?format=jpg&name=large",
+    "src": "https://img.talkglitz.media/news/20261206-29a1e0-m0.webp",
     "who": "Tems",
     "by": "Tems",
     "kind": "press",
     "licence": "",
     "origin": "https://pbs.twimg.com/media/HYckjVPWoAAYCiw",
-    "shows": "Tems"
+    "shows": "Tems",
+    "width": 736,
+    "height": 919
   },
   "id": "20261206-29a1e0",
   "slug": "tems-joins-warif-s-no-tolerance-march-in-lagos-no-means-no-29a1e0",
@@ -60,5 +62,6 @@
   "words": 218,
   "checks": {
     "factCheck": "researched and checked by the TalkGlitz editor (Claude) against the sources listed"
-  }
+  },
+  "pin": "https://img.talkglitz.media/pins/20261206-29a1e0.jpg"
 }

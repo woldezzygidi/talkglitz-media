@@ -42,13 +42,15 @@
   ],
   "embeds": [],
   "photo": {
-    "src": "https://pbs.twimg.com/media/HY2GyrCW8AA6IpS?format=jpg&name=large",
+    "src": "https://img.talkglitz.media/news/20261206-2beeaf-m0.webp",
     "who": "Emmanuel Iren on the Refresh cover",
     "by": "Emmanuel Iren (album artwork)",
     "kind": "press",
     "licence": "",
     "origin": "https://pbs.twimg.com/media/HY2GyrCW8AA6IpS",
-    "shows": "Refresh album cover"
+    "shows": "Refresh album cover",
+    "width": 1600,
+    "height": 1600
   },
   "id": "20261206-2beeaf",
   "slug": "pastor-emmanuel-iren-surprises-reboot-camp-with-new-album-refresh-2beeaf",
@@ -58,5 +60,6 @@
   "words": 188,
   "checks": {
     "factCheck": "researched and checked by the TalkGlitz editor (Claude) against the sources listed"
-  }
+  },
+  "pin": "https://img.talkglitz.media/pins/20261206-2beeaf.jpg"
 }

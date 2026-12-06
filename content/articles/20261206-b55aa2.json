@@ -42,7 +42,7 @@
     "https://x.com/carter8f/status/2129167963446010219"
   ],
   "photo": {
-    "src": "https://pbs.twimg.com/media/HYhaUkTWEAAbTL_?format=jpg&name=large",
+    "src": "https://img.talkglitz.media/news/20261206-b55aa2-m0.webp",
     "width": 1080,
     "height": 1440,
     "who": "Victor Osimhen at the 2023 CAF Awards in Marrakech",
@@ -73,5 +73,6 @@
   "words": 286,
   "checks": {
     "factCheck": "researched and checked by the TalkGlitz editor (Claude) against the sources listed"
-  }
+  },
+  "pin": "https://img.talkglitz.media/pins/20261206-b55aa2.jpg"
 }
