@@ -31,8 +31,10 @@ on:
         type: boolean
         default: false
 
+# Hourly runs queue one at a time; each tip gets its own lane, so several tips sent together all run
+# (GitHub keeps only one waiting run per group and would drop the others).
 concurrency:
-  group: newsroom
+  group: newsroom-${{ github.event_name == 'workflow_dispatch' && inputs.tip_url != '' && github.run_id || 'scheduled' }}
   cancel-in-progress: false
 
 permissions:
