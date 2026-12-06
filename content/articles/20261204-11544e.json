@@ -65,19 +65,6 @@
     "longestSharedRun": 12,
     "picture": "none passed"
   },
-  "gallery": [
-    {
-      "src": "https://img.talkglitz.media/news/20261204-11544e-2.webp",
-      "width": 720,
-      "height": 720,
-      "who": "Wizkid",
-      "by": "TalkGlitz",
-      "kind": "library",
-      "licence": "",
-      "origin": "https://www.instagram.com/tv/Cflb6MvKYtg/",
-      "shows": "Davido and a female fan on stage"
-    }
-  ],
-  "updatedAt": "2026-12-05T18:06:32.276Z",
-  "pin": "https://img.talkglitz.media/pins/20261204-11544e.jpg"
+  "gallery": [],
+  "updatedAt": "2026-12-05T18:06:32.276Z"
 }
