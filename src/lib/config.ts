@@ -14,7 +14,8 @@ export const site = {
     'Nigerian celebrity news, music, Nollywood and pop culture: original reporting from TalkGlitz.',
   locale: 'en-NG',
   timeZone: 'Africa/Lagos',
-  contactEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL || '',
+  /** Tips, press releases, advertising and promotional content for review. */
+  contactEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL || 'media@talkglitz.media',
   /** The business behind the site, as named in the legal pages. */
   legalName: 'TalkGlitz Media',
   archiveUrl: 'https://archive.talkglitz.media',

@@ -6,7 +6,7 @@ import { site } from '@/lib/config';
 
 export const metadata: Metadata = pageMeta({
   title: 'Contact us',
-  description: `How to reach ${site.legalName}: news tips, press, corrections and privacy requests.`,
+  description: `How to reach ${site.legalName}: news tips, press releases, advertising, promotions, corrections and privacy requests.`,
   path: '/contact',
 });
 
@@ -69,6 +69,15 @@ export default function ContactPage() {
           embargo, and approved photos. We can’t promise to cover everything we receive.
         </p>
         <Reach subject="Press release" label="Send a press release" />
+      </section>
+
+      <section className="doc__block" id="advertise">
+        <h2>Advertising and promotions</h2>
+        <p>
+          To advertise with us or have promotional content considered, email the brief, the dates and any material you want us
+          to review. Every promotional piece is reviewed before it runs, and anything paid for is clearly labelled as such.
+        </p>
+        <Reach subject="Advertising and promotions" label="Talk to us about ads" />
       </section>
 
       <section className="doc__block" id="corrections">

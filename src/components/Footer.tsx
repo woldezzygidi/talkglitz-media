@@ -15,6 +15,7 @@ export function Footer({ bio }: { bio: string }) {
             <li><Link href="/about">About us</Link></li>
             <li><Link href="/contact">Contact us</Link></li>
             <li><Link href="/contact#tips">Send a tip</Link></li>
+            <li><Link href="/contact#advertise">Advertise</Link></li>
             <li><a href={site.archiveUrl}>Archive</a></li>
           </ul>
           <ul className="foot__links">

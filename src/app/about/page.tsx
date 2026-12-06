@@ -112,7 +112,8 @@ export default async function AboutPage() {
 
       <h2>Get in touch</h2>
       <p>
-        For news tips, press releases, corrections or anything else, see our{' '}
+        For news tips, press releases, advertising and promotional content for review, email{' '}
+        <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>. For corrections or anything else, see our{' '}
         <Link href="/contact">contact page</Link>.
       </p>
 
