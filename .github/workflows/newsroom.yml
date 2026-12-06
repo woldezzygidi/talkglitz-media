@@ -69,6 +69,10 @@ jobs:
       # Pictures for articles added by hand (media-pending/news) go up the same way.
       - name: Collect pictures added by hand
         run: if ls media-pending/news/* >/dev/null 2>&1; then mkdir -p media-out/news && cp media-pending/news/* media-out/news/ && git rm -rq media-pending; fi
+      - name: Keep our own copy of pictures hosted elsewhere
+        env:
+          MEDIA_DIR: media-out
+        run: node automation/mirror-photos.mjs
       # Pinterest images (1000×1500) for any article that doesn't have one yet.
       - name: Make Pinterest images
         run: |
