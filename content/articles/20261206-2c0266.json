@@ -37,7 +37,9 @@
       "url": "https://en.wikipedia.org/wiki/Odumodublvck"
     }
   ],
-  "embeds": [],
+  "embeds": [
+    "https://x.com/carter8f/status/2129605516615692797"
+  ],
   "photo": {
     "src": "https://pbs.twimg.com/media/HYjPve8XcAACMHq?format=jpg&name=large",
     "width": 1206,
