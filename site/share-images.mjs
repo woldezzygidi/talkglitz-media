@@ -8,6 +8,7 @@
  */
 import { readFileSync, writeFileSync, mkdirSync, existsSync, copyFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { createHash } from 'node:crypto';
 import sharp from 'sharp';
 
 const [out, cacheDir] = process.argv.slice(2);
@@ -15,6 +16,11 @@ const index = JSON.parse(readFileSync(join(out, 'api/site-index.json'), 'utf8'))
 mkdirSync(join(out, 'api/share'), { recursive: true });
 mkdirSync(cacheDir, { recursive: true });
 const W = 1200, H = 630;
+// Each article's lead photo, read from its JSON (content/articles/{id}.json).
+const ARTICLES = new URL('../content/articles/', import.meta.url).pathname;
+const articlePhoto = (id) => {
+  try { return JSON.parse(readFileSync(join(ARTICLES, `${id}.json`), 'utf8')).photo ?? null; } catch { return null; }
+};
 
 const xml = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 /** 1200×630 card: brand stripe, section, headline wrapped to at most four lines. */
@@ -23,12 +29,12 @@ function headlineCard(title, label = 'News') {
   const lines = [];
   let line = '';
   for (const w of words) {
-    if ((line + ' ' + w).trim().length > 30 && line) { lines.push(line); line = w; } else line = `${line} ${w}`.trim();
+    if ((line + ' ' + w).trim().length > 26 && line) { lines.push(line); line = w; } else line = `${line} ${w}`.trim();
   }
   if (line) lines.push(line);
   const shown = lines.slice(0, 4);
   if (lines.length > 4) shown[3] = `${shown[3].replace(/[\s,.;:]+$/, '')}…`;
-  const text = shown.map((l, i) => `<text x="80" y="${250 + i * 82}" font-family="DejaVu Sans, Arial, sans-serif" font-weight="700" font-size="68" fill="#ffffff">${xml(l)}</text>`).join('');
+  const text = shown.map((l, i) => `<text x="80" y="${260 + i * 74}" font-family="DejaVu Sans, Arial, sans-serif" font-weight="700" font-size="60" fill="#ffffff">${xml(l)}</text>`).join('');
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">
 <rect width="100%" height="100%" fill="#131313"/>
 <rect x="0" y="0" width="300" height="14" fill="#1faa59"/><rect x="300" y="0" width="300" height="14" fill="#f5c400"/><rect x="600" y="0" width="300" height="14" fill="#e63946"/><rect x="900" y="0" width="300" height="14" fill="#3a86ff"/>
@@ -45,19 +51,37 @@ const queue = index.posts.map((p) => ({ id: p.id, title: p.title, label: p.label
 await Promise.all(Array.from({ length: 6 }, async () => {
   while (queue.length) {
     const { id, title, label, article } = queue.shift();
-    const cached = join(cacheDir, `${id}.jpg`);
+    const photo = article ? articlePhoto(id) : null;
+    // The cache key includes the article's photo, so a new photo makes a new share picture.
+    const key = article ? `${id}-a2-${createHash('sha1').update(String(photo?.src ?? '')).digest('hex').slice(0, 8)}` : id;
+    const cached = join(cacheDir, `${key}.jpg`);
     const target = join(out, 'api/share', id);
     if (existsSync(cached)) { copyFileSync(cached, target); reused++; continue; }
-    // Articles get a TalkGlitz headline card: their photos are other people's,
-    // credited on the page, so they are not reworked into share pictures.
+    // Articles: their credited lead photo, whole (no faces cut) over a blurred copy,
+    // with the TalkGlitz stripe and address. No photo: a TalkGlitz headline card.
     if (article) {
       try {
-        const jpeg = await sharp(Buffer.from(headlineCard(title, label))).jpeg({ quality: 88 }).toBuffer();
+        let jpeg;
+        if (photo?.src) {
+          const res = await fetch(photo.src, { signal: AbortSignal.timeout(20000) });
+          if (!res.ok) throw new Error(String(res.status));
+          const src = Buffer.from(await res.arrayBuffer());
+          const background = await sharp(src).rotate().resize(W, H, { fit: 'cover' }).blur(30).modulate({ brightness: 0.4 }).toBuffer();
+          const front = await sharp(src).rotate().resize(W, H - 14, { fit: 'inside' }).toBuffer({ resolveWithObject: true });
+          const stripe = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}"><rect x="0" y="0" width="300" height="14" fill="#1faa59"/><rect x="300" y="0" width="300" height="14" fill="#f5c400"/><rect x="600" y="0" width="300" height="14" fill="#e63946"/><rect x="900" y="0" width="300" height="14" fill="#3a86ff"/><rect x="${W - 262}" y="${H - 58}" rx="10" width="242" height="40" fill="#131313" fill-opacity="0.75"/><text x="${W - 141}" y="${H - 30}" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-weight="700" font-size="22" fill="#ffffff">talkglitz.media</text></svg>`);
+          jpeg = await sharp(background)
+            .composite([{ input: front.data, left: Math.round((W - front.info.width) / 2), top: 14 + Math.round((H - 14 - front.info.height) / 2) }, { input: stripe, left: 0, top: 0 }])
+            .jpeg({ quality: 86, mozjpeg: true })
+            .toBuffer();
+        } else {
+          jpeg = await sharp(Buffer.from(headlineCard(title, label))).jpeg({ quality: 88 }).toBuffer();
+        }
         writeFileSync(cached, jpeg);
         writeFileSync(target, jpeg);
         made++;
       } catch {
-        copyFileSync(join(out, 'og.png'), target);
+        // The photo could not be fetched: the headline card, not cached, so the next build tries the photo again.
+        try { writeFileSync(target, await sharp(Buffer.from(headlineCard(title, label))).jpeg({ quality: 88 }).toBuffer()); } catch { copyFileSync(join(out, 'og.png'), target); }
         failed++;
       }
       continue;
