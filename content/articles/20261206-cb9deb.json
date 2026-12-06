@@ -52,13 +52,49 @@
   "id": "20261206-cb9deb",
   "slug": "phyna-says-she-never-got-the-50-million-prize-for-beating-nkechi-blessing-cb9deb",
   "publishedAt": "2026-12-06T15:37:16.000Z",
-  "photo": null,
-  "gallery": [],
+  "photo": {
+    "url": "https://img.talkglitz.media/2023/02/Phyna-e1676376965526.jpeg.webp",
+    "src": "https://img.talkglitz.media/news/20261206-cb9deb.webp",
+    "width": 452,
+    "height": 579,
+    "who": "Phyna",
+    "by": "TalkGlitz",
+    "kind": "library",
+    "licence": "",
+    "origin": "archive:phyna-declares-say-no-to-marriage-after-witnessing-domestic-violence",
+    "shows": "Phyna wearing a green beanie and dark t-shirt outdoors."
+  },
+  "gallery": [
+    {
+      "url": "https://img.talkglitz.media/2023/06/355097420_566064469070460_5519852126075860601_n.jpg.webp",
+      "src": "https://img.talkglitz.media/news/20261206-cb9deb-1.webp",
+      "width": 1080,
+      "height": 1343,
+      "who": "Phyna",
+      "by": "TalkGlitz",
+      "kind": "library",
+      "licence": "",
+      "origin": "archive:bbnaijas-chichi-sues-phyna-with-n100m-lawsuit-for-defamation-of-character",
+      "shows": "Phyna"
+    },
+    {
+      "url": "https://img.talkglitz.media/2023/06/phyna.webp.webp",
+      "src": "https://img.talkglitz.media/news/20261206-cb9deb-2.webp",
+      "width": 870,
+      "height": 507,
+      "who": "Phyna",
+      "by": "TalkGlitz",
+      "kind": "library",
+      "licence": "",
+      "origin": "archive:phyna-faces-backlash-for-insensitive-comments-about-chichis-deceased-child",
+      "shows": "Phyna"
+    }
+  ],
   "clips": [],
   "words": 247,
   "checks": {
     "factCheck": "researched and checked by the TalkGlitz editor (Claude) against the sources listed"
   },
-  "unpublished": true,
-  "unpublishedReason": "No credited picture yet (written by the editor); add-photos publishes it."
+  "updatedAt": "2026-12-06T16:00:32.128Z",
+  "pin": "https://img.talkglitz.media/pins/20261206-cb9deb.jpg"
 }
