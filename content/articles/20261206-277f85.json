@@ -75,6 +75,14 @@
     {
       "name": "Kemz Mama on X",
       "url": "https://x.com/kemzMama/status/2129686025374929135"
+    },
+    {
+      "name": "Uzor Arukwe on X",
+      "url": "https://x.com/uzorarukwe/status/2129689893853110341"
+    },
+    {
+      "name": "Uzee Usman on X",
+      "url": "https://x.com/uzeeusman/status/2129654908790198280"
     }
   ],
   "embeds": [
@@ -126,6 +134,17 @@
       "licence": "",
       "origin": "https://x.com/kemzMama/status/2129686025374929135",
       "shows": "Kemz Mama"
+    },
+    {
+      "src": "https://pbs.twimg.com/media/HY4NzeEWwAAR7XD?format=jpg&name=large",
+      "width": 1086,
+      "height": 1360,
+      "who": "Uzee Usman at The Four premiere",
+      "by": "Uzee Usman / X",
+      "kind": "x",
+      "licence": "",
+      "origin": "https://x.com/uzeeusman/status/2129654908790198280",
+      "shows": "Uzee Usman"
     },
     {
       "src": "https://pbs.twimg.com/media/HY4OAVrXMAAUjZF?format=jpg&name=large",
@@ -285,12 +304,12 @@
       "src": "https://pbs.twimg.com/media/HY4YcZWXEAA9T46?format=jpg&name=large",
       "width": 1086,
       "height": 1360,
-      "who": "Guest look 15 at The Four premiere",
-      "by": "MAY (@munahtee) on X",
+      "who": "Uzor Arukwe at The Four premiere",
+      "by": "Akinkorede Studios",
       "kind": "x",
       "licence": "",
-      "origin": "https://x.com/munahtee/status/2129637402599911787",
-      "shows": ""
+      "origin": "https://x.com/uzorarukwe/status/2129689893853110341",
+      "shows": "Uzor Arukwe"
     },
     {
       "src": "https://pbs.twimg.com/media/HY4YgWxWMAAG24p?format=jpg&name=large",
