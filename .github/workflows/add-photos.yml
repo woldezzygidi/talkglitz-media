@@ -40,7 +40,8 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           MEDIA_DIR: media-out
           PHOTO_BY: ${{ inputs.photo_by }}
-        run: node automation/add-photos.mjs ${{ inputs.ids }}
+          IDS: ${{ inputs.ids }}
+        run: node automation/add-photos.mjs
       - name: Pinterest images for the updated articles
         env:
           MEDIA_DIR: media-out

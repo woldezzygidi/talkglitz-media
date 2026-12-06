@@ -28,7 +28,7 @@ const photoKey = (o) => String(o ?? '').replace(/^.*File:/, '').replace(/[_ ]?\(
 const all = readdirSync(ARTICLES).filter((f) => f.endsWith('.json')).map((f) => ({ f, a: JSON.parse(readFileSync(join(ARTICLES, f), 'utf8')) }));
 // "id" finds pictures; "id=https://…" tries that picture first (e.g. one the editor found).
 // Ids start each entry; a credit after "|" may contain spaces.
-const args = process.argv.slice(2).join(' ').split(/\s+(?=\d{8}-[0-9a-f]{6}\b)/).filter(Boolean);
+const args = [...process.argv.slice(2), process.env.IDS ?? ''].join(' ').trim().split(/\s+(?=\d{8}-[0-9a-f]{6}\b)/).filter(Boolean);
 const ids = args.map((x) => x.split('=')[0]);
 const given = Object.fromEntries(args.filter((x) => x.includes('=')).map((x) => [x.slice(0, x.indexOf('=')), x.slice(x.indexOf('=') + 1)]));
 const todo = ids.length ? all.filter(({ a }) => ids.includes(a.id)) : all.filter(({ a }) => !a.photo);
