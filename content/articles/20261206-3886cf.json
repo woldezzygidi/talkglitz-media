@@ -46,13 +46,49 @@
   "id": "20261206-3886cf",
   "slug": "rema-and-selena-gomez-s-calm-down-passes-2-billion-spotify-streams-3886cf",
   "publishedAt": "2026-12-06T15:26:32.000Z",
-  "photo": null,
-  "gallery": [],
+  "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/3/30/Selena_Gomez_2008.jpg",
+    "src": "https://img.talkglitz.media/news/20261206-3886cf.webp",
+    "width": 1158,
+    "height": 1974,
+    "who": "Selena Gomez",
+    "by": "derivative work: Dany3000 (talk) Selena_Gomez.jpg: Jennifer",
+    "kind": "commons",
+    "licence": "CC BY-SA 1.0",
+    "origin": "https://commons.wikimedia.org/wiki/File:Selena_Gomez_2008.jpg",
+    "shows": "Selena Gomez"
+  },
+  "gallery": [
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/5/50/Selena_Gomez_Live_on_Good_Morning_America_01_%28cropped%29_2.jpg",
+      "src": "https://img.talkglitz.media/news/20261206-3886cf-1.webp",
+      "width": 896,
+      "height": 1444,
+      "who": "Selena Gomez",
+      "by": "dephisticate",
+      "kind": "commons",
+      "licence": "CC BY 2.0",
+      "origin": "https://commons.wikimedia.org/wiki/File:Selena_Gomez_Live_on_Good_Morning_America_01_(cropped)_2.jpg",
+      "shows": "Selena Gomez singing into a microphone"
+    },
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/0/06/Selena_Gomez_December_2010.jpg",
+      "src": "https://img.talkglitz.media/news/20261206-3886cf-2.webp",
+      "width": 1600,
+      "height": 2280,
+      "who": "Selena Gomez",
+      "by": "Mikey Hennessy at https://www.flickr.com/photos/mikeyh",
+      "kind": "commons",
+      "licence": "CC BY 3.0",
+      "origin": "https://commons.wikimedia.org/wiki/File:Selena_Gomez_December_2010.jpg",
+      "shows": "Selena Gomez holding a microphone"
+    }
+  ],
   "clips": [],
   "words": 239,
   "checks": {
     "factCheck": "researched and checked by the TalkGlitz editor (Claude) against the sources listed"
   },
-  "unpublished": true,
-  "unpublishedReason": "No credited picture yet (written by the editor); add-photos publishes it."
+  "updatedAt": "2026-12-06T15:33:50.428Z",
+  "pin": "https://img.talkglitz.media/pins/20261206-3886cf.jpg"
 }
