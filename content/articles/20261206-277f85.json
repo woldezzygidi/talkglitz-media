@@ -87,12 +87,53 @@
     {
       "name": "Mide Iwasokun on X",
       "url": "https://x.com/Mide_iw/status/2129686018383102013"
+    },
+    {
+      "name": "Temi Nkem Chigbue on X",
+      "url": "https://x.com/Temiinkem/status/2129655594718052695"
+    },
+    {
+      "name": "Kiekie on X",
+      "url": "https://x.com/iamKiekie_/status/2129665492344549440"
+    },
+    {
+      "name": "deola on X (Irewole Olaniyan)",
+      "url": "https://x.com/deyola_a/status/2129670876723319160"
+    },
+    {
+      "name": "Ayanfe on X (Itele)",
+      "url": "https://x.com/Ayanfe_Baddo/status/2129667494264950835"
+    },
+    {
+      "name": "Kola Omotoso on X",
+      "url": "https://x.com/kolapo__o/status/2129682512683098609"
+    },
+    {
+      "name": "Sheba Gamde on X",
+      "url": "https://x.com/ShebaGamde/status/2129683136946794776"
+    },
+    {
+      "name": "Chimsom Chuka on X",
+      "url": "https://x.com/ChimsomChuka/status/2129692092423082473"
+    },
+    {
+      "name": "Oyin Oshikoya on X",
+      "url": "https://x.com/oyin_oshikoya/status/2129676939849810414"
+    },
+    {
+      "name": "Sweet Ope on X",
+      "url": "https://x.com/SwitOpe/status/2129683986998075799"
+    },
+    {
+      "name": "Liquorose on X",
+      "url": "https://x.com/LiquoroseAfije_/status/2129701303903490221"
     }
   ],
   "embeds": [
     "https://x.com/munahtee/status/2129689189478285713",
     "https://www.instagram.com/p/Dgn1kE_DWRe/",
-    "https://www.instagram.com/p/DgnroNlgNvx/"
+    "https://www.instagram.com/p/DgnroNlgNvx/",
+    "https://x.com/LiquoroseAfije_/status/2129701303903490221"
   ],
   "photo": {
     "src": "https://pbs.twimg.com/media/HY4z71zWsAAKPOr?format=jpg&name=large",
@@ -165,155 +206,100 @@
       "src": "https://pbs.twimg.com/media/HY4OAVrXMAAUjZF?format=jpg&name=large",
       "width": 1086,
       "height": 1360,
-      "who": "Guest look 1 at The Four premiere",
-      "by": "MAY (@munahtee) on X",
+      "who": "Kiekie at The Four premiere",
+      "by": "Kiekie / X",
       "kind": "x",
       "licence": "",
-      "origin": "https://x.com/munahtee/status/2129637402599911787",
-      "shows": ""
+      "origin": "https://x.com/iamKiekie_/status/2129665492344549440",
+      "shows": "Kiekie"
     },
     {
-      "src": "https://pbs.twimg.com/media/HY4OBoGXIAAGROg?format=jpg&name=large",
+      "src": "https://pbs.twimg.com/media/HY4cXVcWIAEc6py?format=jpg&name=large",
       "width": 1086,
       "height": 1360,
-      "who": "Guest look 2 at The Four premiere",
-      "by": "MAY (@munahtee) on X",
+      "who": "Irewole Olaniyan at The Four premiere",
+      "by": "‘deola (@deyola_a) on X",
       "kind": "x",
       "licence": "",
-      "origin": "https://x.com/munahtee/status/2129637402599911787",
-      "shows": ""
+      "origin": "https://x.com/deyola_a/status/2129670876723319160",
+      "shows": "Irewole Olaniyan"
     },
     {
-      "src": "https://pbs.twimg.com/media/HY4OCSPXQAAzEg2?format=jpg&name=large",
+      "src": "https://pbs.twimg.com/media/HY4ZSHNWMAAKaDT?format=jpg&name=large",
       "width": 1086,
       "height": 1360,
-      "who": "Guest look 3 at The Four premiere",
-      "by": "MAY (@munahtee) on X",
+      "who": "Itele D Icon at The Four premiere",
+      "by": "Ayanfe (@Ayanfe_Baddo) on X",
       "kind": "x",
       "licence": "",
-      "origin": "https://x.com/munahtee/status/2129637402599911787",
-      "shows": ""
+      "origin": "https://x.com/Ayanfe_Baddo/status/2129667494264950835",
+      "shows": "Itele D Icon"
     },
     {
-      "src": "https://pbs.twimg.com/media/HY4OD03W8AAxRri?format=jpg&name=large",
+      "src": "https://pbs.twimg.com/media/HY4m8KOWIAA_Nr0?format=jpg&name=large",
       "width": 1086,
       "height": 1360,
-      "who": "Guest look 4 at The Four premiere",
-      "by": "MAY (@munahtee) on X",
+      "who": "Kola Omotoso, who stars in The Four, at the premiere",
+      "by": "Kola Omotoso / X",
       "kind": "x",
       "licence": "",
-      "origin": "https://x.com/munahtee/status/2129637402599911787",
-      "shows": ""
+      "origin": "https://x.com/kolapo__o/status/2129682512683098609",
+      "shows": "Kola Omotoso"
     },
     {
-      "src": "https://pbs.twimg.com/media/HY4OExHWQAA2sPR?format=jpg&name=large",
+      "src": "https://pbs.twimg.com/media/HY4ngvgWsAAeVjg?format=jpg&name=large",
       "width": 1086,
       "height": 1360,
-      "who": "Guest look 5 at The Four premiere",
-      "by": "MAY (@munahtee) on X",
+      "who": "Sheba Gamde at The Four premiere",
+      "by": "Sheba Gamde / X",
       "kind": "x",
       "licence": "",
-      "origin": "https://x.com/munahtee/status/2129637402599911787",
-      "shows": ""
+      "origin": "https://x.com/ShebaGamde/status/2129683136946794776",
+      "shows": "Sheba Gamde"
     },
     {
-      "src": "https://pbs.twimg.com/media/HY4OF7hXAAAV_jp?format=jpg&name=large",
+      "src": "https://pbs.twimg.com/media/HY4vnHvWEAA4OhZ?format=jpg&name=large",
       "width": 1086,
       "height": 1360,
-      "who": "Guest look 6 at The Four premiere",
-      "by": "MAY (@munahtee) on X",
+      "who": "Chimsom Chuka at The Four premiere",
+      "by": "Trillionaire V",
       "kind": "x",
       "licence": "",
-      "origin": "https://x.com/munahtee/status/2129637402599911787",
-      "shows": ""
+      "origin": "https://x.com/ChimsomChuka/status/2129692092423082473",
+      "shows": "Chimsom Chuka"
     },
     {
-      "src": "https://pbs.twimg.com/media/HY4OHIuWgAEjR_v?format=jpg&name=large",
+      "src": "https://pbs.twimg.com/media/HY4h4SXWMAAnIMF?format=jpg&name=large",
       "width": 1086,
       "height": 1360,
-      "who": "Guest look 7 at The Four premiere",
-      "by": "MAY (@munahtee) on X",
+      "who": "Oyin Oshikoya at The Four premiere",
+      "by": "Oyin Oshikoya / X",
       "kind": "x",
       "licence": "",
-      "origin": "https://x.com/munahtee/status/2129637402599911787",
-      "shows": ""
+      "origin": "https://x.com/oyin_oshikoya/status/2129676939849810414",
+      "shows": "Oyin Oshikoya"
     },
     {
-      "src": "https://pbs.twimg.com/media/HY4OHx4WwAAFkn_?format=jpg&name=large",
+      "src": "https://pbs.twimg.com/media/HY4oSloXkAAkhTC?format=jpg&name=large",
       "width": 1086,
       "height": 1360,
-      "who": "Guest look 8 at The Four premiere",
-      "by": "MAY (@munahtee) on X",
+      "who": "OAP Sweet Ope at The Four premiere",
+      "by": "Sweet Ope / X",
       "kind": "x",
       "licence": "",
-      "origin": "https://x.com/munahtee/status/2129637402599911787",
-      "shows": ""
+      "origin": "https://x.com/SwitOpe/status/2129683986998075799",
+      "shows": "Sweet Ope"
     },
     {
       "src": "https://pbs.twimg.com/media/HY4YC-VWIAAYDvX?format=jpg&name=large",
       "width": 1086,
       "height": 1360,
-      "who": "Guest look 9 at The Four premiere",
-      "by": "MAY (@munahtee) on X",
+      "who": "Temi Nkem Chigbue at The Four premiere",
+      "by": "Temi Nkem Chigbue / X",
       "kind": "x",
       "licence": "",
-      "origin": "https://x.com/munahtee/status/2129637402599911787",
-      "shows": ""
-    },
-    {
-      "src": "https://pbs.twimg.com/media/HY4YJmXWsAAIJy6?format=jpg&name=large",
-      "width": 1086,
-      "height": 1360,
-      "who": "Guest look 10 at The Four premiere",
-      "by": "MAY (@munahtee) on X",
-      "kind": "x",
-      "licence": "",
-      "origin": "https://x.com/munahtee/status/2129637402599911787",
-      "shows": ""
-    },
-    {
-      "src": "https://pbs.twimg.com/media/HY4YOPAWIAAzA0X?format=jpg&name=large",
-      "width": 1086,
-      "height": 1360,
-      "who": "Guest look 11 at The Four premiere",
-      "by": "MAY (@munahtee) on X",
-      "kind": "x",
-      "licence": "",
-      "origin": "https://x.com/munahtee/status/2129637402599911787",
-      "shows": ""
-    },
-    {
-      "src": "https://pbs.twimg.com/media/HY4YTuBXUAAvV8w?format=jpg&name=large",
-      "width": 1086,
-      "height": 1360,
-      "who": "Guest look 12 at The Four premiere",
-      "by": "MAY (@munahtee) on X",
-      "kind": "x",
-      "licence": "",
-      "origin": "https://x.com/munahtee/status/2129637402599911787",
-      "shows": ""
-    },
-    {
-      "src": "https://pbs.twimg.com/media/HY4YU1aXcAAStbG?format=jpg&name=large",
-      "width": 1086,
-      "height": 1360,
-      "who": "Guest look 13 at The Four premiere",
-      "by": "MAY (@munahtee) on X",
-      "kind": "x",
-      "licence": "",
-      "origin": "https://x.com/munahtee/status/2129637402599911787",
-      "shows": ""
-    },
-    {
-      "src": "https://pbs.twimg.com/media/HY4YWzyWUAAPfjB?format=jpg&name=large",
-      "width": 1086,
-      "height": 1360,
-      "who": "Guest look 14 at The Four premiere",
-      "by": "MAY (@munahtee) on X",
-      "kind": "x",
-      "licence": "",
-      "origin": "https://x.com/munahtee/status/2129637402599911787",
-      "shows": ""
+      "origin": "https://x.com/Temiinkem/status/2129655594718052695",
+      "shows": "Temi Nkem Chigbue"
     },
     {
       "src": "https://pbs.twimg.com/media/HY4YcZWXEAA9T46?format=jpg&name=large",
@@ -327,17 +313,6 @@
       "shows": "Uzor Arukwe"
     },
     {
-      "src": "https://pbs.twimg.com/media/HY4YgWxWMAAG24p?format=jpg&name=large",
-      "width": 1086,
-      "height": 1360,
-      "who": "Guest look 16 at The Four premiere",
-      "by": "MAY (@munahtee) on X",
-      "kind": "x",
-      "licence": "",
-      "origin": "https://x.com/munahtee/status/2129637402599911787",
-      "shows": ""
-    },
-    {
       "src": "https://pbs.twimg.com/media/HY4hKU_XsAAEKIg?format=jpg&name=large",
       "width": 1086,
       "height": 1360,
@@ -347,116 +322,6 @@
       "licence": "",
       "origin": "https://x.com/Ayanfe_Baddo/status/2129676145947988413",
       "shows": "Papaya Ex"
-    },
-    {
-      "src": "https://pbs.twimg.com/media/HY4ItQEXgAAMaYU?format=jpg&name=large",
-      "width": 1086,
-      "height": 1360,
-      "who": "Guest look 17 at The Four premiere",
-      "by": "Deji Oluokun",
-      "kind": "x",
-      "licence": "",
-      "origin": "https://x.com/NoteSphere/status/2129649334119702740",
-      "shows": ""
-    },
-    {
-      "src": "https://pbs.twimg.com/media/HY4ItR9XwAEns2p?format=jpg&name=large",
-      "width": 1086,
-      "height": 1360,
-      "who": "Guest look 18 at The Four premiere",
-      "by": "Deji Oluokun",
-      "kind": "x",
-      "licence": "",
-      "origin": "https://x.com/NoteSphere/status/2129649334119702740",
-      "shows": ""
-    },
-    {
-      "src": "https://pbs.twimg.com/media/HY4ItQFXQAAUtaZ?format=jpg&name=large",
-      "width": 1086,
-      "height": 1360,
-      "who": "Guest look 19 at The Four premiere",
-      "by": "Deji Oluokun",
-      "kind": "x",
-      "licence": "",
-      "origin": "https://x.com/NoteSphere/status/2129649334119702740",
-      "shows": ""
-    },
-    {
-      "src": "https://pbs.twimg.com/media/HY4ItQDW8AAh2t_?format=jpg&name=large",
-      "width": 1086,
-      "height": 1360,
-      "who": "Guest look 20 at The Four premiere",
-      "by": "Deji Oluokun",
-      "kind": "x",
-      "licence": "",
-      "origin": "https://x.com/NoteSphere/status/2129649334119702740",
-      "shows": ""
-    },
-    {
-      "src": "https://pbs.twimg.com/media/HY4ItQIWsAA2B3X?format=jpg&name=large",
-      "width": 1086,
-      "height": 1360,
-      "who": "Guest look 21 at The Four premiere",
-      "by": "Deji Oluokun",
-      "kind": "x",
-      "licence": "",
-      "origin": "https://x.com/NoteSphere/status/2129649334119702740",
-      "shows": ""
-    },
-    {
-      "src": "https://pbs.twimg.com/media/HY4ItQPW8AApPpa?format=jpg&name=large",
-      "width": 1086,
-      "height": 1360,
-      "who": "Guest look 22 at The Four premiere",
-      "by": "Deji Oluokun",
-      "kind": "x",
-      "licence": "",
-      "origin": "https://x.com/NoteSphere/status/2129649334119702740",
-      "shows": ""
-    },
-    {
-      "src": "https://pbs.twimg.com/media/HY4VqsBW0AEp3DN?format=jpg&name=large",
-      "width": 1086,
-      "height": 1360,
-      "who": "Guest look 23 at The Four premiere",
-      "by": "MR. CHARISMA (@Adedamola54263) on X",
-      "kind": "x",
-      "licence": "",
-      "origin": "https://x.com/Adedamola54263/status/2129663773829222745",
-      "shows": ""
-    },
-    {
-      "src": "https://pbs.twimg.com/media/HY4Vr9vWUAAYtpl?format=jpg&name=large",
-      "width": 1086,
-      "height": 1360,
-      "who": "Guest look 24 at The Four premiere",
-      "by": "MR. CHARISMA (@Adedamola54263) on X",
-      "kind": "x",
-      "licence": "",
-      "origin": "https://x.com/Adedamola54263/status/2129663773829222745",
-      "shows": ""
-    },
-    {
-      "src": "https://pbs.twimg.com/media/HY4V3cYXIAAf6rU?format=jpg&name=large",
-      "width": 1086,
-      "height": 1360,
-      "who": "Guest look 25 at The Four premiere",
-      "by": "MR. CHARISMA (@Adedamola54263) on X",
-      "kind": "x",
-      "licence": "",
-      "origin": "https://x.com/Adedamola54263/status/2129663773829222745",
-      "shows": ""
-    },
-    {
-      "src": "https://pbs.twimg.com/media/HY4V50kWYAAGiDL?format=jpg&name=large",
-      "width": 1086,
-      "height": 1360,
-      "who": "Guest look 26 at The Four premiere",
-      "by": "MR. CHARISMA (@Adedamola54263) on X",
-      "kind": "x",
-      "licence": "",
-      "origin": "https://x.com/Adedamola54263/status/2129663773829222745",
-      "shows": ""
     },
     {
       "src": "https://pbs.twimg.com/media/HY4vpvnWYAEVmM9?format=jpg&name=large",
@@ -479,6 +344,248 @@
       "licence": "",
       "origin": "https://x.com/meshkiey/status/2129672212357447790",
       "shows": "Meshkiey"
+    },
+    {
+      "src": "https://pbs.twimg.com/media/HY4OBoGXIAAGROg?format=jpg&name=large",
+      "width": 1086,
+      "height": 1360,
+      "who": "Guest look 1 at The Four premiere",
+      "by": "MAY (@munahtee) on X",
+      "kind": "x",
+      "licence": "",
+      "origin": "https://x.com/munahtee/status/2129637402599911787",
+      "shows": ""
+    },
+    {
+      "src": "https://pbs.twimg.com/media/HY4OCSPXQAAzEg2?format=jpg&name=large",
+      "width": 1086,
+      "height": 1360,
+      "who": "Guest look 2 at The Four premiere",
+      "by": "MAY (@munahtee) on X",
+      "kind": "x",
+      "licence": "",
+      "origin": "https://x.com/munahtee/status/2129637402599911787",
+      "shows": ""
+    },
+    {
+      "src": "https://pbs.twimg.com/media/HY4OExHWQAA2sPR?format=jpg&name=large",
+      "width": 1086,
+      "height": 1360,
+      "who": "Guest look 3 at The Four premiere",
+      "by": "MAY (@munahtee) on X",
+      "kind": "x",
+      "licence": "",
+      "origin": "https://x.com/munahtee/status/2129637402599911787",
+      "shows": ""
+    },
+    {
+      "src": "https://pbs.twimg.com/media/HY4OF7hXAAAV_jp?format=jpg&name=large",
+      "width": 1086,
+      "height": 1360,
+      "who": "Guest look 4 at The Four premiere",
+      "by": "MAY (@munahtee) on X",
+      "kind": "x",
+      "licence": "",
+      "origin": "https://x.com/munahtee/status/2129637402599911787",
+      "shows": ""
+    },
+    {
+      "src": "https://pbs.twimg.com/media/HY4OHIuWgAEjR_v?format=jpg&name=large",
+      "width": 1086,
+      "height": 1360,
+      "who": "Guest look 5 at The Four premiere",
+      "by": "MAY (@munahtee) on X",
+      "kind": "x",
+      "licence": "",
+      "origin": "https://x.com/munahtee/status/2129637402599911787",
+      "shows": ""
+    },
+    {
+      "src": "https://pbs.twimg.com/media/HY4OHx4WwAAFkn_?format=jpg&name=large",
+      "width": 1086,
+      "height": 1360,
+      "who": "Guest look 6 at The Four premiere",
+      "by": "MAY (@munahtee) on X",
+      "kind": "x",
+      "licence": "",
+      "origin": "https://x.com/munahtee/status/2129637402599911787",
+      "shows": ""
+    },
+    {
+      "src": "https://pbs.twimg.com/media/HY4YJmXWsAAIJy6?format=jpg&name=large",
+      "width": 1086,
+      "height": 1360,
+      "who": "Guest look 7 at The Four premiere",
+      "by": "MAY (@munahtee) on X",
+      "kind": "x",
+      "licence": "",
+      "origin": "https://x.com/munahtee/status/2129637402599911787",
+      "shows": ""
+    },
+    {
+      "src": "https://pbs.twimg.com/media/HY4YOPAWIAAzA0X?format=jpg&name=large",
+      "width": 1086,
+      "height": 1360,
+      "who": "Guest look 8 at The Four premiere",
+      "by": "MAY (@munahtee) on X",
+      "kind": "x",
+      "licence": "",
+      "origin": "https://x.com/munahtee/status/2129637402599911787",
+      "shows": ""
+    },
+    {
+      "src": "https://pbs.twimg.com/media/HY4YTuBXUAAvV8w?format=jpg&name=large",
+      "width": 1086,
+      "height": 1360,
+      "who": "Guest look 9 at The Four premiere",
+      "by": "MAY (@munahtee) on X",
+      "kind": "x",
+      "licence": "",
+      "origin": "https://x.com/munahtee/status/2129637402599911787",
+      "shows": ""
+    },
+    {
+      "src": "https://pbs.twimg.com/media/HY4YU1aXcAAStbG?format=jpg&name=large",
+      "width": 1086,
+      "height": 1360,
+      "who": "Guest look 10 at The Four premiere",
+      "by": "MAY (@munahtee) on X",
+      "kind": "x",
+      "licence": "",
+      "origin": "https://x.com/munahtee/status/2129637402599911787",
+      "shows": ""
+    },
+    {
+      "src": "https://pbs.twimg.com/media/HY4YWzyWUAAPfjB?format=jpg&name=large",
+      "width": 1086,
+      "height": 1360,
+      "who": "Guest look 11 at The Four premiere",
+      "by": "MAY (@munahtee) on X",
+      "kind": "x",
+      "licence": "",
+      "origin": "https://x.com/munahtee/status/2129637402599911787",
+      "shows": ""
+    },
+    {
+      "src": "https://pbs.twimg.com/media/HY4YgWxWMAAG24p?format=jpg&name=large",
+      "width": 1086,
+      "height": 1360,
+      "who": "Guest look 12 at The Four premiere",
+      "by": "MAY (@munahtee) on X",
+      "kind": "x",
+      "licence": "",
+      "origin": "https://x.com/munahtee/status/2129637402599911787",
+      "shows": ""
+    },
+    {
+      "src": "https://pbs.twimg.com/media/HY4ItQEXgAAMaYU?format=jpg&name=large",
+      "width": 1086,
+      "height": 1360,
+      "who": "Guest look 13 at The Four premiere",
+      "by": "Deji Oluokun",
+      "kind": "x",
+      "licence": "",
+      "origin": "https://x.com/NoteSphere/status/2129649334119702740",
+      "shows": ""
+    },
+    {
+      "src": "https://pbs.twimg.com/media/HY4ItR9XwAEns2p?format=jpg&name=large",
+      "width": 1086,
+      "height": 1360,
+      "who": "Guest look 14 at The Four premiere",
+      "by": "Deji Oluokun",
+      "kind": "x",
+      "licence": "",
+      "origin": "https://x.com/NoteSphere/status/2129649334119702740",
+      "shows": ""
+    },
+    {
+      "src": "https://pbs.twimg.com/media/HY4ItQFXQAAUtaZ?format=jpg&name=large",
+      "width": 1086,
+      "height": 1360,
+      "who": "Guest look 15 at The Four premiere",
+      "by": "Deji Oluokun",
+      "kind": "x",
+      "licence": "",
+      "origin": "https://x.com/NoteSphere/status/2129649334119702740",
+      "shows": ""
+    },
+    {
+      "src": "https://pbs.twimg.com/media/HY4ItQDW8AAh2t_?format=jpg&name=large",
+      "width": 1086,
+      "height": 1360,
+      "who": "Guest look 16 at The Four premiere",
+      "by": "Deji Oluokun",
+      "kind": "x",
+      "licence": "",
+      "origin": "https://x.com/NoteSphere/status/2129649334119702740",
+      "shows": ""
+    },
+    {
+      "src": "https://pbs.twimg.com/media/HY4ItQIWsAA2B3X?format=jpg&name=large",
+      "width": 1086,
+      "height": 1360,
+      "who": "Guest look 17 at The Four premiere",
+      "by": "Deji Oluokun",
+      "kind": "x",
+      "licence": "",
+      "origin": "https://x.com/NoteSphere/status/2129649334119702740",
+      "shows": ""
+    },
+    {
+      "src": "https://pbs.twimg.com/media/HY4ItQPW8AApPpa?format=jpg&name=large",
+      "width": 1086,
+      "height": 1360,
+      "who": "Guest look 18 at The Four premiere",
+      "by": "Deji Oluokun",
+      "kind": "x",
+      "licence": "",
+      "origin": "https://x.com/NoteSphere/status/2129649334119702740",
+      "shows": ""
+    },
+    {
+      "src": "https://pbs.twimg.com/media/HY4VqsBW0AEp3DN?format=jpg&name=large",
+      "width": 1086,
+      "height": 1360,
+      "who": "Guest look 19 at The Four premiere",
+      "by": "MR. CHARISMA (@Adedamola54263) on X",
+      "kind": "x",
+      "licence": "",
+      "origin": "https://x.com/Adedamola54263/status/2129663773829222745",
+      "shows": ""
+    },
+    {
+      "src": "https://pbs.twimg.com/media/HY4Vr9vWUAAYtpl?format=jpg&name=large",
+      "width": 1086,
+      "height": 1360,
+      "who": "Guest look 20 at The Four premiere",
+      "by": "MR. CHARISMA (@Adedamola54263) on X",
+      "kind": "x",
+      "licence": "",
+      "origin": "https://x.com/Adedamola54263/status/2129663773829222745",
+      "shows": ""
+    },
+    {
+      "src": "https://pbs.twimg.com/media/HY4V3cYXIAAf6rU?format=jpg&name=large",
+      "width": 1086,
+      "height": 1360,
+      "who": "Guest look 21 at The Four premiere",
+      "by": "MR. CHARISMA (@Adedamola54263) on X",
+      "kind": "x",
+      "licence": "",
+      "origin": "https://x.com/Adedamola54263/status/2129663773829222745",
+      "shows": ""
+    },
+    {
+      "src": "https://pbs.twimg.com/media/HY4V50kWYAAGiDL?format=jpg&name=large",
+      "width": 1086,
+      "height": 1360,
+      "who": "Guest look 22 at The Four premiere",
+      "by": "MR. CHARISMA (@Adedamola54263) on X",
+      "kind": "x",
+      "licence": "",
+      "origin": "https://x.com/Adedamola54263/status/2129663773829222745",
+      "shows": ""
     }
   ],
   "id": "20261206-277f85",
@@ -492,7 +599,7 @@
     "Akindele arrived with her three co-leads, Bisola Aiyeola, Waje and Chioma Akpotha, in a Rolls-Royce Cullinan. Fans watching the clips singled out her own gown, with \"The Four\" beaded into it.",
     "Toke Makinwa went for a short Ankara dress with a red gele and matching heels. \"For FOUR… Congratulations,\" she wrote, adding that the outfit was put together for her in less than 24 hours.",
     "Comedian Kamo State came with his wife in matching outfits cut from the film's print. \"My Queen, my mother,\" he wrote to Akindele. \"You've worked so hard to make this film… YOU ARE THE BLUEPRINT.\"",
-    "Other guests included Eniola Badmus, Uche Jombo, Shaffy Bello, Uzor Arukwe, Wumi Toriola, Bidemi Kosoko, Zainab Balogun, Kie Kie, Priscilla Ojo, Ruth Kadiri, Papaya Ex, former BBNaija star Nini and the rapper Vector.",
+    "Other guests included Eniola Badmus, Uche Jombo, Shaffy Bello, Wumi Toriola, Bidemi Kosoko, Zainab Balogun, Priscilla Ojo, Ruth Kadiri, Kiekie, Papaya Ex, Liquorose, Nini, Itele D Icon, Kemz Mama, Uzee Usman, Oyin Oshikoya, Temi Nkem Chigbue, Irewole Olaniyan, Chimsom Chuka, Sheba Gamde, OAP Sweet Ope and the rapper Vector. Cast members Uzor Arukwe, Mide Iwasokun and Kola Omotoso were there too.",
     {
       "h": "In cinemas on Friday"
     },
