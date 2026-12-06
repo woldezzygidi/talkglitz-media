@@ -65,12 +65,14 @@ for (const { f, a } of todo) {
   };
   // 0. A picture the editor found. A YouTube thumbnail is credited to its channel.
   if (given[a.id]) {
-    const url = given[a.id];
-    let by = process.env.PHOTO_BY || new URL(url).hostname.replace(/^www\./, '');
+    // "id=url|Credit name" sets the credit for that picture.
+    const [url, credit] = given[a.id].split('|');
+    given[a.id] = url;
+    let by = credit || process.env.PHOTO_BY || new URL(url).hostname.replace(/^www\./, '');
     const yt = url.match(/ytimg\.com\/vi\/([\w-]{11})\//);
     if (yt) {
       const o = await (await fetch(`https://www.youtube.com/oembed?format=json&url=${encodeURIComponent(`https://www.youtube.com/watch?v=${yt[1]}`)}`)).json().catch(() => ({}));
-      if (o.author_name) by = `${o.author_name} / YouTube`;
+      if (o.author_name && !credit) by = `${o.author_name} / YouTube`;
       // The full-size frame when there is one.
       for (const size of ['maxresdefault', 'sddefault']) {
         const r = await fetch(url.replace(/\/[\w]+default\.jpg/, `/${size}.jpg`)).catch(() => null);
