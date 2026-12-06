@@ -13,7 +13,7 @@
     "Akwa Ugoo"
   ],
   "body": [
-    "Shawn Faqua and his wife, Sharon Ifunanya, known online as Akwa Ugoo, are expecting their first child together. The couple announced it on Saturday in a joint Instagram post: a maternity shoot captioned simply, \"God Has Partnered With Us\".",
+    "Shawn Faqua and his wife, Sharon Ifunanya, known online as Akwa Ugoo, are expecting their first child together. The couple shared the news on Saturday in a joint Instagram post captioned simply, \"God Has Partnered With Us\".",
     "Congratulations poured in within hours. Actresses Sharon Ooja, Bisola Aiyeola and Ini Dima-Okojie were among the first to celebrate in the comments, and the post passed 78,000 likes on its first afternoon.",
     {
       "h": "From a train wedding to baby news"
@@ -44,19 +44,25 @@
       "url": "https://www.legit.ng/entertainment/celebrities/1680115-shawn-faqua-shares-prophecy-akwaugo-controversies-trailing-wifes-union/"
     }
   ],
-  "embeds": [
-    "https://www.instagram.com/p/DgnBPHEEZMS/"
-  ],
+  "embeds": [],
   "id": "20261206-0abbcf",
   "slug": "shawn-faqua-and-akwa-ugoo-are-expecting-their-first-child-0abbcf",
   "publishedAt": "2026-12-06T17:17:55.000Z",
-  "photo": null,
+  "photo": {
+    "src": "https://www.bellanaija.com/wp-content/uploads/2025/10/SaveClip.App_566521875_18510507364067807_5171541607690926202_n.jpg",
+    "width": 960,
+    "height": 1279,
+    "who": "Shawn Faqua & Akwa Ugoo at their wedding in October 2025",
+    "by": "Lucasugo Weddings",
+    "kind": "press",
+    "licence": "",
+    "origin": "https://www.bellanaija.com/wp-content/uploads/2025/10/SaveClip.App_566521875_18510507364067807_5171541607690926202_n.jpg",
+    "shows": "the couple in Igbo traditional attire"
+  },
   "gallery": [],
   "clips": [],
   "words": 180,
   "checks": {
     "factCheck": "researched and checked by the TalkGlitz editor (Claude) against the sources listed"
-  },
-  "unpublished": true,
-  "unpublishedReason": "Waiting for a picture (the announcement photos carry an AI label)."
+  }
 }
