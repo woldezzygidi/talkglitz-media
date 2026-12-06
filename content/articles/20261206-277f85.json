@@ -83,6 +83,10 @@
     {
       "name": "Uzee Usman on X",
       "url": "https://x.com/uzeeusman/status/2129654908790198280"
+    },
+    {
+      "name": "Mide Iwasokun on X",
+      "url": "https://x.com/Mide_iw/status/2129686018383102013"
     }
   ],
   "embeds": [
@@ -134,6 +138,17 @@
       "licence": "",
       "origin": "https://x.com/kemzMama/status/2129686025374929135",
       "shows": "Kemz Mama"
+    },
+    {
+      "src": "https://pbs.twimg.com/media/HY4qIpeWEAAWcnE?format=jpg&name=large",
+      "width": 1086,
+      "height": 1360,
+      "who": "Mide Iwasokun, who stars in The Four, at the premiere",
+      "by": "Mide Iwasokun / X",
+      "kind": "x",
+      "licence": "",
+      "origin": "https://x.com/Mide_iw/status/2129686018383102013",
+      "shows": "Mide Iwasokun"
     },
     {
       "src": "https://pbs.twimg.com/media/HY4NzeEWwAAR7XD?format=jpg&name=large",
