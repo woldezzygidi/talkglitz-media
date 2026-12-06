@@ -9,6 +9,10 @@ on:
         description: Article ids, space-separated (empty = every article without a photo)
         type: string
         default: ''
+      photo_by:
+        description: Credit for a picture given as id=url
+        type: string
+        default: ''
 
 concurrency:
   group: newsroom
@@ -35,6 +39,7 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           MEDIA_DIR: media-out
+          PHOTO_BY: ${{ inputs.photo_by }}
         run: node automation/add-photos.mjs ${{ inputs.ids }}
       - name: Pinterest images for the updated articles
         env:
