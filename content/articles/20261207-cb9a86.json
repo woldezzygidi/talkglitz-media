@@ -43,9 +43,21 @@
   "clips": [],
   "words": 203,
   "publishedAt": "2026-12-07T00:03:38.000Z",
-  "unpublished": true,
-  "unpublishedReason": "No credited picture yet",
   "checks": {
     "factCheck": "researched and checked by the TalkGlitz editor (Claude) against the sources listed"
-  }
+  },
+  "photo": {
+    "url": "https://img.talkglitz.media/2019/02/Baba-Suwe-in-his-house.jpg.webp",
+    "src": "https://img.talkglitz.media/news/20261207-cb9a86.webp",
+    "width": 468,
+    "height": 437,
+    "who": "Kunle Afod",
+    "by": "TalkGlitz",
+    "kind": "library",
+    "licence": "",
+    "origin": "archive:nollywood-yoruba-actors-visit-ailing-baba-suwe-photos",
+    "shows": "Kunle Afod and other visitors with Baba Suwe"
+  },
+  "updatedAt": "2026-12-07T00:16:22.828Z",
+  "pin": "https://img.talkglitz.media/pins/20261207-cb9a86.jpg"
 }
