@@ -64,14 +64,15 @@
     "factCheck": "researched and checked by the TalkGlitz editor (Claude) against the sources listed"
   },
   "photo": {
-    "src": "https://pbs.twimg.com/media/HVOX7eLXgAAY6kN?format=jpg&name=large",
-    "width": 1080,
-    "height": 1350,
+    "src": "https://img.talkglitz.media/news/20261207-8ac53c-m0.webp",
+    "width": 1365,
+    "height": 2048,
     "who": "Mo Abudu with Darren Miller of the Black British Initiative in London",
     "by": "Mo Abudu / X",
     "kind": "x",
     "licence": "",
     "origin": "https://x.com/MoAbudu/status/2113199776657289546",
     "shows": "Mo Abudu"
-  }
+  },
+  "pin": "https://img.talkglitz.media/pins/20261207-8ac53c.jpg"
 }
