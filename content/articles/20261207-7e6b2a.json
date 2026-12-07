@@ -54,13 +54,50 @@
     "Bestie lands in the busiest stretch of the Nollywood year. Mo Abudu's The Secret Lives of Baba Segi's Wives has just taken the biggest opening weekend of 2026, and Funke Akindele's The Four arrives in cinemas this Friday, 11 December. Bestie follows five days later.",
     "Abraham is best known for her Alakada comedies, and Bestie is her big December release this year."
   ],
-  "gallery": [],
+  "gallery": [
+    {
+      "url": "https://img.talkglitz.media/ig/17915458090738835/0.jpg",
+      "src": "https://img.talkglitz.media/news/20261207-7e6b2a-1.webp",
+      "width": 720,
+      "height": 775,
+      "who": "Toyin Abraham",
+      "by": "TalkGlitz",
+      "kind": "library",
+      "licence": "",
+      "origin": "https://www.instagram.com/p/CRCSmNmAwQD/",
+      "shows": "two women standing indoors"
+    },
+    {
+      "url": "https://img.talkglitz.media/ig/17920466668343104/0.jpg",
+      "src": "https://img.talkglitz.media/news/20261207-7e6b2a-2.webp",
+      "width": 640,
+      "height": 415,
+      "who": "Toyin Abraham",
+      "by": "TalkGlitz",
+      "kind": "library",
+      "licence": "",
+      "origin": "https://www.instagram.com/p/B3uMtYEnt9J/",
+      "shows": "2Face Idibia and his wife Annie Idibia holding a newborn baby"
+    }
+  ],
   "clips": [],
   "words": 203,
   "publishedAt": "2026-12-07T15:17:33.000Z",
-  "unpublished": true,
-  "unpublishedReason": "No credited picture yet",
   "checks": {
     "factCheck": "researched and checked by the TalkGlitz editor (Claude) against the sources listed"
-  }
+  },
+  "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/f/fc/Toyin_Abraham_at_AMVCA_2020.jpg",
+    "src": "https://img.talkglitz.media/news/20261207-7e6b2a.webp",
+    "width": 1504,
+    "height": 2324,
+    "who": "Toyin Abraham",
+    "by": "Kaizenify",
+    "kind": "commons",
+    "licence": "CC BY-SA 4.0",
+    "origin": "https://commons.wikimedia.org/wiki/File:Toyin_Abraham_at_AMVCA_2020.jpg",
+    "shows": "Toyin Abraham in a sparkling dress at an event"
+  },
+  "updatedAt": "2026-12-07T15:21:31.261Z",
+  "pin": "https://img.talkglitz.media/pins/20261207-7e6b2a.jpg"
 }
