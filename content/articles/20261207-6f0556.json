@@ -58,13 +58,38 @@
     },
     "The couple's first child, Prince Rakeem Ayomide Mkambala, was born in Canada on 24 August 2025. Ojo and Jux married in a string of ceremonies across two countries that year: an Islamic wedding in Dar es Salaam in February, a traditional Yoruba wedding and a white wedding in Lagos, and a final reception in Tanzania in May."
   ],
-  "gallery": [],
+  "gallery": [
+    {
+      "url": "https://img.talkglitz.media/2024/09/GWgAxdvXAAA1SCh.jpeg.webp",
+      "src": "https://img.talkglitz.media/news/20261207-6f0556-1.webp",
+      "width": 960,
+      "height": 1200,
+      "who": "Juma Jux",
+      "by": "TOBI OLAJOLO PHOTOGRAPHY",
+      "kind": "library",
+      "licence": "",
+      "origin": "archive:mercy-aigbe-confirms-engagement-of-iyabo-ojos-daughter-to-tanzanian-singer-juma-jux",
+      "shows": "Juma Jux and Priscilla Ojo in magenta traditional Yoruba attire"
+    }
+  ],
   "clips": [],
   "words": 211,
   "publishedAt": "2026-12-07T08:11:15.000Z",
-  "unpublished": true,
-  "unpublishedReason": "No credited picture yet",
   "checks": {
     "factCheck": "researched and checked by the TalkGlitz editor (Claude) against the sources listed"
-  }
+  },
+  "photo": {
+    "url": "https://img.talkglitz.media/2022/02/Iyabo-Ojo-and-daughter-Priscilla-Ojo.jpeg.webp",
+    "src": "https://img.talkglitz.media/news/20261207-6f0556.webp",
+    "width": 1080,
+    "height": 1349,
+    "who": "Priscilla Ojo",
+    "by": "TalkGlitz",
+    "kind": "library",
+    "licence": "",
+    "origin": "archive:my-daughter-can-never-marry-or-date-a-married-man-iyabo-ojo",
+    "shows": "Priscilla Ojo and Iyabo Ojo posing at night"
+  },
+  "updatedAt": "2026-12-07T08:15:12.964Z",
+  "pin": "https://img.talkglitz.media/pins/20261207-6f0556.jpg"
 }
