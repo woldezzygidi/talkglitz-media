@@ -73,30 +73,6 @@
       "licence": "CC BY 3.0",
       "origin": "https://commons.wikimedia.org/wiki/File:Ayra_Starr_during_a_radio_interview_at_Ultima_Studios_in_Lekki,_Lagos,_Nigeria.jpg",
       "shows": "Ayra Starr sitting in a recording studio during an interview"
-    },
-    {
-      "url": "https://upload.wikimedia.org/wikipedia/commons/e/ed/Nigerian_singer-songwriter_Ayra_Starr_during_a_radio_interview_at_Ultima_Studios_in_Lekki%2C_Lagos_where_she_spoke_about_her_song_%22Commas%22._She_is_wearing_a_Honda%E2%80%93Supreme_top.jpg",
-      "src": "https://img.talkglitz.media/news/20261207-28d480-2.webp",
-      "width": 1600,
-      "height": 910,
-      "who": "Ayra Starr",
-      "by": "Ultima Studios Nigeria",
-      "kind": "commons",
-      "licence": "CC BY 3.0",
-      "origin": "https://commons.wikimedia.org/wiki/File:Nigerian_singer-songwriter_Ayra_Starr_during_a_radio_interview_at_Ultima_Studios_in_Lekki,_Lagos_where_she_spoke_about_her_song_%22Commas%22._She_is_wearing_a_Honda%E2%80%93Supreme_top.jpg",
-      "shows": "Ayra Starr"
-    },
-    {
-      "url": "https://upload.wikimedia.org/wikipedia/commons/2/2b/Photograph_of_Ayra_Starr_during_a_radio_interview_at_Ultima_Studios_in_Lagos%2C_Nigeria.png",
-      "src": "https://img.talkglitz.media/news/20261207-28d480-3.webp",
-      "width": 1600,
-      "height": 900,
-      "who": "Ayra Starr",
-      "by": "Ultima Studios Nigeria",
-      "kind": "commons",
-      "licence": "CC BY 3.0",
-      "origin": "https://commons.wikimedia.org/wiki/File:Photograph_of_Ayra_Starr_during_a_radio_interview_at_Ultima_Studios_in_Lagos,_Nigeria.png",
-      "shows": "Ayra Starr"
     }
   ],
   "clips": [],
@@ -110,13 +86,12 @@
     "src": "https://img.talkglitz.media/news/20261207-28d480.webp",
     "width": 698,
     "height": 971,
-    "who": "Ayra Starr",
+    "who": "Ayra Starr, who makes her acting debut in Children of Blood and Bone",
     "by": "Capital FM Kenya",
     "kind": "commons",
     "licence": "CC BY 3.0",
     "origin": "https://commons.wikimedia.org/wiki/File:Ayra_Starr_performing_at_Shoke_Shoke_Festival_2023.jpg",
     "shows": "Ayra Starr performing on stage"
   },
-  "updatedAt": "2026-12-07T20:35:10.412Z",
-  "pin": "https://img.talkglitz.media/pins/20261207-28d480.jpg"
+  "updatedAt": "2026-12-07T20:35:10.412Z"
 }
