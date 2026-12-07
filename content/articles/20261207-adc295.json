@@ -1,0 +1,69 @@
+{
+  "title": "Nigeria launches a design system to make government websites simpler",
+  "dek": "Communications minister Bosun Tijani unveils one set of standards, templates and tools for public websites, now live at design.gov.ng.",
+  "category": "Culture",
+  "tags": [
+    "Nigerian Design System",
+    "Bosun Tijani",
+    "Government websites",
+    "Tech",
+    "Design"
+  ],
+  "people": [
+    "Bosun Tijani"
+  ],
+  "sources": [
+    {
+      "name": "Bosun Tijani on X (launch)",
+      "url": "https://x.com/bosuntijani/status/2130003742132994431"
+    },
+    {
+      "name": "Bosun Tijani on X (preview)",
+      "url": "https://x.com/bosuntijani/status/2126407086351491255"
+    },
+    {
+      "name": "TVC News",
+      "url": "https://www.tvcnews.tv/fg-unveils-nigerian-design-system-december-7-to-improve-digital-government-services/"
+    },
+    {
+      "name": "Tech Review Africa",
+      "url": "https://techreviewafrica.com/news/2243/nigeria-launches-unified-web-design-standard-for-government-services"
+    },
+    {
+      "name": "TechAfrica News",
+      "url": "https://techafricanews.com/2025/07/21/nigeria-moves-to-standardise-government-websites-through-national-web-design-project/"
+    }
+  ],
+  "embeds": [
+    "https://x.com/bosuntijani/status/2130003742132994431"
+  ],
+  "id": "20261207-adc295",
+  "slug": "nigeria-launches-a-design-system-to-make-government-websites-simpler-adc295",
+  "body": [
+    "If you have ever fought with a Nigerian government website to renew a document or find a form, this one is for you. The Federal Government has launched the Nigerian Design System, a single set of standards meant to make public websites look, work and feel the same, and to make them easier to use.",
+    "Communications minister Bosun Tijani unveiled it on Sunday evening. \"It's finally here,\" he wrote on X. \"The Nigerian Design System is live, ushering in a new era of simpler, easier-to-use government websites for Nigerians.\" The documentation is public at design.gov.ng, and his launch video has been viewed more than 65,000 times.",
+    {
+      "h": "What is in it"
+    },
+    "Tijani spent the ten days before launch explaining what the package includes. Alongside the design system itself and its documentation portal, there are seven design principles, ready-made templates for government websites, reusable building blocks, WordPress and React starter kits for developers, a Government Web Quality Index to score how well sites perform, and an AI-powered directory of government websites. The slogan: \"Government. Better by Design.\"",
+    "\"Every day, millions of Nigerians go online to access government services,\" he wrote ahead of the launch. \"What if those experiences were simpler? What if the government's online presence were easier to recognise, navigate and trust?\"",
+    {
+      "h": "A long time coming"
+    },
+    "The work grew out of the Nigeria Web Design Standards project, which Tijani announced in 2025 with support from the Aig-Imoukhuede Foundation. The aim then was the same: end the patchwork of ministry and agency sites so that paying taxes, applying for licences and finding public information all work in one familiar way.",
+    {
+      "h": "First reactions"
+    },
+    "The response online has been mostly warm, with many people asking for the standard to reach the sites they struggle with most. Some designers were quick to test it. One reviewer flagged early problems on mobile, including a search box that did not work and text overlapping in some tables, while another felt the launch video's AI-made graphics looked amateurish.",
+    "The real test will be how quickly ministries and agencies move their own websites onto the new system."
+  ],
+  "gallery": [],
+  "clips": [],
+  "words": 348,
+  "publishedAt": "2026-12-07T21:26:59.000Z",
+  "unpublished": true,
+  "unpublishedReason": "No credited picture yet",
+  "checks": {
+    "factCheck": "researched and checked by the TalkGlitz editor (Claude) against the sources listed"
+  }
+}
