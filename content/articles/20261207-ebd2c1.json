@@ -52,13 +52,50 @@
     "He then opens the Detty December Fest in Lagos on the night of 18 December. The organisers have not yet given set times or full ticket details for that one.",
     "His long-time DJ, DJ Tunez, summed up the Nigerian leg when the dates were confirmed in October: \"ABUJA & LAGOS WITH THE KING!\""
   ],
-  "gallery": [],
+  "gallery": [
+    {
+      "url": "https://img.talkglitz.media/news/20261204-11544e.webp",
+      "src": "https://img.talkglitz.media/news/20261207-ebd2c1-1.webp",
+      "width": 1570,
+      "height": 2048,
+      "who": "Wizkid",
+      "by": "Muhammed amine benloulou",
+      "kind": "library",
+      "licence": "",
+      "origin": "article:20261204-11544e:https://img.talkglitz.media/news/20261204-11544e.webp",
+      "shows": "Wizkid on stage holding a microphone"
+    },
+    {
+      "url": "https://img.talkglitz.media/ig/18198042226129283/0.jpg",
+      "src": "https://img.talkglitz.media/news/20261207-ebd2c1-2.webp",
+      "width": 1000,
+      "height": 1250,
+      "who": "Wizkid",
+      "by": "TalkGlitz",
+      "kind": "library",
+      "licence": "",
+      "origin": "https://www.instagram.com/p/CTXpCryAggy/",
+      "shows": "portrait of musician Wizkid wearing sunglasses and jewelry"
+    }
+  ],
   "clips": [],
   "words": 207,
   "publishedAt": "2026-12-07T16:18:52.000Z",
-  "unpublished": true,
-  "unpublishedReason": "No credited picture yet",
   "checks": {
     "factCheck": "researched and checked by the TalkGlitz editor (Claude) against the sources listed"
-  }
+  },
+  "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/6/6e/Wizkid_in_Canex_-_Algiers_2025_%28cropped%29.jpg",
+    "src": "https://img.talkglitz.media/news/20261207-ebd2c1.webp",
+    "width": 879,
+    "height": 1314,
+    "who": "Wizkid",
+    "by": "Muhammed amine benloulou",
+    "kind": "commons",
+    "licence": "CC BY-SA 4.0",
+    "origin": "https://commons.wikimedia.org/wiki/File:Wizkid_in_Canex_-_Algiers_2025_(cropped).jpg",
+    "shows": "Wizkid on stage holding a microphone"
+  },
+  "updatedAt": "2026-12-07T16:24:26.460Z",
+  "pin": "https://img.talkglitz.media/pins/20261207-ebd2c1.jpg"
 }
