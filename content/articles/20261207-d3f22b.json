@@ -51,13 +51,50 @@
     },
     "The cars cap a strong year for the singer. His album SWAGUU was the second most-streamed local album on Spotify in Nigeria in 2026, behind only Asake's M$NEY."
   ],
-  "gallery": [],
+  "gallery": [
+    {
+      "url": "https://img.talkglitz.media/2023/05/seyi-vibes.jpeg.webp",
+      "src": "https://img.talkglitz.media/news/20261207-d3f22b-1.webp",
+      "width": 1200,
+      "height": 1096,
+      "who": "Seyi Vibez",
+      "by": "TalkGlitz",
+      "kind": "library",
+      "licence": "",
+      "origin": "archive:seyi-vibez-announces-date-for-london-o2-show",
+      "shows": "portrait of Seyi Vibez standing in front of a mountainous landscape"
+    },
+    {
+      "url": "https://img.talkglitz.media/2023/02/25DE6906-526D-4DDC-98D0-08FD00B9E44B.webp.webp",
+      "src": "https://img.talkglitz.media/news/20261207-d3f22b-2.webp",
+      "width": 768,
+      "height": 781,
+      "who": "Seyi Vibez",
+      "by": "TalkGlitz",
+      "kind": "library",
+      "licence": "",
+      "origin": "archive:quranic-verse-in-seyi-vibezs-video-draws-criticism-from-muslims",
+      "shows": "portrait of Seyi Vibez"
+    }
+  ],
   "clips": [],
   "words": 141,
   "publishedAt": "2026-12-07T18:20:40.000Z",
-  "unpublished": true,
-  "unpublishedReason": "No credited picture yet",
   "checks": {
     "factCheck": "researched and checked by the TalkGlitz editor (Claude) against the sources listed"
-  }
+  },
+  "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/4/48/Seyi_Vibez.jpg",
+    "src": "https://img.talkglitz.media/news/20261207-d3f22b.webp",
+    "width": 848,
+    "height": 1280,
+    "who": "Seyi Vibez",
+    "by": "Seyi vibez",
+    "kind": "commons",
+    "licence": "CC BY-SA 4.0",
+    "origin": "https://commons.wikimedia.org/wiki/File:Seyi_Vibez.jpg",
+    "shows": "Seyi Vibez smiling while wearing diamond jewelry and a black furry hat"
+  },
+  "updatedAt": "2026-12-07T18:25:51.176Z",
+  "pin": "https://img.talkglitz.media/pins/20261207-d3f22b.jpg"
 }
