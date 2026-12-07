@@ -59,9 +59,21 @@
   "clips": [],
   "words": 338,
   "publishedAt": "2026-12-07T14:01:58.000Z",
-  "unpublished": true,
-  "unpublishedReason": "No credited picture yet",
   "checks": {
     "factCheck": "researched and checked by the TalkGlitz editor (Claude) against the sources listed"
-  }
+  },
+  "photo": {
+    "url": "https://img.talkglitz.media/2019/08/West.jpg.webp",
+    "src": "https://img.talkglitz.media/news/20261207-dbabd0.webp",
+    "width": 900,
+    "height": 619,
+    "who": "Taribo West",
+    "by": "TalkGlitz",
+    "kind": "library",
+    "licence": "",
+    "origin": "archive:taribo-west-confesses-to-sneaking-girls-into-super-eagles-camp",
+    "shows": "Taribo West gesturing while talking"
+  },
+  "updatedAt": "2026-12-07T14:05:59.754Z",
+  "pin": "https://img.talkglitz.media/pins/20261207-dbabd0.jpg"
 }
