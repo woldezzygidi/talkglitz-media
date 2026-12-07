@@ -28,6 +28,10 @@
     {
       "name": "Taaooma on Instagram",
       "url": "https://www.instagram.com/p/DgeraGyDUCL/"
+    },
+    {
+      "name": "TheCable Lifestyle (premiere photos)",
+      "url": "https://lifestyle.thecable.ng/photos-kwam-1-kunle-afolayan-taaooma-attend-jagun-jagun-2-premiere/"
     }
   ],
   "embeds": [
@@ -50,9 +54,18 @@
   "clips": [],
   "words": 226,
   "publishedAt": "2026-12-07T00:11:37.000Z",
-  "unpublished": true,
-  "unpublishedReason": "No credited picture yet",
   "checks": {
     "factCheck": "researched and checked by the TalkGlitz editor (Claude) against the sources listed"
+  },
+  "photo": {
+    "src": "https://pbs.twimg.com/media/HY0G_pnW4AAOIB_?format=jpg&name=large",
+    "width": 1080,
+    "height": 1619,
+    "who": "Taaooma at the Jagun Jagun 2 premiere in Lagos",
+    "by": "Gabriel Adelabu / TheCable",
+    "kind": "press",
+    "licence": "",
+    "origin": "https://x.com/ChokitableCMC/status/2129365945659367544",
+    "shows": "Taaooma"
   }
 }

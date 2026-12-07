@@ -47,6 +47,15 @@
     "factCheck": "researched and checked by the TalkGlitz editor (Claude) against the sources listed"
   },
   "updatedAt": "2026-12-07T00:16:22.828Z",
-  "unpublished": true,
-  "unpublishedReason": "No credited picture yet"
+  "photo": {
+    "src": "https://pbs.twimg.com/media/HY19FCmXUAACE_c?format=jpg&name=large",
+    "width": 720,
+    "height": 788,
+    "who": "Kunle Afod receives his chieftaincy certificate in Akola Ijesa",
+    "by": "Kunle Afod / Instagram",
+    "kind": "press",
+    "licence": "",
+    "origin": "https://www.instagram.com/p/DglHGF3iI4B/",
+    "shows": "Kunle Afod"
+  }
 }
