@@ -47,13 +47,38 @@
     "Plenty of fans took the other side, arguing that borrowing an instrumental does not change the message if the words on top are still about God.",
     "Going by his reply, Godfrey sees no reason to stop."
   ],
-  "gallery": [],
+  "gallery": [
+    {
+      "url": "https://img.talkglitz.media/2019/01/Download-Tim-Godfrey-Lai-Lai-Fearless-Wrshp-2017-Mp3-Download.jpg.webp",
+      "src": "https://img.talkglitz.media/news/20261207-196085-1.webp",
+      "width": 1200,
+      "height": 675,
+      "who": "Tim Godfrey",
+      "by": "TalkGlitz",
+      "kind": "library",
+      "licence": "",
+      "origin": "archive:tim-godfrey-lai-lai-fearless-wrshp-2017",
+      "shows": "Tim Godfrey performing live on stage"
+    }
+  ],
   "clips": [],
   "words": 188,
   "publishedAt": "2026-12-07T13:15:38.000Z",
-  "unpublished": true,
-  "unpublishedReason": "No credited picture yet",
   "checks": {
     "factCheck": "researched and checked by the TalkGlitz editor (Claude) against the sources listed"
-  }
+  },
+  "photo": {
+    "url": "https://img.talkglitz.media/2022/09/278569039_3280984658847614_633680151236936495_n.jpg.webp",
+    "src": "https://img.talkglitz.media/news/20261207-196085.webp",
+    "width": 1080,
+    "height": 1350,
+    "who": "Tim Godfrey",
+    "by": "TalkGlitz",
+    "kind": "library",
+    "licence": "",
+    "origin": "archive:tim-godfrey-celebrates-as-he-survives-paralysis",
+    "shows": "gospel singer Tim Godfrey wearing a grey hoodie"
+  },
+  "updatedAt": "2026-12-07T13:17:04.546Z",
+  "pin": "https://img.talkglitz.media/pins/20261207-196085.jpg"
 }
