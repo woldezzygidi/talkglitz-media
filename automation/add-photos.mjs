@@ -36,6 +36,15 @@ for (const x of args.filter((y) => y.includes('='))) (given[x.slice(0, x.indexOf
 const todo = ids.length ? all.filter(({ a }) => ids.includes(a.id)) : all.filter(({ a }) => !a.photo);
 const used = new Set(all.flatMap(({ a }) => [a.photo, ...(a.gallery ?? [])].filter(Boolean).map((p) => p.origin ?? p.page)));
 
+/** A 16×16 greyscale fingerprint: the same photo saved under two names (or resized) gives near-identical prints. */
+async function fingerprint(bytes) {
+  const sharp = (await import('sharp')).default;
+  const px = await sharp(bytes).rotate().resize(16, 16, { fit: 'fill' }).greyscale().raw().toBuffer();
+  const mean = px.reduce((a, b) => a + b, 0) / px.length;
+  return [...px].map((v) => (v > mean ? 1 : 0));
+}
+const samePhoto = (a, b) => a.filter((v, i) => v !== b[i]).length <= 20; // of 256 bits
+
 async function save(bytes, name) {
   const sharp = (await import('sharp')).default;
   const img = sharp(bytes).rotate();
@@ -61,10 +70,13 @@ for (const { f, a } of todo) {
     const v = await checkImage(c.url, story, c.label);
     log(`   ${c.kind} ${c.url.slice(0, 90)}: ${v.reason}`);
     if (!v.ok) return;
+    // Don't show the same photo twice (archives keep copies under different file names).
+    const print = await fingerprint(v.bytes).catch(() => null);
+    if (print && got.some((g) => g.print && samePhoto(g.print, print))) { log('   same photo as one already chosen, skipped'); return; }
     const saved = await save(v.bytes, got.length ? `${a.id}-${got.length}` : a.id).catch((e) => { log(`   could not save: ${e.message}`); return null; });
     if (!saved) return;
     if (!/(x|twitter|instagram)\.com\//.test(c.origin)) used.add(c.origin);
-    got.push({ url: c.url, ...saved, who: c.who, by: v.signedBy || c.by, kind: c.kind, licence: c.licence ?? '', origin: c.origin, shows: v.verdict?.who ?? '' });
+    got.push({ print, url: c.url, ...saved, who: c.who, by: v.signedBy || c.by, kind: c.kind, licence: c.licence ?? '', origin: c.origin, shows: v.verdict?.who ?? '' });
   };
   // 0. A picture the editor found. A YouTube thumbnail is credited to its channel.
   for (const entry of given[a.id] ?? []) {
@@ -124,6 +136,7 @@ for (const { f, a } of todo) {
   }
   }
   if (!got.length) { log('   nothing passed'); continue; }
+  for (const g of got) delete g.print;
   a.photo = got[0];
   a.gallery = got.slice(1);
   delete a.pin; // re-made with the new photo
