@@ -60,10 +60,19 @@
   "gallery": [],
   "clips": [],
   "words": 348,
-  "publishedAt": "2026-12-07T21:26:59.000Z",
-  "unpublished": true,
-  "unpublishedReason": "No credited picture yet",
+  "publishedAt": "2026-12-07T21:33:25.000Z",
   "checks": {
     "factCheck": "researched and checked by the TalkGlitz editor (Claude) against the sources listed"
+  },
+  "photo": {
+    "src": "https://talkglitz.media/news/media/bosun-tijani-jutta-urpilainen-abuja-2023.webp",
+    "width": 1280,
+    "height": 857,
+    "who": "Bosun Tijani (left), Nigeria's Minister of Communications, Innovation and Digital Economy, with EU Commissioner Jutta Urpilainen in Abuja, 2023",
+    "by": "Sodiq Adelakun / European Union",
+    "kind": "commons",
+    "licence": "CC BY 4.0",
+    "origin": "https://commons.wikimedia.org/wiki/File:Tijani_Bosun_%26_Jutta_Urpilainen_-_2023.jpg",
+    "shows": "Bosun Tijani"
   }
 }
