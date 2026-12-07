@@ -26,7 +26,7 @@ jobs:
           n=0
           for u in $URLS; do
             n=$((n+1))
-            curl -fsSL --max-time 60 -o "media/$(printf %02d $n).jpg" "$u" || echo "failed: $u"
+            curl -fsSL --max-time 60 -A "TalkGlitzNewsroom/1.0 (https://talkglitz.media; media@talkglitz.media)" -o "media/$(printf %02d $n).jpg" "$u" || echo "failed: $u"
           done
           ls -la media
       - name: Keep them on a scratch branch (media-scratch), replaced each run
