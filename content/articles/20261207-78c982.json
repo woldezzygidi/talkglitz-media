@@ -56,13 +56,38 @@
     "Some fans in his replies said the confusion could have been avoided if people had just read the credits. Others asked what mixing and mastering involves: in short, balancing every part of a recording and giving it its final polish before release, which is why Drille's name is on so much of the album even where he didn't write a word.",
     "He was in Abuja on Sunday night for the eighth edition of his Johnny's Room Live concert."
   ],
-  "gallery": [],
+  "gallery": [
+    {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Johnny_Drille_in_Benin_City.jpg/1920px-Johnny_Drille_in_Benin_City.jpg",
+      "src": "https://img.talkglitz.media/news/20261207-78c982-1.webp",
+      "width": 1600,
+      "height": 1003,
+      "who": "Johnny Drille",
+      "by": "RexOsarode",
+      "kind": "commons",
+      "licence": "CC BY 4.0",
+      "origin": "https://commons.wikimedia.org/wiki/File:Johnny_Drille_in_Benin_City.jpg",
+      "shows": "Johnny Drille performing on stage"
+    }
+  ],
   "clips": [],
   "words": 323,
   "publishedAt": "2026-12-07T00:02:37.000Z",
-  "unpublished": true,
-  "unpublishedReason": "No credited picture yet",
   "checks": {
     "factCheck": "researched and checked by the TalkGlitz editor (Claude) against the sources listed"
-  }
+  },
+  "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/9/9e/Johnny_Drille.jpg",
+    "src": "https://img.talkglitz.media/news/20261207-78c982.webp",
+    "width": 779,
+    "height": 543,
+    "who": "John Ighodaro",
+    "by": "NdaniTV",
+    "kind": "commons",
+    "licence": "CC BY 3.0",
+    "origin": "https://commons.wikimedia.org/wiki/File:Johnny_Drille.jpg",
+    "shows": "John Ighodaro singing into a microphone"
+  },
+  "updatedAt": "2026-12-07T00:10:44.648Z",
+  "pin": "https://img.talkglitz.media/pins/20261207-78c982.jpg"
 }
