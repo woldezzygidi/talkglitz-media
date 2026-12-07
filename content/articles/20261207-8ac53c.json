@@ -35,7 +35,9 @@
       "url": "https://technext24.com/news/behind-the-scenes-nollywood-movie-n200m/"
     }
   ],
-  "embeds": [],
+  "embeds": [
+    "https://x.com/MoAbudu/status/2129516606849950079"
+  ],
   "id": "20261207-8ac53c",
   "slug": "baba-segi-s-wives-opens-with-183-9m-nollywood-s-biggest-opening-weekend-of-2026-8ac53c",
   "body": [
@@ -58,9 +60,18 @@
   "clips": [],
   "words": 313,
   "publishedAt": "2026-12-07T14:41:39.000Z",
-  "unpublished": true,
-  "unpublishedReason": "No credited picture yet",
   "checks": {
     "factCheck": "researched and checked by the TalkGlitz editor (Claude) against the sources listed"
+  },
+  "photo": {
+    "src": "https://pbs.twimg.com/media/HVOX7eLXgAAY6kN?format=jpg&name=large",
+    "width": 1080,
+    "height": 1350,
+    "who": "Mo Abudu with Darren Miller of the Black British Initiative in London",
+    "by": "Mo Abudu / X",
+    "kind": "x",
+    "licence": "",
+    "origin": "https://x.com/MoAbudu/status/2113199776657289546",
+    "shows": "Mo Abudu"
   }
 }
