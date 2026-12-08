@@ -54,7 +54,7 @@
     }
   ],
   "photo": {
-    "src": "https://talkglitz.media/news/media/blaqbonez-london-concert-2022.webp",
+    "src": "https://img.talkglitz.media/news/20261207-65ec67-m0.webp",
     "width": 1280,
     "height": 853,
     "who": "Blaqbonez performing at his London concert in 2022",
@@ -74,5 +74,6 @@
   "publishedAt": "2026-12-07T21:35:25.000Z",
   "checks": {
     "factCheck": "researched and checked by the TalkGlitz editor (Claude) against the sources listed"
-  }
+  },
+  "pin": "https://img.talkglitz.media/pins/20261207-65ec67.jpg"
 }
