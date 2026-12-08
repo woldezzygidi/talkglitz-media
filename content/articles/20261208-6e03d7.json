@@ -45,52 +45,26 @@
     }
   ],
   "photo": {
-    "url": "https://img.talkglitz.media/2020/08/117292040_162325408717801_7540872736231642593_n.jpg.webp",
-    "src": "https://img.talkglitz.media/news/20261208-6e03d7.webp",
-    "width": 864,
-    "height": 1080,
+    "url": "https://img.talkglitz.media/2020/07/liz-anjorin.jpg.webp",
+    "src": "https://img.talkglitz.media/news/20261208-6e03d7-1.webp",
+    "width": 1200,
+    "height": 1153,
     "who": "Lizzy Anjorin",
     "by": "TalkGlitz",
     "kind": "library",
     "licence": "",
-    "origin": "archive:iyabo-ojo-tackles-lizzy-anjorin-over-court-absence",
-    "shows": "Lizzy Anjorin wearing a bright yellow outfit and green ruffled sheer collar"
+    "origin": "archive:nigerian-actress-lizzy-anjorin-shows-off-10-million-naira-wedding-gift",
+    "shows": "actress Lizzy Anjorin"
   },
   "embeds": [
-    "https://www.instagram.com/p/DEAM3gdCEbR/"
+    "https://www.instagram.com/reel/DgrYwOVTpbn/"
   ],
-  "gallery": [
-    {
-      "url": "https://img.talkglitz.media/2020/07/liz-anjorin.jpg.webp",
-      "src": "https://img.talkglitz.media/news/20261208-6e03d7-1.webp",
-      "width": 1200,
-      "height": 1153,
-      "who": "Lizzy Anjorin",
-      "by": "TalkGlitz",
-      "kind": "library",
-      "licence": "",
-      "origin": "archive:nigerian-actress-lizzy-anjorin-shows-off-10-million-naira-wedding-gift",
-      "shows": "actress Lizzy Anjorin"
-    },
-    {
-      "url": "https://img.talkglitz.media/2020/07/Toyin-Abraham-1-1.jpg.webp",
-      "src": "https://img.talkglitz.media/news/20261208-6e03d7-2.webp",
-      "width": 1200,
-      "height": 674,
-      "who": "Lizzy Anjorin",
-      "by": "TalkGlitz",
-      "kind": "library",
-      "licence": "",
-      "origin": "archive:toyin-abraham-ignores-lizzy-anjorins-wedding-in-tit-for-tat",
-      "shows": "portrait of Lizzy Anjorin"
-    }
-  ],
+  "gallery": [],
   "clips": [],
   "words": 152,
   "publishedAt": "2026-12-08T11:19:01.000Z",
   "checks": {
     "factCheck": "researched and checked by the TalkGlitz editor (Claude) against the sources listed"
   },
-  "updatedAt": "2026-12-08T11:22:04.540Z",
-  "pin": "https://img.talkglitz.media/pins/20261208-6e03d7.jpg"
+  "updatedAt": "2026-12-08T11:22:04.540Z"
 }
