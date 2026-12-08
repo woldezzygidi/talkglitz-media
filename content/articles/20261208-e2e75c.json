@@ -48,7 +48,7 @@
     }
   ],
   "photo": {
-    "src": "https://talkglitz.media/news/media/veekee-james-harvesterstv.webp",
+    "src": "https://img.talkglitz.media/news/20261208-e2e75c-m0.webp",
     "width": 483,
     "height": 479,
     "who": "Veekee James",
@@ -68,5 +68,6 @@
   "publishedAt": "2026-12-08T15:54:34.000Z",
   "checks": {
     "factCheck": "researched and checked by the TalkGlitz editor (Claude) against the sources listed"
-  }
+  },
+  "pin": "https://img.talkglitz.media/pins/20261208-e2e75c.jpg"
 }
