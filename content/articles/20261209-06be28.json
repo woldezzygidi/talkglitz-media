@@ -51,7 +51,16 @@
       "url": "https://www.thisdaylive.com/2023/11/04/africa-has-a-lot-to-explore-in-hospitality-industry-says-ogbeh/"
     }
   ],
-  "photo": null,
+  "photo": {
+    "src": "https://talkglitz.media/news/media/jade-ogbeh-afropolitan.webp",
+    "width": 1200,
+    "height": 675,
+    "who": "Jade Ogbeh on the Afropolitan Podcast",
+    "by": "Afropolitan Podcast",
+    "kind": "press",
+    "origin": "https://x.com/OneJoblessBoy/status/2130703895118893274",
+    "shows": "Jade Ogbeh"
+  },
   "embeds": [
     "https://x.com/OneJoblessBoy/status/2130703895118893274",
     "https://x.com/carter8f/status/2130731818466824407"
@@ -59,9 +68,7 @@
   "gallery": [],
   "clips": [],
   "words": 238,
-  "publishedAt": "2026-12-09T18:39:49.000Z",
-  "unpublished": true,
-  "unpublishedReason": "No credited picture yet",
+  "publishedAt": "2026-12-09T18:49:30.000Z",
   "checks": {
     "factCheck": "researched and checked by the TalkGlitz editor (Claude) against the sources listed"
   }
