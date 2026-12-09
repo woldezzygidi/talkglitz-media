@@ -45,18 +45,25 @@
       "url": "https://leadership.ng/i-have-over-n100m-in-heritage-bank-mercy-eke-cries-out/"
     }
   ],
-  "photo": null,
+  "photo": {
+    "src": "https://talkglitz.media/news/media/mercy-eke-x-2026.webp",
+    "width": 720,
+    "height": 1280,
+    "who": "Mercy Eke",
+    "by": "Mercy Eke / X",
+    "kind": "x",
+    "origin": "https://x.com/realmercyeke",
+    "shows": "Mercy Eke"
+  },
   "embeds": [
     "https://x.com/yabaleftonline/status/2130641110032961849"
   ],
   "gallery": [],
   "clips": [],
   "words": 231,
-  "publishedAt": "2026-12-09T14:01:23.000Z",
+  "publishedAt": "2026-12-09T17:18:10.000Z",
   "checks": {
     "factCheck": "researched and checked by the TalkGlitz editor (Claude) against the sources listed"
   },
-  "updatedAt": "2026-12-09T14:04:18.153Z",
-  "unpublished": true,
-  "unpublishedReason": "No credited picture yet (library picks could not be confirmed as Mercy Eke)"
+  "updatedAt": "2026-12-09T14:04:18.153Z"
 }
