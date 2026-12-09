@@ -4,11 +4,12 @@
   "title": "Hotelier Jade Ogbeh on the staff and guests who tried to rob her business",
   "dek": "The Yellow Door founder told the Afropolitan Podcast about staff running their own POS and a guest who ran up a ₦1.8m bill with a fake receipt.",
   "body": [
-    "Running a hotel in Nigeria, according to Jade Ogbeh, means watching your own money as closely as your guests do. The founder of Abuja's Yellow Door Apartments has been telling some hard-learned lessons on the Afropolitan Podcast, and clips of the conversation have spread fast on X.",
+    "Running a hospitality business in Nigeria, according to Jade Ogbeh, means watching your own money as closely as your guests do. The CEO of Living Room and founder of Abuja's Yellow Door Apartments has been sharing some hard-learned lessons on the Afropolitan Podcast, and clips of the conversation have spread fast on X.",
     {
       "h": "The staff with their own POS"
     },
-    "The first warning was about staff. \"After you've put everything in place, these guys will go and open up their own bank account similar to your company name and have their own POS,\" she said. In other words, staff can set up an account whose name looks like the business's, collect guests' payments into it, and the owner never sees the money.",
+    "The first warning was about staff. \"After you've put everything in place, these guys will go and open up their own bank account similar to your company name and have their own POS,\" she said. In another clip she explained that a staff member had opened an account in the name \"Living Room\" with their own POS, and customers, not knowing, paid into it.",
+    "Her fix is to take payments out of staff hands entirely. \"Now we have to launch our own app so they can never steal from us again,\" she said. \"It will be impossible.\"",
     {
       "h": "The ₦1.8 million night"
     },
@@ -24,7 +25,8 @@
     "JadeOgbeh",
     "YellowDoor",
     "Afropolitan",
-    "Business"
+    "Business",
+    "LivingRoom"
   ],
   "people": [
     "Jade Ogbeh"
@@ -49,6 +51,10 @@
     {
       "name": "ThisDay (2023)",
       "url": "https://www.thisdaylive.com/2023/11/04/africa-has-a-lot-to-explore-in-hospitality-industry-says-ogbeh/"
+    },
+    {
+      "name": "carter8f on X (Living Room clip)",
+      "url": "https://x.com/carter8f/status/2130736559087571332"
     }
   ],
   "photo": {
@@ -63,13 +69,15 @@
   },
   "embeds": [
     "https://x.com/OneJoblessBoy/status/2130703895118893274",
-    "https://x.com/carter8f/status/2130731818466824407"
+    "https://x.com/carter8f/status/2130731818466824407",
+    "https://x.com/carter8f/status/2130736559087571332"
   ],
   "gallery": [],
   "clips": [],
-  "words": 238,
+  "words": 279,
   "publishedAt": "2026-12-09T18:49:30.000Z",
   "checks": {
     "factCheck": "researched and checked by the TalkGlitz editor (Claude) against the sources listed"
-  }
+  },
+  "updatedAt": "2026-12-09T19:18:22.000Z"
 }
