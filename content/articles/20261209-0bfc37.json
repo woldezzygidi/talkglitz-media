@@ -4,7 +4,7 @@
   "title": "Davido is the new face of Pop Cola as the Kano drink lands in Lagos",
   "dek": "The singer signed as brand ambassador at the soft drink's Lagos launch on Tuesday, arriving in his Rolls-Royce.",
   "body": [
-    "Davido has a new drink deal. The singer was unveiled on Tuesday as brand ambassador for Pop Cola, the soft drink that started out in Kano, at its official Lagos launch in Victoria Island.",
+    "Davido has a new drink deal. The singer was unveiled on Tuesday as brand ambassador for Pop Cola, the Mamuda soft drink that started out in Kano, at its official Lagos launch in Victoria Island.",
     "He made an entrance, too. Clips from the night show him pulling up in his Rolls-Royce before taking his seat at the signing table, where he put pen to paper with the brand's executives in front of a wall of Pop Cola branding and a giant cartoon of himself.",
     "\"Pop Cola Don Land! It's the official launch of Pop Cola in Lagos,\" the brand posted on X as the event got going.",
     {
@@ -18,7 +18,8 @@
   "tags": [
     "Davido",
     "PopCola",
-    "Endorsement"
+    "Endorsement",
+    "Mamuda"
   ],
   "people": [
     "Davido"
@@ -39,6 +40,10 @@
     {
       "name": "Pop Cola on X (#DavidoXPopCola)",
       "url": "https://x.com/popcolaworld/status/2129946892058661030"
+    },
+    {
+      "name": "AlbumTalks on X",
+      "url": "https://x.com/AlbumTalksHQ/status/2130787384388092259"
     }
   ],
   "photo": {
@@ -61,5 +66,6 @@
   "publishedAt": "2026-12-09T21:23:23.000Z",
   "checks": {
     "factCheck": "researched and checked by the TalkGlitz editor (Claude) against the sources listed"
-  }
+  },
+  "updatedAt": "2026-12-09T22:25:15.000Z"
 }
