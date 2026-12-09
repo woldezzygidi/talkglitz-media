@@ -11,6 +11,7 @@
       "h": "The red carpet"
     },
     "She was far from the only star in town. Idris Elba arrived with his wife, Sabrina, after telling the press earlier in the day how Nigerians on set had helped him and his co-stars with their accents and cultural understanding. Tems, the film's executive music producer, turned heads in a floor-length sequinned halter gown.",
+    "Later in the night, Ayra Starr and Tems posed together, only for Damson Idris to sneak into the frame behind them in a photobomb that Pulse Nigeria caught on camera.",
     "Earlier on Tuesday, the cast, including Thuso Mbedu, Damson Idris, Amandla Stenberg, Tosin Cole, Regina King, Cynthia Erivo and Chiwetel Ejiofor, posed alongside Richard Mofe-Damijo, Temi Fagbenle, Shamz Garuba and Pamilerin Ayodeji at the film's press conference in Victoria Island.",
     "The premiere itself took place at the National Theatre, the first time the Paramount film has been shown anywhere in the world. It is based on Tomi Adeyemi's bestselling novel and was partly shot in Nigeria.",
     {
@@ -24,12 +25,14 @@
     "ChildrenOfBloodAndBone",
     "Tems",
     "IdrisElba",
-    "Lagos"
+    "Lagos",
+    "DamsonIdris"
   ],
   "people": [
     "Ayra Starr",
     "Tems",
-    "Idris Elba"
+    "Idris Elba",
+    "Damson Idris"
   ],
   "sources": [
     {
@@ -55,6 +58,10 @@
     {
       "name": "ShockNG",
       "url": "https://shockng.com/world-premiere-children-of-blood-and-bone-2026/"
+    },
+    {
+      "name": "Pulse Nigeria on X (Damson Idris photobomb)",
+      "url": "https://x.com/PulseNigeria247/status/2130485437311439130"
     }
   ],
   "photo": {
@@ -92,13 +99,15 @@
   "embeds": [
     "https://x.com/ayrastarr/status/2130353930219446709",
     "https://x.com/AlbumTalksHQ/status/2130391704813666665",
-    "https://x.com/UpdatesCOBAB/status/2130376160160682376"
+    "https://x.com/UpdatesCOBAB/status/2130376160160682376",
+    "https://x.com/PulseNigeria247/status/2130485437311439130"
   ],
   "clips": [],
-  "words": 281,
+  "words": 311,
   "publishedAt": "2026-12-08T20:26:50.000Z",
   "checks": {
     "factCheck": "researched and checked by the TalkGlitz editor (Claude) against the sources listed"
   },
-  "pin": "https://img.talkglitz.media/pins/20261208-177efc.jpg"
+  "pin": "https://img.talkglitz.media/pins/20261208-177efc.jpg",
+  "updatedAt": "2026-12-09T03:40:10.000Z"
 }
