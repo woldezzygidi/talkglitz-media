@@ -58,8 +58,8 @@
     }
   ],
   "photo": {
-    "src": "https://pbs.twimg.com/media/HZCJgcpXoAEoCBm?format=jpg&name=large",
-    "width": 1365,
+    "src": "https://img.talkglitz.media/news/20261208-177efc-m0.webp",
+    "width": 1366,
     "height": 2048,
     "who": "Ayra Starr at the Children of Blood and Bone world premiere in Lagos",
     "by": "Ayra Starr / X",
@@ -69,9 +69,9 @@
   },
   "gallery": [
     {
-      "src": "https://pbs.twimg.com/media/HZCJgc8WYAEYRuE?format=jpg&name=large",
-      "width": 1365,
-      "height": 2048,
+      "src": "https://img.talkglitz.media/news/20261208-177efc-m1.webp",
+      "width": 1600,
+      "height": 1976,
       "who": "Ayra Starr in her premiere look",
       "by": "Ayra Starr / X",
       "kind": "x",
@@ -79,8 +79,8 @@
       "shows": "Ayra Starr"
     },
     {
-      "src": "https://pbs.twimg.com/media/HZCJgcyXEAA57Rk?format=jpg&name=large",
-      "width": 1365,
+      "src": "https://img.talkglitz.media/news/20261208-177efc-m2.webp",
+      "width": 1366,
       "height": 2048,
       "who": "Ayra Starr ahead of the premiere",
       "by": "Ayra Starr / X",
@@ -99,5 +99,6 @@
   "publishedAt": "2026-12-08T20:26:50.000Z",
   "checks": {
     "factCheck": "researched and checked by the TalkGlitz editor (Claude) against the sources listed"
-  }
+  },
+  "pin": "https://img.talkglitz.media/pins/20261208-177efc.jpg"
 }
