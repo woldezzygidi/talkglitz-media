@@ -45,47 +45,11 @@
       "url": "https://leadership.ng/i-have-over-n100m-in-heritage-bank-mercy-eke-cries-out/"
     }
   ],
-  "photo": {
-    "url": "https://img.talkglitz.media/ig/17849579068663630/0.jpg",
-    "src": "https://img.talkglitz.media/news/20261209-9f7287.webp",
-    "width": 1080,
-    "height": 1168,
-    "who": "Mercy Eke",
-    "by": "TalkGlitz",
-    "kind": "library",
-    "licence": "",
-    "origin": "https://www.instagram.com/p/B37qhXwHi5Z/",
-    "shows": "Mercy Eke with executives at Moet Hennessy office"
-  },
+  "photo": null,
   "embeds": [
     "https://x.com/yabaleftonline/status/2130641110032961849"
   ],
-  "gallery": [
-    {
-      "url": "https://img.talkglitz.media/ig/17851457533616415/0.jpg",
-      "src": "https://img.talkglitz.media/news/20261209-9f7287-1.webp",
-      "width": 612,
-      "height": 764,
-      "who": "Mercy Eke",
-      "by": "TalkGlitz",
-      "kind": "library",
-      "licence": "",
-      "origin": "https://www.instagram.com/p/B3uFUJGn1gN/",
-      "shows": "Mercy Eke and Taofeek Sanni holding a painted portrait of her"
-    },
-    {
-      "url": "https://img.talkglitz.media/2020/02/84350677_127148895490853_6989485140566606010_n.jpg.webp",
-      "src": "https://img.talkglitz.media/news/20261209-9f7287-2.webp",
-      "width": 819,
-      "height": 1024,
-      "who": "Mercy Eke",
-      "by": "SEGUN_WEALTH",
-      "kind": "library",
-      "licence": "",
-      "origin": "archive:iyabo-ojo-supports-mercy-eke-and-ilebaye-in-big-brother-naija-drama",
-      "shows": "a woman in a red embellished gown"
-    }
-  ],
+  "gallery": [],
   "clips": [],
   "words": 231,
   "publishedAt": "2026-12-09T14:01:23.000Z",
@@ -93,5 +57,6 @@
     "factCheck": "researched and checked by the TalkGlitz editor (Claude) against the sources listed"
   },
   "updatedAt": "2026-12-09T14:04:18.153Z",
-  "pin": "https://img.talkglitz.media/pins/20261209-9f7287.jpg"
+  "unpublished": true,
+  "unpublishedReason": "No credited picture yet (library picks could not be confirmed as Mercy Eke)"
 }
