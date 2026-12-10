@@ -41,15 +41,13 @@
     }
   ],
   "photo": {
-    "src": "https://img.talkglitz.media/news/20261203-12b12e.webp",
-    "width": 1600,
-    "height": 1988,
-    "who": "Asake performing in Toronto, 2024",
-    "by": "Mensah Memories",
-    "kind": "commons",
-    "licence": "CC BY 3.0",
-    "origin": "https://commons.wikimedia.org/wiki/File:Asake_performing_in_a_Toronto_concert_(2024)_(cropped).png",
-    "shows": "Asake performing on stage"
+    "src": "https://pbs.twimg.com/media/HHvXqFsXgAU_eO-?format=jpg&name=large",
+    "width": 1365,
+    "height": 2048,
+    "who": "Asake",
+    "by": "Asake / X",
+    "kind": "x",
+    "origin": "https://x.com/asakemusik/status/2052471179185725874"
   },
   "embeds": [
     "https://x.com/BarackObama/status/2130494007163654554"
@@ -60,6 +58,5 @@
   "publishedAt": "2026-12-09T07:46:39.000Z",
   "checks": {
     "factCheck": "researched and checked by the TalkGlitz editor (Claude) against the sources listed"
-  },
-  "pin": "https://img.talkglitz.media/pins/20261209-fe957a.jpg"
+  }
 }

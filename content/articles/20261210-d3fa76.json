@@ -65,15 +65,13 @@
     }
   ],
   "photo": {
-    "src": "https://img.talkglitz.media/news/20261203-0d5453.webp",
-    "width": 1600,
-    "height": 2067,
-    "who": "Davido",
-    "by": "OLAMIPOSI DANIEL",
-    "kind": "commons",
-    "licence": "CC BY-SA 4.0",
-    "origin": "https://commons.wikimedia.org/wiki/File:Davido_2024_(cropped).jpg",
-    "shows": "Nigerian singer Davido"
+    "src": "https://pbs.twimg.com/media/HWcDBl9boAAjK5i?format=jpg&name=large",
+    "width": 1366,
+    "height": 2048,
+    "who": "Davido and his wife, Chioma, as wedding guests in November",
+    "by": "Davido / X",
+    "kind": "x",
+    "origin": "https://x.com/davido/status/2118665524150497327"
   },
   "embeds": [
     "https://x.com/carter8f/status/2131099604183613471",

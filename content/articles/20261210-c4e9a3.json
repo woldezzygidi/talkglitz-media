@@ -43,15 +43,13 @@
     }
   ],
   "photo": {
-    "src": "https://img.talkglitz.media/news/20261204-951d04.webp",
-    "width": 1100,
-    "height": 1100,
-    "who": "Burna Boy",
-    "by": "Nuță Lucian from Cluj-Napoca, Romania",
-    "kind": "commons",
-    "licence": "CC BY-SA 2.0",
-    "origin": "https://commons.wikimedia.org/wiki/File:Untold_2024_-Burna_Boy_(53926047977)_(cropped).jpg",
-    "shows": "Burna Boy holding a microphone while wearing a cowboy hat and sunglasses"
+    "src": "https://pbs.twimg.com/media/HVqaz7mWQAA0r08?format=jpg&name=large",
+    "width": 1365,
+    "height": 2048,
+    "who": "Burna Boy at the Stade de France for his NFL halftime show in October",
+    "by": "Burna Boy / X",
+    "kind": "x",
+    "origin": "https://x.com/burnaboy/status/2115173201554575760"
   },
   "embeds": [
     "https://x.com/AlbumTalksHQ/status/2131081458865295513"
