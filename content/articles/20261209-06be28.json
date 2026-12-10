@@ -58,7 +58,7 @@
     }
   ],
   "photo": {
-    "src": "https://talkglitz.media/news/media/jade-ogbeh-afropolitan.webp",
+    "src": "https://img.talkglitz.media/news/20261209-06be28-m0.webp",
     "width": 1200,
     "height": 675,
     "who": "Jade Ogbeh on the Afropolitan Podcast",
@@ -79,5 +79,6 @@
   "checks": {
     "factCheck": "researched and checked by the TalkGlitz editor (Claude) against the sources listed"
   },
-  "updatedAt": "2026-12-09T19:18:22.000Z"
+  "updatedAt": "2026-12-09T19:18:22.000Z",
+  "pin": "https://img.talkglitz.media/pins/20261209-06be28.jpg"
 }

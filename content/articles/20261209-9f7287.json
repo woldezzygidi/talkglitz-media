@@ -46,7 +46,7 @@
     }
   ],
   "photo": {
-    "src": "https://talkglitz.media/news/media/mercy-eke-x-2026.webp",
+    "src": "https://img.talkglitz.media/news/20261209-9f7287-m0.webp",
     "width": 720,
     "height": 1280,
     "who": "Mercy Eke",
@@ -65,5 +65,6 @@
   "checks": {
     "factCheck": "researched and checked by the TalkGlitz editor (Claude) against the sources listed"
   },
-  "updatedAt": "2026-12-09T14:04:18.153Z"
+  "updatedAt": "2026-12-09T14:04:18.153Z",
+  "pin": "https://img.talkglitz.media/pins/20261209-9f7287.jpg"
 }

@@ -58,7 +58,7 @@
     }
   ],
   "photo": {
-    "src": "https://talkglitz.media/news/media/davido-pop-cola-signing.webp",
+    "src": "https://img.talkglitz.media/news/20261209-0bfc37-m0.webp",
     "width": 675,
     "height": 555,
     "who": "Davido (in red cap) signing with Pop Cola executives at the brand's Lagos launch",
@@ -80,5 +80,6 @@
   "checks": {
     "factCheck": "researched and checked by the TalkGlitz editor (Claude) against the sources listed"
   },
-  "updatedAt": "2026-12-10T01:34:59.000Z"
+  "updatedAt": "2026-12-10T01:34:59.000Z",
+  "pin": "https://img.talkglitz.media/pins/20261209-0bfc37.jpg"
 }
