@@ -41,8 +41,8 @@
     }
   ],
   "photo": {
-    "src": "https://pbs.twimg.com/media/HHvXqFsXgAU_eO-?format=jpg&name=large",
-    "width": 1365,
+    "src": "https://img.talkglitz.media/news/20261209-fe957a-m0.webp",
+    "width": 1500,
     "height": 2048,
     "who": "Asake",
     "by": "Asake / X",
@@ -58,5 +58,6 @@
   "publishedAt": "2026-12-09T07:46:39.000Z",
   "checks": {
     "factCheck": "researched and checked by the TalkGlitz editor (Claude) against the sources listed"
-  }
+  },
+  "pin": "https://img.talkglitz.media/pins/20261209-fe957a.jpg"
 }

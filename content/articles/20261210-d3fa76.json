@@ -65,7 +65,7 @@
     }
   ],
   "photo": {
-    "src": "https://pbs.twimg.com/media/HWcDBl9boAAjK5i?format=jpg&name=large",
+    "src": "https://img.talkglitz.media/news/20261210-d3fa76-m0.webp",
     "width": 1366,
     "height": 2048,
     "who": "Davido and his wife, Chioma, as wedding guests in November",
@@ -84,5 +84,6 @@
   "checks": {
     "factCheck": "researched and checked by the TalkGlitz editor (Claude) against the sources listed"
   },
-  "updatedAt": "2026-12-10T23:10:32.000Z"
+  "updatedAt": "2026-12-10T23:10:32.000Z",
+  "pin": "https://img.talkglitz.media/pins/20261210-d3fa76.jpg"
 }

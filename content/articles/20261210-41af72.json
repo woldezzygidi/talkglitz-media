@@ -51,7 +51,7 @@
     }
   ],
   "photo": {
-    "src": "https://talkglitz.media/news/media/davido-lagos-marathon-gala-2020.webp",
+    "src": "https://img.talkglitz.media/news/20261210-41af72-m0.webp",
     "width": 738,
     "height": 512,
     "who": "Davido performing at the Lagos City Marathon gala, 2020",
@@ -68,5 +68,6 @@
   "publishedAt": "2026-12-10T10:48:34.000Z",
   "checks": {
     "factCheck": "researched and checked by the TalkGlitz editor (Claude) against the sources listed"
-  }
+  },
+  "pin": "https://img.talkglitz.media/pins/20261210-41af72.jpg"
 }

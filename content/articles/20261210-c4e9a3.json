@@ -43,8 +43,8 @@
     }
   ],
   "photo": {
-    "src": "https://pbs.twimg.com/media/HVqaz7mWQAA0r08?format=jpg&name=large",
-    "width": 1365,
+    "src": "https://img.talkglitz.media/news/20261210-c4e9a3-m0.webp",
+    "width": 1536,
     "height": 2048,
     "who": "Burna Boy at the Stade de France for his NFL halftime show in October",
     "by": "Burna Boy / X",
@@ -60,5 +60,6 @@
   "publishedAt": "2026-12-10T18:03:59.000Z",
   "checks": {
     "factCheck": "researched and checked by the TalkGlitz editor (Claude) against the sources listed"
-  }
+  },
+  "pin": "https://img.talkglitz.media/pins/20261210-c4e9a3.jpg"
 }
