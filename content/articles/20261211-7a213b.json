@@ -55,7 +55,7 @@
     }
   ],
   "photo": {
-    "src": "https://pbs.twimg.com/amplify_video_thumb/2130936253373693952/img/G1MJFRuRi3CGbcLW.jpg?name=large",
+    "src": "https://img.talkglitz.media/news/20261211-7a213b-m0.webp",
     "width": 1200,
     "height": 503,
     "who": "A scene from the first-look teaser for The Doctor",
@@ -75,5 +75,6 @@
   "updatedAt": "2026-12-11T14:30:00Z",
   "checks": {
     "factCheck": "researched and checked by the TalkGlitz editor (Claude) against the sources listed"
-  }
+  },
+  "pin": "https://img.talkglitz.media/pins/20261211-7a213b.jpg"
 }
