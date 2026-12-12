@@ -18,12 +18,13 @@ interface Props {
   adContext?: string;
 }
 
-// Ads take grid positions 5 and 13: on wide screens each sits beside a
-// two-column feature card (positions 4 and 12), the most-viewed spots in the
-// grid, and neither ever lands on a feature position itself.
+// Ads take grid positions 5, 13 and 21: on wide screens each sits beside a
+// two-column feature card (positions 4, 12 and 20), the most-viewed spots in
+// the grid, and none ever lands on a feature position itself.
 const AD_SLOTS = [
-  { at: 5, ad: ads.serpgidi },
-  { at: 13, ad: ads.getshortlisted },
+  { at: 5, ad: ads.seogidi },
+  { at: 13, ad: ads.serpgidi },
+  { at: 21, ad: ads.getshortlisted },
 ];
 
 export function Feed({ initial, total, startOffset = 0, tag, adContext = 'feed' }: Props) {

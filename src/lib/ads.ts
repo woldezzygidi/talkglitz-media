@@ -5,7 +5,7 @@
  * Every link carries UTM tags (source, medium, campaign, and the slot it was
  * clicked in) so the advertiser's analytics can see which placement converts.
  */
-export type AdId = 'serpgidi' | 'getshortlisted';
+export type AdId = 'serpgidi' | 'getshortlisted' | 'seogidi';
 
 export interface Ad {
   id: AdId;
@@ -49,7 +49,25 @@ export const ads: Record<AdId, Ad> = {
     pitch: 'Paste a job advert and get an ATS-friendly UK CV and cover letter written for it. 5 free tailored applications.',
     cta: 'Build my CV free',
   },
+  seogidi: {
+    id: 'seogidi',
+    brand: 'SEOGidi',
+    url: 'https://seogidi.com/seo-growth-marketing-course/',
+    campaign: 'seogidi_course_jan2027',
+    image: {
+      src: '/ads/seogidi-course-600.gif',
+      width: 600,
+      height: 600,
+      alt: 'SEOGidi SEO Growth & Marketing Course: next cohort starts 11 January 2027, ₦102,000 or $75 one-time. Enrol now.',
+    },
+    headline: 'Learn SEO in 8 weeks, get an internship',
+    pitch: 'Online SEO & growth marketing course for beginners to pros. Live classes plus recordings, certificate and a guaranteed internship. Starts 11 January.',
+    cta: 'Enrol now',
+  },
 };
+
+/** Rotation order: every page shows them in turn so each brand gets a fair share. */
+export const adRotation: Ad[] = [ads.seogidi, ads.serpgidi, ads.getshortlisted];
 
 /** The advertiser link with UTM tags for this slot. */
 export function adHref(ad: Ad, slot: string): string {
@@ -61,13 +79,15 @@ export function adHref(ad: Ad, slot: string): string {
   return u.toString();
 }
 
-/** Picks one of the two ads from a string (e.g. an article id) so pages share the impressions evenly. */
+/** Picks one of the ads from a string (e.g. an article id) so pages share the impressions evenly. */
 export function pickAd(seed: string): Ad {
   let h = 0;
   for (let i = 0; i < seed.length; i++) h = (h * 31 + seed.charCodeAt(i)) | 0;
-  return Math.abs(h) % 2 === 0 ? ads.serpgidi : ads.getshortlisted;
+  return adRotation[Math.abs(h) % adRotation.length];
 }
 
+/** The next ad in the rotation, so two slots on one page never show the same brand. */
 export function otherAd(ad: Ad): Ad {
-  return ad.id === 'serpgidi' ? ads.getshortlisted : ads.serpgidi;
+  const i = adRotation.findIndex((a) => a.id === ad.id);
+  return adRotation[(i + 1) % adRotation.length];
 }
