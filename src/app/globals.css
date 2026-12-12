@@ -1606,12 +1606,12 @@ button {
    reader looks at them instead of scrolling past a "banner". Always labelled
    "Sponsored"; the whole card is one link. */
 
-.ad {
+.pcard {
   position: relative;
   height: 100%;
 }
 
-.ad__link {
+.pcard__link {
   display: flex;
   flex-direction: column;
   gap: 0.45rem;
@@ -1620,7 +1620,7 @@ button {
   text-decoration: none;
 }
 
-.ad__media {
+.pcard__media {
   position: relative;
   display: block;
   aspect-ratio: 1 / 1;
@@ -1631,14 +1631,14 @@ button {
   border-radius: var(--radius-media);
 }
 
-.ad__img {
+.pcard__img {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: contain;
 }
 
-.ad__sticker {
+.pcard__sticker {
   position: absolute;
   top: 0.75rem;
   right: 0.75rem;
@@ -1650,21 +1650,21 @@ button {
   text-transform: uppercase;
 }
 
-.ad__text {
+.pcard__text {
   display: flex;
   flex-direction: column;
   gap: 0.45rem;
   align-items: flex-start;
 }
 
-.ad__brand {
+.pcard__brand {
   color: var(--muted);
   font-size: 0.8125rem;
   font-weight: 700;
   letter-spacing: 0.02em;
 }
 
-.ad__headline {
+.pcard__headline {
   font-size: 1.5rem;
   font-stretch: 75%;
   font-weight: 800;
@@ -1673,23 +1673,23 @@ button {
   text-wrap: balance;
 }
 
-.ad__pitch {
+.pcard__pitch {
   color: var(--muted);
   font-size: 0.9375rem;
   line-height: 1.5;
 }
 
-.ad__cta {
+.pcard__cta {
   margin-top: 0.35rem;
 }
 
-.ad__link:hover .ad__cta,
-.ad__link:focus-visible .ad__cta {
+.pcard__link:hover .pcard__cta,
+.pcard__link:focus-visible .pcard__cta {
   background: var(--accent);
   color: var(--accent-ink);
 }
 
-.ad__link:hover .ad__headline {
+.pcard__link:hover .pcard__headline {
   text-decoration: underline;
   text-decoration-color: var(--accent);
   text-decoration-thickness: 3px;
@@ -1698,7 +1698,7 @@ button {
 
 /* Inside a story: a framed box between paragraphs, banner beside the words on
    wider screens, stacked on phones. */
-.ad--inline {
+.pcard--inline {
   height: auto;
   margin: 2rem 0;
   padding: 1rem;
@@ -1706,35 +1706,35 @@ button {
   border-radius: calc(var(--radius-media) * 2);
 }
 
-.ad--inline .ad__media {
+.pcard--inline .pcard__media {
   margin: 0;
   max-width: 22rem;
   width: 100%;
   align-self: center;
 }
 
-.ad--inline .ad__headline {
+.pcard--inline .pcard__headline {
   font-size: clamp(1.35rem, 1rem + 1.2vw, 1.75rem);
 }
 
-.ad--inline .ad__pitch {
+.pcard--inline .pcard__pitch {
   font-size: 1rem;
 }
 
 @media (min-width: 40rem) {
-  .ad--inline .ad__link {
+  .pcard--inline .pcard__link {
     flex-direction: row;
     align-items: center;
     gap: 1.25rem;
   }
 
-  .ad--inline .ad__media {
+  .pcard--inline .pcard__media {
     flex: 0 0 15rem;
     max-width: 15rem;
   }
 }
 
-.post__text .ad--inline {
+.post__text .pcard--inline {
   margin-top: 1.5rem;
 }
 
@@ -1743,42 +1743,42 @@ button {
    stories (the banner already says it), and the button goes full width for
    an easy thumb tap. */
 @media (max-width: 39.99rem) {
-  .ad__cta {
+  .pcard__cta {
     justify-content: center;
     align-self: stretch;
     min-height: 48px;
     font-size: 1rem;
   }
 
-  .ad--inline {
+  .pcard--inline {
     margin: 1.75rem 0;
     padding: 0.85rem;
   }
 
-  .ad--inline .ad__media {
+  .pcard--inline .pcard__media {
     max-width: 17rem;
   }
 
-  .ad--inline .ad__text {
+  .pcard--inline .pcard__text {
     align-items: stretch;
     text-align: center;
   }
 
-  .ad--inline .ad__pitch {
+  .pcard--inline .pcard__pitch {
     display: none;
   }
 
-  .ad--inline .ad__headline {
+  .pcard--inline .pcard__headline {
     font-size: 1.35rem;
   }
 
-  .ad--feed .ad__media {
+  .pcard--feed .pcard__media {
     max-width: 22rem;
     width: 100%;
     margin-inline: auto;
   }
 
-  .ad__sticker {
+  .pcard__sticker {
     top: 0.5rem;
     right: 0.5rem;
     padding: 0.1rem 0.4rem;

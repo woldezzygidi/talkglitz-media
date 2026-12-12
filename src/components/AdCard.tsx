@@ -10,12 +10,12 @@ import { adHref, type Ad } from '@/lib/ads';
 export function AdCard({ ad, slot, layout = 'feed' }: { ad: Ad; slot: string; layout?: 'feed' | 'inline' }) {
   const href = adHref(ad, slot);
   return (
-    <aside className={`ad ad--${layout}`} aria-label={`Sponsored: ${ad.brand}`}>
-      <a className="ad__link" href={href} target="_blank" rel="sponsored noopener" data-ad={ad.id} data-slot={slot}>
-        <span className="ad__media">
+    <aside className={`pcard pcard--${layout}`} aria-label={`Sponsored: ${ad.brand}`}>
+      <a className="pcard__link" href={href} target="_blank" rel="sponsored noopener" data-partner={ad.id} data-slot={slot}>
+        <span className="pcard__media">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            className="ad__img"
+            className="pcard__img"
             src={ad.image.src}
             alt={ad.image.alt}
             width={ad.image.width}
@@ -23,13 +23,13 @@ export function AdCard({ ad, slot, layout = 'feed' }: { ad: Ad; slot: string; la
             loading="lazy"
             decoding="async"
           />
-          <span className="sticker ad__sticker">Sponsored</span>
+          <span className="sticker pcard__sticker">Sponsored</span>
         </span>
-        <span className="ad__text">
-          <span className="ad__brand">{ad.brand}</span>
-          <span className="ad__headline">{ad.headline}</span>
-          <span className="ad__pitch">{ad.pitch}</span>
-          <span className="btn btn--solid ad__cta">
+        <span className="pcard__text">
+          <span className="pcard__brand">{ad.brand}</span>
+          <span className="pcard__headline">{ad.headline}</span>
+          <span className="pcard__pitch">{ad.pitch}</span>
+          <span className="btn btn--solid pcard__cta">
             {ad.cta}
             <span aria-hidden="true"> →</span>
           </span>

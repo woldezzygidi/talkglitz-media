@@ -25,7 +25,7 @@ export const ads: Record<AdId, Ad> = {
     url: 'https://serpgidi.com/',
     campaign: 'serpgidi_launch',
     image: {
-      src: '/ads/serpgidi-600.gif',
+      src: '/news/media/partner-serpgidi-600.gif',
       width: 600,
       height: 600,
       alt: 'SERPGidi: Stop guessing what Google wants. Try 5 free analyses, no card needed.',
@@ -40,7 +40,7 @@ export const ads: Record<AdId, Ad> = {
     url: 'https://getshortlistednow.com/',
     campaign: 'getshortlisted_launch',
     image: {
-      src: '/ads/getshortlisted-600.gif',
+      src: '/news/media/partner-getshortlisted-600.gif',
       width: 600,
       height: 600,
       alt: 'GetShortlisted: ATS-friendly UK CV and cover letter builder.',
@@ -55,7 +55,7 @@ export const ads: Record<AdId, Ad> = {
     url: 'https://seogidi.com/seo-growth-marketing-course/',
     campaign: 'seogidi_course_jan2027',
     image: {
-      src: '/ads/seogidi-course-600.gif',
+      src: '/news/media/partner-seogidi-course-600.gif',
       width: 600,
       height: 600,
       alt: 'SEOGidi SEO Growth & Marketing Course: next cohort starts 11 January 2027, ₦102,000 or $75 one-time. Enrol now.',

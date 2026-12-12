@@ -66,7 +66,7 @@ export function Feed({ initial, total, startOffset = 0, tag, adContext = 'feed' 
             while (slot < AD_SLOTS.length && items.length + 1 === AD_SLOTS[slot].at) {
               const s = AD_SLOTS[slot];
               items.push(
-                <li key={`ad-${s.ad.id}`} className="feed__item feed__item--ad">
+                <li key={`partner-${s.ad.id}`} className="feed__item feed__item--partner">
                   <AdCard ad={s.ad} slot={`${adContext}_feed_${slot + 1}`} />
                 </li>,
               );
