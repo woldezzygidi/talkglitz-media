@@ -1,0 +1,73 @@
+/**
+ * House ads. Each one is a square animated banner plus a short native-style
+ * pitch, so it reads like a card in the feed and not like a stray image.
+ *
+ * Every link carries UTM tags (source, medium, campaign, and the slot it was
+ * clicked in) so the advertiser's analytics can see which placement converts.
+ */
+export type AdId = 'serpgidi' | 'getshortlisted';
+
+export interface Ad {
+  id: AdId;
+  brand: string;
+  url: string;
+  campaign: string;
+  image: { src: string; width: number; height: number; alt: string };
+  headline: string;
+  pitch: string;
+  cta: string;
+}
+
+export const ads: Record<AdId, Ad> = {
+  serpgidi: {
+    id: 'serpgidi',
+    brand: 'SERPGidi',
+    url: 'https://serpgidi.com/',
+    campaign: 'serpgidi_launch',
+    image: {
+      src: '/ads/serpgidi-600.gif',
+      width: 600,
+      height: 600,
+      alt: 'SERPGidi: Stop guessing what Google wants. Try 5 free analyses, no card needed.',
+    },
+    headline: 'Stop guessing what Google wants',
+    pitch: 'Type a keyword and see what it takes to rank for it. Try 5 free analyses, no card needed.',
+    cta: 'Try 5 free analyses',
+  },
+  getshortlisted: {
+    id: 'getshortlisted',
+    brand: 'GetShortlisted',
+    url: 'https://getshortlistednow.com/',
+    campaign: 'getshortlisted_launch',
+    image: {
+      src: '/ads/getshortlisted-600.gif',
+      width: 600,
+      height: 600,
+      alt: 'GetShortlisted: ATS-friendly UK CV and cover letter builder.',
+    },
+    headline: 'Your CV gets read by software first',
+    pitch: 'Paste a job advert and get an ATS-friendly UK CV and cover letter written for it. 5 free tailored applications.',
+    cta: 'Build my CV free',
+  },
+};
+
+/** The advertiser link with UTM tags for this slot. */
+export function adHref(ad: Ad, slot: string): string {
+  const u = new URL(ad.url);
+  u.searchParams.set('utm_source', 'talkglitz');
+  u.searchParams.set('utm_medium', 'banner');
+  u.searchParams.set('utm_campaign', ad.campaign);
+  u.searchParams.set('utm_content', slot);
+  return u.toString();
+}
+
+/** Picks one of the two ads from a string (e.g. an article id) so pages share the impressions evenly. */
+export function pickAd(seed: string): Ad {
+  let h = 0;
+  for (let i = 0; i < seed.length; i++) h = (h * 31 + seed.charCodeAt(i)) | 0;
+  return Math.abs(h) % 2 === 0 ? ads.serpgidi : ads.getshortlisted;
+}
+
+export function otherAd(ad: Ad): Ad {
+  return ad.id === 'serpgidi' ? ads.getshortlisted : ads.serpgidi;
+}

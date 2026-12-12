@@ -122,7 +122,7 @@ export default async function HomePage() {
           <h2 id="latest-heading" className="section-title">
             Latest gist
           </h2>
-          <Feed initial={rest.slice(0, feed.pageSize)} total={all.length} startOffset={1} />
+          <Feed initial={rest.slice(0, feed.pageSize)} total={all.length} startOffset={1} adContext="home" />
         </section>
       )}
 

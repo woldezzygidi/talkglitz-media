@@ -1,7 +1,10 @@
 'use client';
 
 import { useState } from 'react';
+import type React from 'react';
 import type { PostSummary } from '@/lib/types';
+import { ads } from '@/lib/ads';
+import { AdCard } from './AdCard';
 import { PostCard } from './PostCard';
 
 interface Props {
@@ -11,9 +14,19 @@ interface Props {
   /** Position of `initial[0]` in the full list (the home page keeps post 0 for the lead). */
   startOffset?: number;
   tag?: string;
+  /** Names the page in the ad links' UTM tags, e.g. "home" or "topic". */
+  adContext?: string;
 }
 
-export function Feed({ initial, total, startOffset = 0, tag }: Props) {
+// Ads take grid positions 5 and 13: on wide screens each sits beside a
+// two-column feature card (positions 4 and 12), the most-viewed spots in the
+// grid, and neither ever lands on a feature position itself.
+const AD_SLOTS = [
+  { at: 5, ad: ads.serpgidi },
+  { at: 13, ad: ads.getshortlisted },
+];
+
+export function Feed({ initial, total, startOffset = 0, tag, adContext = 'feed' }: Props) {
   const [posts, setPosts] = useState(initial);
   const [offset, setOffset] = useState(startOffset + initial.length);
   const [count, setCount] = useState(total);
@@ -45,11 +58,27 @@ export function Feed({ initial, total, startOffset = 0, tag }: Props) {
   return (
     <>
       <ul className="feed">
-        {posts.map((post) => (
-          <li key={post.id} className="feed__item">
-            <PostCard post={post} />
-          </li>
-        ))}
+        {(() => {
+          const items: React.ReactNode[] = [];
+          let slot = 0;
+          for (const post of posts) {
+            while (slot < AD_SLOTS.length && items.length + 1 === AD_SLOTS[slot].at) {
+              const s = AD_SLOTS[slot];
+              items.push(
+                <li key={`ad-${s.ad.id}`} className="feed__item feed__item--ad">
+                  <AdCard ad={s.ad} slot={`${adContext}_feed_${slot + 1}`} />
+                </li>,
+              );
+              slot++;
+            }
+            items.push(
+              <li key={post.id} className="feed__item">
+                <PostCard post={post} />
+              </li>,
+            );
+          }
+          return items;
+        })()}
       </ul>
 
       {remaining > 0 && (

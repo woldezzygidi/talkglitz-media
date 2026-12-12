@@ -58,7 +58,7 @@ export default async function TopicPage({ params }: Params) {
           {matches.length} {matches.length === 1 ? 'story' : 'stories'} on this topic
         </p>
       </header>
-      <Feed initial={matches.slice(0, feed.pageSize)} total={matches.length} tag={slug} />
+      <Feed initial={matches.slice(0, feed.pageSize)} total={matches.length} tag={slug} adContext="topic" />
     </section>
   );
 }

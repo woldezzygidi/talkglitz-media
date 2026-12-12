@@ -1600,3 +1600,140 @@ button {
 .photoview__nav--prev { left: 8px; }
 .photoview__nav--next { right: 8px; }
 @media (max-width: 600px) { .photoview__nav { width: 38px; height: 52px; font-size: 1.8rem; } }
+
+/* ── Sponsored cards ──────────────────────────────────────────────────────
+   Built to read like a TalkGlitz card (same type, radius and sticker), so a
+   reader looks at them instead of scrolling past a "banner". Always labelled
+   "Sponsored"; the whole card is one link. */
+
+.ad {
+  position: relative;
+  height: 100%;
+}
+
+.ad__link {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  height: 100%;
+  color: inherit;
+  text-decoration: none;
+}
+
+.ad__media {
+  position: relative;
+  display: block;
+  aspect-ratio: 1 / 1;
+  margin-bottom: 0.85rem;
+  overflow: hidden;
+  background: var(--wash);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-media);
+}
+
+.ad__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.ad__sticker {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  background: var(--paper);
+  color: var(--muted);
+  border: 1px solid var(--line);
+  font-size: 0.6875rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.ad__text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  align-items: flex-start;
+}
+
+.ad__brand {
+  color: var(--muted);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.ad__headline {
+  font-size: 1.5rem;
+  font-stretch: 75%;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+
+.ad__pitch {
+  color: var(--muted);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+.ad__cta {
+  margin-top: 0.35rem;
+}
+
+.ad__link:hover .ad__cta,
+.ad__link:focus-visible .ad__cta {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.ad__link:hover .ad__headline {
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 4px;
+}
+
+/* Inside a story: a framed box between paragraphs, banner beside the words on
+   wider screens, stacked on phones. */
+.ad--inline {
+  height: auto;
+  margin: 2rem 0;
+  padding: 1rem;
+  background: var(--wash);
+  border-radius: calc(var(--radius-media) * 2);
+}
+
+.ad--inline .ad__media {
+  margin: 0;
+  max-width: 22rem;
+  width: 100%;
+  align-self: center;
+}
+
+.ad--inline .ad__headline {
+  font-size: clamp(1.35rem, 1rem + 1.2vw, 1.75rem);
+}
+
+.ad--inline .ad__pitch {
+  font-size: 1rem;
+}
+
+@media (min-width: 40rem) {
+  .ad--inline .ad__link {
+    flex-direction: row;
+    align-items: center;
+    gap: 1.25rem;
+  }
+
+  .ad--inline .ad__media {
+    flex: 0 0 15rem;
+    max-width: 15rem;
+  }
+}
+
+.post__text .ad--inline {
+  margin-top: 1.5rem;
+}

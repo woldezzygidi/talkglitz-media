@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from '@/components/Link';
 import { notFound, permanentRedirect } from 'next/navigation';
+import { AdCard } from '@/components/AdCard';
 import { Icon } from '@/components/Icon';
 import { PostCard } from '@/components/PostCard';
 import { PostMedia } from '@/components/PostMedia';
@@ -8,6 +9,7 @@ import { RichCaption } from '@/components/RichCaption';
 import { ShareBar } from '@/components/ShareBar';
 import { Sticker } from '@/components/Sticker';
 import { TimeAgo } from '@/components/TimeAgo';
+import { pickAd } from '@/lib/ads';
 import { site } from '@/lib/config';
 import { formatCount } from '@/lib/format';
 import { getPost, getPosts, relatedPosts } from '@/lib/instagram';
@@ -197,6 +199,8 @@ export default async function PostPage({ params }: Params) {
           </div>
 
           <ShareBar url={url} title={post.title} />
+
+          <AdCard ad={pickAd(post.id)} slot="post_end" layout="inline" />
         </div>
       </article>
 

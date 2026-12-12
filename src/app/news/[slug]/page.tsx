@@ -2,6 +2,7 @@ import { Fragment } from 'react';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Link from '@/components/Link';
+import { AdCard } from '@/components/AdCard';
 import { Embeds } from '@/components/Embeds';
 import { PhotoViewer } from '@/components/PhotoViewer';
 import { PostCard } from '@/components/PostCard';
@@ -9,6 +10,7 @@ import { ShareBar } from '@/components/ShareBar';
 import { TimeAgo } from '@/components/TimeAgo';
 import { articleSummary, articleText, getArticle, getArticles, relatedArticles, topicSlugs } from '@/lib/articles';
 import { photoCredit } from '@/lib/articles';
+import { otherAd, pickAd } from '@/lib/ads';
 import { site } from '@/lib/config';
 import { getPosts } from '@/lib/instagram';
 
@@ -54,6 +56,13 @@ export default async function ArticlePage({ params }: Params) {
   // Only topics with their own page are links (see topicSlugs).
   const topics = topicSlugs([...all, ...(await getPosts().catch(() => []))]);
   const url = `${site.url}/news/${a.slug}`;
+  // Two ads per story: one mid-read (after the third block, when the reader is
+  // committed), the other at the end. Which goes where alternates by story.
+  const midAd = pickAd(a.id);
+  const endAd = otherAd(midAd);
+  // After a paragraph (never straight after a subheading), from the third block on.
+  const midIdx = a.body.findIndex((b, i) => i >= 2 && typeof b === 'string' && typeof a.body[i + 1] !== 'string');
+  const midAt = midIdx >= 0 ? midIdx : a.body.length - 1;
 
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -134,6 +143,7 @@ export default async function ArticlePage({ params }: Params) {
                   </figure>
                 )}
                 {typeof b === 'string' ? <p>{b}</p> : <h2>{b.h}</h2>}
+                {i === midAt && <AdCard ad={midAd} slot="article_mid" layout="inline" />}
               </Fragment>
             );
           })}
@@ -175,6 +185,8 @@ export default async function ArticlePage({ params }: Params) {
         )}
 
         <ShareBar url={url} title={a.title} />
+
+        <AdCard ad={endAd} slot="article_end" layout="inline" />
       </article>
 
       {related.length > 0 && (
