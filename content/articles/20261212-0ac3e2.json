@@ -42,7 +42,7 @@
     }
   ],
   "photo": {
-    "src": "https://pbs.twimg.com/media/HZRmNDxXkAA3tzt?format=jpg&name=large",
+    "src": "https://img.talkglitz.media/news/20261212-0ac3e2-m0.webp",
     "width": 1366,
     "height": 2048,
     "who": "Ayra Starr in her Children of Blood and Bone premiere look",
@@ -61,5 +61,6 @@
   "updatedAt": "2026-12-12T02:40:00Z",
   "checks": {
     "factCheck": "researched and checked by the TalkGlitz editor (Claude) against the sources listed"
-  }
+  },
+  "pin": "https://img.talkglitz.media/pins/20261212-0ac3e2.jpg"
 }

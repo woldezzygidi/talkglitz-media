@@ -54,7 +54,7 @@
     }
   ],
   "photo": {
-    "src": "https://pbs.twimg.com/amplify_video_thumb/2131537562174918656/img/Yb2X0MWqP3HDfLNG.jpg?name=large",
+    "src": "https://img.talkglitz.media/news/20261212-33f602-m0.webp",
     "width": 675,
     "height": 1200,
     "who": "The crowd at Lojay's The Odyssey concert in Lagos",
@@ -74,5 +74,6 @@
   "updatedAt": "2026-12-12T01:05:00Z",
   "checks": {
     "factCheck": "researched and checked by the TalkGlitz editor (Claude) against the sources listed"
-  }
+  },
+  "pin": "https://img.talkglitz.media/pins/20261212-33f602.jpg"
 }

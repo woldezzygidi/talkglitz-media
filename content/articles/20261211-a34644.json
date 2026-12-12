@@ -42,7 +42,7 @@
     }
   ],
   "photo": {
-    "src": "https://pbs.twimg.com/media/HZGh49AXoAA6pES?format=jpg&name=large",
+    "src": "https://img.talkglitz.media/news/20261211-a34644-m0.webp",
     "width": 768,
     "height": 1024,
     "who": "Tems at the world premiere of Children of Blood and Bone",
@@ -61,5 +61,6 @@
   "updatedAt": "2026-12-11T22:20:00Z",
   "checks": {
     "factCheck": "researched and checked by the TalkGlitz editor (Claude) against the sources listed"
-  }
+  },
+  "pin": "https://img.talkglitz.media/pins/20261211-a34644.jpg"
 }

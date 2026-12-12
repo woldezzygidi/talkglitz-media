@@ -48,7 +48,7 @@
     }
   ],
   "photo": {
-    "src": "https://talkglitz.media/news/media/anthony-joshua-press-conference-2019.webp",
+    "src": "https://img.talkglitz.media/news/20261212-eaebc1-m0.webp",
     "width": 1280,
     "height": 720,
     "who": "Anthony Joshua at a press conference in New York in 2019, with promoter Eddie Hearn",
@@ -68,5 +68,6 @@
   "updatedAt": "2026-12-12T07:55:00Z",
   "checks": {
     "factCheck": "researched and checked by the TalkGlitz editor (Claude) against the sources listed"
-  }
+  },
+  "pin": "https://img.talkglitz.media/pins/20261212-eaebc1.jpg"
 }
