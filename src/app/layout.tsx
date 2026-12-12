@@ -6,6 +6,7 @@ import './globals.css';
 import { Footer } from '@/components/Footer';
 import { Masthead } from '@/components/Masthead';
 import { site } from '@/lib/config';
+import { MGID_LOADER } from '@/lib/mgid';
 import { getArticles } from '@/lib/articles';
 import { fromSnapshot, getPosts, getProfile, getStories } from '@/lib/instagram';
 import { isDemoMode } from '@/lib/token';
@@ -62,6 +63,8 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
         <Footer bio={profile.bio} />
         {/* Google Analytics, loaded only after the reader accepts (see public/consent.js). */}
         <Script src="/consent.js" strategy="afterInteractive" />
+        {/* MGID native ads (widgets are placed on story and post pages). */}
+        <Script src={MGID_LOADER} strategy="afterInteractive" />
       </body>
     </html>
   );

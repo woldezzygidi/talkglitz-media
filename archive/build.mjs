@@ -10,6 +10,9 @@ import { existsSync } from 'node:fs';
 import { enrich, MEDIA_SCRIPT } from './src/media.mjs';
 import { adCard, adsFor, insertAfterParagraph } from './src/ads.mjs';
 
+// MGID native ads (site 625925): in-article, under-article and smart (infinite scroll) widgets.
+const MG = (id) => `<div class="mg-slot"><div data-type="_mgwidget" data-widget-id="${id}"></div>\n<script>(function(w,q){w[q]=w[q]||[];w[q].push(["_mgc.load"])})(window,"_mgq");</script></div>`;
+
 const SITE = 'https://archive.talkglitz.media';
 const MAIN = 'https://talkglitz.media';
 const IG = 'https://www.instagram.com/talkglitz/';
@@ -140,6 +143,7 @@ ${robots ? `<meta name="robots" content="${robots}">` : ''}
 <link rel="preload" href="/fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${CSS_FILE}">
 <script src="/consent.js" defer></script>
+<script src="https://jsc.mgid.com/site/625925.js" async></script>
 ${jsonLd ? `<script type="application/ld+json">${JSON.stringify(jsonLd).replace(/</g, '\\u003c')}</script>` : ''}
 </head>
 <body class="${bodyClass}">
@@ -289,7 +293,8 @@ ${photo.credit ? `<figcaption>${photo.credit}</figcaption>` : photo.caption ? `<
   // Sponsored cards: one mid-story (long stories only), one at the end.
   const [midAd, endAd] = adsFor(p.s);
   const withMid = p.h ? insertAfterParagraph(rich.html, adCard(midAd, 'archive_mid')) : null;
-  const bodyHtml = withMid ?? rich.html;
+  // MGID in-article goes after the 7th paragraph of long stories (well after our own card).
+  const bodyHtml = (withMid ? insertAfterParagraph(withMid, MG(2162974), 7) : null) ?? withMid ?? rich.html;
 
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -316,6 +321,7 @@ ${photo.credit ? `<figcaption>${photo.credit}</figcaption>` : photo.caption ? `<
   ${p.h ? `<div class="story__body">
 ${bodyHtml}
   </div>` : ''}
+  ${MG(1462723)}
   ${adCard(withMid ? endAd : midAd, 'archive_end')}
   ${p.g.length ? `<ul class="tags" aria-label="Tags">${p.g.slice(0, 14).map((g) => `<li><a href="/tag/${g}/">${esc(tagName(g))}</a></li>`).join('')}</ul>` : ''}
   <aside class="note">
@@ -330,7 +336,8 @@ ${more.length ? `<section class="wrap more" aria-labelledby="more-h">
   <h2 id="more-h" class="section-title">More from ${esc(catName(pc))}</h2>
   <div class="grid grid--4">${more.map((x) => card(x)).join('\n')}</div>
   <p class="more__all"><a href="/category/${catPath(pc)}/">All ${esc(catName(pc))} stories</a> <span class="dot" aria-hidden="true"></span> <a href="/${year}/${m}/">${MONTHS[Number(m) - 1]} ${year}</a></p>
-</section>` : ''}${rich.used.size ? `\n${MEDIA_SCRIPT}` : ''}`;
+</section>` : ''}
+<section class="wrap mg-bottom" aria-label="Promoted content">${MG(2162975)}</section>${rich.used.size ? `\n${MEDIA_SCRIPT}` : ''}`;
 
   // Posts that were almost all pictures keep their address but stay out of search results.
   const thin = p.w < 15;

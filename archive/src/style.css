@@ -220,3 +220,7 @@ a{color:inherit}
 .story__body .pcard__brand,.story__body .pcard__pitch{color:var(--muted)}
 .story__body .pcard__cta{color:var(--solid-ink)}
 .story__body .pcard__link:hover .pcard__cta{color:#fff}
+/* MGID native ad slots */
+.mg-slot{margin:2rem 0;min-height:1px}
+.mg-bottom{padding-block:1rem 3rem}
+.mg-bottom .mg-slot{margin:0}

@@ -50,7 +50,17 @@ export default function CookiesPage() {
         browser’s local storage under the name <code>tg-consent</code>, so we don’t ask again on every page. It holds only
         your answer and the date, and expires after 12 months, when we ask again.
       </p>
-      <p>We don’t use cookies for advertising or retargeting, social media tracking pixels, or logins.</p>
+      <p>
+        <strong>Advertising (MGID).</strong> Story and post pages on talkglitz.media and archive.talkglitz.media show native
+        ads served by MGID. MGID and its advertising partners may set or read their own cookies and similar identifiers to
+        show, measure and limit how often you see ads; how they use that information is set out in{' '}
+        <a href="https://www.mgid.com/privacy-policy" target="_blank" rel="noopener noreferrer">
+          MGID’s privacy policy
+        </a>
+        . You can clear or block these cookies in your browser settings. Our own sponsored cards (marked “Sponsored”) are plain
+        links and set no cookies.
+      </p>
+      <p>We don’t use social media tracking pixels or logins.</p>
 
       <h2>Changing your mind</h2>
       <p>

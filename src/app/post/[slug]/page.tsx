@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from '@/components/Link';
 import { notFound, permanentRedirect } from 'next/navigation';
 import { AdCard } from '@/components/AdCard';
+import { MgidWidget } from '@/components/MgidWidget';
 import { Icon } from '@/components/Icon';
 import { PostCard } from '@/components/PostCard';
 import { PostMedia } from '@/components/PostMedia';
@@ -10,6 +11,7 @@ import { ShareBar } from '@/components/ShareBar';
 import { Sticker } from '@/components/Sticker';
 import { TimeAgo } from '@/components/TimeAgo';
 import { pickAd } from '@/lib/ads';
+import { MGID_WIDGETS } from '@/lib/mgid';
 import { site } from '@/lib/config';
 import { formatCount } from '@/lib/format';
 import { getPost, getPosts, relatedPosts } from '@/lib/instagram';
@@ -200,6 +202,8 @@ export default async function PostPage({ params }: Params) {
 
           <ShareBar url={url} title={post.title} />
 
+          <MgidWidget id={MGID_WIDGETS.underArticle} />
+
           <AdCard ad={pickAd(post.id)} slot="post_end" layout="inline" />
         </div>
       </article>
@@ -239,6 +243,10 @@ export default async function PostPage({ params }: Params) {
           </ul>
         </section>
       )}
+
+      <section className="wrap mg-bottom" aria-label="Promoted content">
+        <MgidWidget id={MGID_WIDGETS.smart} />
+      </section>
 
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }} />
     </>

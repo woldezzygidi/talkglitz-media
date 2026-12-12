@@ -1785,3 +1785,9 @@ button {
     font-size: 0.625rem;
   }
 }
+
+/* ── MGID native ad slots ─────────────────────────────────────────────── */
+.mg-slot { margin: 2rem 0; min-height: 1px; }
+.mg-slot--inline { margin: 2.25rem 0; }
+.mg-bottom { padding-block: 1rem 3rem; }
+.mg-bottom .mg-slot { margin: 0; }

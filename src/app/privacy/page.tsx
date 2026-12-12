@@ -21,7 +21,7 @@ export default function PrivacyPage() {
     <DocPage
       title="Privacy policy"
       updated={policyUpdated}
-      lede="The short version: you can read everything on this site without an account, we only use Google Analytics if you say yes, and we never show you targeted ads or sell your information."
+      lede="The short version: you can read everything on this site without an account, we only use Google Analytics if you say yes, ads are served by MGID, and we never sell your information."
     >
       <h2>Who we are</h2>
       <p>
@@ -34,7 +34,7 @@ export default function PrivacyPage() {
       <h2>What we collect, and why</h2>
       <h3>When you read the site</h3>
       <p>
-        We don’t ask you for any personal information to read the site, and we don’t use advertising or tracking tools. Like
+        We don’t ask you for any personal information to read the site. Ads on story and post pages are served by MGID, which may use its own cookies (see our cookie policy). Like
         every website, though, some technical information is processed so pages can reach you, and with your permission we
         measure how the site is used:
       </p>
@@ -84,8 +84,8 @@ export default function PrivacyPage() {
 
       <h2>What we don’t do</h2>
       <ul>
-        <li>We don’t set any cookie without your consent. See our <Link href="/cookies">cookie policy</Link>.</li>
-        <li>We don’t use ad networks, advertising cookies, tracking pixels or fingerprinting.</li>
+        <li>We don’t set analytics cookies without your consent. See our <Link href="/cookies">cookie policy</Link>.</li>
+        <li>We don’t use tracking pixels or fingerprinting. Our ad network, MGID, is the only third party that may set advertising cookies.</li>
         <li>We don’t sell, rent or trade personal information.</li>
         <li>We don’t have user accounts, comments or a mailing list on the site.</li>
       </ul>
