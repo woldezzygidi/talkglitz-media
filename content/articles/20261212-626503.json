@@ -44,17 +44,20 @@
     {
       "name": "Rhythm FM on X",
       "url": "https://x.com/937RhythmFm/status/2131738346250768551"
+    },
+    {
+      "name": "Wizkid on Instagram",
+      "url": "https://www.instagram.com/p/DgpxyNvIUgf/"
     }
   ],
   "photo": {
-    "src": "https://talkglitz.media/news/media/wizkid-algiers-2025.webp",
-    "width": 879,
-    "height": 1314,
-    "who": "Wizkid performing in Algiers in 2025",
-    "by": "Muhammed Amine Benloulou",
-    "kind": "commons",
-    "licence": "CC BY-SA 4.0",
-    "origin": "https://commons.wikimedia.org/wiki/File:Wizkid_in_Canex_-_Algiers_2025_(cropped).jpg",
+    "src": "https://talkglitz.media/news/media/wizkid-detty-dezemba-nairobi-poster.webp",
+    "width": 1216,
+    "height": 1456,
+    "who": "Wizkid on the official poster for his Detty Dezemba Festival show in Nairobi",
+    "by": "Wizkid / Instagram",
+    "kind": "press",
+    "origin": "https://www.instagram.com/p/DgpxyNvIUgf/",
     "shows": "Wizkid"
   },
   "embeds": [
@@ -64,7 +67,7 @@
   "clips": [],
   "words": 176,
   "publishedAt": "2026-12-12T13:45:00Z",
-  "updatedAt": "2026-12-12T13:45:00Z",
+  "updatedAt": "2026-12-12T13:55:00Z",
   "checks": {
     "factCheck": "researched and checked by the TalkGlitz editor (Claude) against the sources listed"
   }
