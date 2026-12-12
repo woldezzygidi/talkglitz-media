@@ -2,7 +2,7 @@
   "id": "20261212-eaebc1",
   "slug": "anthony-joshua-beats-tyson-fury-in-cardiff-to-win-the-battle-of-britain-eaebc1",
   "title": "Anthony Joshua beats Tyson Fury in Cardiff to win the Battle of Britain",
-  "dek": "The British-Nigerian heavyweight took a majority decision and the WBA title in front of nearly 80,000 fans.",
+  "dek": "The British-Nigerian heavyweight took a majority decision and the WBA title, then went to hospital with a suspected broken jaw.",
   "body": [
     "Anthony Joshua has finally won the fight British boxing waited the best part of a decade for. The British-Nigerian heavyweight beat Tyson Fury by majority decision at the Principality Stadium in Cardiff on Friday night, taking the WBA \"super\" heavyweight title.",
     "The judges scored it 116-112, 116-112 and 114-114 in Joshua's favour, in front of nearly 80,000 fans.",
@@ -11,6 +11,11 @@
     },
     "It was not the war many had hoped for. ESPN reported that the crowd, who chanted \"Oh, Anthony Joshua\" early on, were booing and whistling by the fourth round over the lack of action, and referee Howard Foster warned both men that they were boring the fans. Yahoo Sports called it a \"dreadful fight\".",
     "Fury did not dispute the result. \"He was the better man on the night,\" he said, though he complained that Joshua \"got close and held me.\" Joshua said he respected Fury and his team, adding that he \"just love[s] fighting\".",
+    {
+      "h": "Hospital checks"
+    },
+    "The win may have come at a cost. Joshua went to hospital after the fight for checks on a suspected broken jaw. \"We've got to get it X-rayed immediately, but it looks like he's broken his jaw,\" his promoter Eddie Hearn told the BBC.",
+    "Hearn also said Joshua tired in the last four rounds, and criticised the judge who scored the fight a draw. There has been no official update on the jaw yet.",
     {
       "h": "Celebrations back home"
     },
@@ -45,6 +50,14 @@
     {
       "name": "Anthony Joshua on X (after the fight)",
       "url": "https://x.com/anthonyjoshua/status/2131618913083392268"
+    },
+    {
+      "name": "BoxingScene",
+      "url": "https://www.boxingscene.com/articles/anthony-joshua-hospitalized-with-suspected-broken-jaw-after-tyson-fury-victory"
+    },
+    {
+      "name": "North Wales Daily Post",
+      "url": "https://www.dailypost.co.uk/news/north-wales-news/triumphant-boxer-anthony-joshua-hospital-35047211"
     }
   ],
   "photo": {
@@ -63,9 +76,9 @@
   ],
   "gallery": [],
   "clips": [],
-  "words": 242,
+  "words": 318,
   "publishedAt": "2026-12-12T07:55:00Z",
-  "updatedAt": "2026-12-12T07:55:00Z",
+  "updatedAt": "2026-12-12T11:45:00Z",
   "checks": {
     "factCheck": "researched and checked by the TalkGlitz editor (Claude) against the sources listed"
   },
