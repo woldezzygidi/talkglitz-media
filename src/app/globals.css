@@ -1737,3 +1737,51 @@ button {
 .post__text .ad--inline {
   margin-top: 1.5rem;
 }
+
+/* Phones: keep sponsored cards compact so they never take over the screen.
+   The banner is capped and centred, the duplicate pitch is dropped inside
+   stories (the banner already says it), and the button goes full width for
+   an easy thumb tap. */
+@media (max-width: 39.99rem) {
+  .ad__cta {
+    justify-content: center;
+    align-self: stretch;
+    min-height: 48px;
+    font-size: 1rem;
+  }
+
+  .ad--inline {
+    margin: 1.75rem 0;
+    padding: 0.85rem;
+  }
+
+  .ad--inline .ad__media {
+    max-width: 17rem;
+  }
+
+  .ad--inline .ad__text {
+    align-items: stretch;
+    text-align: center;
+  }
+
+  .ad--inline .ad__pitch {
+    display: none;
+  }
+
+  .ad--inline .ad__headline {
+    font-size: 1.35rem;
+  }
+
+  .ad--feed .ad__media {
+    max-width: 22rem;
+    width: 100%;
+    margin-inline: auto;
+  }
+
+  .ad__sticker {
+    top: 0.5rem;
+    right: 0.5rem;
+    padding: 0.1rem 0.4rem;
+    font-size: 0.625rem;
+  }
+}
