@@ -91,7 +91,7 @@
     box.setAttribute('aria-label', 'Cookie choice');
     box.innerHTML =
       '<p>Can we use Google Analytics cookies to count visits and see which stories people read? ' +
-      'No ads, no selling data. <a href="' + policy + '">Cookie policy</a></p>' +
+      'No ad tracking, no selling data. <a href="' + policy + '">Cookie policy</a></p>' +
       '<div class="tgc__row"><button type="button" class="tgc__no">Decline</button>' +
       '<button type="button" class="tgc__yes">Accept</button></div>';
     box.querySelector('.tgc__yes').onclick = function () {

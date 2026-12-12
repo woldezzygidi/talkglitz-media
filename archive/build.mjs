@@ -8,6 +8,7 @@ import { join } from 'node:path';
 import { createHash } from 'node:crypto';
 import { existsSync } from 'node:fs';
 import { enrich, MEDIA_SCRIPT } from './src/media.mjs';
+import { adCard, adsFor, insertAfterParagraph } from './src/ads.mjs';
 
 const SITE = 'https://archive.talkglitz.media';
 const MAIN = 'https://talkglitz.media';
@@ -285,6 +286,10 @@ for (let i = 0; i < posts.length; i++) {
 ${photo.credit ? `<figcaption>${photo.credit}</figcaption>` : photo.caption ? `<figcaption>${esc(photo.caption)}</figcaption>` : ''}
 </figure>` : '';
   const minutes = Math.max(1, Math.round(p.w / 220));
+  // Sponsored cards: one mid-story (long stories only), one at the end.
+  const [midAd, endAd] = adsFor(p.s);
+  const withMid = p.h ? insertAfterParagraph(rich.html, adCard(midAd, 'archive_mid')) : null;
+  const bodyHtml = withMid ?? rich.html;
 
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -309,8 +314,9 @@ ${photo.credit ? `<figcaption>${photo.credit}</figcaption>` : photo.caption ? `<
   </header>
   ${lead}
   ${p.h ? `<div class="story__body">
-${rich.html}
+${bodyHtml}
   </div>` : ''}
+  ${adCard(withMid ? endAd : midAd, 'archive_end')}
   ${p.g.length ? `<ul class="tags" aria-label="Tags">${p.g.slice(0, 14).map((g) => `<li><a href="/tag/${g}/">${esc(tagName(g))}</a></li>`).join('')}</ul>` : ''}
   <aside class="note">
     <p><strong>From the TalkGlitz archive.</strong> First published ${longDate(p.d)}. For today’s entertainment news, visit <a href="${MAIN}">talkglitz.media</a> or follow <a href="${IG}" rel="noopener" target="_blank">@talkglitz</a> on Instagram.</p>
