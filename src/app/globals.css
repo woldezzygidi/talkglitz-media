@@ -1796,9 +1796,10 @@ button {
    so headlines stay readable (and the ads stand out against the page). The
    card only appears once MGID has filled the slot, so an empty slot (no ad,
    or an ad blocker) leaves no white bar behind. */
-.mg-slot:not(:has([data-type="_mgwidget"] > *)) { margin: 0; }
+.mg-slot:not([data-filled]):not(:has(a, img, iframe)) { margin: 0; }
 @media (prefers-color-scheme: dark) {
-  .mg-slot:has([data-type="_mgwidget"] > *) {
+  .mg-slot[data-filled],
+  .mg-slot:has(a, img, iframe) {
     color-scheme: light;
     background: #ffffff;
     color: #131313;

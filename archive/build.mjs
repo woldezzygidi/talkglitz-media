@@ -144,6 +144,7 @@ ${robots ? `<meta name="robots" content="${robots}">` : ''}
 <link rel="stylesheet" href="${CSS_FILE}">
 <script src="/consent.js" defer></script>
 <script src="https://jsc.mgid.com/site/625925.js" async></script>
+<script>addEventListener("DOMContentLoaded",function(){if(!window.ResizeObserver)return;document.querySelectorAll(".mg-slot").forEach(function(el){new ResizeObserver(function(){if(el.offsetHeight>40)el.setAttribute("data-filled","1")}).observe(el)})});</script>
 ${jsonLd ? `<script type="application/ld+json">${JSON.stringify(jsonLd).replace(/</g, '\\u003c')}</script>` : ''}
 </head>
 <body class="${bodyClass}">
