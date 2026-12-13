@@ -77,7 +77,7 @@
     }
   ],
   "photo": {
-    "src": "https://talkglitz.media/news/media/wizkid-detty-dezemba-nairobi-poster.webp",
+    "src": "https://img.talkglitz.media/news/20261212-626503-m0.webp",
     "width": 1216,
     "height": 1456,
     "who": "Wizkid on the official poster for his Detty Dezemba Festival show in Nairobi",
@@ -99,5 +99,6 @@
   "updatedAt": "2026-12-13T00:10:00Z",
   "checks": {
     "factCheck": "researched and checked by the TalkGlitz editor (Claude) against the sources listed"
-  }
+  },
+  "pin": "https://img.talkglitz.media/pins/20261212-626503.jpg"
 }

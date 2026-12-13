@@ -54,7 +54,7 @@
     }
   ],
   "photo": {
-    "src": "https://pbs.twimg.com/media/HZP4Q67XcAAiERC?format=jpg&name=large",
+    "src": "https://img.talkglitz.media/news/20261212-f3cda0-m0.webp",
     "width": 1536,
     "height": 2048,
     "who": "Funke Akindele and the cast on the official poster for The Four",
@@ -73,5 +73,6 @@
   "updatedAt": "2026-12-12T14:35:00Z",
   "checks": {
     "factCheck": "researched and checked by the TalkGlitz editor (Claude) against the sources listed"
-  }
+  },
+  "pin": "https://img.talkglitz.media/pins/20261212-f3cda0.jpg"
 }

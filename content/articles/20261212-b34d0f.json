@@ -42,7 +42,7 @@
     }
   ],
   "photo": {
-    "src": "https://i.ytimg.com/vi/Y1wt7ww7SUg/maxresdefault.jpg",
+    "src": "https://img.talkglitz.media/news/20261212-b34d0f-m0.webp",
     "width": 1280,
     "height": 720,
     "who": "Asake in the official thumbnail for his documentary In God We Trust",
@@ -61,5 +61,6 @@
   "updatedAt": "2026-12-12T23:20:00Z",
   "checks": {
     "factCheck": "researched and checked by the TalkGlitz editor (Claude) against the sources listed"
-  }
+  },
+  "pin": "https://img.talkglitz.media/pins/20261212-b34d0f.jpg"
 }
