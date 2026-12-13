@@ -1791,3 +1791,16 @@ button {
 .mg-slot--inline { margin: 2.25rem 0; }
 .mg-bottom { padding-block: 1rem 3rem; }
 .mg-bottom .mg-slot { margin: 0; }
+
+/* MGID draws its widgets with dark text. In dark mode give them a light card
+   so headlines stay readable (and the ads stand out against the page). */
+@media (prefers-color-scheme: dark) {
+  .mg-slot {
+    color-scheme: light;
+    background: #ffffff;
+    color: #131313;
+    padding: 0.85rem 0.85rem 0.5rem;
+    border-radius: 8px;
+  }
+  .mg-bottom .mg-slot { margin: 0; }
+}
