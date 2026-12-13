@@ -1793,14 +1793,16 @@ button {
 .mg-bottom .mg-slot { margin: 0; }
 
 /* MGID draws its widgets with dark text. In dark mode give them a light card
-   so headlines stay readable (and the ads stand out against the page). */
+   so headlines stay readable (and the ads stand out against the page). The
+   card only appears once MGID has filled the slot, so an empty slot (no ad,
+   or an ad blocker) leaves no white bar behind. */
+.mg-slot:not(:has([data-type="_mgwidget"] > *)) { margin: 0; }
 @media (prefers-color-scheme: dark) {
-  .mg-slot {
+  .mg-slot:has([data-type="_mgwidget"] > *) {
     color-scheme: light;
     background: #ffffff;
     color: #131313;
     padding: 0.85rem 0.85rem 0.5rem;
     border-radius: 8px;
   }
-  .mg-bottom .mg-slot { margin: 0; }
 }
