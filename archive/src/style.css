@@ -336,3 +336,40 @@ a{color:inherit}
   }
 }
 
+
+/* Small pill under the byline. */
+.gfav-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+  padding: 0.4rem 0.85rem 0.4rem 0.45rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 0.88rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.gfav-chip .gfav__g {
+  padding: 3px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.14);
+}
+
+.gfav-chip:hover {
+  border-color: #4285f4;
+  box-shadow: 0 4px 14px -8px rgba(66, 133, 244, 0.7);
+}
+
+.gfav-chip__star {
+  color: #fbbc04;
+  font-size: 1rem;
+}

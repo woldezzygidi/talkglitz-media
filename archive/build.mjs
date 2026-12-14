@@ -317,6 +317,7 @@ ${photo.credit ? `<figcaption>${photo.credit}</figcaption>` : photo.caption ? `<
     <p class="story__kickers">${p.c.filter((c) => c !== 'uncategorized').map(catLink).join('')}</p>
     <h1 class="story__title">${esc(p.t)}</h1>
     <p class="story__byline">By <a href="/author/${esc(p.a)}/">${esc(authorName(p.a))}</a><span class="dot" aria-hidden="true"></span><time datetime="${p.d}">${longDate(p.d)}</time><span class="dot" aria-hidden="true"></span>${minutes} min read</p>
+    <a class="gfav-chip" href="https://www.google.com/preferences/favorites?q=talkglitz.media" target="_blank" rel="noopener" data-gfav="archive_byline" aria-label="Add TalkGlitz to your favourite sources on Google"><img class="gfav__g" src="${MAIN}/news/media/google-g.svg" alt="" width="18" height="18" decoding="async"><span>Add <strong>TalkGlitz</strong> on Google</span><span class="gfav-chip__star" aria-hidden="true">★</span></a>
   </header>
   ${lead}
   ${p.h ? `<div class="story__body">
