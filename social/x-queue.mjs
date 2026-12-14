@@ -49,11 +49,11 @@ for (const a of pending) {
   const url = `${SITE}/news/${a.slug}`;
   const tags = tagsOf(a);
   const fixed = 23 + 2 + (tags ? tags.length + 2 : 0);
-  let head = `${EMOJI[a.category] || '🔥'} ${a.title}`;
+  let head = a.social?.x || `${EMOJI[a.category] || '🔥'} ${a.title}`;
   if (head.length > 280 - fixed) head = head.slice(0, 280 - fixed - 1) + '…';
-  if (a.dek && head.length + 2 + a.dek.length + fixed <= 280) head += `\n\n${a.dek}`;
+  if (!a.social?.x && a.dek && head.length + 2 + a.dek.length + fixed <= 280) head += `\n\n${a.dek}`;
   const text = `${head}\n\n${url}${tags ? `\n\n${tags}` : ''}`;
-  if (NET === 'linkedin') console.log(`${a.id}\n${a.title}\n\n${a.dek || ''}\n\nRead the full story: ${url}\n`);
+  if (NET === 'linkedin') console.log(`${a.id}\n${a.social?.linkedin || `${a.title}\n\n${a.dek || ''}`}\n\nRead the full story: ${url}\n`);
   else console.log(`${a.id}  ${a.title}\nhttps://x.com/intent/post?text=${encodeURIComponent(text)}\n`);
 }
 if (!pending.length) console.log(`nothing pending for ${NET}`);

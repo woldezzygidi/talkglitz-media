@@ -28,6 +28,12 @@ const now = Date.now();
 const state = existsSync(STATE) ? JSON.parse(readFileSync(STATE, 'utf8')) : {};
 // First run ever: start from now so the backlog isn't blasted out.
 state.since ||= new Date(now).toISOString();
+// SHARE_SINCE (workflow env) can reach further back, e.g. to share the rest of today.
+if (env('SHARE_SINCE') && Date.parse(env('SHARE_SINCE')) < Date.parse(state.since)) state.since = env('SHARE_SINCE');
+state.last ||= {};
+// Space posts out: at most one post per network every SPACING_MIN minutes.
+const SPACING_MIN = Number(process.env.SHARE_SPACING_MIN || 25);
+const ready = (n) => !state.last[n] || now - Date.parse(state.last[n]) >= SPACING_MIN * 60_000;
 state.posts ||= {};
 
 const networks = {
@@ -46,7 +52,8 @@ const articles = readdirSync(ARTICLES)
     const t = Date.parse(a.publishedAt);
     return t >= Date.parse(state.since) && t <= now - DELAY_MIN * 60_000 && t >= now - WINDOW_H * 3_600_000;
   })
-  .sort((a, b) => Date.parse(a.publishedAt) - Date.parse(b.publishedAt));
+  // Newest first, so fresh news never waits behind the backlog.
+  .sort((a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt));
 
 const done = Object.fromEntries(Object.keys(networks).map((n) => [n, 0]));
 let changed = false;
@@ -54,7 +61,7 @@ let changed = false;
 for (const a of articles) {
   const url = `${SITE}/news/${a.slug}`;
   const rec = (state.posts[a.id] ||= {});
-  const pending = Object.entries(networks).filter(([n, fn]) => fn && !(rec[n]?.ok && rec[n]?.id !== 'dry-run') && (rec[n]?.tries || 0) < MAX_ATTEMPTS && done[n] < PER_RUN);
+  const pending = Object.entries(networks).filter(([n, fn]) => fn && !(rec[n]?.ok && rec[n]?.id !== 'dry-run') && (rec[n]?.tries || 0) < MAX_ATTEMPTS && done[n] < 1 && ready(n));
   if (!pending.length) continue;
   if (!DRY && !(await isLive(url))) {
     console.log(`not live yet: ${url}`);
@@ -64,6 +71,7 @@ for (const a of articles) {
     try {
       const id = DRY ? 'dry-run' : await fn(a, url);
       rec[n] = { ok: true, id, at: new Date().toISOString() };
+      if (!DRY) state.last[n] = rec[n].at;
       console.log(`✓ ${n}: ${a.title}`);
     } catch (e) {
       rec[n] = { ok: false, tries: (rec[n]?.tries || 0) + 1, error: String(e.message || e).slice(0, 300) };
@@ -139,8 +147,14 @@ function lead(a) {
   return `${EMOJI[a.category] || '🔥'} ${a.title}`;
 }
 
-function textFor(a, url, limit, { cta = '👉 Full story:', withUrl = true, tags = 2 } = {}) {
+function textFor(a, url, limit, { cta = '👉 Full story:', withUrl = true, tags = 2, net } = {}) {
   const tagText = hashtags(a, tags).join(' ');
+  // Hand-written copy for this network (article.social[net]) wins when present.
+  const own = net && a.social?.[net];
+  if (own) {
+    const tail = `${withUrl ? `\n\n${url}` : ''}${tagText ? `\n\n${tagText}` : ''}`;
+    return (own.length + tail.length > limit ? own.slice(0, limit - tail.length - 1) + '…' : own) + tail;
+  }
   const tail = `\n\n${cta}${withUrl ? ` ${url}` : ''}${tagText ? `\n\n${tagText}` : ''}`;
   let body = lead(a);
   if (a.dek && body.length + a.dek.length + 2 + tail.length <= limit) body += `\n\n${a.dek}`;
@@ -161,9 +175,9 @@ async function postX(a, url) {
   // X counts every link as 23 characters; add the dek as a teaser when it fits.
   const tags = hashtags(a, 2).join(' ');
   const fixed = 23 + 2 + (tags ? tags.length + 2 : 0);
-  let head = lead(a);
+  let head = a.social?.x || lead(a);
   if (head.length > 280 - fixed) head = head.slice(0, 280 - fixed - 1) + '…';
-  if (a.dek && head.length + 2 + a.dek.length + fixed <= 280) head += `\n\n${a.dek}`;
+  if (!a.social?.x && a.dek && head.length + 2 + a.dek.length + fixed <= 280) head += `\n\n${a.dek}`;
   const text = `${head}\n\n${url}${tags ? `\n\n${tags}` : ''}`;
   const endpoint = 'https://api.x.com/2/tweets';
   const res = await fetch(endpoint, {
@@ -192,7 +206,7 @@ function oauth1(method, url) {
 // Facebook Page — Graph API link post.
 async function postFacebook(a, url) {
   const v = env('FB_GRAPH_VERSION') || 'v27.0';
-  const body = new URLSearchParams({ message: textFor(a, url, 2000, { cta: '👇 Read the full story', withUrl: false }), link: url, access_token: env('FB_PAGE_TOKEN') });
+  const body = new URLSearchParams({ message: textFor(a, url, 2000, { cta: '👇 Read the full story', withUrl: false, net: 'facebook' }), link: url, access_token: env('FB_PAGE_TOKEN') });
   const res = await fetch(`https://graph.facebook.com/${v}/${env('FB_PAGE_ID')}/feed`, { method: 'POST', body });
   return (await json(res)).id;
 }
@@ -222,7 +236,7 @@ async function postLinkedIn(a, url) {
     },
     body: JSON.stringify({
       author: `urn:li:organization:${env('LINKEDIN_ORG_ID')}`,
-      commentary: textFor(a, url, 2900, { cta: 'Read the full story:', withUrl: false, tags: 3 }).replace(/[(){}\[\]<>@|~_*#]/g, (c) => '\\' + c),
+      commentary: textFor(a, url, 2900, { cta: 'Read the full story:', withUrl: false, tags: 3, net: 'linkedin' }).replace(/[(){}\[\]<>@|~_*#]/g, (c) => '\\' + c),
       visibility: 'PUBLIC',
       distribution: { feedDistribution: 'MAIN_FEED', targetEntities: [], thirdPartyDistributionChannels: [] },
       content: { article: { source: url, title: a.title.slice(0, 200), description: (a.dek || '').slice(0, 250) } },
@@ -269,7 +283,7 @@ async function postPinterest(a, url) {
 async function postThreads(a, url) {
   // THREADS_USER_ID is optional: the token's own account ('me') is used by default.
   const base = `https://graph.threads.net/v1.0/${env('THREADS_USER_ID') || 'me'}`;
-  const text = textFor(a, url, 500, { cta: '👉 Full story:' });
+  const text = textFor(a, url, 500, { cta: '👉 Full story:', net: 'threads', tags: 1 });
   const create = await fetch(`${base}/threads`, {
     method: 'POST',
     body: new URLSearchParams({ media_type: 'TEXT', text, link_attachment: url, access_token: env('THREADS_TOKEN') }),

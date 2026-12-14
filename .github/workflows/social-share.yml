@@ -37,6 +37,10 @@ jobs:
       - name: Share new stories
         env:
           DRY_RUN: ${{ github.event.inputs.dry_run || '0' }}
+          # Share the rest of today's stories too, one per network every 25 minutes.
+          SHARE_SINCE: '2026-12-14T00:00:00Z'
+          SHARE_WINDOW_HOURS: '20'
+          SHARE_SPACING_MIN: '25'
           SITE_URL: https://talkglitz.media
           X_API_KEY: ${{ secrets.X_API_KEY }}
           X_API_SECRET: ${{ secrets.X_API_SECRET }}
