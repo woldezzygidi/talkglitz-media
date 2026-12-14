@@ -21,6 +21,7 @@ const WINDOW_H = Number(process.env.SHARE_WINDOW_HOURS || 12); // ignore anythin
 const PER_RUN = Number(process.env.SHARE_PER_RUN || 4); // per network, to avoid floods
 const MAX_ATTEMPTS = 5;
 const DRY = process.env.DRY_RUN === '1';
+const EMOJI = { Music: '🎶', Nollywood: '🎬', Celebrity: '✨', Sport: '⚽', Style: '👗', Business: '💼', Culture: '🌍', 'Reality TV': '📺' };
 const env = (k) => (process.env[k] || '').trim();
 
 const now = Date.now();
@@ -134,7 +135,6 @@ function photoUrl(a) {
 
 // Click-friendly copy: a category emoji, the headline, the dek as the teaser,
 // then a clear call to read on. Honest — no claims beyond the story itself.
-const EMOJI = { Music: '🎶', Nollywood: '🎬', Celebrity: '✨', Sport: '⚽', Style: '👗', Business: '💼', Culture: '🌍', 'Reality TV': '📺' };
 function lead(a) {
   return `${EMOJI[a.category] || '🔥'} ${a.title}`;
 }
