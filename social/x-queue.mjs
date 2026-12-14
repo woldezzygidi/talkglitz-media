@@ -42,7 +42,8 @@ const pending = readdirSync(ARTICLES)
   .filter((f) => f.endsWith('.json'))
   .map((f) => JSON.parse(readFileSync(join(ARTICLES, f), 'utf8')))
   .filter((a) => a.slug && a.publishedAt && !log[a.id])
-  .filter((a) => Date.parse(a.publishedAt) >= now - WINDOW_H * 3_600_000 && Date.parse(a.publishedAt) <= now)
+  // Today's stories (UTC) within the window.
+  .filter((a) => Date.parse(a.publishedAt) >= Math.max(now - WINDOW_H * 3_600_000, Date.parse(new Date(now).toISOString().slice(0, 10))) && Date.parse(a.publishedAt) <= now)
   .sort((a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt));
 
 for (const a of pending) {
