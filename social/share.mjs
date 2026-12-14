@@ -33,7 +33,7 @@ const networks = {
   x: env('X_API_KEY') && env('X_API_SECRET') && env('X_ACCESS_TOKEN') && env('X_ACCESS_SECRET') ? postX : null,
   facebook: env('FB_PAGE_ID') && env('FB_PAGE_TOKEN') ? postFacebook : null,
   linkedin: env('LINKEDIN_ORG_ID') && (env('LINKEDIN_TOKEN') || env('LINKEDIN_REFRESH_TOKEN')) ? postLinkedIn : null,
-  threads: env('THREADS_USER_ID') && env('THREADS_TOKEN') ? postThreads : null,
+  threads: env('THREADS_TOKEN') ? postThreads : null,
   pinterest: env('PINTEREST_BOARD_ID') && (env('PINTEREST_TOKEN') || env('PINTEREST_REFRESH_TOKEN')) ? postPinterest : null,
 };
 
@@ -84,6 +84,15 @@ console.log(changed ? 'state updated' : 'nothing to share');
 console.log('networks:', Object.entries(networks).map(([n, f]) => `${n}=${f ? 'on' : 'off (no credentials)'}`).join(', '));
 
 // Dry run: check each connected account answers, without posting anything.
+if (DRY && networks.threads) {
+  try {
+    const r = await fetch('https://graph.threads.net/v1.0/me?fields=id,username', { headers: { Authorization: `Bearer ${env('THREADS_TOKEN')}` } });
+    const j = await json(r);
+    console.log(`threads check: OK, @${j.username}`);
+  } catch (e) {
+    console.log(`threads check: FAILED, ${String(e.message || e).slice(0, 200)}`);
+  }
+}
 if (DRY && networks.facebook) {
   try {
     const v = env('FB_GRAPH_VERSION') || 'v27.0';
@@ -258,7 +267,8 @@ async function postPinterest(a, url) {
 
 // Threads — create a text post with a link preview, then publish it.
 async function postThreads(a, url) {
-  const base = `https://graph.threads.net/v1.0/${env('THREADS_USER_ID')}`;
+  // THREADS_USER_ID is optional: the token's own account ('me') is used by default.
+  const base = `https://graph.threads.net/v1.0/${env('THREADS_USER_ID') || 'me'}`;
   const text = textFor(a, url, 500, { cta: '👉 Full story:' });
   const create = await fetch(`${base}/threads`, {
     method: 'POST',
