@@ -16,7 +16,7 @@ const ARTICLES = 'content/articles';
 // --net linkedin keeps a separate log for manual LinkedIn page posts.
 const NET = process.argv.includes('--net') ? process.argv[process.argv.indexOf('--net') + 1] : 'x';
 const LOG = `social/${NET}-posted.json`;
-const WINDOW_H = 12;
+const WINDOW_H = 20;
 const EMOJI = { Music: '🎶', Nollywood: '🎬', Celebrity: '✨', Sport: '⚽', Style: '👗', Business: '💼', Culture: '🌍', 'Reality TV': '📺' };
 
 const log = existsSync(LOG) ? JSON.parse(readFileSync(LOG, 'utf8')) : {};
@@ -43,7 +43,7 @@ const pending = readdirSync(ARTICLES)
   .map((f) => JSON.parse(readFileSync(join(ARTICLES, f), 'utf8')))
   .filter((a) => a.slug && a.publishedAt && !log[a.id])
   .filter((a) => Date.parse(a.publishedAt) >= now - WINDOW_H * 3_600_000 && Date.parse(a.publishedAt) <= now)
-  .sort((a, b) => Date.parse(a.publishedAt) - Date.parse(b.publishedAt));
+  .sort((a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt));
 
 for (const a of pending) {
   const url = `${SITE}/news/${a.slug}`;
