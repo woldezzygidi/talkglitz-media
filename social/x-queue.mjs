@@ -47,7 +47,8 @@ const pending = readdirSync(ARTICLES)
   .sort((a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt));
 
 for (const a of pending) {
-  const url = `${SITE}/news/${a.slug}`;
+  // A per-network ?utm_source also makes X/LinkedIn fetch a fresh preview card.
+  const url = `${SITE}/news/${a.slug}?utm_source=${NET}&utm_medium=social`;
   const tags = tagsOf(a);
   const fixed = 23 + 2 + (tags ? tags.length + 2 : 0);
   let head = a.social?.x || `${EMOJI[a.category] || '🔥'} ${a.title}`;

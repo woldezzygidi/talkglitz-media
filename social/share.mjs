@@ -69,7 +69,7 @@ for (const a of articles) {
   }
   for (const [n, fn] of pending) {
     try {
-      const id = DRY ? 'dry-run' : await fn(a, url);
+      const id = DRY ? 'dry-run' : await fn(a, `${url}?utm_source=${n}&utm_medium=social`);
       rec[n] = { ok: true, id, at: new Date().toISOString() };
       if (!DRY) state.last[n] = rec[n].at;
       console.log(`✓ ${n}: ${a.title}`);
