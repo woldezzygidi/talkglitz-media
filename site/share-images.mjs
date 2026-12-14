@@ -63,9 +63,18 @@ await Promise.all(Array.from({ length: 6 }, async () => {
       try {
         let jpeg;
         if (photo?.src) {
-          const res = await fetch(photo.src, { signal: AbortSignal.timeout(20000) });
-          if (!res.ok) throw new Error(String(res.status));
-          const src = Buffer.from(await res.arrayBuffer());
+          // Site photos are paths like /news/media/x.webp: read them from the build
+          // output (or public/) rather than fetching, which needs a full URL.
+          let src;
+          if (photo.src.startsWith('/')) {
+            const local = [join(out, photo.src), new URL(`../public${photo.src}`, import.meta.url).pathname].find((f) => existsSync(f));
+            if (!local) throw new Error(`missing ${photo.src}`);
+            src = readFileSync(local);
+          } else {
+            const res = await fetch(photo.src, { signal: AbortSignal.timeout(20000) });
+            if (!res.ok) throw new Error(String(res.status));
+            src = Buffer.from(await res.arrayBuffer());
+          }
           const background = await sharp(src).rotate().resize(W, H, { fit: 'cover' }).blur(30).modulate({ brightness: 0.4 }).toBuffer();
           const front = await sharp(src).rotate().resize(W, H - 14, { fit: 'inside' }).toBuffer({ resolveWithObject: true });
           const stripe = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}"><rect x="0" y="0" width="300" height="14" fill="#1faa59"/><rect x="300" y="0" width="300" height="14" fill="#f5c400"/><rect x="600" y="0" width="300" height="14" fill="#e63946"/><rect x="900" y="0" width="300" height="14" fill="#3a86ff"/><rect x="${W - 262}" y="${H - 58}" rx="10" width="242" height="40" fill="#131313" fill-opacity="0.75"/><text x="${W - 141}" y="${H - 30}" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-weight="700" font-size="22" fill="#ffffff">talkglitz.media</text></svg>`);
