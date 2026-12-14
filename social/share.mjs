@@ -123,10 +123,17 @@ function photoUrl(a) {
   return /^https?:\/\//.test(src) ? src : `${SITE}${src.startsWith('/') ? '' : '/'}${src}`;
 }
 
-function textFor(a, url, limit) {
-  const tags = hashtags(a).join(' ');
-  const tail = `\n\n${url}${tags ? `\n${tags}` : ''}`;
-  let body = a.title;
+// Click-friendly copy: a category emoji, the headline, the dek as the teaser,
+// then a clear call to read on. Honest — no claims beyond the story itself.
+const EMOJI = { Music: '🎶', Nollywood: '🎬', Celebrity: '✨', Sport: '⚽', Style: '👗', Business: '💼', Culture: '🌍', 'Reality TV': '📺' };
+function lead(a) {
+  return `${EMOJI[a.category] || '🔥'} ${a.title}`;
+}
+
+function textFor(a, url, limit, { cta = '👉 Full story:', withUrl = true, tags = 2 } = {}) {
+  const tagText = hashtags(a, tags).join(' ');
+  const tail = `\n\n${cta}${withUrl ? ` ${url}` : ''}${tagText ? `\n\n${tagText}` : ''}`;
+  let body = lead(a);
   if (a.dek && body.length + a.dek.length + 2 + tail.length <= limit) body += `\n\n${a.dek}`;
   return body + tail;
 }
@@ -142,10 +149,13 @@ async function json(res) {
 // X (Twitter) — API v2, OAuth 1.0a user context.
 async function postX(a, url) {
   // X counts every link as 23 characters.
-  const tags = hashtags(a).join(' ');
-  const room = 280 - 23 - 2 - (tags ? tags.length + 1 : 0);
-  const title = a.title.length > room ? a.title.slice(0, room - 1) + '…' : a.title;
-  const text = `${title}\n\n${url}${tags ? `\n${tags}` : ''}`;
+  // X counts every link as 23 characters; add the dek as a teaser when it fits.
+  const tags = hashtags(a, 2).join(' ');
+  const fixed = 23 + 2 + (tags ? tags.length + 2 : 0);
+  let head = lead(a);
+  if (head.length > 280 - fixed) head = head.slice(0, 280 - fixed - 1) + '…';
+  if (a.dek && head.length + 2 + a.dek.length + fixed <= 280) head += `\n\n${a.dek}`;
+  const text = `${head}\n\n${url}${tags ? `\n\n${tags}` : ''}`;
   const endpoint = 'https://api.x.com/2/tweets';
   const res = await fetch(endpoint, {
     method: 'POST',
@@ -173,7 +183,7 @@ function oauth1(method, url) {
 // Facebook Page — Graph API link post.
 async function postFacebook(a, url) {
   const v = env('FB_GRAPH_VERSION') || 'v27.0';
-  const body = new URLSearchParams({ message: textFor(a, url, 2000).replace(`\n\n${url}`, ''), link: url, access_token: env('FB_PAGE_TOKEN') });
+  const body = new URLSearchParams({ message: textFor(a, url, 2000, { cta: '👇 Read the full story', withUrl: false }), link: url, access_token: env('FB_PAGE_TOKEN') });
   const res = await fetch(`https://graph.facebook.com/${v}/${env('FB_PAGE_ID')}/feed`, { method: 'POST', body });
   return (await json(res)).id;
 }
@@ -203,7 +213,7 @@ async function postLinkedIn(a, url) {
     },
     body: JSON.stringify({
       author: `urn:li:organization:${env('LINKEDIN_ORG_ID')}`,
-      commentary: textFor(a, url, 2900).replace(/[(){}\[\]<>@|~_*#]/g, (c) => '\\' + c),
+      commentary: textFor(a, url, 2900, { cta: 'Read the full story:', withUrl: false, tags: 3 }).replace(/[(){}\[\]<>@|~_*#]/g, (c) => '\\' + c),
       visibility: 'PUBLIC',
       distribution: { feedDistribution: 'MAIN_FEED', targetEntities: [], thirdPartyDistributionChannels: [] },
       content: { article: { source: url, title: a.title.slice(0, 200), description: (a.dek || '').slice(0, 250) } },
@@ -249,7 +259,7 @@ async function postPinterest(a, url) {
 // Threads — create a text post with a link preview, then publish it.
 async function postThreads(a, url) {
   const base = `https://graph.threads.net/v1.0/${env('THREADS_USER_ID')}`;
-  const text = textFor(a, url, 500);
+  const text = textFor(a, url, 500, { cta: '👉 Full story:' });
   const create = await fetch(`${base}/threads`, {
     method: 'POST',
     body: new URLSearchParams({ media_type: 'TEXT', text, link_attachment: url, access_token: env('THREADS_TOKEN') }),
