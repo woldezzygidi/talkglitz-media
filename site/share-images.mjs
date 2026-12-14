@@ -53,7 +53,7 @@ await Promise.all(Array.from({ length: 6 }, async () => {
     const { id, title, label, article } = queue.shift();
     const photo = article ? articlePhoto(id) : null;
     // The cache key includes the article's photo, so a new photo makes a new share picture.
-    const key = article ? `${id}-a2-${createHash('sha1').update(String(photo?.src ?? '')).digest('hex').slice(0, 8)}` : id;
+    const key = article ? `${id}-a3-${createHash('sha1').update(String(photo?.src ?? '')).digest('hex').slice(0, 8)}` : id;
     const cached = join(cacheDir, `${key}.jpg`);
     const target = join(out, 'api/share', id);
     if (existsSync(cached)) { copyFileSync(cached, target); reused++; continue; }
