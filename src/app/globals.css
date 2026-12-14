@@ -1807,3 +1807,169 @@ button {
     border-radius: 8px;
   }
 }
+
+/* ── Google favourite sources ("Add TalkGlitz on Google") ─────────────── */
+
+.gfav {
+  margin: 1.75rem 0 0;
+}
+
+.gfav__link {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-areas: 'badge text' 'cta cta';
+  align-items: center;
+  gap: 0.9rem 1rem;
+  padding: 1.1rem 1.15rem;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background:
+    radial-gradient(120% 140% at 0% 0%, rgba(66, 133, 244, 0.1), transparent 55%),
+    radial-gradient(120% 140% at 100% 100%, rgba(52, 168, 83, 0.09), transparent 55%),
+    var(--wash);
+  color: var(--ink);
+  text-decoration: none;
+  overflow: hidden;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+}
+
+/* A thin Google-colour edge along the top. */
+.gfav__link::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 4px;
+  background: linear-gradient(90deg, #4285f4 0 25%, #ea4335 25% 50%, #fbbc04 50% 75%, #34a853 75%);
+}
+
+.gfav__link:hover {
+  transform: translateY(-2px);
+  border-color: #4285f4;
+  box-shadow: 0 10px 28px -14px rgba(66, 133, 244, 0.55);
+}
+
+.gfav__link:focus-visible {
+  outline: 3px solid #4285f4;
+  outline-offset: 3px;
+}
+
+.gfav__badge {
+  grid-area: badge;
+  display: grid;
+  place-items: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+}
+
+.gfav__text {
+  grid-area: text;
+  display: grid;
+  gap: 0.2rem;
+  min-width: 0;
+}
+
+.gfav__title {
+  font-weight: 800;
+  font-size: 1.12rem;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+.gfav__pitch {
+  color: var(--muted);
+  font-size: 0.93rem;
+  line-height: 1.45;
+}
+
+.gfav__cta {
+  grid-area: cta;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 2.9rem;
+  padding: 0.6rem 1.3rem;
+  border-radius: 999px;
+  background: #1a73e8;
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 1rem;
+  white-space: nowrap;
+}
+
+.gfav__link:hover .gfav__cta {
+  background: #1557b0;
+}
+
+.gfav__cta span {
+  color: #fbbc04;
+}
+
+@media (min-width: 40rem) {
+  .gfav__link {
+    grid-template-columns: auto 1fr auto;
+    grid-template-areas: 'badge text cta';
+    padding: 1.2rem 1.4rem;
+  }
+}
+
+/* Home strip: a slimmer version between the lead and the feed. */
+.gfav--strip {
+  margin: 0 auto 1.5rem;
+}
+
+.gfav--strip .gfav__badge {
+  width: 3rem;
+  height: 3rem;
+}
+
+.gfav--strip .gfav__title {
+  font-size: 1.02rem;
+}
+
+@media (max-width: 39.99rem) {
+  .gfav--strip .gfav__pitch {
+    display: none;
+  }
+}
+
+/* Small pill under the byline. */
+.gfav-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+  padding: 0.4rem 0.85rem 0.4rem 0.45rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 0.88rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.gfav-chip .gfav__g {
+  padding: 3px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.14);
+}
+
+.gfav-chip:hover {
+  border-color: #4285f4;
+  box-shadow: 0 4px 14px -8px rgba(66, 133, 244, 0.7);
+}
+
+.gfav-chip__star {
+  color: #fbbc04;
+  font-size: 1rem;
+}

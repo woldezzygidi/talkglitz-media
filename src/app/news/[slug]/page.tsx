@@ -8,6 +8,7 @@ import { MgidWidget } from '@/components/MgidWidget';
 import { PhotoViewer } from '@/components/PhotoViewer';
 import { PostCard } from '@/components/PostCard';
 import { ShareBar } from '@/components/ShareBar';
+import { GoogleFavourite } from '@/components/GoogleFavourite';
 import { TimeAgo } from '@/components/TimeAgo';
 import { articleSummary, articleText, getArticle, getArticles, relatedArticles, topicSlugs } from '@/lib/articles';
 import { photoCredit } from '@/lib/articles';
@@ -124,6 +125,7 @@ export default async function ArticlePage({ params }: Params) {
           <p className="article__byline">
             By the {site.name} Newsroom
           </p>
+          <GoogleFavourite variant="chip" slot="article_byline" />
         </header>
 
         {a.photo && (
@@ -191,6 +193,8 @@ export default async function ArticlePage({ params }: Params) {
             ))}
           </ul>
         )}
+
+        <GoogleFavourite slot="article_end" />
 
         <ShareBar url={url} title={a.title} />
 

@@ -1,6 +1,7 @@
 import Link from '@/components/Link';
 import { site } from '@/lib/config';
 import { Wordmark } from './Masthead';
+import { GOOGLE_FAVOURITE_URL } from './GoogleFavourite';
 
 export function Footer({ bio }: { bio: string }) {
   return (
@@ -22,6 +23,7 @@ export function Footer({ bio }: { bio: string }) {
             <li>
               <a href={site.instagramUrl} target="_blank" rel="noopener noreferrer">Instagram</a>
             </li>
+            <li><a href={GOOGLE_FAVOURITE_URL} target="_blank" rel="noopener" data-gfav="footer">Add us on Google</a></li>
             <li><a href="/feed.xml">RSS feed</a></li>
             <li><Link href="/privacy">Privacy policy</Link></li>
             <li><Link href="/cookies">Cookie policy</Link></li>

@@ -8,6 +8,7 @@ import { PostCard } from '@/components/PostCard';
 import { PostMedia } from '@/components/PostMedia';
 import { RichCaption } from '@/components/RichCaption';
 import { ShareBar } from '@/components/ShareBar';
+import { GoogleFavourite } from '@/components/GoogleFavourite';
 import { Sticker } from '@/components/Sticker';
 import { TimeAgo } from '@/components/TimeAgo';
 import { pickAd } from '@/lib/ads';
@@ -199,6 +200,9 @@ export default async function PostPage({ params }: Params) {
               </ul>
             )}
           </div>
+
+          <GoogleFavourite slot="post_end" />
+
 
           <ShareBar url={url} title={post.title} />
 

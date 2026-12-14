@@ -1,5 +1,6 @@
 import Link from '@/components/Link';
 import { Feed } from '@/components/Feed';
+import { GoogleFavourite } from '@/components/GoogleFavourite';
 import { IgImage } from '@/components/IgImage';
 import { Sticker } from '@/components/Sticker';
 import { Stories } from '@/components/Stories';
@@ -116,6 +117,10 @@ export default async function HomePage() {
           </a>
         </section>
       )}
+
+      <div className="wrap">
+        <GoogleFavourite variant="strip" slot="home_strip" />
+      </div>
 
       {rest.length > 0 && (
         <section className="latest wrap" aria-labelledby="latest-heading">

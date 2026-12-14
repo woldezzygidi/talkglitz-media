@@ -325,6 +325,7 @@ ${bodyHtml}
   ${MG(1462723)}
   ${adCard(withMid ? endAd : midAd, 'archive_end')}
   ${p.g.length ? `<ul class="tags" aria-label="Tags">${p.g.slice(0, 14).map((g) => `<li><a href="/tag/${g}/">${esc(tagName(g))}</a></li>`).join('')}</ul>` : ''}
+  <aside class="gfav" aria-label="Follow us on Google"><a class="gfav__link" href="https://www.google.com/preferences/favorites?q=talkglitz.media" target="_blank" rel="noopener" data-gfav="archive_end"><span class="gfav__badge" aria-hidden="true"><img class="gfav__g" src="${MAIN}/news/media/google-g.svg" alt="" width="36" height="36" decoding="async" loading="lazy"></span><span class="gfav__text"><span class="gfav__title">See TalkGlitz first on Google</span><span class="gfav__pitch">Add us to your favourite sources and our stories show up first in Top Stories and Search. One tap, free.</span></span><span class="gfav__cta"><span aria-hidden="true">★</span> Add to favourites</span></a></aside>
   <aside class="note">
     <p><strong>From the TalkGlitz archive.</strong> First published ${longDate(p.d)}. For today’s entertainment news, visit <a href="${MAIN}">talkglitz.media</a> or follow <a href="${IG}" rel="noopener" target="_blank">@talkglitz</a> on Instagram.</p>
   </aside>
