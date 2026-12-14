@@ -13,14 +13,16 @@ import { join } from 'node:path';
 
 const SITE = 'https://talkglitz.media';
 const ARTICLES = 'content/articles';
-const LOG = 'social/x-posted.json';
+// --net linkedin keeps a separate log for manual LinkedIn page posts.
+const NET = process.argv.includes('--net') ? process.argv[process.argv.indexOf('--net') + 1] : 'x';
+const LOG = `social/${NET}-posted.json`;
 const WINDOW_H = 12;
 const EMOJI = { Music: '🎶', Nollywood: '🎬', Celebrity: '✨', Sport: '⚽', Style: '👗', Business: '💼', Culture: '🌍', 'Reality TV': '📺' };
 
 const log = existsSync(LOG) ? JSON.parse(readFileSync(LOG, 'utf8')) : {};
 const i = process.argv.indexOf('--mark');
 if (i > -1) {
-  for (const id of process.argv.slice(i + 1)) log[id] = new Date().toISOString();
+  for (const id of process.argv.slice(i + 1).filter((v) => !/^--|^linkedin$|^x$/.test(v))) log[id] = new Date().toISOString();
   writeFileSync(LOG, JSON.stringify(log, null, 2) + '\n');
   console.log('marked', process.argv.slice(i + 1).join(' '));
   process.exit(0);
@@ -51,6 +53,7 @@ for (const a of pending) {
   if (head.length > 280 - fixed) head = head.slice(0, 280 - fixed - 1) + '…';
   if (a.dek && head.length + 2 + a.dek.length + fixed <= 280) head += `\n\n${a.dek}`;
   const text = `${head}\n\n${url}${tags ? `\n\n${tags}` : ''}`;
-  console.log(`${a.id}  ${a.title}\nhttps://x.com/intent/post?text=${encodeURIComponent(text)}\n`);
+  if (NET === 'linkedin') console.log(`${a.id}\n${a.title}\n\n${a.dek || ''}\n\nRead the full story: ${url}\n`);
+  else console.log(`${a.id}  ${a.title}\nhttps://x.com/intent/post?text=${encodeURIComponent(text)}\n`);
 }
-if (!pending.length) console.log('nothing pending for X');
+if (!pending.length) console.log(`nothing pending for ${NET}`);
