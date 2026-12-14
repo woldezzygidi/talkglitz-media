@@ -121,7 +121,7 @@ async function isLive(url) {
 function hashtags(a, max = 3) {
   return (a.tags || [])
     .map((t) => (typeof t === 'string' ? t : t.label || ''))
-    .map((t) => t.replace(/[^\p{L}\p{N}]+/gu, ''))
+    .map((t) => t.split(/[^\p{L}\p{N}]+/u).map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(''))
     .filter((t) => t && t.length <= 24)
     .slice(0, max)
     .map((t) => `#${t}`);
