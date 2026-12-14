@@ -16,7 +16,8 @@
     "Jaruma",
     "De General",
     "Oluwadolarz",
-    "Carter Efe"
+    "Carter Efe",
+    "Opeyemi Famakin"
   ],
   "sources": [
     {
@@ -34,6 +35,10 @@
     {
       "name": "Combat Empire on X",
       "url": "https://x.com/CombatEmpireHQ/status/2132490308286034153"
+    },
+    {
+      "name": "Opeyemi Famakin on X",
+      "url": "https://x.com/OpeFoodCritic/status/2132406339221745898"
     }
   ],
   "photo": {
@@ -48,7 +53,8 @@
   },
   "embeds": [
     "https://x.com/DAMIADENUGA/status/2132350277671956851",
-    "https://x.com/Bartonarab/status/2132344202298118167"
+    "https://x.com/Bartonarab/status/2132344202298118167",
+    "https://x.com/OpeFoodCritic/status/2132406339221745898"
   ],
   "body": [
     "The online beefs went into the ring, and two skit makers came out with belts. King Mitchy beat Jaruma and De General beat Oluwadolarz at Celebrity Boxing Fight Night at Loud Lagos on Sunday night.",
@@ -59,13 +65,18 @@
     "In the night's other big bout, De General took the belt from Oluwadolarz. Highlight clips show the two trading wild punches, and De General's camp partying in the ring once it was over. Carter Efe was among those who jumped in to celebrate with him.",
     "Fight pages say De General has already named his next opponent: Carter Efe himself. Carter has not publicly responded.",
     {
+      "h": "'They offered me ₦50m'"
+    },
+    "Not everyone wanted in. Food critic Opeyemi Famakin says he was offered ₦50 million to step into the ring and turned it down. \"They offered me 50m to do this shii and I said No,\" he wrote on X on Monday, sharing a clip of King Mitchy's win. \"Legit surprised Celebs who say they have money are doing this.\"",
+    "When one follower asked whether he would fight Yhemolee for ₦100 million, he replied that \"not all money is Good for you\". The organisers have not commented on his claim.",
+    {
       "h": "Watch"
     },
     "Highlights from the De General and Oluwadolarz fight, and King Mitchy's win, as shared by fans at the venue:"
   ],
-  "words": 170,
+  "words": 260,
   "publishedAt": "2026-12-14T15:58:00Z",
-  "updatedAt": "2026-12-14T15:58:00Z",
+  "updatedAt": "2026-12-14T16:10:00Z",
   "checks": {
     "factCheck": "results from several first-hand ringside clips (belt shown on King Mitchy; De General's camp and Carter Efe celebrating) plus Combat Empire's result graphic; method of victory not stated as clips don't show it clearly; Carter Efe call-out attributed to fight pages"
   }
