@@ -1,0 +1,250 @@
+// Auto-share new TalkGlitz stories to X, Facebook, Threads, LinkedIn and Pinterest.
+//
+// Runs every ~10 minutes from .github/workflows/social-share.yml. A story is
+// shared once it has been live for SHARE_DELAY_MIN minutes (default 10) and
+// its page answers 200. Each network is independent: a network with no
+// credentials is skipped, and a failure is retried on later runs (up to
+// MAX_ATTEMPTS) without blocking the others.
+//
+// State lives in social-state.json on the `social-state` branch so the bot
+// never commits to main (and never triggers a site build).
+
+import { readFileSync, readdirSync, writeFileSync, existsSync } from 'node:fs';
+import { createHmac, randomBytes } from 'node:crypto';
+import { join } from 'node:path';
+
+const SITE = (process.env.SITE_URL || 'https://talkglitz.media').replace(/\/+$/, '');
+const ARTICLES = process.env.ARTICLES_DIR || 'content/articles';
+const STATE = process.env.STATE_FILE || 'social-state.json';
+const DELAY_MIN = Number(process.env.SHARE_DELAY_MIN || 10);
+const WINDOW_H = Number(process.env.SHARE_WINDOW_HOURS || 12); // ignore anything older
+const PER_RUN = Number(process.env.SHARE_PER_RUN || 4); // per network, to avoid floods
+const MAX_ATTEMPTS = 5;
+const DRY = process.env.DRY_RUN === '1';
+const env = (k) => (process.env[k] || '').trim();
+
+const now = Date.now();
+const state = existsSync(STATE) ? JSON.parse(readFileSync(STATE, 'utf8')) : {};
+// First run ever: start from now so the backlog isn't blasted out.
+state.since ||= new Date(now).toISOString();
+state.posts ||= {};
+
+const networks = {
+  x: env('X_API_KEY') && env('X_API_SECRET') && env('X_ACCESS_TOKEN') && env('X_ACCESS_SECRET') ? postX : null,
+  facebook: env('FB_PAGE_ID') && env('FB_PAGE_TOKEN') ? postFacebook : null,
+  linkedin: env('LINKEDIN_ORG_ID') && (env('LINKEDIN_TOKEN') || env('LINKEDIN_REFRESH_TOKEN')) ? postLinkedIn : null,
+  threads: env('THREADS_USER_ID') && env('THREADS_TOKEN') ? postThreads : null,
+  pinterest: env('PINTEREST_BOARD_ID') && (env('PINTEREST_TOKEN') || env('PINTEREST_REFRESH_TOKEN')) ? postPinterest : null,
+};
+
+const articles = readdirSync(ARTICLES)
+  .filter((f) => f.endsWith('.json'))
+  .map((f) => JSON.parse(readFileSync(join(ARTICLES, f), 'utf8')))
+  .filter((a) => a.slug && a.publishedAt)
+  .filter((a) => {
+    const t = Date.parse(a.publishedAt);
+    return t >= Date.parse(state.since) && t <= now - DELAY_MIN * 60_000 && t >= now - WINDOW_H * 3_600_000;
+  })
+  .sort((a, b) => Date.parse(a.publishedAt) - Date.parse(b.publishedAt));
+
+const done = Object.fromEntries(Object.keys(networks).map((n) => [n, 0]));
+let changed = false;
+
+for (const a of articles) {
+  const url = `${SITE}/news/${a.slug}`;
+  const rec = (state.posts[a.id] ||= {});
+  const pending = Object.entries(networks).filter(([n, fn]) => fn && !rec[n]?.ok && (rec[n]?.tries || 0) < MAX_ATTEMPTS && done[n] < PER_RUN);
+  if (!pending.length) continue;
+  if (!DRY && !(await isLive(url))) {
+    console.log(`not live yet: ${url}`);
+    continue;
+  }
+  for (const [n, fn] of pending) {
+    try {
+      const id = DRY ? 'dry-run' : await fn(a, url);
+      rec[n] = { ok: true, id, at: new Date().toISOString() };
+      console.log(`✓ ${n}: ${a.title}`);
+    } catch (e) {
+      rec[n] = { ok: false, tries: (rec[n]?.tries || 0) + 1, error: String(e.message || e).slice(0, 300) };
+      console.log(`✗ ${n}: ${a.title} — ${rec[n].error}`);
+    }
+    done[n]++;
+    changed = true;
+  }
+}
+
+// Keep the state file small: drop records older than 30 days.
+for (const [id, r] of Object.entries(state.posts)) {
+  const d = /^(\d{4})(\d{2})(\d{2})/.exec(id);
+  if (d && now - Date.parse(`${d[1]}-${d[2]}-${d[3]}`) > 30 * 86_400_000) delete state.posts[id];
+}
+writeFileSync(STATE, JSON.stringify(state, null, 2) + '\n');
+console.log(changed ? 'state updated' : 'nothing to share');
+console.log('networks:', Object.entries(networks).map(([n, f]) => `${n}=${f ? 'on' : 'off (no credentials)'}`).join(', '));
+
+// ── helpers ────────────────────────────────────────────────────────────
+
+async function isLive(url) {
+  try {
+    const r = await fetch(url, { method: 'GET', redirect: 'follow' });
+    return r.ok && new URL(r.url).pathname.startsWith('/news/');
+  } catch {
+    return false;
+  }
+}
+
+function hashtags(a, max = 3) {
+  return (a.tags || [])
+    .map((t) => (typeof t === 'string' ? t : t.label || ''))
+    .map((t) => t.replace(/[^\p{L}\p{N}]+/gu, ''))
+    .filter((t) => t && t.length <= 24)
+    .slice(0, max)
+    .map((t) => `#${t}`);
+}
+
+function photoUrl(a) {
+  const src = a.photo?.src;
+  if (!src) return null;
+  return /^https?:\/\//.test(src) ? src : `${SITE}${src.startsWith('/') ? '' : '/'}${src}`;
+}
+
+function textFor(a, url, limit) {
+  const tags = hashtags(a).join(' ');
+  const tail = `\n\n${url}${tags ? `\n${tags}` : ''}`;
+  let body = a.title;
+  if (a.dek && body.length + a.dek.length + 2 + tail.length <= limit) body += `\n\n${a.dek}`;
+  return body + tail;
+}
+
+async function json(res) {
+  const t = await res.text();
+  let j;
+  try { j = JSON.parse(t); } catch { j = { raw: t }; }
+  if (!res.ok) throw new Error(`${res.status} ${t.slice(0, 250)}`);
+  return j;
+}
+
+// X (Twitter) — API v2, OAuth 1.0a user context.
+async function postX(a, url) {
+  // X counts every link as 23 characters.
+  const tags = hashtags(a).join(' ');
+  const room = 280 - 23 - 2 - (tags ? tags.length + 1 : 0);
+  const title = a.title.length > room ? a.title.slice(0, room - 1) + '…' : a.title;
+  const text = `${title}\n\n${url}${tags ? `\n${tags}` : ''}`;
+  const endpoint = 'https://api.x.com/2/tweets';
+  const res = await fetch(endpoint, {
+    method: 'POST',
+    headers: { Authorization: oauth1('POST', endpoint), 'Content-Type': 'application/json' },
+    body: JSON.stringify({ text }),
+  });
+  return (await json(res)).data?.id;
+}
+
+function oauth1(method, url) {
+  const enc = (s) => encodeURIComponent(s).replace(/[!'()*]/g, (c) => '%' + c.charCodeAt(0).toString(16).toUpperCase());
+  const p = {
+    oauth_consumer_key: env('X_API_KEY'),
+    oauth_nonce: randomBytes(16).toString('hex'),
+    oauth_signature_method: 'HMAC-SHA1',
+    oauth_timestamp: String(Math.floor(Date.now() / 1000)),
+    oauth_token: env('X_ACCESS_TOKEN'),
+    oauth_version: '1.0',
+  };
+  const base = [method, enc(url), enc(Object.keys(p).sort().map((k) => `${enc(k)}=${enc(p[k])}`).join('&'))].join('&');
+  p.oauth_signature = createHmac('sha1', `${enc(env('X_API_SECRET'))}&${enc(env('X_ACCESS_SECRET'))}`).update(base).digest('base64');
+  return 'OAuth ' + Object.keys(p).sort().map((k) => `${enc(k)}="${enc(p[k])}"`).join(', ');
+}
+
+// Facebook Page — Graph API link post.
+async function postFacebook(a, url) {
+  const v = env('FB_GRAPH_VERSION') || 'v23.0';
+  const body = new URLSearchParams({ message: textFor(a, url, 2000).replace(`\n\n${url}`, ''), link: url, access_token: env('FB_PAGE_TOKEN') });
+  const res = await fetch(`https://graph.facebook.com/${v}/${env('FB_PAGE_ID')}/feed`, { method: 'POST', body });
+  return (await json(res)).id;
+}
+
+// LinkedIn company page — Posts API, article share.
+async function postLinkedIn(a, url) {
+  let token = env('LINKEDIN_TOKEN');
+  if (env('LINKEDIN_REFRESH_TOKEN')) {
+    const r = await fetch('https://www.linkedin.com/oauth/v2/accessToken', {
+      method: 'POST',
+      body: new URLSearchParams({
+        grant_type: 'refresh_token',
+        refresh_token: env('LINKEDIN_REFRESH_TOKEN'),
+        client_id: env('LINKEDIN_CLIENT_ID'),
+        client_secret: env('LINKEDIN_CLIENT_SECRET'),
+      }),
+    });
+    token = (await json(r)).access_token || token;
+  }
+  const res = await fetch('https://api.linkedin.com/rest/posts', {
+    method: 'POST',
+    headers: {
+      Authorization: `Bearer ${token}`,
+      'Content-Type': 'application/json',
+      'LinkedIn-Version': env('LINKEDIN_VERSION') || '202510',
+      'X-Restli-Protocol-Version': '2.0.0',
+    },
+    body: JSON.stringify({
+      author: `urn:li:organization:${env('LINKEDIN_ORG_ID')}`,
+      commentary: textFor(a, url, 2900).replace(/[(){}\[\]<>@|~_*#]/g, (c) => '\\' + c),
+      visibility: 'PUBLIC',
+      distribution: { feedDistribution: 'MAIN_FEED', targetEntities: [], thirdPartyDistributionChannels: [] },
+      content: { article: { source: url, title: a.title.slice(0, 200), description: (a.dek || '').slice(0, 250) } },
+      lifecycleState: 'PUBLISHED',
+      isReshareDisabledByAuthor: false,
+    }),
+  });
+  if (!res.ok) await json(res);
+  return res.headers.get('x-restli-id') || 'ok';
+}
+
+// Pinterest — create a Pin on a board, using the story photo.
+async function postPinterest(a, url) {
+  const img = photoUrl(a);
+  if (!img) throw new Error('no photo to pin');
+  let token = env('PINTEREST_TOKEN');
+  if (env('PINTEREST_REFRESH_TOKEN')) {
+    const r = await fetch('https://api.pinterest.com/v5/oauth/token', {
+      method: 'POST',
+      headers: {
+        Authorization: 'Basic ' + Buffer.from(`${env('PINTEREST_APP_ID')}:${env('PINTEREST_APP_SECRET')}`).toString('base64'),
+        'Content-Type': 'application/x-www-form-urlencoded',
+      },
+      body: new URLSearchParams({ grant_type: 'refresh_token', refresh_token: env('PINTEREST_REFRESH_TOKEN') }),
+    });
+    token = (await json(r)).access_token || token;
+  }
+  const res = await fetch('https://api.pinterest.com/v5/pins', {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      board_id: env('PINTEREST_BOARD_ID'),
+      title: a.title.slice(0, 100),
+      description: [a.dek || '', hashtags(a, 5).join(' ')].filter(Boolean).join('\n\n').slice(0, 500),
+      link: url,
+      alt_text: (a.photo?.who || a.title).slice(0, 500),
+      media_source: { source_type: 'image_url', url: img },
+    }),
+  });
+  return (await json(res)).id;
+}
+
+// Threads — create a text post with a link preview, then publish it.
+async function postThreads(a, url) {
+  const base = `https://graph.threads.net/v1.0/${env('THREADS_USER_ID')}`;
+  const text = textFor(a, url, 500);
+  const create = await fetch(`${base}/threads`, {
+    method: 'POST',
+    body: new URLSearchParams({ media_type: 'TEXT', text, link_attachment: url, access_token: env('THREADS_TOKEN') }),
+  });
+  const { id } = await json(create);
+  // Meta recommends a short pause before publishing a container.
+  await new Promise((r) => setTimeout(r, 5000));
+  const pub = await fetch(`${base}/threads_publish`, {
+    method: 'POST',
+    body: new URLSearchParams({ creation_id: id, access_token: env('THREADS_TOKEN') }),
+  });
+  return (await json(pub)).id;
+}

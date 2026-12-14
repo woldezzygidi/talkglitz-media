@@ -1,0 +1,68 @@
+name: Social share
+
+# Shares each new story to X, Facebook, Threads, LinkedIn and Pinterest about
+# 10 minutes after it is published. Networks without credentials are skipped.
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Log what would be posted without posting (1 = yes)'
+        default: '0'
+
+concurrency:
+  group: social-share
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  share:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          sparse-checkout: |
+            content/articles
+            social
+      - name: Load state
+        run: |
+          git fetch origin social-state --depth=1 2>/dev/null && git show origin/social-state:social-state.json > social-state.json || echo '{}' > social-state.json
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Share new stories
+        env:
+          DRY_RUN: ${{ github.event.inputs.dry_run || '0' }}
+          SITE_URL: https://talkglitz.media
+          X_API_KEY: ${{ secrets.X_API_KEY }}
+          X_API_SECRET: ${{ secrets.X_API_SECRET }}
+          X_ACCESS_TOKEN: ${{ secrets.X_ACCESS_TOKEN }}
+          X_ACCESS_SECRET: ${{ secrets.X_ACCESS_SECRET }}
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+          THREADS_USER_ID: ${{ secrets.THREADS_USER_ID }}
+          THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
+          LINKEDIN_ORG_ID: ${{ secrets.LINKEDIN_ORG_ID }}
+          LINKEDIN_TOKEN: ${{ secrets.LINKEDIN_TOKEN }}
+          LINKEDIN_REFRESH_TOKEN: ${{ secrets.LINKEDIN_REFRESH_TOKEN }}
+          LINKEDIN_CLIENT_ID: ${{ secrets.LINKEDIN_CLIENT_ID }}
+          LINKEDIN_CLIENT_SECRET: ${{ secrets.LINKEDIN_CLIENT_SECRET }}
+          PINTEREST_BOARD_ID: ${{ secrets.PINTEREST_BOARD_ID }}
+          PINTEREST_TOKEN: ${{ secrets.PINTEREST_TOKEN }}
+          PINTEREST_REFRESH_TOKEN: ${{ secrets.PINTEREST_REFRESH_TOKEN }}
+          PINTEREST_APP_ID: ${{ secrets.PINTEREST_APP_ID }}
+          PINTEREST_APP_SECRET: ${{ secrets.PINTEREST_APP_SECRET }}
+        run: node social/share.mjs
+      - name: Save state
+        if: always()
+        run: |
+          set -e
+          mkdir -p /tmp/st && cp social-state.json /tmp/st/
+          cd /tmp/st && git init -q && git checkout -q -b social-state
+          git config user.name "TalkGlitz Social Bot" && git config user.email "noreply@talkglitz.media"
+          git add social-state.json && git commit -qm "social state $(date -u +%FT%TZ)"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" social-state
