@@ -157,7 +157,7 @@ function oauth1(method, url) {
 
 // Facebook Page — Graph API link post.
 async function postFacebook(a, url) {
-  const v = env('FB_GRAPH_VERSION') || 'v23.0';
+  const v = env('FB_GRAPH_VERSION') || 'v27.0';
   const body = new URLSearchParams({ message: textFor(a, url, 2000).replace(`\n\n${url}`, ''), link: url, access_token: env('FB_PAGE_TOKEN') });
   const res = await fetch(`https://graph.facebook.com/${v}/${env('FB_PAGE_ID')}/feed`, { method: 'POST', body });
   return (await json(res)).id;
