@@ -112,6 +112,32 @@ const tone = (p) => colourOf.get(primaryCat(p)) ?? 'red';
 /* ── Shell ────────────────────────────────────────────────────────────── */
 
 const CSS = readFileSync('src/style.css', 'utf8');
+// Share buttons for archive stories (same look as the main site). WhatsApp first.
+const SHARE_ICON = {"whatsapp": "M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z", "x": "M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z", "facebook": "M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z", "telegram": "M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z", "linkedin": "M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"};
+const SHARE_EXTRA = {
+  email: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>',
+  link: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.07 0l3-3a5 5 0 0 0-7.07-7.07l-1.5 1.5"/><path d="M14 11a5 5 0 0 0-7.07 0l-3 3a5 5 0 0 0 7.07 7.07l1.5-1.5"/></svg>',
+};
+const SHARE_LABEL = { whatsapp: 'WhatsApp', x: 'X', facebook: 'Facebook', telegram: 'Telegram', linkedin: 'LinkedIn', email: 'Email' };
+function shareBar(url, title, compact) {
+  const u = encodeURIComponent(url);
+  const t = encodeURIComponent(title);
+  const href = {
+    whatsapp: `https://wa.me/?text=${encodeURIComponent(`${title} ${url}`)}`,
+    x: `https://x.com/intent/post?text=${t}&url=${u}&via=talkglitz`,
+    facebook: `https://www.facebook.com/sharer/sharer.php?u=${u}`,
+    telegram: `https://t.me/share/url?url=${u}&text=${t}`,
+    linkedin: `https://www.linkedin.com/sharing/share-offsite/?url=${u}`,
+    email: `mailto:?subject=${t}&body=${encodeURIComponent(`${title}\n\n${url}`)}`,
+  };
+  const nets = compact ? ['whatsapp', 'x', 'facebook'] : ['whatsapp', 'x', 'facebook', 'telegram', 'linkedin', 'email'];
+  const icon = (n) => SHARE_EXTRA[n] || `<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="${SHARE_ICON[n]}"/></svg>`;
+  const items = nets.map((n) => `<li><a class="share__btn share__btn--${n}" href="${esc(href[n])}"${n === 'email' ? '' : ' target="_blank"'} rel="noopener noreferrer" aria-label="Share on ${SHARE_LABEL[n]}" title="Share on ${SHARE_LABEL[n]}" data-share="${n}">${icon(n)}</a></li>`).join('');
+  const copyBtn = `<li><button type="button" class="share__btn share__btn--copy" data-copy="${esc(url)}" aria-label="Copy link" title="Copy link">${SHARE_EXTRA.link}</button></li>`;
+  return `<div class="share${compact ? ' share--compact' : ''}">${compact ? '' : '<span class="share__label">Share this story</span>'}<ul class="share__list" aria-label="Share this story">${items}${copyBtn}</ul></div>`;
+}
+const SHARE_SCRIPT = `<script>document.addEventListener('click',function(e){var b=e.target.closest('[data-copy]');if(!b)return;var u=b.getAttribute('data-copy');(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(function(){b.classList.add('is-done');b.setAttribute('aria-label','Link copied');setTimeout(function(){b.classList.remove('is-done');b.setAttribute('aria-label','Copy link')},2500)},function(){window.prompt('Copy this link',u)})});</script>`;
+
 // One shared stylesheet, named by its content so browsers can cache it forever.
 const CSS_FILE = `/style.${createHash('sha256').update(CSS).digest('hex').slice(0, 10)}.css`;
 const navCats = topCats.slice(0, 9).map(([s]) => s);
@@ -317,7 +343,9 @@ ${photo.credit ? `<figcaption>${photo.credit}</figcaption>` : photo.caption ? `<
     <p class="story__kickers">${p.c.filter((c) => c !== 'uncategorized').map(catLink).join('')}</p>
     <h1 class="story__title">${esc(p.t)}</h1>
     <p class="story__byline">By <a href="/author/${esc(p.a)}/">${esc(authorName(p.a))}</a><span class="dot" aria-hidden="true"></span><time datetime="${p.d}">${longDate(p.d)}</time><span class="dot" aria-hidden="true"></span>${minutes} min read</p>
+    <div class="story__tools">${shareBar(`${SITE}/${p.s}/`, p.t, true)}
     <a class="gfav-chip" href="https://www.google.com/preferences/favorites?q=talkglitz.media" target="_blank" rel="noopener" data-gfav="archive_byline" aria-label="Add TalkGlitz to your favourite sources on Google"><img class="gfav__g" src="${MAIN}/news/media/google-g.svg" alt="" width="18" height="18" decoding="async"><span>Add <strong>TalkGlitz</strong> on Google</span><span class="gfav-chip__star" aria-hidden="true">★</span></a>
+    </div>
   </header>
   ${lead}
   ${p.h ? `<div class="story__body">
@@ -326,6 +354,7 @@ ${bodyHtml}
   ${MG(1462723)}
   ${adCard(withMid ? endAd : midAd, 'archive_end')}
   ${p.g.length ? `<ul class="tags" aria-label="Tags">${p.g.slice(0, 14).map((g) => `<li><a href="/tag/${g}/">${esc(tagName(g))}</a></li>`).join('')}</ul>` : ''}
+  ${shareBar(`${SITE}/${p.s}/`, p.t, false)}
   <aside class="gfav" aria-label="Follow us on Google"><a class="gfav__link" href="https://www.google.com/preferences/favorites?q=talkglitz.media" target="_blank" rel="noopener" data-gfav="archive_end"><span class="gfav__badge" aria-hidden="true"><img class="gfav__g" src="${MAIN}/news/media/google-g.svg" alt="" width="36" height="36" decoding="async" loading="lazy"></span><span class="gfav__text"><span class="gfav__title">See TalkGlitz first on Google</span><span class="gfav__pitch">Add us to your favourite sources and our stories show up first in Top Stories and Search. One tap, free.</span></span><span class="gfav__cta"><span aria-hidden="true">★</span> Add to favourites</span></a></aside>
   <aside class="note">
     <p><strong>From the TalkGlitz archive.</strong> First published ${longDate(p.d)}. For today’s entertainment news, visit <a href="${MAIN}">talkglitz.media</a> or follow <a href="${IG}" rel="noopener" target="_blank">@talkglitz</a> on Instagram.</p>
@@ -340,7 +369,7 @@ ${more.length ? `<section class="wrap more" aria-labelledby="more-h">
   <div class="grid grid--4">${more.map((x) => card(x)).join('\n')}</div>
   <p class="more__all"><a href="/category/${catPath(pc)}/">All ${esc(catName(pc))} stories</a> <span class="dot" aria-hidden="true"></span> <a href="/${year}/${m}/">${MONTHS[Number(m) - 1]} ${year}</a></p>
 </section>` : ''}
-<section class="wrap mg-bottom" aria-label="Promoted content">${MG(2162975)}</section>${rich.used.size ? `\n${MEDIA_SCRIPT}` : ''}`;
+<section class="wrap mg-bottom" aria-label="Promoted content">${MG(2162975)}</section>${rich.used.size ? `\n${MEDIA_SCRIPT}` : ''}\n${SHARE_SCRIPT}`;
 
   // Posts that were almost all pictures keep their address but stay out of search results.
   const thin = p.w < 15;

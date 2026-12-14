@@ -157,6 +157,7 @@ export default async function PostPage({ params }: Params) {
             <TimeAgo iso={post.timestamp} />
           </p>
           <h1 className="post__title">{post.title}</h1>
+          <ShareBar url={url} title={post.title} compact />
 
           <RichCaption text={post.body} className="post__body" />
 

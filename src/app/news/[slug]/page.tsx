@@ -125,7 +125,10 @@ export default async function ArticlePage({ params }: Params) {
           <p className="article__byline">
             By the {site.name} Newsroom
           </p>
-          <GoogleFavourite variant="chip" slot="article_byline" />
+          <div className="article__tools">
+            <ShareBar url={url} title={a.title} compact />
+            <GoogleFavourite variant="chip" slot="article_byline" />
+          </div>
         </header>
 
         {a.photo && (
