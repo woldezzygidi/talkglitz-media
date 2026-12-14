@@ -53,7 +53,7 @@ let changed = false;
 for (const a of articles) {
   const url = `${SITE}/news/${a.slug}`;
   const rec = (state.posts[a.id] ||= {});
-  const pending = Object.entries(networks).filter(([n, fn]) => fn && !rec[n]?.ok && (rec[n]?.tries || 0) < MAX_ATTEMPTS && done[n] < PER_RUN);
+  const pending = Object.entries(networks).filter(([n, fn]) => fn && !(rec[n]?.ok && rec[n]?.id !== 'dry-run') && (rec[n]?.tries || 0) < MAX_ATTEMPTS && done[n] < PER_RUN);
   if (!pending.length) continue;
   if (!DRY && !(await isLive(url))) {
     console.log(`not live yet: ${url}`);
@@ -78,7 +78,8 @@ for (const [id, r] of Object.entries(state.posts)) {
   const d = /^(\d{4})(\d{2})(\d{2})/.exec(id);
   if (d && now - Date.parse(`${d[1]}-${d[2]}-${d[3]}`) > 30 * 86_400_000) delete state.posts[id];
 }
-writeFileSync(STATE, JSON.stringify(state, null, 2) + '\n');
+// A dry run never saves state, so it can't mark stories as shared.
+if (!DRY) writeFileSync(STATE, JSON.stringify(state, null, 2) + '\n');
 console.log(changed ? 'state updated' : 'nothing to share');
 console.log('networks:', Object.entries(networks).map(([n, f]) => `${n}=${f ? 'on' : 'off (no credentials)'}`).join(', '));
 
@@ -86,7 +87,7 @@ console.log('networks:', Object.entries(networks).map(([n, f]) => `${n}=${f ? 'o
 if (DRY && networks.facebook) {
   try {
     const v = env('FB_GRAPH_VERSION') || 'v27.0';
-    const r = await fetch(`https://graph.facebook.com/${v}/${env('FB_PAGE_ID')}?fields=name,tasks`, {
+    const r = await fetch(`https://graph.facebook.com/${v}/${env('FB_PAGE_ID')}?fields=name`, {
       headers: { Authorization: `Bearer ${env('FB_PAGE_TOKEN')}` },
     });
     const j = await json(r);
