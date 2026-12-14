@@ -32,14 +32,13 @@
     }
   ],
   "photo": {
-    "src": "/news/media/kizz-daniel-award-show.webp",
-    "width": 1242,
-    "height": 1224,
-    "who": "Kizz Daniel at an awards event in Lagos",
-    "by": "EppMePlix / Wikimedia Commons",
-    "kind": "commons",
-    "licence": "CC BY-SA 4.0",
-    "origin": "https://commons.wikimedia.org/wiki/File:Kiss_Daniels_at_Award_Show.jpg",
+    "src": "/news/media/kizz-daniel-owo-oluwa-2026.webp",
+    "width": 1000,
+    "height": 1776,
+    "who": "Kizz Daniel in a still he shared from his “Owo Oluwa” release in September 2026",
+    "by": "Kizz Daniel / Instagram",
+    "kind": "press",
+    "origin": "https://www.instagram.com/kizzdaniel/reel/DdZeUkipjlv/",
     "shows": "Kizz Daniel"
   },
   "embeds": [
@@ -60,7 +59,7 @@
   ],
   "words": 143,
   "publishedAt": "2026-12-14T13:50:00Z",
-  "updatedAt": "2026-12-14T13:50:00Z",
+  "updatedAt": "2026-12-14T14:20:00Z",
   "checks": {
     "factCheck": "researched and checked by the TalkGlitz editor (Claude) against the sources listed"
   }
