@@ -82,6 +82,20 @@ writeFileSync(STATE, JSON.stringify(state, null, 2) + '\n');
 console.log(changed ? 'state updated' : 'nothing to share');
 console.log('networks:', Object.entries(networks).map(([n, f]) => `${n}=${f ? 'on' : 'off (no credentials)'}`).join(', '));
 
+// Dry run: check each connected account answers, without posting anything.
+if (DRY && networks.facebook) {
+  try {
+    const v = env('FB_GRAPH_VERSION') || 'v27.0';
+    const r = await fetch(`https://graph.facebook.com/${v}/${env('FB_PAGE_ID')}?fields=name,tasks`, {
+      headers: { Authorization: `Bearer ${env('FB_PAGE_TOKEN')}` },
+    });
+    const j = await json(r);
+    console.log(`facebook check: OK, page "${j.name}"`);
+  } catch (e) {
+    console.log(`facebook check: FAILED, ${String(e.message || e).slice(0, 200)}`);
+  }
+}
+
 // ── helpers ────────────────────────────────────────────────────────────
 
 async function isLive(url) {
