@@ -1,0 +1,30 @@
+name: SEO probe
+# One-off check of how the site answers different crawlers. Run by hand.
+on:
+  workflow_dispatch:
+permissions: {}
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Probe
+        run: |
+          A="https://archive.talkglitz.media/blaqbonez-is-moving-differently-in-2026-and-the-industry-is-paying-attention/"
+          M="https://talkglitz.media/news/seyi-vibez-s-swaguu-crosses-200-million-spotify-streams-his-third-project-to-hit-0cb50b"
+          N="https://talkglitz.media/definitely-not-a-page-xyz"
+          probe() { # name ua url
+            printf '%-14s %-8s ' "$1" "$4"
+            curl -s -o /dev/null --max-time 30 -A "$2" -D - "$3" | tr -d '\r' | awk 'NR==1{printf "%s | ",$0} tolower($0)~/^(cf-mitigated|server|cf-cache-status|location|x-robots-tag|content-type):/{printf "%s; ",$0} END{print ""}'
+          }
+          for pair in "archive|$A" "main|$M" "main404|$N"; do
+            n="${pair%%|*}"; u="${pair#*|}"
+            probe chrome "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36" "$u" "$n"
+            probe curl "curl/8.5.0" "$u" "$n"
+            probe gptbot "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko); compatible; GPTBot/1.2; +https://openai.com/gptbot" "$u" "$n"
+            probe oai-search "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko); compatible; OAI-SearchBot/1.0; +https://openai.com/searchbot" "$u" "$n"
+            probe claudebot "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; ClaudeBot/1.0; +claudebot@anthropic.com)" "$u" "$n"
+            probe perplexity "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; PerplexityBot/1.0; +https://perplexity.ai/perplexitybot)" "$u" "$n"
+            probe bingbot "Mozilla/5.0 (compatible; bingbot/2.0; +http://www.bing.com/bingbot.htm)" "$u" "$n"
+            probe googlebot "Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)" "$u" "$n"
+            probe facebook "facebookexternalhit/1.1 (+http://www.facebook.com/externalhit_uatext.php)" "$u" "$n"
+          done
