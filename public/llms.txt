@@ -1,6 +1,6 @@
 # TalkGlitz
 
-> TalkGlitz (talkglitz.media) is a Nigerian entertainment news site published by TalkGlitz Media. It carries original reporting on Nigerian and African celebrities, music (Afrobeats), Nollywood, film and pop culture. Stories are written by the TalkGlitz Newsroom, list their sources at the end, and carry publication and update times.
+> TalkGlitz (talkglitz.media) is a Nigerian entertainment news site published by TalkGlitz Media. It carries original reporting on Nigerian and African celebrities, music (Afrobeats), Nollywood, film and pop culture. Stories are written by the TalkGlitz Newsroom and carry publication and update times.
 
 ## Latest stories
 - [Home page: newest stories first](https://talkglitz.media/)

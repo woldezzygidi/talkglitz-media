@@ -205,19 +205,6 @@ export default async function ArticlePage({ params }: Params) {
         <PhotoViewer />
         <Embeds urls={a.embeds} />
 
-        {a.sources.length > 0 && (
-          <section className="article__sources" aria-labelledby="sources-heading">
-            <h2 id="sources-heading">Sources</h2>
-            <ul>
-              {a.sources.map((s) => (
-                <li key={s.url}>
-                  {s.url.startsWith(site.url) ? <a href={s.url}>{s.name}</a> : <a href={s.url} target="_blank" rel="noopener noreferrer nofollow">{s.name}</a>}
-                </li>
-              ))}
-            </ul>
-          </section>
-        )}
-
         <MgidWidget id={MGID_WIDGETS.underArticle} />
 
         {a.tags.length > 0 && (
