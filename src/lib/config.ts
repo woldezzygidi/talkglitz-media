@@ -19,6 +19,8 @@ export const site = {
   /** The business behind the site, as named in the legal pages. */
   legalName: 'TalkGlitz Media',
   archiveUrl: 'https://archive.talkglitz.media',
+  /** Our other official profiles (used in the structured data search engines read). */
+  profiles: ['https://x.com/talkglitz', 'https://www.linkedin.com/company/10484396'],
 } as const;
 
 /** Date the privacy and cookie policies last changed. Update it whenever they do. */

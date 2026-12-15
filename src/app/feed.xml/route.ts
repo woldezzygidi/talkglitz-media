@@ -21,6 +21,9 @@ export async function GET() {
       <pubDate>${new Date(a.publishedAt).toUTCString()}</pubDate>
       <description>${escape(a.dek || a.title)}</description>
       <category>${escape(a.category)}</category>
+      <dc:creator>${escape(site.name)} Newsroom</dc:creator>
+      <content:encoded><![CDATA[${a.body.map((b) => (typeof b === 'string' ? `<p>${escape(b)}</p>` : `<h2>${escape(b.h)}</h2>`)).join('').replace(/]]>/g, ']]&gt;')}]]></content:encoded>
+      <media:content url="${site.url}/api/share/${a.id}" medium="image" type="image/jpeg" width="1200" height="630" />
 ${a.tags.map((t) => `      <category>${escape(t.label)}</category>`).join('\n')}
     </item>`,
     }));
@@ -45,7 +48,7 @@ ${post.tags.map((t) => `      <category>${escape(t.label)}</category>`).join('\n
     .join('\n');
 
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:media="http://search.yahoo.com/mrss/">
   <channel>
     <title>${escape(site.name)}</title>
     <link>${site.url}</link>

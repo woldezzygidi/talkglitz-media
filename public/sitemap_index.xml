@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 <sitemap><loc>https://talkglitz.media/sitemap.xml</loc></sitemap>
+<sitemap><loc>https://talkglitz.media/news-sitemap.xml</loc></sitemap>
 <sitemap><loc>https://talkglitz.media/sitemap-legacy.xml</loc><lastmod>2026-11-13</lastmod></sitemap>
 </sitemapindex>

@@ -37,7 +37,7 @@ export default async function HomePage() {
         alternateName: site.name,
         url: site.url,
         logo: { '@type': 'ImageObject', url: `${site.url}/logo.webp` },
-        sameAs: [site.instagramUrl, site.archiveUrl],
+        sameAs: [site.instagramUrl, ...site.profiles, site.archiveUrl],
         ...(site.contactEmail ? { email: site.contactEmail } : {}),
       },
       {

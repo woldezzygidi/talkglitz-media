@@ -16,6 +16,10 @@ import { photoCredit } from '@/lib/articles';
 import { otherAd, pickAd } from '@/lib/ads';
 import { MGID_WIDGETS } from '@/lib/mgid';
 import { site } from '@/lib/config';
+import { formatFull } from '@/lib/format';
+
+/** A picture's full address (stored ones start with /news/media/). */
+const abs = (src: string) => (src.startsWith('http') ? src : `${site.url}${src}`);
 import { getPosts } from '@/lib/instagram';
 
 type Params = { params: Promise<{ slug: string }> };
@@ -63,6 +67,9 @@ export default async function ArticlePage({ params }: Params) {
   // Only topics with their own page are links (see topicSlugs).
   const topics = topicSlugs([...all, ...(await getPosts().catch(() => []))]);
   const url = `${site.url}/news/${a.slug}`;
+  // The story's section, when it has a topic page of its own (for the breadcrumb).
+  const sectionTopic = topics.has(a.category.toLowerCase()) ? a.category.toLowerCase() : null;
+  const updated = a.updatedAt && Date.parse(a.updatedAt) - Date.parse(a.publishedAt) > 5 * 60_000 ? a.updatedAt : null;
   // Two ads per story: one mid-read (after the third block, when the reader is
   // committed), the other at the end. Which goes where alternates by story.
   const midAd = pickAd(a.id);
@@ -89,14 +96,21 @@ export default async function ArticlePage({ params }: Params) {
         dateModified: a.updatedAt ?? a.publishedAt,
         url,
         mainEntityOfPage: { '@type': 'WebPage', '@id': url },
-        image: [`${site.url}/api/share/${a.id}`],
+        image: [
+          { '@type': 'ImageObject', url: `${site.url}/api/share/${a.id}`, width: 1200, height: 630 },
+          ...(a.photo ? [{ '@type': 'ImageObject', url: abs(a.photo.src), ...(a.photo.width && a.photo.height ? { width: a.photo.width, height: a.photo.height } : {}), caption: photoCredit(a.photo) }] : []),
+        ],
+        thumbnailUrl: `${site.url}/api/share/${a.id}`,
+        // The parts a voice assistant or AI answer should read out first.
+        speakable: { '@type': 'SpeakableSpecification', cssSelector: ['.article__title', '.article__dek'] },
         keywords: a.tags.map((t) => t.label).join(', ') || undefined,
         about: a.people.map((name) => ({ '@type': 'Thing', name })),
         citation: a.sources.map((s) => s.url),
         inLanguage: 'en-NG',
         isAccessibleForFree: true,
-        author: { '@type': 'Organization', name: `${site.name} Newsroom`, url: `${site.url}/about` },
+        author: { '@type': 'Organization', '@id': `${site.url}/#org`, name: `${site.name} Newsroom`, url: `${site.url}/about` },
         publisher: { '@id': `${site.url}/#org` },
+        isPartOf: { '@id': `${site.url}/#website` },
       },
       {
         '@type': 'NewsMediaOrganization',
@@ -104,13 +118,15 @@ export default async function ArticlePage({ params }: Params) {
         name: site.legalName,
         url: site.url,
         logo: { '@type': 'ImageObject', url: `${site.url}/logo.webp` },
-        sameAs: [site.instagramUrl, site.archiveUrl],
+        sameAs: [site.instagramUrl, ...site.profiles, site.archiveUrl],
       },
+      { '@type': 'WebSite', '@id': `${site.url}/#website`, name: site.name, url: site.url, publisher: { '@id': `${site.url}/#org` } },
       {
         '@type': 'BreadcrumbList',
         itemListElement: [
           { '@type': 'ListItem', position: 1, name: 'Home', item: site.url },
-          { '@type': 'ListItem', position: 2, name: a.title },
+          ...(sectionTopic ? [{ '@type': 'ListItem', position: 2, name: a.category, item: `${site.url}/topic/${encodeURIComponent(sectionTopic)}` }] : []),
+          { '@type': 'ListItem', position: sectionTopic ? 3 : 2, name: a.title, item: url },
         ],
       },
     ],
@@ -127,7 +143,13 @@ export default async function ArticlePage({ params }: Params) {
           <h1 className="article__title">{a.title}</h1>
           {a.dek && <p className="article__dek">{a.dek}</p>}
           <p className="article__byline">
-            By the {site.name} Newsroom
+            By the <Link href="/about">{site.name} Newsroom</Link>
+            {updated && (
+              <>
+                {' · Updated '}
+                <time dateTime={updated}>{formatFull(updated)}</time>
+              </>
+            )}
           </p>
           <div className="article__tools">
             <ShareBar url={url} title={a.title} compact />
@@ -182,6 +204,19 @@ export default async function ArticlePage({ params }: Params) {
 
         <PhotoViewer />
         <Embeds urls={a.embeds} />
+
+        {a.sources.length > 0 && (
+          <section className="article__sources" aria-labelledby="sources-heading">
+            <h2 id="sources-heading">Sources</h2>
+            <ul>
+              {a.sources.map((s) => (
+                <li key={s.url}>
+                  {s.url.startsWith(site.url) ? <a href={s.url}>{s.name}</a> : <a href={s.url} target="_blank" rel="noopener noreferrer nofollow">{s.name}</a>}
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
 
         <MgidWidget id={MGID_WIDGETS.underArticle} />
 

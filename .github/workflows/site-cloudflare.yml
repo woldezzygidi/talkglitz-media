@@ -125,3 +125,17 @@ jobs:
           for p in / /about /feed.xml /sitemap.xml "/api/posts?offset=12"; do
             curl -sS -o /dev/null -w "%{http_code} $p\n" "https://talkglitz.media$p"
           done
+
+      # Tells Bing, Yandex and other IndexNow search engines (Bing also feeds ChatGPT
+      # search and Copilot) about stories from the last day, so they are picked up in minutes.
+      - name: Tell search engines about new stories (IndexNow)
+        continue-on-error: true
+        run: |
+          set -euo pipefail
+          urls=$(node -e '
+            const fs=require("fs");const dir="content/articles";const cut=Date.now()-24*3600e3;
+            const list=fs.readdirSync(dir).filter(f=>f.endsWith(".json")).map(f=>JSON.parse(fs.readFileSync(dir+"/"+f,"utf8")))
+              .filter(a=>Date.parse(a.updatedAt||a.publishedAt)>=cut).map(a=>"https://talkglitz.media/news/"+a.slug);
+            console.log(JSON.stringify(["https://talkglitz.media/",...list]));')
+          jq -n --argjson u "$urls" '{host:"talkglitz.media", key:"ad1017fe3332da98ec4c525b3624d7c8", keyLocation:"https://talkglitz.media/ad1017fe3332da98ec4c525b3624d7c8.txt", urlList:$u}' \
+            | curl -sS -o /dev/null -w "IndexNow: %{http_code}\n" -X POST https://api.indexnow.org/indexnow -H 'Content-Type: application/json; charset=utf-8' -d @-

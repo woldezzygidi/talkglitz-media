@@ -1597,6 +1597,23 @@ button {
   margin: 0 0 1.5rem;
 }
 .article__byline a { color: inherit; }
+.article__sources {
+  margin: 2rem 0 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line, rgba(127, 127, 127, 0.25));
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+.article__sources h2 {
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 0 0 0.5rem;
+}
+.article__sources ul { margin: 0; padding-left: 1.1rem; }
+.article__sources li { margin: 0.2rem 0; }
+.article__sources a { color: inherit; text-decoration: underline; text-underline-offset: 0.15em; }
 .article__photo { margin: 0 0 1.75rem; }
 .article__photo img {
   display: block;

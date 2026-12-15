@@ -16,7 +16,16 @@ export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: { default: `${site.name}: Nigerian entertainment and pop culture`, template: `%s | ${site.name}` },
   description: site.description,
-  alternates: { canonical: '/', types: { 'application/rss+xml': '/feed.xml' } },
+  // Lets Google show large picture previews and full snippets (Discover, AI answers, News).
+  robots: {
+    index: true,
+    follow: true,
+    'max-image-preview': 'large',
+    'max-snippet': -1,
+    'max-video-preview': -1,
+    googleBot: { index: true, follow: true, 'max-image-preview': 'large', 'max-snippet': -1, 'max-video-preview': -1 },
+  },
+  alternates: { canonical: '/', types: { 'application/rss+xml': [{ url: '/feed.xml', title: `${site.name} latest stories` }] } },
   // Pages without a picture of their own (home, topics, About) share the logo card.
   openGraph: {
     type: 'website',

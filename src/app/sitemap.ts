@@ -22,6 +22,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       lastModified: a.updatedAt ?? a.publishedAt,
       changeFrequency: 'weekly' as const,
       priority: 0.8,
+      ...(a.photo ? { images: [a.photo.src.startsWith('http') ? a.photo.src : `${site.url}${a.photo.src}`] } : {}),
     })),
     ...posts.map((post) => ({
       url: `${site.url}/post/${post.slug}`,

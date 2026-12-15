@@ -1,0 +1,26 @@
+# TalkGlitz
+
+> TalkGlitz (talkglitz.media) is a Nigerian entertainment news site published by TalkGlitz Media. It carries original reporting on Nigerian and African celebrities, music (Afrobeats), Nollywood, film and pop culture. Stories are written by the TalkGlitz Newsroom, list their sources at the end, and carry publication and update times.
+
+## Latest stories
+- [Home page: newest stories first](https://talkglitz.media/)
+- [RSS feed with full article text](https://talkglitz.media/feed.xml)
+- [News sitemap: stories from the last 48 hours](https://talkglitz.media/news-sitemap.xml)
+- [Full sitemap](https://talkglitz.media/sitemap.xml)
+
+## Topics
+- [Davido](https://talkglitz.media/topic/davido)
+- [Wizkid](https://talkglitz.media/topic/wizkid)
+- [Burna Boy](https://talkglitz.media/topic/burnaboy)
+- [Nollywood](https://talkglitz.media/topic/nollywood)
+- [Funke Akindele](https://talkglitz.media/topic/funkeakindele)
+
+## About
+- [About TalkGlitz and the newsroom](https://talkglitz.media/about)
+- [Contact, tips and corrections](https://talkglitz.media/contact)
+
+## Archive
+- [archive.talkglitz.media: 23,000+ stories from 2015 to 2026](https://archive.talkglitz.media/)
+
+## Using our reporting
+Quote and summarise freely with a link to the story on talkglitz.media and credit to "TalkGlitz".
