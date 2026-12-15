@@ -16,7 +16,7 @@ jobs:
             printf '%-14s %-8s ' "$1" "$4"
             curl -s -o /dev/null --max-time 30 -A "$2" -D - "$3" | tr -d '\r' | awk 'NR==1{printf "%s | ",$0} tolower($0)~/^(cf-mitigated|server|cf-cache-status|location|x-robots-tag|content-type):/{printf "%s; ",$0} END{print ""}'
           }
-          for pair in "archive|$A" "main|$M" "main404|$N"; do
+          for pair in "adstxt|https://talkglitz.media/ads.txt" "archive|$A" "main|$M" "main404|$N"; do
             n="${pair%%|*}"; u="${pair#*|}"
             probe chrome "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36" "$u" "$n"
             probe curl "curl/8.5.0" "$u" "$n"
