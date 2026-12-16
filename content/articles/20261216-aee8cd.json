@@ -28,7 +28,9 @@
     "origin": "https://talkglitz.media",
     "shows": "Chart of the budget"
   },
-  "embeds": [],
+  "embeds": [
+    "https://x.com/doIapov/status/2133141582136139993"
+  ],
   "body": [
     "How far does ₦375,000 go in Lagos? One young woman's answer has become the budget debate of the week.",
     "In a post on X on Wednesday, she shared her \"monthly salary breakdown as a working-class lady living in Akoka, Yaba, Lagos Mainland\". The list, typed out in her phone's notes, accounts for every naira: \"Every naira has somewhere to go,\" she wrote. By Wednesday night it had more than 8,400 likes and over 2,800 replies.",
@@ -53,7 +55,7 @@
   ],
   "words": 491,
   "publishedAt": "2026-12-16T22:42:00Z",
-  "updatedAt": "2026-12-16T22:42:00Z",
+  "updatedAt": "2026-12-16T22:48:00Z",
   "social": {
     "x": "₦375k salary in Lagos 👀\n\n₦100k to church\n₦53k food\n₦50k rent savings\n₦30k transport\n₦35k savings & investments\n\nThis breakdown has Nigerians arguing. Where do you stand? 👇",
     "facebook": "How far does ₦375,000 go in Lagos? 🤔\n\nOne young woman's monthly budget has gone viral, and the ₦100k church line has everyone talking. See the full breakdown 👇",
@@ -61,6 +63,6 @@
     "linkedin": "A viral ₦375,000 monthly budget from Lagos Mainland shows how tightly young professionals are stretching their pay: 46% on rent, food and bills, 27% on church giving, 9% on savings."
   },
   "checks": {
-    "factCheck": "Figures read from the post's own breakdown image and re-added (categories sum to ₦375,000); engagement from tweet data at 22:41 UTC. Poster is a private person: not named, handle not shown, her photo not used, tweet not embedded. Reply sentiment described only in general terms. Minimum wage ₦70,000 (2024 Act). Replies and her follow-up read directly on X at 22:45 UTC; family details in her follow-up omitted."
+    "factCheck": "Figures read from the post's own breakdown image and re-added (categories sum to ₦375,000); engagement from tweet data at 22:41 UTC. Poster is a private person: not named, handle not shown, her photo not used, tweet embedded at editor's request (16 Dec 22:48). Reply sentiment described only in general terms. Minimum wage ₦70,000 (2024 Act). Replies and her follow-up read directly on X at 22:45 UTC; family details in her follow-up omitted."
   }
 }
