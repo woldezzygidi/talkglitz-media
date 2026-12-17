@@ -62,5 +62,6 @@
   },
   "checks": {
     "factCheck": "53s Complex video clip; burned-in subtitles read from frames: 'Burna Boy is my favourite', 'I like his shows' (with Chris Brown image), 'Rema' (top three, with Burna image); audio mentions Wizkid ('with Wizkid... good boy') and Burna's new song. Player identified as Hakan Çalhanoğlu (Inter training kit, matches appearance; named in the viral post) - moderate-high confidence. Original Complex upload date not confirmed, so no date claimed. Burna at UCL final opening ceremony = 2023 Istanbul (true). Photo cropped clear of Complex logo/caption."
-  }
+  },
+  "pin": "https://img.talkglitz.media/pins/20261217-df80a3.jpg"
 }
