@@ -1,5 +1,7 @@
 import Link from '@/components/Link';
 import { Feed } from '@/components/Feed';
+import { AppleTop10 } from '@/components/AppleTop10';
+import { getAppleTop10 } from '@/lib/apple';
 import { GoogleFavourite } from '@/components/GoogleFavourite';
 import { IgImage } from '@/components/IgImage';
 import { Sticker } from '@/components/Sticker';
@@ -16,7 +18,7 @@ import type { PostSummary } from '@/lib/types';
 export const revalidate = 300;
 
 export default async function HomePage() {
-  const [posts, stories, profile] = await Promise.all([getPosts(), getStories(), getProfile()]);
+  const [posts, stories, profile, chart] = await Promise.all([getPosts(), getStories(), getProfile(), getAppleTop10()]);
   const articles = getArticles();
   // Newest first: the newsroom's articles, then the saved Instagram posts.
   const all: PostSummary[] = [...articles.map(articleSummary), ...posts.map(toSummary)].sort(
@@ -120,6 +122,7 @@ export default async function HomePage() {
 
       <div className="wrap">
         <GoogleFavourite variant="strip" slot="home_strip" />
+        <AppleTop10 initial={chart} slot="home" />
       </div>
 
       {rest.length > 0 && (

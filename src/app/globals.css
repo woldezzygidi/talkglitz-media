@@ -2040,3 +2040,229 @@ button {
   color: #fbbc04;
   font-size: 1rem;
 }
+
+/* ── Apple Music Top 10 in Nigeria (AppleTop10.tsx) ───────────────────────
+   Phones: a compact list, top 5 with a "Show all 10" button. From 40rem up:
+   all 10 in two columns (1–5 left, 6–10 right). */
+
+.chart10 {
+  margin: 1.75rem 0 0;
+  padding: 1rem 1rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background:
+    radial-gradient(120% 140% at 0% 0%, rgba(250, 36, 60, 0.09), transparent 55%),
+    var(--wash);
+  position: relative;
+  overflow: hidden;
+}
+
+.chart10::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 4px;
+  background: linear-gradient(90deg, #fa243c, #fb5c74);
+}
+
+.chart10__head {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  margin-bottom: 0.75rem;
+}
+
+.chart10__live {
+  flex: none;
+  width: 0.6rem;
+  height: 0.6rem;
+  margin-top: 0.45rem;
+  border-radius: 50%;
+  background: #fa243c;
+  box-shadow: 0 0 0 0 rgba(250, 36, 60, 0.6);
+  animation: chart10-pulse 2s infinite;
+}
+
+@keyframes chart10-pulse {
+  70% { box-shadow: 0 0 0 0.5rem rgba(250, 36, 60, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(250, 36, 60, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chart10__live { animation: none; }
+}
+
+.chart10__titles {
+  min-width: 0;
+}
+
+.chart10__title {
+  margin: 0;
+  font-size: clamp(1.15rem, 1rem + 0.8vw, 1.45rem);
+  font-stretch: 75%;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.chart10__sub {
+  margin: 0.2rem 0 0;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.chart10__list {
+  display: grid;
+  gap: 0.15rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chart10__item {
+  min-width: 0;
+}
+
+/* Phones: hide 6–10 until the button is tapped. */
+.chart10:not(.chart10--open) .chart10__item:nth-child(n + 6) {
+  display: none;
+}
+
+.chart10__link {
+  display: grid;
+  grid-template-columns: 1.6rem 3rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.65rem;
+  min-height: 3.5rem;
+  padding: 0.35rem 0.4rem;
+  border-radius: 10px;
+  color: var(--ink);
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.chart10__link:hover,
+.chart10__link:focus-visible {
+  background: var(--paper);
+}
+
+.chart10__link:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.chart10__rank {
+  font-size: 1.25rem;
+  font-stretch: 75%;
+  font-weight: 800;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.chart10__item:nth-child(-n + 3) .chart10__rank {
+  color: #fa243c;
+}
+
+.chart10__art {
+  display: block;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 6px;
+  object-fit: cover;
+  background: var(--line);
+}
+
+.chart10__meta {
+  display: grid;
+  min-width: 0;
+}
+
+.chart10__song,
+.chart10__artist {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.chart10__song {
+  font-weight: 700;
+  font-size: 0.95rem;
+  line-height: 1.25;
+}
+
+.chart10__artist {
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.chart10__e {
+  display: inline-block;
+  margin-left: 0.35rem;
+  padding: 0 0.25rem;
+  border-radius: 3px;
+  background: var(--muted);
+  color: var(--paper);
+  font-size: 0.62rem;
+  font-weight: 700;
+  line-height: 1.35;
+  text-decoration: none;
+  vertical-align: 0.12em;
+}
+
+.chart10__play {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: #fa243c;
+  color: #fff;
+  font-size: 0.7rem;
+  padding-left: 0.12rem;
+}
+
+.chart10__more {
+  display: block;
+  width: 100%;
+  min-height: 2.75rem;
+  margin-top: 0.5rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 700;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.chart10__more:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.chart10__note {
+  margin: 0.6rem 0 0;
+  color: var(--muted);
+  font-size: 0.72rem;
+}
+
+@media (min-width: 40rem) {
+  .chart10 {
+    padding: 1.25rem 1.25rem 1rem;
+  }
+
+  .chart10__list {
+    grid-auto-flow: column;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(5, auto);
+    column-gap: 1.25rem;
+  }
+
+  .chart10:not(.chart10--open) .chart10__item:nth-child(n + 6) {
+    display: block;
+  }
+
+  .chart10__more {
+    display: none;
+  }
+}

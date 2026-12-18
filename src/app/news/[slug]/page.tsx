@@ -9,6 +9,8 @@ import { PhotoViewer } from '@/components/PhotoViewer';
 import { PostCard } from '@/components/PostCard';
 import { ShareBar } from '@/components/ShareBar';
 import { GoogleFavourite } from '@/components/GoogleFavourite';
+import { AppleTop10 } from '@/components/AppleTop10';
+import { getAppleTop10 } from '@/lib/apple';
 import { TimeAgo } from '@/components/TimeAgo';
 import { articleSummary, articleText, getArticle, getArticles, relatedArticles, topicSlugs } from '@/lib/articles';
 import { photoCredit } from '@/lib/articles';
@@ -59,6 +61,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 
 export default async function ArticlePage({ params }: Params) {
   const a = getArticle((await params).slug);
+  const chart = await getAppleTop10();
   if (!a) notFound();
   const all = getArticles();
   const related = relatedArticles(all, a, 3);
@@ -218,6 +221,8 @@ export default async function ArticlePage({ params }: Params) {
         <GoogleFavourite slot="article_end" />
 
         <ShareBar url={url} title={a.title} />
+
+        <AppleTop10 initial={chart} slot="article" />
 
         <AdCard ad={endAd} slot="article_end" layout="inline" />
       </article>

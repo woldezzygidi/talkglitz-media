@@ -5,6 +5,7 @@
  * an answer worked out per request:
  *   /api/posts?offset=&tag=   the "Show more posts" button
  *   /api/media/{id}?i=&poster=1   a fresh Instagram link for a post's picture
+ *   /api/apple-top10   Apple Music's Top 10 songs in Nigeria (the chart widget)
  * Both read api/site-index.json, written by the same build.
  */
 const PAGE_SIZE = 12;
@@ -18,9 +19,42 @@ async function siteIndex(env, origin) {
   return cached.data;
 }
 
+// Apple's public chart feed for Nigeria. Same trimming as src/lib/apple.ts.
+const APPLE_TOP_FEED = 'https://rss.marketingtools.apple.com/api/v2/ng/music/most-played/10/songs.json';
+let appleCached = null; // { at, body }
+async function appleTop10() {
+  if (appleCached && Date.now() - appleCached.at < 900_000) return appleCached.body;
+  const res = await fetch(APPLE_TOP_FEED, { cf: { cacheTtl: 900, cacheEverything: true } });
+  if (!res.ok) throw new Error(`apple ${res.status}`);
+  const feed = (await res.json())?.feed;
+  const songs = (Array.isArray(feed?.results) ? feed.results : [])
+    .slice(0, 10)
+    .filter((r) => r.name && r.artistName && String(r.url ?? '').startsWith('https://music.apple.com/'))
+    .map((r, i) => ({
+      rank: i + 1,
+      name: String(r.name),
+      artist: String(r.artistName),
+      art: String(r.artworkUrl100 ?? '').replace(/\/100x100bb\.(jpg|png)$/, '/160x160bb.$1'),
+      url: String(r.url),
+      explicit: /^expli/i.test(r.contentAdvisoryRating ?? ''),
+    }));
+  if (songs.length < 5) throw new Error('apple: short list');
+  const body = { updated: feed.updated ? new Date(feed.updated).toISOString() : new Date().toISOString(), songs };
+  appleCached = { at: Date.now(), body };
+  return body;
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    if (url.pathname === '/api/apple-top10') {
+      try {
+        return Response.json(await appleTop10(), { headers: { 'Cache-Control': 'public, max-age=600' } });
+      } catch {
+        if (appleCached) return Response.json(appleCached.body, { headers: { 'Cache-Control': 'public, max-age=120' } });
+        return Response.json({ error: 'Not available right now.' }, { status: 503, headers: { 'Cache-Control': 'no-store' } });
+      }
+    }
     if (url.pathname === '/api/posts') {
       try {
         const data = await siteIndex(env, url.origin);
