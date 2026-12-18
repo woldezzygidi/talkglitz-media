@@ -22,6 +22,10 @@
     {
       "name": "Escrowhold",
       "url": "https://www.escrowhold.com/popular-nigerian-billionaire-involved-in-serious-car-accident-video/"
+    },
+    {
+      "name": "@dammiedammie35 on X",
+      "url": "https://x.com/dammiedammie35/status/2134017965779755180"
     }
   ],
   "photo": {
@@ -45,11 +49,12 @@
     },
     "The custom plate ties the car to BLord, the tech businessman whose real name is Linus Williams. He was the person Nigerians searched for most on Google this year.",
     "What is not clear yet is who was behind the wheel, how the crash happened, or whether anyone was hurt. The videos do not show the driver, and TalkGlitz has not seen any statement from BLord or his team.",
+    "Hours later, pages on X shared a video they said BLord had posted to sum up his Friday. It shows a white Urus outside a house, then a man in a red outfit and cap greeting guests at a big party. TalkGlitz could not find the video on BLord's own X account, which has been quiet since 14 December, so we cannot confirm it is his post.",
     "Some posts describe it as \"happening live\", which suggests the clips were filmed on Friday afternoon. We will update this story when BLord or the police say more."
   ],
-  "words": 195,
+  "words": 262,
   "publishedAt": "2026-12-18T21:06:00Z",
-  "updatedAt": "2026-12-18T21:06:00Z",
+  "updatedAt": "2026-12-18T21:43:00Z",
   "social": {
     "x": "BLord's Lamborghini Urus was involved in an accident in Ozoro, Delta State 😳\n\nThe white Urus with the B-LORD plate was left damaged by the roadside. No word yet on injuries 👇",
     "facebook": "BLord's white Lamborghini Urus was involved in an accident in Ozoro, Delta State, on Friday 😳\n\nVideos show the car with its B-LORD plate damaged by the roadside. It is not yet clear who was driving or if anyone was hurt 👇",
@@ -57,6 +62,6 @@
     "linkedin": "A white Lamborghini Urus with a B-LORD plate, linked to businessman BLord (Linus Williams), was involved in an accident in Ozoro, Delta State, on Friday. It is not yet clear who was driving or whether anyone was hurt."
   },
   "checks": {
-    "factCheck": "User-sent link. Dami Adenuga X post (18:24 UTC, 'Omo blord just crashed his lamborghini urus. happening live in ozoro delta state') read via fxtwitter API (the syndication endpoint returned 403). Both clips (34s, 16s) downloaded and viewed: white Urus by the roadside, debris on the road, crowd, B-LORD plate seen at 26s, caption 'blord was involved in an accident in ozoro'. Escrowhold (18 Dec, 20:33 UTC) says it happened in front of Southern Delta University, Ozoro, and injuries are unclear. 'Crashed' not asserted as his own driving: the driver is not shown. Google Year in Search link from 610ae7. No statement found (X search was unavailable because the tab group was closed). Photo: still at 26s, cropped to the car; bystanders cut."
+    "factCheck": "User-sent link. Dami Adenuga X post (18:24 UTC, 'Omo blord just crashed his lamborghini urus. happening live in ozoro delta state') read via fxtwitter API (the syndication endpoint returned 403). Both clips (34s, 16s) downloaded and viewed: white Urus by the roadside, debris on the road, crowd, B-LORD plate seen at 26s, caption 'blord was involved in an accident in ozoro'. Escrowhold (18 Dec, 20:33 UTC) says it happened in front of Southern Delta University, Ozoro, and injuries are unclear. 'Crashed' not asserted as his own driving: the driver is not shown. Google Year in Search link from 610ae7. No statement found (X search was unavailable because the tab group was closed). Photo: still at 26s, cropped to the car; bystanders cut. UPDATE 21:4x: dammiedammie35 (20:08 UTC) says BLord 'just posted how his Friday went'; 79s video viewed (white Urus outside a house, a party, a man in a red outfit and cap). Not on @realbitcoinlord X (last post 14 Dec), so worded as pages' claim. Vicaku0's 'speeding/tanker truck' claim is unverified opinion, left out."
   }
 }
