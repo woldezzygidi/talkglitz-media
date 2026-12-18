@@ -51,14 +51,8 @@ export default function CookiesPage() {
         your answer and the date, and expires after 12 months, when we ask again.
       </p>
       <p>
-        <strong>Advertising (MGID).</strong> Story and post pages on talkglitz.media and archive.talkglitz.media show native
-        ads served by MGID. MGID and its advertising partners may set or read their own cookies and similar identifiers to
-        show, measure and limit how often you see ads; how they use that information is set out in{' '}
-        <a href="https://www.mgid.com/privacy-policy" target="_blank" rel="noopener noreferrer">
-          MGID’s privacy policy
-        </a>
-        . You can clear or block these cookies in your browser settings. Our own sponsored cards (marked “Sponsored”) are plain
-        links and set no cookies.
+        <strong>Sponsored cards.</strong> Our own sponsored cards (marked “Sponsored”) are plain links and set no cookies. We
+        don’t run third-party ad networks on the site.
       </p>
       <p>We don’t use social media tracking pixels or logins.</p>
 

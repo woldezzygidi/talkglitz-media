@@ -10,9 +10,9 @@ const ARCHIVE = 'https://archive.talkglitz.media';
 
 /**
  * Content Security Policy (ISO 27001 A.8.26). What pages may load:
- * - scripts, connections and frames: our own plus any https source, because MGID
- *   (our ad network) pulls in scripts, bid requests and iframes from many
- *   advertiser hosts that change constantly. 'unsafe-inline' is needed for the
+ * - scripts, connections and frames: our own plus any https source, because the
+ *   embedded X and Instagram posts and Google Analytics load from hosts that
+ *   change. 'unsafe-inline' is needed for the
  *   inline data Next.js streams into each page. No plain-http sources.
  * - images and video: Instagram's CDN changes host names, so any https source.
  * - no plugins, no framing by other sites, forms only to ourselves.

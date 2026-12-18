@@ -5,7 +5,6 @@ import { notFound } from 'next/navigation';
 import Link from '@/components/Link';
 import { AdCard } from '@/components/AdCard';
 import { Embeds } from '@/components/Embeds';
-import { MgidWidget } from '@/components/MgidWidget';
 import { PhotoViewer } from '@/components/PhotoViewer';
 import { PostCard } from '@/components/PostCard';
 import { ShareBar } from '@/components/ShareBar';
@@ -14,7 +13,6 @@ import { TimeAgo } from '@/components/TimeAgo';
 import { articleSummary, articleText, getArticle, getArticles, relatedArticles, topicSlugs } from '@/lib/articles';
 import { photoCredit } from '@/lib/articles';
 import { otherAd, pickAd } from '@/lib/ads';
-import { MGID_WIDGETS } from '@/lib/mgid';
 import { site } from '@/lib/config';
 import { formatFull } from '@/lib/format';
 
@@ -77,9 +75,6 @@ export default async function ArticlePage({ params }: Params) {
   // After a paragraph (never straight after a subheading), from the third block on.
   const midIdx = a.body.findIndex((b, i) => i >= 2 && typeof b === 'string' && typeof a.body[i + 1] !== 'string');
   const midAt = midIdx >= 0 ? midIdx : a.body.length - 1;
-  // MGID in-article sits in the second half of longer stories, after a paragraph
-  // and at least two blocks after our own mid-story card.
-  const mgIdx = a.body.findIndex((b, i) => i >= Math.max(midAt + 2, Math.ceil(a.body.length / 2)) && typeof b === 'string' && typeof a.body[i + 1] !== 'string' && i < a.body.length - 1);
 
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -180,7 +175,6 @@ export default async function ArticlePage({ params }: Params) {
                 )}
                 {typeof b === 'string' ? <p>{b}</p> : <h2>{b.h}</h2>}
                 {i === midAt && <AdCard ad={midAd} slot="article_mid" layout="inline" />}
-                {i === mgIdx && <MgidWidget id={MGID_WIDGETS.inArticle} className="mg-slot--inline" />}
               </Fragment>
             );
           })}
@@ -204,8 +198,6 @@ export default async function ArticlePage({ params }: Params) {
 
         <PhotoViewer />
         <Embeds urls={a.embeds} />
-
-        <MgidWidget id={MGID_WIDGETS.underArticle} />
 
         {a.tags.length > 0 && (
           <ul className="tags" aria-label="Topics">
@@ -244,10 +236,6 @@ export default async function ArticlePage({ params }: Params) {
           </ul>
         </section>
       )}
-
-      <section className="wrap mg-bottom" aria-label="Promoted content">
-        <MgidWidget id={MGID_WIDGETS.smart} />
-      </section>
 
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }} />
     </>
