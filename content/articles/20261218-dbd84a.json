@@ -37,16 +37,17 @@
     }
   ],
   "photo": {
-    "src": "/news/media/wizkid-tg-omori-lulu-lagos.webp",
-    "width": 1000,
-    "height": 1660,
-    "who": "Wizkid (left, in grey denim) and TG Omori (in green suit) in Lagos",
-    "by": "Fan video via @CHULLY1010 on X",
-    "kind": "video-still",
-    "origin": "https://x.com/CHULLY1010/status/2133718138168422569",
-    "shows": "Wizkid with his hand on TG Omori's chest as they walk together"
+    "src": "/news/media/wizkid-tg-omori-lagos-tg-omori-x.webp",
+    "width": 1176,
+    "height": 1900,
+    "who": "Wizkid (left, in grey denim) and TG Omori (in green suit) in Lagos; other faces blurred",
+    "by": "TG Omori / X",
+    "kind": "social",
+    "origin": "https://x.com/boy_director/status/2133911904984899655",
+    "shows": "Wizkid, with his hand on TG Omori's chest, walks arm in arm with the director"
   },
   "embeds": [
+    "https://x.com/boy_director/status/2133911904984899655",
     "https://x.com/CHULLY1010/status/2133718138168422569",
     "https://x.com/Elozino__/status/2133725320251338762"
   ],
