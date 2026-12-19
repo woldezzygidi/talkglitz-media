@@ -92,17 +92,21 @@
     {
       "name": "Album Talks on X (Essence)",
       "url": "https://x.com/AlbumTalksHQ/status/2134169163903939023"
+    },
+    {
+      "name": "Wizkid Instagram post via Wizkid Source",
+      "url": "https://x.com/WizkidSource/status/2134311692259529213"
     }
   ],
   "photo": {
-    "src": "/news/media/wizkid-zlatan-backstage-detty-dec-fest.webp",
-    "width": 720,
-    "height": 750,
-    "who": "Zlatan and Wizkid backstage at Detty December Fest",
-    "by": "Video via Wizkid Source on X",
-    "kind": "video-still",
-    "origin": "https://x.com/WizkidSource/status/2134097100262830143",
-    "shows": "Zlatan, in a black cap and green shades, talks to Wizkid, in a white vest, gold chains and sunglasses, in a curtained backstage area"
+    "src": "/news/media/wizkid-detty-dec-fest-lagos-26-instagram.webp",
+    "width": 1080,
+    "height": 1438,
+    "who": "Wizkid on stage at Detty December Fest in Lagos",
+    "by": "Wizkid on Instagram",
+    "kind": "social",
+    "origin": "https://x.com/WizkidSource/status/2134311692259529213",
+    "shows": "Wizkid, in sunglasses, a red jacket over a white vest and chains, stands in red smoke on stage"
   },
   "embeds": [
     "https://x.com/WizkidSource/status/2134140999765303598",
@@ -131,11 +135,15 @@
     },
     "American streamer N3on, in Lagos to stream Davido's residency, also made it to the festival for Wizkid's set, according to HipTV. Earlier on his stream, Tiwa Savage had told him he should go and see Wizkid live.",
     "The night did not end at the festival. Clips shared by fan pages show Wizkid and his partner Jada P arriving at Club FOMO in Lagos for an after-party as the sun was coming up.",
-    "Wizkid is the headliner of the festival's Grand Opening Concert, the first of 13 nights that run until 30 December. We will update this story with the big moments from his set."
+    "Wizkid is the headliner of the festival's Grand Opening Concert, the first of 13 nights that run until 30 December. We will update this story with the big moments from his set.",
+    {
+      "h": "Update: \"Lagos 26\""
+    },
+    "Wizkid has now marked the night himself. On Saturday afternoon he posted a set of photos from the show on Instagram, captioned simply \"Lagos 26 🩶🦅\": him in red smoke in a red jacket and white vest, a shot from behind of him saluting a sea of phone lights, and wide shots of the stage with his dancers."
   ],
   "words": 512,
   "publishedAt": "2026-12-19T02:48:00Z",
-  "updatedAt": "2026-12-19T09:10:00Z",
+  "updatedAt": "2026-12-19T15:47:00Z",
   "social": {
     "x": "WIZKID SAYS THE ALBUM IS READY 🦅📀\n\n\"No be joke, no be play.\" Big Wiz opened Detty Dec Fest at 3am, brought out Mavo for \"Money Constant\", and Zlatan and Shoday did a double shift 👇",
     "facebook": "Wizkid opened Detty December Fest in Lagos at 3am and told fans his next album is ready 🦅📀\n\nHe also brought out Mavo for \"Money Constant\". Inside the night 👇",
