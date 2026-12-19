@@ -48,14 +48,14 @@
     }
   ],
   "photo": {
-    "src": "/news/media/zinoleesky-kizz-daniel-loner-euphoria.webp",
-    "width": 720,
-    "height": 920,
-    "who": "Kizz Daniel and Zinoleesky",
-    "by": "Video via Zinoleesky on X",
-    "kind": "video-still",
-    "origin": "https://x.com/zinoleesky01/status/2129929415446393337",
-    "shows": "Kizz Daniel, in glasses and an embroidered black shirt, beside Zinoleesky, wearing a 'Z' pendant and bandana"
+    "src": "/news/media/zinoleesky-euphoria-album-artwork.webp",
+    "width": 1200,
+    "height": 1200,
+    "who": "The cover of Zinoleesky's album Euphoria",
+    "by": "Zinoleesky / Zinodict Music, \"Euphoria\" album artwork",
+    "kind": "promo",
+    "origin": "https://x.com/ZinoSource/status/2133608577482842349",
+    "shows": "Dark purple artwork with a glowing chain and the word EUPHORIA"
   },
   "embeds": [
     "https://x.com/TurntableCharts/status/2133965494327668879",
