@@ -1,0 +1,935 @@
+{
+  "since": "2026-12-14T00:00:00Z",
+  "posts": {
+    "20261214-9d1bab": {
+      "facebook": {
+        "ok": true,
+        "id": "1556087274606479_1634282118716671",
+        "at": "2026-12-14T16:06:09.501Z"
+      },
+      "threads": {
+        "ok": true,
+        "id": "17914734528581434",
+        "at": "2026-12-14T16:06:23.002Z"
+      }
+    },
+    "20261214-5220c7": {
+      "facebook": {
+        "ok": true,
+        "id": "1556087274606479_1634282412049975",
+        "at": "2026-12-14T16:06:27.141Z"
+      },
+      "threads": {
+        "ok": true,
+        "id": "18176605156461649",
+        "at": "2026-12-14T16:06:39.024Z"
+      }
+    },
+    "20261214-35f53e": {
+      "facebook": {
+        "ok": true,
+        "id": "1556087274606479_1634282632049953",
+        "at": "2026-12-14T16:06:43.870Z"
+      },
+      "threads": {
+        "ok": true,
+        "id": "17967523809256568",
+        "at": "2026-12-14T16:06:55.383Z"
+      }
+    },
+    "20261214-592e89": {
+      "facebook": {
+        "ok": true,
+        "id": "1556087274606479_1634342188710664",
+        "at": "2026-12-14T17:08:55.464Z"
+      },
+      "threads": {
+        "ok": true,
+        "id": "18494544691113794",
+        "at": "2026-12-14T17:09:11.093Z"
+      }
+    },
+    "20261214-47b33e": {
+      "facebook": {
+        "ok": true,
+        "id": "1556087274606479_1634368598708023",
+        "at": "2026-12-14T17:40:00.220Z"
+      },
+      "threads": {
+        "ok": true,
+        "id": "18233655310328578",
+        "at": "2026-12-14T17:40:13.194Z"
+      }
+    },
+    "20261214-ee1205": {
+      "facebook": {
+        "ok": true,
+        "id": "1556087274606479_1634397235371826",
+        "at": "2026-12-14T18:13:06.714Z"
+      },
+      "threads": {
+        "ok": true,
+        "id": "18136986931790569",
+        "at": "2026-12-14T18:13:20.974Z"
+      }
+    },
+    "20261214-7b6b3d": {
+      "facebook": {
+        "ok": true,
+        "id": "1556087274606479_1634728802005336",
+        "at": "2026-12-15T01:58:03.052Z"
+      },
+      "threads": {
+        "ok": true,
+        "id": "18198151183355619",
+        "at": "2026-12-15T02:56:12.235Z"
+      }
+    },
+    "20261214-532bd6": {
+      "facebook": {
+        "ok": true,
+        "id": "1556087274606479_1634749975336552",
+        "at": "2026-12-15T02:27:01.937Z"
+      },
+      "threads": {
+        "ok": true,
+        "id": "18069204218802031",
+        "at": "2026-12-15T03:24:12.031Z"
+      }
+    },
+    "20261214-e6b2cf": {
+      "facebook": {
+        "ok": true,
+        "id": "1556087274606479_1634771428667740",
+        "at": "2026-12-15T02:56:16.013Z"
+      },
+      "threads": {
+        "ok": true,
+        "id": "18140524285638623",
+        "at": "2026-12-15T04:44:09.045Z"
+      }
+    },
+    "20261214-1a6248": {
+      "facebook": {
+        "ok": true,
+        "id": "1556087274606479_1634792611998955",
+        "at": "2026-12-15T03:24:20.263Z"
+      },
+      "threads": {
+        "ok": true,
+        "id": "18120099103837229",
+        "at": "2026-12-15T05:41:18.276Z"
+      }
+    },
+    "20261214-8a5216": {
+      "facebook": {
+        "ok": true,
+        "id": "1556087274606479_1634815018663381",
+        "at": "2026-12-15T03:54:48.903Z"
+      }
+    },
+    "20261214-c50e4f": {
+      "facebook": {
+        "ok": true,
+        "id": "1556087274606479_1634874921990724",
+        "at": "2026-12-15T05:13:12.814Z"
+      }
+    },
+    "20261214-65b580": {
+      "facebook": {
+        "ok": true,
+        "id": "1556087274606479_1634896661988550",
+        "at": "2026-12-15T05:41:23.409Z"
+      }
+    },
+    "20261214-20125d": {},
+    "20261214-822e09": {},
+    "20261214-0acaff": {
+      "facebook": {
+        "ok": true,
+        "id": "1556087274606479_1634468132031403",
+        "at": "2026-12-14T19:34:12.077Z"
+      },
+      "threads": {
+        "ok": true,
+        "id": "18115982708216946",
+        "at": "2026-12-14T19:34:28.748Z"
+      }
+    },
+    "20261214-fd79b1": {
+      "facebook": {
+        "ok": true,
+        "id": "1556087274606479_1634706522007564",
+        "at": "2026-12-15T01:29:07.959Z"
+      },
+      "threads": {
+        "ok": true,
+        "id": "18114452330195978",
+        "at": "2026-12-15T02:26:56.072Z"
+      }
+    },
+    "20261214-6db61c": {
+      "facebook": {
+        "ok": true,
+        "id": "1556087274606479_1634487602029456",
+        "at": "2026-12-14T20:00:56.163Z"
+      },
+      "threads": {
+        "ok": true,
+        "id": "18004624347058664",
+        "at": "2026-12-14T20:01:13.713Z"
+      }
+    },
+    "20261214-5979d2": {
+      "facebook": {
+        "ok": true,
+        "id": "1556087274606479_1634524112025805",
+        "at": "2026-12-14T20:52:55.677Z"
+      },
+      "threads": {
+        "ok": true,
+        "id": "18119236508137494",
+        "at": "2026-12-14T20:53:11.534Z"
+      }
+    },
+    "20261214-892a42": {
+      "facebook": {
+        "ok": true,
+        "id": "1556087274606479_1634593872018829",
+        "at": "2026-12-14T22:38:14.073Z"
+      },
+      "threads": {
+        "ok": true,
+        "id": "18091377746686491",
+        "at": "2026-12-15T00:31:09.902Z"
+      }
+    },
+    "20261214-e8eaea": {
+      "facebook": {
+        "ok": true,
+        "id": "1556087274606479_1634666238678259",
+        "at": "2026-12-15T00:31:14.569Z"
+      },
+      "threads": {
+        "ok": true,
+        "id": "18131263042933077",
+        "at": "2026-12-15T01:00:13.286Z"
+      }
+    },
+    "20261214-154153": {
+      "facebook": {
+        "ok": true,
+        "id": "1556087274606479_1634687028676180",
+        "at": "2026-12-15T01:00:18.385Z"
+      },
+      "threads": {
+        "ok": true,
+        "id": "18123249785108991",
+        "at": "2026-12-15T01:29:02.715Z"
+      }
+    },
+    "20261214-91831a": {
+      "facebook": {
+        "ok": true,
+        "id": "1556087274606479_1634542242023992",
+        "at": "2026-12-14T21:18:48.461Z"
+      },
+      "threads": {
+        "ok": true,
+        "id": "18129752362903018",
+        "at": "2026-12-14T21:19:01.597Z"
+      }
+    },
+    "20261214-3b61e9": {
+      "facebook": {
+        "ok": true,
+        "id": "1556087274606479_1634577028687180",
+        "at": "2026-12-14T22:10:58.292Z"
+      },
+      "threads": {
+        "ok": true,
+        "id": "18442847251182937",
+        "at": "2026-12-14T22:11:14.071Z"
+      }
+    },
+    "20261214-7ec21d": {
+      "facebook": {
+        "ok": true,
+        "id": "1556087274606479_1634611265350423",
+        "at": "2026-12-14T23:07:13.311Z"
+      },
+      "threads": {
+        "ok": true,
+        "id": "17906685021379063",
+        "at": "2026-12-14T23:07:28.939Z"
+      }
+    },
+    "20261214-05e304": {
+      "facebook": {
+        "ok": true,
+        "id": "1556087274606479_1634629792015237",
+        "at": "2026-12-14T23:35:09.319Z"
+      },
+      "threads": {
+        "ok": true,
+        "id": "18664066690061424",
+        "at": "2026-12-14T23:35:23.037Z"
+      }
+    },
+    "20261214-94258b": {
+      "facebook": {
+        "ok": true,
+        "id": "1556087274606479_1634647198680163",
+        "at": "2026-12-15T00:03:05.819Z"
+      },
+      "threads": {
+        "ok": true,
+        "id": "18148419346612235",
+        "at": "2026-12-15T00:03:19.332Z"
+      }
+    },
+    "20261215-22a894": {
+      "threads": {
+        "ok": true,
+        "id": "18470907094189924",
+        "at": "2026-12-15T04:16:25.159Z"
+      },
+      "facebook": {
+        "ok": true,
+        "id": "1556087274606479_1634850228659860",
+        "at": "2026-12-15T04:43:51.487Z"
+      }
+    },
+    "20261215-0cb50b": {
+      "facebook": {
+        "ok": true,
+        "id": "1556087274606479_1634920178652865",
+        "at": "2026-12-15T06:11:27.818Z"
+      },
+      "threads": {
+        "ok": true,
+        "id": "18032332082738857",
+        "at": "2026-12-15T06:11:41.170Z"
+      }
+    },
+    "20261215-bfb200": {
+      "facebook": {
+        "ok": true,
+        "id": "1556087274606479_1634976745313875",
+        "at": "2026-12-15T07:14:58.491Z"
+      },
+      "threads": {
+        "ok": false,
+        "tries": 1,
+        "error": "400 {\"error\":{\"message\":\"Fatal\",\"code\":-1,\"type\":\"OAuthException\",\"error_subcode\":4279047,\"is_transient\":false,\"error_user_msg\":\"The post you're trying to publish has an invalid link attachment.\",\"error_user_title\":\"Invalid Link Attachment\",\"fbtrace_id\":"
+      }
+    },
+    "20261215-2e88a5": {
+      "facebook": {
+        "ok": true,
+        "id": "1556087274606479_1635018438643039",
+        "at": "2026-12-15T08:13:49.927Z"
+      },
+      "threads": {
+        "ok": false,
+        "tries": 1,
+        "error": "400 {\"error\":{\"message\":\"Fatal\",\"code\":-1,\"type\":\"OAuthException\",\"error_subcode\":4279047,\"is_transient\":false,\"error_user_msg\":\"The post you're trying to publish has an invalid link attachment.\",\"error_user_title\":\"Invalid Link Attachment\",\"fbtrace_id\":"
+      }
+    },
+    "20261215-f98151": {
+      "facebook": {
+        "ok": true,
+        "id": "1556087274606479_1635059121972304",
+        "at": "2026-12-15T09:12:03.380Z"
+      },
+      "threads": {
+        "ok": false,
+        "tries": 1,
+        "error": "400 {\"error\":{\"message\":\"Fatal\",\"code\":-1,\"type\":\"OAuthException\",\"error_subcode\":4279047,\"is_transient\":false,\"error_user_msg\":\"The post you're trying to publish has an invalid link attachment.\",\"error_user_title\":\"Invalid Link Attachment\",\"fbtrace_id\":"
+      }
+    },
+    "20261215-aa2b78": {
+      "facebook": {
+        "ok": true,
+        "id": "1556087274606479_1635208718624011",
+        "at": "2026-12-15T12:10:04.594Z"
+      },
+      "threads": {
+        "ok": true,
+        "id": "18123951139985902",
+        "at": "2026-12-15T12:13:15.107Z"
+      }
+    },
+    "20261215-8ed4b8": {
+      "facebook": {
+        "ok": true,
+        "id": "1556087274606479_1635338778611005",
+        "at": "2026-12-15T14:13:04.546Z"
+      },
+      "threads": {
+        "ok": true,
+        "id": "18193064434412010",
+        "at": "2026-12-15T14:13:19.956Z"
+      }
+    },
+    "20261215-d976c6": {
+      "facebook": {
+        "ok": true,
+        "id": "1556087274606479_1635394401938776",
+        "at": "2026-12-15T15:11:03.262Z"
+      },
+      "threads": {
+        "ok": true,
+        "id": "17870765883675696",
+        "at": "2026-12-15T15:11:17.388Z"
+      }
+    },
+    "20261215-6cadd3": {
+      "facebook": {
+        "ok": true,
+        "id": "1556087274606479_1635531075258442",
+        "at": "2026-12-15T17:12:08.389Z"
+      },
+      "threads": {
+        "ok": false,
+        "tries": 1,
+        "error": "400 {\"error\":{\"message\":\"Fatal\",\"code\":-1,\"type\":\"OAuthException\",\"error_subcode\":4279047,\"is_transient\":false,\"error_user_msg\":\"The post you're trying to publish has an invalid link attachment.\",\"error_user_title\":\"Invalid Link Attachment\",\"fbtrace_id\":"
+      }
+    },
+    "20261215-f1aded": {
+      "facebook": {
+        "ok": true,
+        "id": "1556087274606479_1635757078569175",
+        "at": "2026-12-15T21:17:39.500Z"
+      },
+      "threads": {
+        "ok": false,
+        "tries": 1,
+        "error": "400 {\"error\":{\"message\":\"Fatal\",\"code\":-1,\"type\":\"OAuthException\",\"error_subcode\":4279047,\"is_transient\":false,\"error_user_msg\":\"The post you're trying to publish has an invalid link attachment.\",\"error_user_title\":\"Invalid Link Attachment\",\"fbtrace_id\":"
+      }
+    },
+    "20261215-8098b9": {
+      "facebook": {
+        "ok": true,
+        "id": "1556087274606479_1635846185226931",
+        "at": "2026-12-15T22:51:53.666Z"
+      },
+      "threads": {
+        "ok": true,
+        "id": "18173826247481830",
+        "at": "2026-12-15T22:52:08.080Z"
+      }
+    },
+    "20261215-d1a387": {
+      "facebook": {
+        "ok": true,
+        "id": "1556087274606479_1635862351891981",
+        "at": "2026-12-15T23:19:12.689Z"
+      },
+      "threads": {
+        "ok": true,
+        "id": "18660059611053740",
+        "at": "2026-12-16T05:58:54.434Z"
+      }
+    },
+    "20261215-9ffdba": {
+      "facebook": {
+        "ok": true,
+        "id": "1556087274606479_1636180058526877",
+        "at": "2026-12-16T05:59:00.364Z"
+      }
+    },
+    "20261215-0a3dd1": {
+      "facebook": {
+        "ok": true,
+        "id": "1556087274606479_1635888361889380",
+        "at": "2026-12-15T23:51:46.831Z"
+      },
+      "threads": {
+        "ok": true,
+        "id": "18419747377089769",
+        "at": "2026-12-15T23:52:00.912Z"
+      }
+    },
+    "20261216-358a77": {
+      "facebook": {
+        "ok": true,
+        "id": "1556087274606479_1635906731887543",
+        "at": "2026-12-16T00:20:06.617Z"
+      },
+      "threads": {
+        "ok": true,
+        "id": "18123056888105080",
+        "at": "2026-12-16T00:41:05.494Z"
+      }
+    },
+    "20261216-a733b1": {
+      "facebook": {
+        "ok": true,
+        "id": "1556087274606479_1636261468518736",
+        "at": "2026-12-16T07:56:15.505Z"
+      },
+      "threads": {
+        "ok": true,
+        "id": "18042908726850113",
+        "at": "2026-12-16T08:21:24.895Z"
+      }
+    },
+    "20261216-0134f2": {
+      "facebook": {
+        "ok": true,
+        "id": "1556087274606479_1636417668503116",
+        "at": "2026-12-16T11:01:57.923Z"
+      },
+      "threads": {
+        "ok": false,
+        "tries": 1,
+        "error": "400 {\"error\":{\"message\":\"Fatal\",\"code\":-1,\"type\":\"OAuthException\",\"error_subcode\":4279047,\"is_transient\":false,\"error_user_msg\":\"The post you're trying to publish has an invalid link attachment.\",\"error_user_title\":\"Invalid Link Attachment\",\"fbtrace_id\":"
+      }
+    },
+    "20261216-a6f8d7": {
+      "facebook": {
+        "ok": true,
+        "id": "1556087274606479_1636617148483168",
+        "at": "2026-12-16T14:24:28.337Z"
+      },
+      "threads": {
+        "ok": false,
+        "tries": 1,
+        "error": "400 {\"error\":{\"message\":\"Fatal\",\"code\":-1,\"type\":\"OAuthException\",\"error_subcode\":4279047,\"is_transient\":false,\"error_user_msg\":\"The post you're trying to publish has an invalid link attachment.\",\"error_user_title\":\"Invalid Link Attachment\",\"fbtrace_id\":"
+      }
+    },
+    "20261216-e57bff": {
+      "facebook": {
+        "ok": true,
+        "id": "1556087274606479_1636717225139827",
+        "at": "2026-12-16T16:13:04.620Z"
+      },
+      "threads": {
+        "ok": false,
+        "tries": 1,
+        "error": "400 {\"error\":{\"message\":\"Fatal\",\"code\":-1,\"type\":\"OAuthException\",\"error_subcode\":4279047,\"is_transient\":false,\"error_user_msg\":\"The post you're trying to publish has an invalid link attachment.\",\"error_user_title\":\"Invalid Link Attachment\",\"fbtrace_id\":"
+      }
+    },
+    "20261216-2052ed": {
+      "facebook": {
+        "ok": true,
+        "id": "1556087274606479_1636741328470750",
+        "at": "2026-12-16T16:41:32.801Z"
+      },
+      "threads": {
+        "ok": true,
+        "id": "18122762591009159",
+        "at": "2026-12-16T16:41:46.583Z"
+      }
+    },
+    "20261216-b33ca1": {
+      "facebook": {
+        "ok": true,
+        "id": "1556087274606479_1636812851796931",
+        "at": "2026-12-16T18:08:05.687Z"
+      },
+      "threads": {
+        "ok": true,
+        "id": "18172313500529094",
+        "at": "2026-12-16T18:08:20.890Z"
+      }
+    },
+    "20261216-c7ce7c": {
+      "facebook": {
+        "ok": true,
+        "id": "1556087274606479_1636870505124499",
+        "at": "2026-12-16T19:06:28.192Z"
+      },
+      "threads": {
+        "ok": true,
+        "id": "18050272298640418",
+        "at": "2026-12-16T19:06:43.876Z"
+      }
+    },
+    "20261216-5fc5b8": {
+      "facebook": {
+        "ok": true,
+        "id": "1556087274606479_1637245501753666",
+        "at": "2026-12-17T03:28:24.174Z"
+      }
+    },
+    "20261216-01a407": {
+      "facebook": {
+        "ok": true,
+        "id": "1556087274606479_1636896768455206",
+        "at": "2026-12-16T19:35:22.628Z"
+      },
+      "threads": {
+        "ok": true,
+        "id": "18145271104723387",
+        "at": "2026-12-16T19:35:37.553Z"
+      }
+    },
+    "20261216-614bde": {
+      "facebook": {
+        "ok": true,
+        "id": "1556087274606479_1636934315118118",
+        "at": "2026-12-16T20:23:35.737Z"
+      },
+      "threads": {
+        "ok": false,
+        "tries": 1,
+        "error": "400 {\"error\":{\"message\":\"Fatal\",\"code\":-1,\"type\":\"OAuthException\",\"error_subcode\":4279047,\"is_transient\":false,\"error_user_msg\":\"The post you're trying to publish has an invalid link attachment.\",\"error_user_title\":\"Invalid Link Attachment\",\"fbtrace_id\":"
+      }
+    },
+    "20261216-f96a4c": {
+      "facebook": {
+        "ok": true,
+        "id": "1556087274606479_1636969891781227",
+        "at": "2026-12-16T21:09:26.580Z"
+      },
+      "threads": {
+        "ok": true,
+        "id": "18151277935600380",
+        "at": "2026-12-16T21:09:41.593Z"
+      }
+    },
+    "20261216-4cd6a8": {
+      "facebook": {
+        "ok": true,
+        "id": "1556087274606479_1637018118443071",
+        "at": "2026-12-16T22:13:00.353Z"
+      },
+      "threads": {
+        "ok": true,
+        "id": "18119746574140204",
+        "at": "2026-12-17T03:28:19.141Z"
+      }
+    },
+    "20261216-34be72": {
+      "facebook": {
+        "ok": true,
+        "id": "1556087274606479_1637185575092992",
+        "at": "2026-12-17T02:13:27.485Z"
+      }
+    },
+    "20261216-01b0d9": {
+      "threads": {
+        "ok": true,
+        "id": "18106566044454810",
+        "at": "2026-12-17T02:13:23.534Z"
+      },
+      "facebook": {
+        "ok": true,
+        "id": "1556087274606479_1637087255102824",
+        "at": "2026-12-16T23:54:33.114Z"
+      }
+    },
+    "20261216-aee8cd": {
+      "facebook": {
+        "ok": true,
+        "id": "1556087274606479_1637051171773099",
+        "at": "2026-12-16T23:03:53.109Z"
+      },
+      "threads": {
+        "ok": true,
+        "id": "18102659321662526",
+        "at": "2026-12-16T23:54:27.792Z"
+      }
+    },
+    "20261216-886b63": {
+      "threads": {
+        "ok": true,
+        "id": "18131175181933747",
+        "at": "2026-12-16T23:26:18.864Z"
+      },
+      "facebook": {
+        "ok": true,
+        "id": "1556087274606479_1637068868437996",
+        "at": "2026-12-16T23:29:05.258Z"
+      }
+    },
+    "20261217-62ce3a": {
+      "facebook": {
+        "ok": true,
+        "id": "1556087274606479_1637566608388222",
+        "at": "2026-12-17T10:22:37.321Z"
+      },
+      "threads": {
+        "ok": true,
+        "id": "18355227493251618",
+        "at": "2026-12-17T10:22:54.010Z"
+      }
+    },
+    "20261217-5411d3": {
+      "facebook": {
+        "ok": true,
+        "id": "1556087274606479_1637619318382951",
+        "at": "2026-12-17T11:31:19.664Z"
+      },
+      "threads": {
+        "ok": true,
+        "id": "18440177971148255",
+        "at": "2026-12-17T11:57:18.042Z"
+      }
+    },
+    "20261217-c25c7c": {
+      "facebook": {
+        "ok": true,
+        "id": "1556087274606479_1637641835047366",
+        "at": "2026-12-17T11:57:24.574Z"
+      }
+    },
+    "20261217-8894e9": {
+      "facebook": {
+        "ok": true,
+        "id": "1556087274606479_1637693488375534",
+        "at": "2026-12-17T12:51:04.854Z"
+      }
+    },
+    "20261217-11f223": {
+      "facebook": {
+        "ok": true,
+        "id": "1556087274606479_1637667441711472",
+        "at": "2026-12-17T12:23:08.668Z"
+      },
+      "threads": {
+        "ok": true,
+        "id": "17982668727174095",
+        "at": "2026-12-17T12:50:59.493Z"
+      }
+    },
+    "20261217-31d18a": {
+      "facebook": {
+        "ok": true,
+        "id": "1556087274606479_1637725621705654",
+        "at": "2026-12-17T13:17:13.956Z"
+      },
+      "threads": {
+        "ok": false,
+        "tries": 1,
+        "error": "400 {\"error\":{\"message\":\"Fatal\",\"code\":-1,\"type\":\"OAuthException\",\"error_subcode\":4279047,\"is_transient\":false,\"error_user_msg\":\"The post you're trying to publish has an invalid link attachment.\",\"error_user_title\":\"Invalid Link Attachment\",\"fbtrace_id\":"
+      }
+    },
+    "20261217-056074": {
+      "facebook": {
+        "ok": true,
+        "id": "1556087274606479_1637784041699812",
+        "at": "2026-12-17T14:07:36.110Z"
+      },
+      "threads": {
+        "ok": false,
+        "tries": 1,
+        "error": "400 {\"error\":{\"message\":\"Fatal\",\"code\":-1,\"type\":\"OAuthException\",\"error_subcode\":4279047,\"is_transient\":false,\"error_user_msg\":\"The post you're trying to publish has an invalid link attachment.\",\"error_user_title\":\"Invalid Link Attachment\",\"fbtrace_id\":"
+      }
+    },
+    "20261217-ada88a": {
+      "facebook": {
+        "ok": true,
+        "id": "1556087274606479_1637865381691678",
+        "at": "2026-12-17T15:28:54.816Z"
+      },
+      "threads": {
+        "ok": true,
+        "id": "18088466918381055",
+        "at": "2026-12-17T15:33:07.304Z"
+      }
+    },
+    "20261217-92e547": {
+      "facebook": {
+        "ok": true,
+        "id": "1556087274606479_1637890158355867",
+        "at": "2026-12-17T15:54:04.690Z"
+      }
+    },
+    "20261217-2b2f7e": {},
+    "20261217-fbcc21": {
+      "threads": {
+        "ok": false,
+        "tries": 1,
+        "error": "400 {\"error\":{\"message\":\"Fatal\",\"code\":-1,\"type\":\"OAuthException\",\"error_subcode\":4279047,\"is_transient\":false,\"error_user_msg\":\"The post you're trying to publish has an invalid link attachment.\",\"error_user_title\":\"Invalid Link Attachment\",\"fbtrace_id\":"
+      },
+      "facebook": {
+        "ok": true,
+        "id": "1556087274606479_1637943945017155",
+        "at": "2026-12-17T16:53:08.433Z"
+      }
+    },
+    "20261217-22c904": {
+      "facebook": {
+        "ok": true,
+        "id": "1556087274606479_1637917201686496",
+        "at": "2026-12-17T16:22:22.708Z"
+      },
+      "threads": {
+        "ok": true,
+        "id": "17959724991289634",
+        "at": "2026-12-17T16:53:03.917Z"
+      }
+    },
+    "20261217-7cbe3d": {
+      "facebook": {
+        "ok": true,
+        "id": "1556087274606479_1638133484998201",
+        "at": "2026-12-17T21:01:44.670Z"
+      },
+      "threads": {
+        "ok": true,
+        "id": "17996573049095707",
+        "at": "2026-12-17T21:02:01.605Z"
+      }
+    },
+    "20261217-b9940d": {},
+    "20261217-df80a3": {},
+    "20261217-5ec3dd": {},
+    "20261217-aaae9c": {},
+    "20261217-a2f4a1": {},
+    "20261217-4211d6": {},
+    "20261218-ca8482": {
+      "facebook": {
+        "ok": true,
+        "id": "1556087274606479_1638289421649274",
+        "at": "2026-12-18T00:30:43.476Z"
+      },
+      "threads": {
+        "ok": false,
+        "tries": 1,
+        "error": "400 {\"error\":{\"message\":\"Fatal\",\"code\":-1,\"type\":\"OAuthException\",\"error_subcode\":4279047,\"is_transient\":false,\"error_user_msg\":\"The post you're trying to publish has an invalid link attachment.\",\"error_user_title\":\"Invalid Link Attachment\",\"fbtrace_id\":"
+      }
+    },
+    "20261217-0af70b": {},
+    "20261217-0dbbb1": {},
+    "20261218-dbd84a": {
+      "facebook": {
+        "ok": true,
+        "id": "1556087274606479_1638510974960452",
+        "at": "2026-12-18T05:54:53.165Z"
+      },
+      "threads": {
+        "ok": false,
+        "tries": 1,
+        "error": "400 {\"error\":{\"message\":\"Fatal\",\"code\":-1,\"type\":\"OAuthException\",\"error_subcode\":4279047,\"is_transient\":false,\"error_user_msg\":\"The post you're trying to publish has an invalid link attachment.\",\"error_user_title\":\"Invalid Link Attachment\",\"fbtrace_id\":"
+      }
+    },
+    "20261218-0787ca": {},
+    "20261218-b217e1": {
+      "facebook": {
+        "ok": true,
+        "id": "1556087274606479_1638829361595280",
+        "at": "2026-12-18T12:22:20.899Z"
+      },
+      "threads": {
+        "ok": false,
+        "tries": 1,
+        "error": "400 {\"error\":{\"message\":\"Fatal\",\"code\":-1,\"type\":\"OAuthException\",\"error_subcode\":4279047,\"is_transient\":false,\"error_user_msg\":\"The post you're trying to publish has an invalid link attachment.\",\"error_user_title\":\"Invalid Link Attachment\",\"fbtrace_id\":"
+      }
+    },
+    "20261218-957ef1": {},
+    "20261218-1a5456": {},
+    "20261218-a542e3": {},
+    "20261218-990296": {
+      "facebook": {
+        "ok": true,
+        "id": "1556087274606479_1639166018228281",
+        "at": "2026-12-18T17:49:52.735Z"
+      },
+      "threads": {
+        "ok": true,
+        "id": "18162571786518703",
+        "at": "2026-12-18T17:50:07.837Z"
+      }
+    },
+    "20261218-d34a13": {},
+    "20261218-db0c9b": {},
+    "20261218-dbf193": {},
+    "20261218-562dd3": {},
+    "20261218-b527ba": {},
+    "20261218-fb8099": {},
+    "20261218-dfaea6": {},
+    "20261218-a78be3": {},
+    "20261218-410093": {
+      "facebook": {
+        "ok": true,
+        "id": "1556087274606479_1639317701546446",
+        "at": "2026-12-18T21:27:04.363Z"
+      },
+      "threads": {
+        "ok": true,
+        "id": "18114566741278323",
+        "at": "2026-12-18T21:27:21.071Z"
+      }
+    },
+    "20261218-554e99": {},
+    "20261218-749918": {},
+    "20261218-d8558c": {},
+    "20261218-9b871e": {
+      "facebook": {
+        "ok": true,
+        "id": "1556087274606479_1639467968198086",
+        "at": "2026-12-19T00:51:41.100Z"
+      },
+      "threads": {
+        "ok": true,
+        "id": "17962384464319050",
+        "at": "2026-12-19T00:51:56.176Z"
+      }
+    },
+    "20261218-ecce77": {},
+    "20261219-4f6fcc": {
+      "facebook": {
+        "ok": true,
+        "id": "1556087274606479_1639709414840608",
+        "at": "2026-12-19T06:00:34.513Z"
+      },
+      "threads": {
+        "ok": false,
+        "tries": 1,
+        "error": "400 {\"error\":{\"message\":\"Fatal\",\"code\":-1,\"type\":\"OAuthException\",\"error_subcode\":4279047,\"is_transient\":false,\"error_user_msg\":\"The post you're trying to publish has an invalid link attachment.\",\"error_user_title\":\"Invalid Link Attachment\",\"fbtrace_id\":"
+      }
+    },
+    "20261219-d87bff": {
+      "facebook": {
+        "ok": true,
+        "id": "1556087274606479_1639974304814119",
+        "at": "2026-12-19T11:56:30.320Z"
+      },
+      "threads": {
+        "ok": false,
+        "tries": 1,
+        "error": "400 {\"error\":{\"message\":\"Fatal\",\"code\":-1,\"type\":\"OAuthException\",\"error_subcode\":4279047,\"is_transient\":false,\"error_user_msg\":\"The post you're trying to publish has an invalid link attachment.\",\"error_user_title\":\"Invalid Link Attachment\",\"fbtrace_id\":"
+      }
+    },
+    "20261219-e8da5e": {},
+    "20261219-1ff4f4": {},
+    "20261219-f9f2d3": {},
+    "20261219-97379c": {},
+    "20261219-40124a": {},
+    "20261219-cd629d": {
+      "facebook": {
+        "ok": true,
+        "id": "1556087274606479_1640250681453148",
+        "at": "2026-12-19T16:54:52.015Z"
+      },
+      "threads": {
+        "ok": true,
+        "id": "18155551033658147",
+        "at": "2026-12-19T16:55:05.928Z"
+      }
+    },
+    "20261219-456a0a": {},
+    "20261219-90f6c0": {},
+    "20261219-2316b2": {},
+    "20261219-dd0aa3": {
+      "facebook": {
+        "ok": true,
+        "id": "1556087274606479_1640404178104465",
+        "at": "2026-12-19T20:09:14.120Z"
+      },
+      "threads": {
+        "ok": true,
+        "id": "18131247190925673",
+        "at": "2026-12-19T20:09:31.232Z"
+      }
+    }
+  },
+  "last": {
+    "facebook": "2026-12-19T20:09:14.120Z",
+    "threads": "2026-12-19T20:09:31.232Z"
+  }
+}
