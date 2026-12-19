@@ -1,0 +1,43 @@
+# Newsroom photo research: saves recent posts (images + video) from official Instagram
+# accounts to the ig-scratch branch, with index.json (permalink, date, caption), so the
+# best original photo can be picked and credited to the account.
+name: IG posts
+
+on:
+  workflow_dispatch:
+    inputs:
+      handles:
+        description: Instagram usernames, space-separated
+        type: string
+        required: true
+      since:
+        description: Only posts from this date on (YYYY-MM-DD), optional
+        type: string
+        default: ''
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+      IG_USER_ID: ${{ secrets.IG_USER_ID || '17841402010188718' }}
+      HANDLES: ${{ inputs.handles }}
+      SINCE: ${{ inputs.since }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Fetch posts
+        run: node automation/ig-posts.mjs ig-out $HANDLES
+      - name: Keep them on a scratch branch (ig-scratch), replaced each run
+        run: |
+          cd ig-out
+          git init -q -b ig-scratch
+          git -c user.name=TalkGlitz -c user.email=newsroom@talkglitz.media add -A
+          git -c user.name=TalkGlitz -c user.email=newsroom@talkglitz.media commit -qm "instagram posts for photo research"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" ig-scratch
