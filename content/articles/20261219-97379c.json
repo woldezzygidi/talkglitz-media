@@ -64,15 +64,14 @@
     }
   ],
   "photo": {
-    "src": "/news/media/omah-lay-2023.webp",
-    "width": 1280,
-    "height": 1600,
-    "who": "Omah Lay performing in 2023",
-    "by": "Warner Records",
-    "kind": "commons",
-    "licence": "CC BY-SA 4.0",
-    "origin": "https://commons.wikimedia.org/wiki/File:Omah_Lay_performing_in_2023.jpg",
-    "shows": "Omah Lay singing into a microphone on stage in a black and grey long-sleeve top"
+    "src": "/news/media/toye-omah-lay-mokole-artwork.webp",
+    "width": 1172,
+    "height": 1172,
+    "who": "The artwork for Toyé and Omah Lay's \"Mokole\"",
+    "by": "Toyé and Omah Lay, \"Mokole\" single artwork",
+    "kind": "promo",
+    "origin": "https://x.com/AlbumTalksHQ/status/2134198234117722345",
+    "shows": "Illustrated cover art reading 'Mokole, starring Toyé, Omah Lay'"
   },
   "embeds": [
     "https://x.com/ThisToye/status/2133978711498072525",
