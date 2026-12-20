@@ -42,14 +42,14 @@
     }
   ],
   "photo": {
-    "src": "/news/media/emeka-ike-the-exchange-femi-soneye.webp",
-    "width": 1956,
-    "height": 1170,
-    "who": "Emeka Ike (left) on The Exchange with Femi Soneye (centre)",
-    "by": "The Exchange with Femi Soneye",
-    "kind": "still",
-    "origin": "https://x.com/ExchangeWithFS/status/2134527447987311029",
-    "shows": "Emeka Ike in a beige kaftan talking on The Exchange set, with host Femi Soneye in a cap and a co-host in a navy suit, under the show's logo"
+    "src": "/news/media/emeka-ike-instagram-beige-jacket.webp",
+    "width": 900,
+    "height": 1100,
+    "who": "Emeka Ike, in a photo shared on his Instagram",
+    "by": "Emeka Ike / Instagram (with OOMA TV)",
+    "kind": "social",
+    "origin": "https://www.instagram.com/emekaikeofficial/p/DWMmCwrjogF/",
+    "shows": "Emeka Ike in sunglasses, a beige zip jacket and a dark shirt, on a staircase"
   },
   "embeds": [
     "https://x.com/realthehope/status/2134677230030889407"
@@ -73,7 +73,7 @@
   ],
   "words": 280,
   "publishedAt": "2026-12-20T21:20:25Z",
-  "updatedAt": "2026-12-20T21:20:25Z",
+  "updatedAt": "2026-12-20T21:59:02Z",
   "social": {
     "x": "Emeka Ike says the late Olu Jacobs told him he was swallowing the last letters of his words — when he was already a big star.\n\n\"I won't be where I am today\" 🙏🏾",
     "facebook": "Emeka Ike says Olu Jacobs once told him he was burying the last two letters of his words, at the height of his fame 🎬\n\n\"I didn't take it personally.\" The late veteran coached him on set until it became his strength. Watch 👇",
@@ -81,6 +81,6 @@
     "linkedin": "On The Exchange with Femi Soneye, Emeka Ike credited the late Olu Jacobs with correcting his diction at the height of his fame, telling him he was swallowing the last letters of his words, and coaching him on set. \"If I wasn't careful enough to understand that, I won't be where I am today,\" he said."
   },
   "checks": {
-    "factCheck": "Clip from The Exchange with Femi Soneye (show logo; full episode posted by @ExchangeWithFS Sun 20 Dec 05:52 UTC, YouTube GSByOpFyAyo). Audio via whisper tiny + realthehope's burned-in subtitles agree on: 'the late uncle' (Olu Jacobs), 'still permanent', 'don't pronounce the last 2 letters of your words properly', 'bury the last 2 letters in your rush to say the next thing', 'If I wasn't careful enough to understand that, I won't be where I am today', 'I didn't take it personally', 'voice lectures... training', 'anytime we met on set, he continued', 'something about that training that I need to know. Then I took it seriously', 'That became a strength', 'as an engineer... case study'. carter8f quote card ('biggest artiste in Nigeria', 'vowel lessons') embellished - not quoted. Olu Jacobs d. 16 Sep 2026 aged 84 (ThisDay, Sahara Reporters, Tribune etc). Ike wept at news (blogs, Sep 17) and attended Night of Tributes (Instablog9ja event coverage 1 Oct). Political parts of the episode skipped (off-beat). Photo: sharpest no-subtitle wide frame from the 2066x1170 show footage (no IG photo of Ike sharp enough without overlays)."
+    "factCheck": "Clip from The Exchange with Femi Soneye (show logo; full episode posted by @ExchangeWithFS Sun 20 Dec 05:52 UTC, YouTube GSByOpFyAyo). Audio via whisper tiny + realthehope's burned-in subtitles agree on: 'the late uncle' (Olu Jacobs), 'still permanent', 'don't pronounce the last 2 letters of your words properly', 'bury the last 2 letters in your rush to say the next thing', 'If I wasn't careful enough to understand that, I won't be where I am today', 'I didn't take it personally', 'voice lectures... training', 'anytime we met on set, he continued', 'something about that training that I need to know. Then I took it seriously', 'That became a strength', 'as an engineer... case study'. carter8f quote card ('biggest artiste in Nigeria', 'vowel lessons') embellished - not quoted. Olu Jacobs d. 16 Sep 2026 aged 84 (ThisDay, Sahara Reporters, Tribune etc). Ike wept at news (blogs, Sep 17) and attended Night of Tributes (Instablog9ja event coverage 1 Oct). Political parts of the episode skipped (off-beat). Photo: Emeka Ike's IG collab post DWMmCwrjogF (birthday, March 2026, with oometv247), sharp 900x1100 capture; replaced the show frame per USER 21:54 ('No blurry or low quality photos')."
   }
 }
