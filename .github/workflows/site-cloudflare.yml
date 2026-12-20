@@ -19,6 +19,7 @@ concurrency:
 
 permissions:
   contents: read
+  actions: write
 
 jobs:
   publish:
@@ -139,3 +140,11 @@ jobs:
             console.log(JSON.stringify(["https://talkglitz.media/",...list]));')
           jq -n --argjson u "$urls" '{host:"talkglitz.media", key:"ad1017fe3332da98ec4c525b3624d7c8", keyLocation:"https://talkglitz.media/ad1017fe3332da98ec4c525b3624d7c8.txt", urlList:$u}' \
             | curl -sS -o /dev/null -w "IndexNow: %{http_code}\n" -X POST https://api.indexnow.org/indexnow -H 'Content-Type: application/json; charset=utf-8' -d @-
+
+      # Start the social share straight away; GitHub's cron for it can lag by hours.
+      - name: Share new stories on social
+        if: success()
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run social-share.yml --repo "${{ github.repository }}" --ref main

@@ -1,10 +1,15 @@
 name: Social share
 
-# Shares each new story to X, Facebook, Threads, LinkedIn and Pinterest about
-# 10 minutes after it is published. Networks without credentials are skipped.
+# Shares each new story to X, Facebook, Threads, LinkedIn and Pinterest a few
+# minutes after it is published. Networks without credentials are skipped.
+#
+# GitHub only runs the cron every few hours in practice, so the site deploy
+# starts this workflow straight after each publish, and while stories are
+# still waiting this run keeps going (and hands over to a fresh run) instead
+# of leaving them for the next cron. The cron stays as a safety net.
 on:
   schedule:
-    - cron: '*/10 * * * *'
+    - cron: '7,37 * * * *'
   workflow_dispatch:
     inputs:
       dry_run:
@@ -17,11 +22,12 @@ concurrency:
 
 permissions:
   contents: write
+  actions: write
 
 jobs:
   share:
     runs-on: ubuntu-24.04
-    timeout-minutes: 8
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v5
         with:
@@ -40,7 +46,8 @@ jobs:
           # Share the rest of today's stories too, one per network every 25 minutes.
           SHARE_SINCE: '2026-12-14T00:00:00Z'
           SHARE_WINDOW_HOURS: '20'
-          SHARE_SPACING_MIN: '25'
+          SHARE_SPACING_MIN: '15'
+          SHARE_DELAY_MIN: '5'
           SITE_URL: https://talkglitz.media
           X_API_KEY: ${{ secrets.X_API_KEY }}
           X_API_SECRET: ${{ secrets.X_API_SECRET }}
@@ -60,13 +67,29 @@ jobs:
           PINTEREST_REFRESH_TOKEN: ${{ secrets.PINTEREST_REFRESH_TOKEN }}
           PINTEREST_APP_ID: ${{ secrets.PINTEREST_APP_ID }}
           PINTEREST_APP_SECRET: ${{ secrets.PINTEREST_APP_SECRET }}
-        run: node social/share.mjs
-      - name: Save state
-        if: always()
+          GH_TOKEN: ${{ github.token }}
         run: |
-          set -e
-          mkdir -p /tmp/st && cp social-state.json /tmp/st/
-          cd /tmp/st && git init -q && git checkout -q -b social-state
-          git config user.name "TalkGlitz Social Bot" && git config user.email "noreply@talkglitz.media"
-          git add social-state.json && git commit -qm "social state $(date -u +%FT%TZ)"
-          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" social-state
+          save() {
+            rm -rf /tmp/st && mkdir -p /tmp/st && cp social-state.json /tmp/st/
+            ( cd /tmp/st && git init -q && git checkout -q -b social-state \
+              && git config user.name "TalkGlitz Social Bot" && git config user.email "noreply@talkglitz.media" \
+              && git add social-state.json && git commit -qm "social state $(date -u +%FT%TZ)" \
+              && git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}" social-state )
+          }
+          stop=$((SECONDS + 45 * 60))
+          while :; do
+            : > /tmp/out
+            GITHUB_OUTPUT=/tmp/out node social/share.mjs || true
+            [ "$DRY_RUN" = 1 ] && break
+            save
+            waiting=$(sed -n 's/^waiting=//p' /tmp/out); wait=$(sed -n 's/^wait=//p' /tmp/out)
+            [ "${waiting:-0}" -gt 0 ] || break
+            if [ $((SECONDS + ${wait:-900})) -gt $stop ]; then
+              # Hand over to a fresh run rather than hitting the job time limit.
+              sleep $(( ${wait:-900} > 1500 ? 1500 : ${wait:-900} ))
+              gh workflow run social-share.yml --repo "${{ github.repository }}" --ref main
+              break
+            fi
+            sleep "${wait:-900}"
+            git pull -q --ff-only origin main 2>/dev/null || true
+          done

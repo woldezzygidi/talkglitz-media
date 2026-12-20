@@ -47,7 +47,7 @@ const networks = {
 const articles = readdirSync(ARTICLES)
   .filter((f) => f.endsWith('.json'))
   .map((f) => JSON.parse(readFileSync(join(ARTICLES, f), 'utf8')))
-  .filter((a) => a.slug && a.publishedAt)
+  .filter((a) => a.slug && a.publishedAt && !a.noSocial)
   .filter((a) => {
     const t = Date.parse(a.publishedAt);
     return t >= Date.parse(state.since) && t <= now - DELAY_MIN * 60_000 && t >= now - WINDOW_H * 3_600_000;
@@ -64,6 +64,8 @@ for (const a of articles) {
   const pending = Object.entries(networks).filter(([n, fn]) => fn && !(rec[n]?.ok && rec[n]?.id !== 'dry-run') && (rec[n]?.tries || 0) < MAX_ATTEMPTS && done[n] < 1 && ready(n));
   if (!pending.length) continue;
   if (!DRY && !(await isLive(url))) {
+    rec.notLive = (rec.notLive || 0) + 1;
+    changed = true;
     console.log(`not live yet: ${url}`);
     continue;
   }
@@ -90,6 +92,25 @@ for (const [id, r] of Object.entries(state.posts)) {
 // A dry run never saves state, so it can't mark stories as shared.
 if (!DRY) writeFileSync(STATE, JSON.stringify(state, null, 2) + '\n');
 console.log(changed ? 'state updated' : 'nothing to share');
+
+// Tell the workflow whether anything is still waiting, and how long until the next
+// post can go out, so it can run again then instead of waiting hours for cron.
+{
+  const live = Object.entries(networks).filter(([, fn]) => fn).map(([n]) => n);
+  const waiting = readdirSync(ARTICLES)
+    .filter((f) => f.endsWith('.json'))
+    .map((f) => JSON.parse(readFileSync(join(ARTICLES, f), 'utf8')))
+    .filter((a) => a.slug && a.publishedAt && !a.noSocial && (state.posts[a.id]?.notLive || 0) < 12 && Date.parse(a.publishedAt) >= Date.parse(state.since) && Date.parse(a.publishedAt) >= now - WINDOW_H * 3_600_000)
+    .filter((a) => live.some((n) => { const r = state.posts[a.id]?.[n]; return !(r?.ok && r?.id !== 'dry-run') && (r?.tries || 0) < MAX_ATTEMPTS; }));
+  let waitS = 0;
+  if (waiting.length) {
+    const nextFree = Math.min(...live.map((n) => (state.last[n] ? Date.parse(state.last[n]) + SPACING_MIN * 60_000 : now)));
+    const nextRipe = Math.min(...waiting.map((a) => Date.parse(a.publishedAt) + DELAY_MIN * 60_000));
+    waitS = Math.max(60, Math.ceil((Math.max(nextFree, nextRipe) - now) / 1000) + 15);
+  }
+  console.log(`waiting: ${waiting.length} stor${waiting.length === 1 ? 'y' : 'ies'}${waiting.length ? `, next try in ${Math.round(waitS / 60)} min` : ''}`);
+  if (process.env.GITHUB_OUTPUT) writeFileSync(process.env.GITHUB_OUTPUT, `waiting=${waiting.length}\nwait=${waitS}\n`, { flag: 'a' });
+}
 console.log('networks:', Object.entries(networks).map(([n, f]) => `${n}=${f ? 'on' : 'off (no credentials)'}`).join(', '));
 
 // Dry run: check each connected account answers, without posting anything.
@@ -141,24 +162,48 @@ function photoUrl(a) {
   return /^https?:\/\//.test(src) ? src : `${SITE}${src.startsWith('/') ? '' : '/'}${src}`;
 }
 
-// Click-friendly copy: a category emoji, the headline, the dek as the teaser,
-// then a clear call to read on. Honest — no claims beyond the story itself.
+// Conversion-first captions. Hand-written copy for the network (article.social[net])
+// is the hook when present; otherwise the hook is built from the headline. The first
+// line is kept short (feeds cut long openers at "See more"), the dek is added as a
+// teaser only when it adds something, and every caption ends with one clear call to
+// action pointing at the link card. Honest — no claims beyond the story itself.
 function lead(a) {
   return `${EMOJI[a.category] || '🔥'} ${a.title}`;
 }
 
-function textFor(a, url, limit, { cta = '👉 Full story:', withUrl = true, tags = 2, net } = {}) {
+const CTA = {
+  facebook: '👇 Full story at the link below',
+  threads: '👉 Full story:',
+  linkedin: 'Read the full story ↓',
+  pinterest: 'Tap through for the full story.',
+};
+
+function firstSentence(t = '') {
+  const m = /^(.+?[.!?])(\s|$)/.exec(t.trim());
+  return (m ? m[1] : t).trim();
+}
+
+function caption(a, net, { url = '', limit = 2000, tags = 2 } = {}) {
   const tagText = hashtags(a, tags).join(' ');
-  // Hand-written copy for this network (article.social[net]) wins when present.
-  const own = net && a.social?.[net];
+  const own = (a.social?.[net] || '').trim();
+  let body;
   if (own) {
-    const tail = `${withUrl ? `\n\n${url}` : ''}${tagText ? `\n\n${tagText}` : ''}`;
-    return (own.length + tail.length > limit ? own.slice(0, limit - tail.length - 1) + '…' : own) + tail;
+    body = own;
+  } else {
+    // No hand-written copy: emoji + headline, then the dek's first sentence as a teaser.
+    body = lead(a);
+    const tease = firstSentence(a.dek);
+    if (tease && !a.title.toLowerCase().includes(tease.toLowerCase().slice(0, 40))) body += `\n\n${tease}`;
   }
-  const tail = `\n\n${cta}${withUrl ? ` ${url}` : ''}${tagText ? `\n\n${tagText}` : ''}`;
-  let body = lead(a);
-  if (a.dek && body.length + a.dek.length + 2 + tail.length <= limit) body += `\n\n${a.dek}`;
+  // One call to action, unless the copy already points at the link.
+  const cta = /👇|👉|↓|full story|read more/i.test(body) ? '' : CTA[net] || '';
+  const tail = `${cta ? `\n\n${cta}` : ''}${url ? `${cta.endsWith(':') ? ' ' : '\n\n'}${url}` : ''}${tagText ? `\n\n${tagText}` : ''}`;
+  if (body.length + tail.length > limit) body = body.slice(0, Math.max(0, limit - tail.length - 1)).replace(/\s+\S*$/, '') + '…';
   return body + tail;
+}
+
+function textFor(a, url, limit, { withUrl = true, tags = 2, net } = {}) {
+  return caption(a, net, { url: withUrl ? url : '', limit, tags });
 }
 
 async function json(res) {
@@ -206,7 +251,7 @@ function oauth1(method, url) {
 // Facebook Page — Graph API link post.
 async function postFacebook(a, url) {
   const v = env('FB_GRAPH_VERSION') || 'v27.0';
-  const body = new URLSearchParams({ message: textFor(a, url, 2000, { cta: '👇 Read the full story', withUrl: false, net: 'facebook' }), link: url, access_token: env('FB_PAGE_TOKEN') });
+  const body = new URLSearchParams({ message: textFor(a, url, 2000, { withUrl: false, net: 'facebook' }), link: url, access_token: env('FB_PAGE_TOKEN') });
   const res = await fetch(`https://graph.facebook.com/${v}/${env('FB_PAGE_ID')}/feed`, { method: 'POST', body });
   return (await json(res)).id;
 }
@@ -236,7 +281,7 @@ async function postLinkedIn(a, url) {
     },
     body: JSON.stringify({
       author: `urn:li:organization:${env('LINKEDIN_ORG_ID')}`,
-      commentary: textFor(a, url, 2900, { cta: 'Read the full story:', withUrl: false, tags: 3, net: 'linkedin' }).replace(/[(){}\[\]<>@|~_*#]/g, (c) => '\\' + c),
+      commentary: textFor(a, url, 2900, { withUrl: false, tags: 3, net: 'linkedin' }).replace(/[(){}\[\]<>@|~_*#]/g, (c) => '\\' + c),
       visibility: 'PUBLIC',
       distribution: { feedDistribution: 'MAIN_FEED', targetEntities: [], thirdPartyDistributionChannels: [] },
       content: { article: { source: url, title: a.title.slice(0, 200), description: (a.dek || '').slice(0, 250) } },
@@ -270,7 +315,7 @@ async function postPinterest(a, url) {
     body: JSON.stringify({
       board_id: env('PINTEREST_BOARD_ID'),
       title: a.title.slice(0, 100),
-      description: [a.dek || '', hashtags(a, 5).join(' ')].filter(Boolean).join('\n\n').slice(0, 500),
+      description: caption(a, 'pinterest', { limit: 500, tags: 5 }),
       link: url,
       alt_text: (a.photo?.who || a.title).slice(0, 500),
       media_source: { source_type: 'image_url', url: img },
@@ -283,12 +328,21 @@ async function postPinterest(a, url) {
 async function postThreads(a, url) {
   // THREADS_USER_ID is optional: the token's own account ('me') is used by default.
   const base = `https://graph.threads.net/v1.0/${env('THREADS_USER_ID') || 'me'}`;
-  const text = textFor(a, url, 500, { cta: '👉 Full story:', net: 'threads', tags: 1 });
-  const create = await fetch(`${base}/threads`, {
+  const text = textFor(a, url, 500, { net: 'threads', tags: 1 });
+  const make = (extra) => fetch(`${base}/threads`, {
     method: 'POST',
-    body: new URLSearchParams({ media_type: 'TEXT', text, link_attachment: url, access_token: env('THREADS_TOKEN') }),
+    body: new URLSearchParams({ media_type: 'TEXT', text, ...extra, access_token: env('THREADS_TOKEN') }),
   });
-  const { id } = await json(create);
+  // Threads sometimes refuses the link card ("Invalid Link Attachment") when its
+  // crawler can't read the page in time. The link is in the text too, so post
+  // without the card rather than dropping the story.
+  let id;
+  try {
+    ({ id } = await json(await make({ link_attachment: url })));
+  } catch (e) {
+    if (!/link attachment|4279047/i.test(String(e.message || e))) throw e;
+    ({ id } = await json(await make({})));
+  }
   // Meta recommends a short pause before publishing a container.
   await new Promise((r) => setTimeout(r, 5000));
   const pub = await fetch(`${base}/threads_publish`, {
