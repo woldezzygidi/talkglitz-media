@@ -22,6 +22,12 @@ const PER_RUN = Number(process.env.SHARE_PER_RUN || 4); // per network, to avoid
 const MAX_ATTEMPTS = 5;
 const DRY = process.env.DRY_RUN === '1';
 const EMOJI = { Music: '🎶', Nollywood: '🎬', Celebrity: '✨', Sport: '⚽', Style: '👗', Business: '💼', Culture: '🌍', 'Reality TV': '📺' };
+const CTA = {
+  facebook: '👇 Full story at the link below',
+  threads: '👉 Full story:',
+  linkedin: 'Read the full story ↓',
+  pinterest: 'Tap through for the full story.',
+};
 const env = (k) => (process.env[k] || '').trim();
 
 const now = Date.now();
@@ -171,12 +177,6 @@ function lead(a) {
   return `${EMOJI[a.category] || '🔥'} ${a.title}`;
 }
 
-const CTA = {
-  facebook: '👇 Full story at the link below',
-  threads: '👉 Full story:',
-  linkedin: 'Read the full story ↓',
-  pinterest: 'Tap through for the full story.',
-};
 
 function firstSentence(t = '') {
   const m = /^(.+?[.!?])(\s|$)/.exec(t.trim());
