@@ -53,7 +53,7 @@ await Promise.all(Array.from({ length: 6 }, async () => {
     const { id, title, label, article } = queue.shift();
     const photo = article ? articlePhoto(id) : null;
     // The cache key includes the article's photo, so a new photo makes a new share picture.
-    const key = article ? `${id}-a3-${createHash('sha1').update(String(photo?.src ?? '')).digest('hex').slice(0, 8)}` : id;
+    const key = article ? `${id}-a4-${createHash('sha1').update(String(photo?.src ?? '')).digest('hex').slice(0, 8)}` : id;
     const cached = join(cacheDir, `${key}.jpg`);
     const target = join(out, 'api/share', id);
     if (existsSync(cached)) { copyFileSync(cached, target); reused++; continue; }
@@ -76,12 +76,23 @@ await Promise.all(Array.from({ length: 6 }, async () => {
             src = Buffer.from(await res.arrayBuffer());
           }
           const background = await sharp(src).rotate().resize(W, H, { fit: 'cover' }).blur(30).modulate({ brightness: 0.4 }).toBuffer();
+          // Signature collages (names ending -tg.webp / -tg2.webp) already carry the stripe and
+          // the talkglitz.media pill: place them at the top, whole, and add nothing on top.
+          const signed = /-tg\d*\.(webp|jpe?g|png)$/i.test(String(photo.src).split('?')[0]);
+          if (signed) {
+            const whole = await sharp(src).rotate().resize(W, H, { fit: 'inside' }).toBuffer({ resolveWithObject: true });
+            jpeg = await sharp(background)
+              .composite([{ input: whole.data, left: Math.round((W - whole.info.width) / 2), top: 0 }])
+              .jpeg({ quality: 86, mozjpeg: true })
+              .toBuffer();
+          } else {
           const front = await sharp(src).rotate().resize(W, H - 14, { fit: 'inside' }).toBuffer({ resolveWithObject: true });
           const stripe = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}"><rect x="0" y="0" width="300" height="14" fill="#1faa59"/><rect x="300" y="0" width="300" height="14" fill="#f5c400"/><rect x="600" y="0" width="300" height="14" fill="#e63946"/><rect x="900" y="0" width="300" height="14" fill="#3a86ff"/><rect x="${W - 262}" y="${H - 58}" rx="10" width="242" height="40" fill="#131313" fill-opacity="0.75"/><text x="${W - 141}" y="${H - 30}" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-weight="700" font-size="22" fill="#ffffff">talkglitz.media</text></svg>`);
           jpeg = await sharp(background)
             .composite([{ input: front.data, left: Math.round((W - front.info.width) / 2), top: 14 + Math.round((H - 14 - front.info.height) / 2) }, { input: stripe, left: 0, top: 0 }])
             .jpeg({ quality: 86, mozjpeg: true })
             .toBuffer();
+          }
         } else {
           jpeg = await sharp(Buffer.from(headlineCard(title, label))).jpeg({ quality: 88 }).toBuffer();
         }
