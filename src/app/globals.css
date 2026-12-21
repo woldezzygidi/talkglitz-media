@@ -521,6 +521,15 @@ button {
   padding-top: 2rem;
 }
 
+.latest__more {
+  margin-top: 1.5rem;
+  text-align: center;
+}
+
+.latest__more .btn {
+  border-color: var(--ink);
+}
+
 .section-title {
   margin-bottom: 1.5rem;
   padding-top: 1rem;

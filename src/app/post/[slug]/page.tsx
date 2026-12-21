@@ -14,7 +14,7 @@ import { pickAd } from '@/lib/ads';
 import { site } from '@/lib/config';
 import { formatCount } from '@/lib/format';
 import { getPost, getPosts, relatedPosts } from '@/lib/instagram';
-import { getArticles, topicSlugs } from '@/lib/articles';
+import { articleSummary, getArticles, topicSlugs } from '@/lib/articles';
 import { idFromSlug, toSummary } from '@/lib/transform';
 
 export const revalidate = 86400; // Posts don't change once published. Saves Vercel ISR writes.
@@ -98,6 +98,8 @@ export default async function PostPage({ params }: Params) {
   const related = relatedPosts(posts, post, 3);
   // Only topics with their own page are links (see topicSlugs).
   const topics = topicSlugs([...getArticles(), ...posts]);
+  // The five newest news stories, so old Instagram posts show the site is live and updated.
+  const latest = getArticles().slice(0, 5);
   const url = `${site.url}/post/${post.slug}`;
 
   const org = { '@type': 'NewsMediaOrganization', '@id': `${site.url}/#org`, name: site.legalName, url: site.url, logo: { '@type': 'ImageObject', url: `${site.url}/logo.webp` }, sameAs: [site.instagramUrl] };
@@ -208,6 +210,26 @@ export default async function PostPage({ params }: Params) {
           <AdCard ad={pickAd(post.id)} slot="post_end" layout="inline" />
         </div>
       </article>
+
+      {latest.length > 0 && (
+        <section className="latest wrap" aria-labelledby="latest-news-heading">
+          <h2 id="latest-news-heading" className="section-title">
+            Latest on TalkGlitz
+          </h2>
+          <ul className="feed feed--plain">
+            {latest.map((a) => (
+              <li key={a.id} className="feed__item">
+                <PostCard post={articleSummary(a)} />
+              </li>
+            ))}
+          </ul>
+          <p className="latest__more">
+            <Link href="/" className="btn">
+              See all the latest stories
+            </Link>
+          </p>
+        </section>
+      )}
 
       {(newer || older) && (
         <nav className="pager wrap" aria-label="More posts">

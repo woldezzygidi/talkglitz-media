@@ -85,6 +85,116 @@ function headersFor(key, status) {
   return h;
 }
 
+
+/* ── Latest stories strip ─────────────────────────────────────────────────
+ * Every archive page gets the five newest talkglitz.media stories at the top
+ * of <main>, so readers can see the site is live. The list comes from the
+ * main site's RSS feed, is kept for 10 minutes, and is added after the page
+ * is read from cache, so the "x min ago" times are always current. If the
+ * feed can't be read, pages are served exactly as before.
+ */
+const LATEST_KEY = 'https://archive.talkglitz.media/__latest-stories-v1';
+const LATEST_TTL = 600;
+
+const decode = (s) =>
+  s
+    .replace(/^<!\[CDATA\[|\]\]>$/g, '')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"')
+    .replace(/&apos;/g, "'")
+    .replace(/&#39;/g, "'")
+    .replace(/&amp;/g, '&');
+
+const htmlEsc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+
+/** The newest news stories in the main feed (Instagram items have no picture, so they're left out). Exported for tests. */
+export function parseFeed(xml, count = 5) {
+  const out = [];
+  for (const chunk of xml.split('<item>').slice(1)) {
+    const tag = (name) => {
+      const m = chunk.match(new RegExp(`<${name}>([\\s\\S]*?)</${name}>`));
+      return m ? decode(m[1].trim()) : '';
+    };
+    const link = tag('link');
+    if (!/^https:\/\/talkglitz\.media\/news\//.test(link)) continue;
+    const img = (chunk.match(/<media:content url="([^"]+)"/) || [])[1] || '';
+    const at = Date.parse(tag('pubDate'));
+    out.push({ title: tag('title'), link, category: tag('category'), image: decode(img), at: Number.isFinite(at) ? at : 0 });
+  }
+  return out.sort((a, b) => b.at - a.at).slice(0, count);
+}
+
+async function latestStories(ctx) {
+  const cache = caches.default;
+  const key = new Request(LATEST_KEY);
+  const hit = await cache.match(key);
+  if (hit) return hit.json();
+  let items = [];
+  try {
+    const res = await fetch(MAIN_FEED, { headers: { 'User-Agent': 'TalkGlitz-Archive/1.0' }, cf: { cacheTtl: 300 } });
+    if (res.ok) items = parseFeed(await res.text());
+  } catch {
+    items = [];
+  }
+  if (items.length) {
+    ctx.waitUntil(cache.put(key, new Response(JSON.stringify(items), { headers: { 'Content-Type': 'application/json', 'Cache-Control': `public, max-age=${LATEST_TTL}` } })));
+  }
+  return items;
+}
+
+/** "5 min ago", "3 h ago", "2 d ago". Exported for tests. */
+export function ago(at, now = Date.now()) {
+  const m = Math.max(0, Math.round((now - at) / 60000));
+  if (m < 1) return 'just now';
+  if (m < 60) return `${m} min ago`;
+  const h = Math.round(m / 60);
+  if (h < 24) return `${h} h ago`;
+  return `${Math.round(h / 24)} d ago`;
+}
+
+const LATEST_CSS = `.tg-latest{margin-top:1.25rem;margin-bottom:.5rem;padding:1rem 1.1rem 1.1rem;border:1px solid var(--line);border-top:4px solid var(--ink);border-radius:10px;background:var(--wash)}
+.tg-latest__head{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .9rem;margin-bottom:.8rem}
+.tg-latest__title{font-size:1.15rem;font-weight:800;font-stretch:80%;letter-spacing:-.01em}
+.tg-latest__live{display:inline-flex;align-items:center;gap:.4rem;font-size:.8rem;font-weight:700;color:var(--muted)}
+.tg-latest__live::before{content:"";width:.55rem;height:.55rem;border-radius:50%;background:var(--tv-green);box-shadow:0 0 0 3px color-mix(in srgb,var(--tv-green) 25%,transparent)}
+.tg-latest__all{margin-left:auto;font-size:.875rem;font-weight:700;text-decoration:none;color:var(--accent)}
+.tg-latest__all:hover{text-decoration:underline}
+.tg-latest__list{display:grid;gap:.75rem;margin:0;padding:0;list-style:none;grid-template-columns:1fr}
+.tg-latest__item a{display:grid;grid-template-columns:5.5rem 1fr;gap:.65rem;align-items:start;text-decoration:none;color:inherit}
+.tg-latest__item img{width:5.5rem;height:auto;aspect-ratio:1200/630;object-fit:cover;border-radius:6px;background:var(--line)}
+.tg-latest__item .t{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-size:.9rem;font-weight:700;line-height:1.3}
+.tg-latest__item a:hover .t{text-decoration:underline}
+.tg-latest__item .m{display:block;margin-top:.2rem;font-size:.75rem;color:var(--muted)}
+@media (min-width:40rem){.tg-latest__list{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:60rem){.tg-latest__list{grid-template-columns:repeat(5,1fr);gap:1rem}.tg-latest__item a{display:block}.tg-latest__item img{display:block;width:100%;margin-bottom:.5rem}}`;
+
+/** The strip's HTML, or '' when there's nothing to show. Exported for tests. */
+export function latestHtml(items, now = Date.now()) {
+  if (!items || !items.length) return '';
+  const li = items
+    .map(
+      (x) =>
+        `<li class="tg-latest__item"><a href="${htmlEsc(x.link)}">${x.image ? `<img src="${htmlEsc(x.image)}" alt="" width="88" height="46" loading="lazy" decoding="async">` : '<span></span>'}<span><span class="t">${htmlEsc(x.title)}</span><span class="m">${htmlEsc(x.category ? `${x.category} · ` : '')}${ago(x.at, now)}</span></span></a></li>`,
+    )
+    .join('');
+  return `<section class="tg-latest wrap" aria-labelledby="tg-latest-h"><style>${LATEST_CSS}</style><div class="tg-latest__head"><h2 class="tg-latest__title" id="tg-latest-h">Latest on talkglitz.media</h2><span class="tg-latest__live">Updated ${ago(items[0].at, now)}</span><a class="tg-latest__all" href="https://talkglitz.media/">See all stories &rarr;</a></div><ol class="tg-latest__list">${li}</ol></section>`;
+}
+
+async function withLatest(res, ctx) {
+  if (res.status !== 200 || !(res.headers.get('Content-Type') || '').startsWith('text/html')) return res;
+  const items = await latestStories(ctx).catch(() => []);
+  const strip = latestHtml(items);
+  if (!strip) return res;
+  return new HTMLRewriter()
+    .on('main#main', {
+      element(el) {
+        el.prepend(strip, { html: true });
+      },
+    })
+    .transform(res);
+}
+
 async function build(request, env) {
   const url = new URL(request.url);
   const to = redirectFor(url.pathname);
@@ -140,6 +250,7 @@ export default {
         res.headers.set('Location', loc + url.search);
       }
     }
-    return request.method === 'HEAD' ? new Response(null, res) : res;
+    if (request.method === 'HEAD') return new Response(null, res);
+    return withLatest(res, ctx);
   },
 };
