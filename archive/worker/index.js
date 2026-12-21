@@ -125,14 +125,16 @@ export function parseFeed(xml, count = 5) {
   return out.sort((a, b) => b.at - a.at).slice(0, count);
 }
 
-async function latestStories(ctx) {
+async function latestStories(env, ctx) {
   const cache = caches.default;
   const key = new Request(LATEST_KEY);
   const hit = await cache.match(key);
   if (hit) return hit.json();
   let items = [];
   try {
-    const res = await fetch(MAIN_FEED, { headers: { 'User-Agent': 'TalkGlitz-Archive/1.0' }, cf: { cacheTtl: 300 } });
+    const req = new Request(MAIN_FEED, { headers: { 'User-Agent': 'TalkGlitz-Archive/1.0' } });
+    // Through the service binding when there is one: a plain fetch() to another Worker on the same zone doesn't reach it.
+    const res = env && env.SITE ? await env.SITE.fetch(req) : await fetch(req);
     if (res.ok) items = parseFeed(await res.text());
   } catch {
     items = [];
@@ -181,9 +183,9 @@ export function latestHtml(items, now = Date.now()) {
   return `<section class="tg-latest wrap" aria-labelledby="tg-latest-h"><style>${LATEST_CSS}</style><div class="tg-latest__head"><h2 class="tg-latest__title" id="tg-latest-h">Latest on talkglitz.media</h2><span class="tg-latest__live">Updated ${ago(items[0].at, now)}</span><a class="tg-latest__all" href="https://talkglitz.media/">See all stories &rarr;</a></div><ol class="tg-latest__list">${li}</ol></section>`;
 }
 
-async function withLatest(res, ctx) {
+async function withLatest(res, env, ctx) {
   if (res.status !== 200 || !(res.headers.get('Content-Type') || '').startsWith('text/html')) return res;
-  const items = await latestStories(ctx).catch(() => []);
+  const items = await latestStories(env, ctx).catch(() => []);
   const strip = latestHtml(items);
   if (!strip) return res;
   return new HTMLRewriter()
@@ -251,6 +253,6 @@ export default {
       }
     }
     if (request.method === 'HEAD') return new Response(null, res);
-    return withLatest(res, ctx);
+    return withLatest(res, env, ctx);
   },
 };

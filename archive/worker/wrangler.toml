@@ -12,3 +12,10 @@ routes = [
 [[r2_buckets]]
 binding = "ARCHIVE"
 bucket_name = "talkglitz-archive"
+
+# Reads talkglitz.media's feed for the "Latest on talkglitz.media" strip. A
+# Worker can't fetch() another Worker on the same zone, so it goes through a
+# service binding to the main site's Worker instead.
+[[services]]
+binding = "SITE"
+service = "talkglitz-site"
