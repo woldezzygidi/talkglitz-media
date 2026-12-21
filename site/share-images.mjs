@@ -47,6 +47,21 @@ ${text}
 }
 let made = 0, reused = 0, failed = 0;
 
+// True when a picture already carries the TalkGlitz four-colour stripe along its top
+// edge (signature collages, branded posters): those get no second stripe or pill.
+async function hasStripe(buf) {
+  try {
+    const { data, info } = await sharp(buf).rotate().removeAlpha().extract({ left: 0, top: 0, width: (await sharp(buf).rotate().metadata()).width, height: 6 }).raw().toBuffer({ resolveWithObject: true });
+    const want = [[0x1f, 0xaa, 0x59], [0xf5, 0xc4, 0x00], [0xe6, 0x39, 0x46], [0x3a, 0x86, 0xff]];
+    let hits = 0;
+    want.forEach((c, i) => {
+      const x = Math.floor(info.width * (i + 0.5) / 4), o = (3 * info.width + x) * info.channels;
+      if (Math.abs(data[o] - c[0]) + Math.abs(data[o + 1] - c[1]) + Math.abs(data[o + 2] - c[2]) < 60) hits++;
+    });
+    return hits >= 3;
+  } catch { return false; }
+}
+
 const queue = index.posts.map((p) => ({ id: p.id, title: p.title, label: p.label, article: String(p.href ?? '').startsWith('/news/') }));
 await Promise.all(Array.from({ length: 6 }, async () => {
   while (queue.length) {
@@ -78,7 +93,7 @@ await Promise.all(Array.from({ length: 6 }, async () => {
           const background = await sharp(src).rotate().resize(W, H, { fit: 'cover' }).blur(30).modulate({ brightness: 0.4 }).toBuffer();
           // Signature collages (names ending -tg.webp / -tg2.webp) already carry the stripe and
           // the talkglitz.media pill: place them at the top, whole, and add nothing on top.
-          const signed = /-tg\d*\.(webp|jpe?g|png)$/i.test(String(photo.src).split('?')[0]);
+          const signed = /-tg\d*\.(webp|jpe?g|png)$/i.test(String(photo.src).split('?')[0]) || await hasStripe(src);
           if (signed) {
             const whole = await sharp(src).rotate().resize(W, H, { fit: 'inside' }).toBuffer({ resolveWithObject: true });
             jpeg = await sharp(background)

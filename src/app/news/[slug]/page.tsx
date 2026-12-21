@@ -36,7 +36,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const url = `${site.url}/news/${a.slug}`;
   // ?v= changes whenever the story photo changes, so X, Facebook and LinkedIn
   // fetch the new picture instead of a copy they saved earlier.
-  const v = createHash('sha1').update(`a3:${a.photo?.src ?? ''}`).digest('hex').slice(0, 8);
+  const v = createHash('sha1').update(`a4:${a.photo?.src ?? ''}`).digest('hex').slice(0, 8);
   const image = { url: `${site.url}/api/share/${a.id}?v=${v}`, width: 1200, height: 630, alt: a.title, type: 'image/jpeg' };
   return {
     title: a.title,
