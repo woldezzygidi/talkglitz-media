@@ -1,93 +1,94 @@
 {
- "id": "20261221-3696af",
- "slug": "avengers-doomsday-nigeria-box-office-record-the-four-656m-3696af",
- "title": "Avengers: Doomsday takes ₦796.5m, West Africa's biggest opening ever, as Funke Akindele's The Four passes ₦656m",
- "dek": "FilmOne says the Marvel film broke the West African records for opening weekend, single day and admissions, while The Four became the fastest Nollywood film past ₦650m.",
- "category": "Movies",
- "tags": [
-  "Avengers: Doomsday",
-  "The Four",
-  "Funke Akindele",
-  "Bestie",
-  "Toyin Abraham",
-  "Dune: Part Three",
-  "Box Office",
-  "FilmOne",
-  "Nollywood"
- ],
- "people": [
-  "Funke Akindele",
-  "Toyin Abraham"
- ],
- "sources": [
-  {
-   "name": "FilmOne Entertainment on X (Avengers: Doomsday)",
-   "url": "https://x.com/FilmOneng/status/2135039309396746330"
+  "id": "20261221-3696af",
+  "slug": "avengers-doomsday-nigeria-box-office-record-the-four-656m-3696af",
+  "title": "Avengers: Doomsday takes ₦796.5m, West Africa's biggest opening ever, as Funke Akindele's The Four passes ₦656m",
+  "dek": "FilmOne says the Marvel film broke the West African records for opening weekend, single day and admissions, while The Four became the fastest Nollywood film past ₦650m.",
+  "category": "Movies",
+  "tags": [
+    "Avengers: Doomsday",
+    "The Four",
+    "Funke Akindele",
+    "Bestie",
+    "Toyin Abraham",
+    "Dune: Part Three",
+    "Box Office",
+    "FilmOne",
+    "Nollywood"
+  ],
+  "people": [
+    "Funke Akindele",
+    "Toyin Abraham"
+  ],
+  "sources": [
+    {
+      "name": "FilmOne Entertainment on X (Avengers: Doomsday)",
+      "url": "https://x.com/FilmOneng/status/2135039309396746330"
+    },
+    {
+      "name": "FilmOne Entertainment on X (The Four)",
+      "url": "https://x.com/FilmOneng/status/2134986754222408021"
+    },
+    {
+      "name": "FilmOne Entertainment on X (Bestie)",
+      "url": "https://x.com/FilmOneng/status/2135038881942663388"
+    },
+    {
+      "name": "FilmOne Entertainment on X (Dune: Part Three)",
+      "url": "https://x.com/FilmOneng/status/2135038646260531560"
+    },
+    {
+      "name": "Funke Akindele on X",
+      "url": "https://x.com/funkeakindele/status/2135065314882675062"
+    },
+    {
+      "name": "TheWrap (global opening)",
+      "url": "https://www.thewrap.com/culture-lifestyle/culture/avengers-doomsday-975-million-global-opening/"
+    }
+  ],
+  "photo": {
+    "src": "/news/media/doomsday-the-four-bestie-nigeria-box-office-tg.webp",
+    "width": 2176,
+    "height": 1014,
+    "who": "FilmOne box office graphics for Avengers: Doomsday, The Four and Bestie",
+    "by": "FilmOne Entertainment on X; TalkGlitz collage",
+    "kind": "collage",
+    "origin": "https://x.com/FilmOneng/status/2135039309396746330 ; https://x.com/FilmOneng/status/2134986754222408021 ; https://x.com/FilmOneng/status/2135038881942663388",
+    "shows": "TalkGlitz signature collage of FilmOne's official graphics: Doctor Doom with '₦796.5M biggest opening weekend of all time in West Africa'; The Four cast with '₦656M in 12 days'; Bestie cast with '₦115M opening weekend record' (all adults)"
   },
-  {
-   "name": "FilmOne Entertainment on X (The Four)",
-   "url": "https://x.com/FilmOneng/status/2134986754222408021"
+  "embeds": [
+    "https://x.com/FilmOneng/status/2135039309396746330"
+  ],
+  "body": [
+    "Nigerian cinemas have just had a weekend like no other. Avengers: Doomsday made ₦796.5 million in its opening weekend, the biggest opening of all time in West Africa, distributor FilmOne Entertainment announced on Monday.",
+    "That is almost three times the ₦279 million record Funke Akindele's The Four set for a Nollywood film just a week earlier. FilmOne says it is also the biggest opening ever for a superhero film in the region.",
+    {
+      "h": "The Doomsday numbers"
+    },
+    "According to FilmOne, the Marvel film sold 97,810 tickets over the weekend, the most ever for an opening weekend. It also says Friday, 18 December, was the biggest single box office day in history, with ₦247 million and 31,684 admissions, the most ever recorded in one day.",
+    "Dune: Part Three, which opened the same day, took ₦147 million, the biggest opening weekend in the history of the Dune franchise here, FilmOne said.",
+    "Worldwide, Doomsday opened to an estimated $975 million, with a record $365 million in the US and Canada.",
+    {
+      "h": "The Four keeps going"
+    },
+    "Nollywood is holding its own. The Four: No One Fights Alone has now made ₦656 million in 12 days, which FilmOne says makes it the fastest Nollywood film ever to pass ₦650 million. FilmOne also says it was the No. 1 Nollywood film in cinemas for a second weekend running.",
+    "\"Thank you so much, my amazing fans! ₦656 MILLION in 12 days! We did it again,\" Akindele wrote on X on Monday, urging fans to \"bring at least FOUR people to see it\" over the holidays. She has set a ₦5 billion target for the film.",
+    {
+      "h": "A record for Toyin Abraham"
+    },
+    "Toyin Abraham's Bestie, which opened on Tuesday, 16 December, made ₦115 million in its opening weekend, a personal record for the actress and director, according to FilmOne. \"Bring your bestie, and maybe your ex-bestie too,\" the distributor joked.",
+    "Third-weekend figures for The Secret Lives of Baba Segi's Wives, which crossed ₦507 million in its first two weeks, have not been released yet."
+  ],
+  "words": 320,
+  "publishedAt": "2026-12-21T17:56:48Z",
+  "updatedAt": "2026-12-21T17:56:48Z",
+  "social": {
+    "x": "Avengers: Doomsday made ₦796.5m in its opening weekend, the biggest opening of all time in West Africa, FilmOne says 🤯\n\nAnd Funke Akindele's The Four has passed ₦656m in 12 days 🔥",
+    "facebook": "Nigerian cinemas just broke every record 🤯🎬\n\nAvengers: Doomsday made ₦796.5 million in its opening weekend, the biggest opening ever in West Africa, according to FilmOne. Funke Akindele's The Four has passed ₦656 million in 12 days, and Toyin Abraham's Bestie opened with ₦115 million. Which one have you seen? 👇",
+    "threads": "₦796.5m opening weekend for Avengers: Doomsday in West Africa 🤯 The Four is at ₦656m. Nollywood vs Marvel, who's winning December?",
+    "linkedin": "Avengers: Doomsday grossed ₦796.5 million in its West African opening weekend, a regional record, with 97,810 admissions and a ₦247 million opening day, according to distributor FilmOne Entertainment. Funke Akindele's The Four has reached ₦656 million in 12 days, the fastest Nollywood film past ₦650 million, while Toyin Abraham's Bestie opened with ₦115 million."
   },
-  {
-   "name": "FilmOne Entertainment on X (Bestie)",
-   "url": "https://x.com/FilmOneng/status/2135038881942663388"
+  "checks": {
+    "factCheck": "All Nigerian figures from FilmOne Entertainment's verified X posts 21 Dec: 2135039309396746330 (Doomsday ₦796.5M opening weekend, biggest of all time in West Africa, biggest superhero opening, 97,810 admissions highest opening-weekend admissions, ₦247M Fri 18 Dec biggest box office day in history, 31,684 admissions most in a single day), 2134986754222408021 (The Four ₦656M in 12 days, fastest Nollywood film past ₦650M, No.1 Nollywood movie back to back), 2135038881942663388 (Bestie ₦115M opening weekend, record for Toyin Abraham), 2135038646260531560 (Dune: Part Three ₦147M, biggest Dune franchise opening). Funke X 2135065314882675062 quote verbatim. The Four ₦279M opening from our 35f53e (FilmOne). ₦5bn target from 8ed4b8. Baba Segi ₦507,174,176 two weeks from a78be3; NollyForecast 3rd-week chart is a prediction only - not used. Global $975M/$365M from TheWrap/Deadline (see a3727e). Collage: FilmOne graphics 1440x1800 each, cropped to 0.72; all adults."
   },
-  {
-   "name": "FilmOne Entertainment on X (Dune: Part Three)",
-   "url": "https://x.com/FilmOneng/status/2135038646260531560"
-  },
-  {
-   "name": "Funke Akindele on X",
-   "url": "https://x.com/funkeakindele/status/2135065314882675062"
-  },
-  {
-   "name": "TheWrap (global opening)",
-   "url": "https://www.thewrap.com/culture-lifestyle/culture/avengers-doomsday-975-million-global-opening/"
-  }
- ],
- "photo": {
-  "src": "/news/media/doomsday-the-four-bestie-nigeria-box-office-tg.webp",
-  "width": 2176,
-  "height": 1014,
-  "who": "FilmOne box office graphics for Avengers: Doomsday, The Four and Bestie",
-  "by": "FilmOne Entertainment on X; TalkGlitz collage",
-  "kind": "collage",
-  "origin": "https://x.com/FilmOneng/status/2135039309396746330 ; https://x.com/FilmOneng/status/2134986754222408021 ; https://x.com/FilmOneng/status/2135038881942663388",
-  "shows": "TalkGlitz signature collage of FilmOne's official graphics: Doctor Doom with '₦796.5M biggest opening weekend of all time in West Africa'; The Four cast with '₦656M in 12 days'; Bestie cast with '₦115M opening weekend record' (all adults)"
- },
- "embeds": [
-  "https://x.com/FilmOneng/status/2135039309396746330"
- ],
- "body": [
-  "Nigerian cinemas have just had a weekend like no other. Avengers: Doomsday made ₦796.5 million in its opening weekend, the biggest opening of all time in West Africa, distributor FilmOne Entertainment announced on Monday.",
-  "That is almost three times the ₦279 million record Funke Akindele's The Four set for a Nollywood film just a week earlier. FilmOne says it is also the biggest opening ever for a superhero film in the region.",
-  {
-   "h": "The Doomsday numbers"
-  },
-  "According to FilmOne, the Marvel film sold 97,810 tickets over the weekend, the most ever for an opening weekend. It also says Friday, 18 December, was the biggest single box office day in history, with ₦247 million and 31,684 admissions, the most ever recorded in one day.",
-  "Dune: Part Three, which opened the same day, took ₦147 million, the biggest opening weekend in the history of the Dune franchise here, FilmOne said.",
-  "Worldwide, Doomsday opened to an estimated $975 million, with a record $365 million in the US and Canada.",
-  {
-   "h": "The Four keeps going"
-  },
-  "Nollywood is holding its own. The Four: No One Fights Alone has now made ₦656 million in 12 days, which FilmOne says makes it the fastest Nollywood film ever to pass ₦650 million. FilmOne also says it was the No. 1 Nollywood film in cinemas for a second weekend running.",
-  "\"Thank you so much, my amazing fans! ₦656 MILLION in 12 days! We did it again,\" Akindele wrote on X on Monday, urging fans to \"bring at least FOUR people to see it\" over the holidays. She has set a ₦5 billion target for the film.",
-  {
-   "h": "A record for Toyin Abraham"
-  },
-  "Toyin Abraham's Bestie, which opened on Tuesday, 16 December, made ₦115 million in its opening weekend, a personal record for the actress and director, according to FilmOne. \"Bring your bestie, and maybe your ex-bestie too,\" the distributor joked.",
-  "Third-weekend figures for The Secret Lives of Baba Segi's Wives, which crossed ₦507 million in its first two weeks, have not been released yet."
- ],
- "words": 320,
- "publishedAt": "2026-12-21T17:56:48Z",
- "updatedAt": "2026-12-21T17:56:48Z",
- "social": {
-  "x": "Avengers: Doomsday made ₦796.5m in its opening weekend, the biggest opening of all time in West Africa, FilmOne says 🤯\n\nAnd Funke Akindele's The Four has passed ₦656m in 12 days 🔥",
-  "facebook": "Nigerian cinemas just broke every record 🤯🎬\n\nAvengers: Doomsday made ₦796.5 million in its opening weekend, the biggest opening ever in West Africa, according to FilmOne. Funke Akindele's The Four has passed ₦656 million in 12 days, and Toyin Abraham's Bestie opened with ₦115 million. Which one have you seen? 👇",
-  "threads": "₦796.5m opening weekend for Avengers: Doomsday in West Africa 🤯 The Four is at ₦656m. Nollywood vs Marvel, who's winning December?",
-  "linkedin": "Avengers: Doomsday grossed ₦796.5 million in its West African opening weekend, a regional record, with 97,810 admissions and a ₦247 million opening day, according to distributor FilmOne Entertainment. Funke Akindele's The Four has reached ₦656 million in 12 days, the fastest Nollywood film past ₦650 million, while Toyin Abraham's Bestie opened with ₦115 million."
- },
- "checks": {
-  "factCheck": "All Nigerian figures from FilmOne Entertainment's verified X posts 21 Dec: 2135039309396746330 (Doomsday ₦796.5M opening weekend, biggest of all time in West Africa, biggest superhero opening, 97,810 admissions highest opening-weekend admissions, ₦247M Fri 18 Dec biggest box office day in history, 31,684 admissions most in a single day), 2134986754222408021 (The Four ₦656M in 12 days, fastest Nollywood film past ₦650M, No.1 Nollywood movie back to back), 2135038881942663388 (Bestie ₦115M opening weekend, record for Toyin Abraham), 2135038646260531560 (Dune: Part Three ₦147M, biggest Dune franchise opening). Funke X 2135065314882675062 quote verbatim. The Four ₦279M opening from our 35f53e (FilmOne). ₦5bn target from 8ed4b8. Baba Segi ₦507,174,176 two weeks from a78be3; NollyForecast 3rd-week chart is a prediction only - not used. Global $975M/$365M from TheWrap/Deadline (see a3727e). Collage: FilmOne graphics 1440x1800 each, cropped to 0.72; all adults."
- }
+  "pin": "https://img.talkglitz.media/pins/20261221-3696af.jpg"
 }
