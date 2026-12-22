@@ -18,6 +18,10 @@
   ],
   "sources": [
     {
+      "name": "Victony on X (release post)",
+      "url": "https://x.com/vict0ny/status/2135515862509527104"
+    },
+    {
       "name": "Rema on X",
       "url": "https://x.com/heisrema/status/2135438400039637205"
     },
@@ -45,12 +49,14 @@
     "shows": "The SLICK Afro Remix cover: chrome script lettering on a dark background with 'VICTONY x REMA'"
   },
   "embeds": [
+    "https://x.com/vict0ny/status/2135515862509527104",
     "https://x.com/heisrema/status/2135438400039637205",
     "https://x.com/vict0ny/status/2135431709747233241"
   ],
   "body": [
     "Victony and Rema have released a new version of \"Slick\", the Nigerian hit that already had a remix with Summer Walker and Don Toliver.",
     "The track, listed on streaming platforms as \"SLICK (Remix)\" by Victony and Rema, went live at midnight in Lagos. Its cover art calls it the \"Afro Remix\".",
+    "Victony confirmed the drop shortly after midnight, sharing the link with the message: \"Early Christmas 🎁 Victony - SLICK Afro Remix (with Rema)\".",
     {
       "h": "How it was teased"
     },
@@ -62,9 +68,9 @@
     "\"Slick\" has been one of Victony's biggest songs of 2026. In October he released a remix featuring American stars Summer Walker and Don Toliver, and the new version brings in Rema for a home-grown take on the record.",
     "The release lands in the middle of Detty December, with both artists in Lagos for the festive season."
   ],
-  "words": 182,
+  "words": 205,
   "publishedAt": "2026-12-22T23:11:00Z",
-  "updatedAt": "2026-12-22T23:11:00Z",
+  "updatedAt": "2026-12-22T23:34:00Z",
   "social": {
     "x": "Victony and Rema's \"Slick (Remix)\" is out now 🔥\n\nThe \"Afro Remix\" dropped at midnight after Rema teased it with one word: MIDNIGHT ⏰",
     "facebook": "Victony and Rema have dropped \"Slick (Remix)\" 🔥\n\nThe \"Afro Remix\" follows October's version with Summer Walker and Don Toliver, and landed at midnight after a day of teasers from both stars.",
@@ -72,6 +78,6 @@
     "linkedin": "Victony and Rema have released \"Slick (Remix)\", an Afro remix of one of Victony's biggest songs of 2026, following October's version with Summer Walker and Don Toliver."
   },
   "checks": {
-    "factCheck": "Rema 2135438400039637205 (18:12 UTC 22 Dec): 'MIDNIGHT ⏰ @vict0ny' + clip, 503K views at 21:40. Victony 2135431709747233241 (17:46 UTC): photo of both on sofa (HaKTz67XQAA4Laa). At 23:00 UTC many pages report out now (hypetribeng 2135512119068295224 with streaming-app screenshot 'SLICK (Remix) - Victony & Rema', explicit; cover 'Slick Afro Remix VICTONY x REMA'). Artists themselves had not yet posted a link at 23:10 UTC. October remix with Summer Walker & Don Toliver per Arise TV (17 Oct 2026)."
+    "factCheck": "Rema 2135438400039637205 (18:12 UTC 22 Dec): 'MIDNIGHT ⏰ @vict0ny' + clip, 503K views at 21:40. Victony 2135431709747233241 (17:46 UTC): photo of both on sofa (HaKTz67XQAA4Laa). At 23:00 UTC many pages report out now (hypetribeng 2135512119068295224 with streaming-app screenshot 'SLICK (Remix) - Victony & Rema', explicit; cover 'Slick Afro Remix VICTONY x REMA'). Artists themselves had not yet posted a link at 23:10 UTC. October remix with Summer Walker & Don Toliver per Arise TV (17 Oct 2026). | 23:20 UTC Victony 2135515862509527104: 'Early Christmas 🎁 Victony - SLICK Afro Remix (with Rema)' + victony.ffm.to link."
   }
 }
