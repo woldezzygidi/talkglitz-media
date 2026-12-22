@@ -19,6 +19,10 @@
 //      b. a freely licensed Wikimedia Commons photo, credited to the photographer;
 //      c. a photo in a source article whose caption names the owner (not agencies).
 //    It is resized and saved to R2 (img.talkglitz.media/news/<id>.webp).
+//    House rules: no children, nothing blurry/low-res (shortest side 600px+), no betting brands, never a
+//    picture used on another story in the last 90 days (also caught by a perceptual hash, so re-uploads
+//    and library copies don't slip through), and when the story has two or more people, a TalkGlitz
+//    signature collage (one panel each, stripe, name tags, talkglitz.media mark) with no duplicate gallery.
 //    The people's own Instagram / X / YouTube / TikTok posts are embedded to play on the page.
 // 7. Saves it as content/articles/<id>.json. The workflow commits it and rebuilds the site.
 //
@@ -102,6 +106,12 @@ What you may state:
 - A detail only ONE source reports: leave it out, unless it is essential, then attribute it to that outlet by name.
 - Allegations, rumours and disputes: always attributed and framed as claims, never as fact.
 - Never add anything that is in none of the materials: no guessed numbers, dates, places, reactions or quotes.
+- Never quote song lyrics: not a line, a chorus, a hook, an artist explaining their lyrics, or fans singing lines.
+  Name the song and describe it in your own words instead.
+- Children: never describe, name or dwell on a celebrity's children beyond the bare fact in the materials
+  (e.g. "their three sons"); no details about them, no pictures of them.
+- Never name or identify a private person (a fan, an accuser, a staff member, a member of the public).
+- An old clip or post shared again is "resurfaced": say so, and give its original date if the materials have it.
 
 Originality:
 - Your own angle, structure and sentences. Never copy or lightly reword a source's sentences.
@@ -300,7 +310,7 @@ async function savePicture(bytes, id) {
   const sharp = (await import('sharp')).default;
   const img = sharp(bytes).rotate();
   const meta = await img.metadata();
-  if ((meta.width ?? 0) < 450) return null;
+  if (Math.min(meta.width ?? 0, meta.height ?? 0) < 600) return null; // no small, soft pictures
   const out = await img.resize({ width: 1600, withoutEnlargement: true }).webp({ quality: 82 }).toBuffer({ resolveWithObject: true });
   const dir = DRY ? 'reports/newsroom-preview' : `${MEDIA_DIR}/news`;
   mkdirSync(dir, { recursive: true });
@@ -309,6 +319,72 @@ async function savePicture(bytes, id) {
 }
 
 const flat = (v) => String(v ?? '').toLowerCase().normalize('NFKD').replace(/[^a-z0-9]/g, '');
+
+/** 64-bit difference hash of a picture (hex): near-identical pictures differ in only a few bits. */
+async function dhash(bytes) {
+  const sharp = (await import('sharp')).default;
+  const px = await sharp(bytes).rotate().grayscale().resize(9, 8, { fit: 'fill' }).raw().toBuffer();
+  let bits = '';
+  for (let y = 0; y < 8; y++) for (let x = 0; x < 8; x++) bits += px[y * 9 + x] > px[y * 9 + x + 1] ? '1' : '0';
+  return BigInt(`0b${bits}`).toString(16).padStart(16, '0');
+}
+function hamming(a, b) {
+  let x = BigInt(`0x${a}`) ^ BigInt(`0x${b}`);
+  let n = 0;
+  while (x) { n += Number(x & 1n); x >>= 1n; }
+  return n;
+}
+/** Hashes of the pictures on recent articles (cached in content/photo-hashes.json; new ones fetched). */
+async function recentHashes(list) {
+  const file = new URL('photo-hashes.json', ROOT);
+  const cache = existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : {};
+  const out = new Set();
+  for (const a of list) {
+    for (const p of [a.photo, ...(a.gallery ?? []), ...(a.photo?.parts ?? [])]) {
+      if (p?.hash) { out.add(p.hash); continue; }
+      if (!p?.src) continue;
+      if (!cache[p.src]) {
+        try {
+          const local = p.src.startsWith('/') ? new URL(`../public${p.src}`, import.meta.url) : null;
+          const bytes = local && existsSync(local) ? readFileSync(local) : Buffer.from(await (await fetch(p.src, { signal: AbortSignal.timeout(15000) })).arrayBuffer());
+          cache[p.src] = await dhash(bytes);
+        } catch { continue; }
+      }
+      out.add(cache[p.src]);
+    }
+  }
+  if (!DRY) writeFileSync(file, `${JSON.stringify(cache, null, 1)}\n`);
+  return out;
+}
+
+/** The TalkGlitz signature collage: 720x1000 panels, 8px gaps, the four-colour stripe on top,
+ *  a name tag on each panel and the talkglitz.media mark top-right. */
+async function savePictureCollage(parts, id) {
+  const sharp = (await import('sharp')).default;
+  const W = 720, H = 1000, G = 8, S = 14;
+  const COLS = ['#1faa59', '#f5c400', '#e63946', '#3a86ff'];
+  const n = parts.length;
+  const TW = n * W + (n - 1) * G;
+  const esc = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const panels = await Promise.all(parts.map((p) => sharp(p._bytes).rotate().resize(W, H, { fit: 'cover', position: sharp.strategy.attention }).toBuffer()));
+  const stripe = COLS.map((c, i) => `<rect x="${Math.floor((i * TW) / 4)}" y="0" width="${Math.ceil(TW / 4) + 1}" height="${S}" fill="${c}"/>`).join('');
+  const tags = parts.map((p, i) => {
+    const x = i * (W + G);
+    const name = esc(String(p.who).toUpperCase());
+    const tw = Math.round(name.length * 20) + 32;
+    return `<rect x="${x + 20}" y="${S + H - 74}" width="${tw}" height="50" rx="10" fill="#131313" fill-opacity="0.8"/><rect x="${x + 20}" y="${S + H - 74}" width="7" height="50" fill="${COLS[i % 4]}"/><text x="${x + 38}" y="${S + H - 38}" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold" font-size="30" fill="#fff">${name}</text>`;
+  }).join('');
+  const pill = `<rect x="${TW - 280}" y="${S + 18}" width="260" height="44" rx="10" fill="#131313" fill-opacity="0.75"/><text x="${TW - 264}" y="${S + 49}" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold" font-size="26" fill="#fff">talkglitz.media</text>`;
+  const svg = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${TW}" height="${H + S}">${stripe}${tags}${pill}</svg>`);
+  const out = await sharp({ create: { width: TW, height: H + S, channels: 3, background: '#ffffff' } })
+    .composite([...panels.map((input, i) => ({ input, left: i * (W + G), top: S })), { input: svg, left: 0, top: 0 }])
+    .webp({ quality: 85 })
+    .toBuffer({ resolveWithObject: true });
+  const dir = DRY ? 'reports/newsroom-preview' : `${MEDIA_DIR}/news`;
+  mkdirSync(dir, { recursive: true });
+  writeFileSync(`${dir}/${id}.webp`, out.data);
+  return { src: `${IMG}/news/${id}.webp`, width: out.info.width, height: out.info.height };
+}
 
 /**
  * Only posts the people in the story made themselves, on their own official accounts.
@@ -359,19 +435,40 @@ async function pickPicture(art, pages, accounts, id, own = []) {
   const attempt = async (cand) => {
     if (!cand.url || tried.length >= 14) return null;
     if (usedPhotos.has(cand.origin) || usedPhotos.has(cand.url)) { tried.push(`${cand.kind}: already used on a recent story`); return null; }
+    if (String(cand.origin ?? '').startsWith('article:')) { tried.push(`${cand.kind}: already used on an earlier TalkGlitz story`); return null; }
     const key = (o) => String(o ?? '').replace(/^.*File:/, '').replace(/[_ ]?\((cropped|crop)[^)]*\)/i, '').replace(/\.\w+$/, '').toLowerCase();
     if (got.some((g) => key(g.origin) === key(cand.origin))) return null; // same photo, another crop
     const v = await checkImage(cand.url, story, cand.label);
     tried.push(`${cand.kind} ${cand.url.slice(0, 80)}: ${v.reason}`);
     if (!v.ok) return null;
+    const hash = await dhash(v.bytes).catch(() => '');
+    if (hash && [...usedHashes, ...got.map((g) => g.hash)].some((h) => h && hamming(h, hash) <= 10)) { tried.push('  same picture as one already used'); return null; }
     const saved = await savePicture(v.bytes, got.length ? `${id}-${got.length}` : id).catch(() => null);
     if (!saved) { tried.push('  too small or unreadable'); return null; }
     usedPhotos.add(cand.url);
-    return { ...saved, who: cand.who, by: v.signedBy || cand.by, kind: cand.kind, licence: cand.licence ?? '', origin: cand.origin, shows: v.verdict?.who ?? '' };
+    return { ...saved, hash, _bytes: v.bytes, who: cand.who, by: v.signedBy || cand.by, kind: cand.kind, licence: cand.licence ?? '', origin: cand.origin, shows: v.verdict?.who ?? '' };
   };
   const got = [];
   const clips = [];
-  const done = () => ({ photo: got[0] ?? null, gallery: got.slice(1), clips, embed, tried });
+  const done = async () => {
+    // Two or more people in the story, each with their own picture: the TalkGlitz signature collage
+    // (one panel each, the four-colour stripe, name tags, the talkglitz.media mark) is the main picture.
+    const byWho = [];
+    for (const g of got) if (g.who && !byWho.some((b) => flat(b.who) === flat(g.who))) byWho.push(g);
+    let photo = got[0] ?? null;
+    let gallery = got.slice(1);
+    if (byWho.length >= 2 && (art.people ?? []).length >= 2) {
+      const parts = byWho.slice(0, 3);
+      const c = await savePictureCollage(parts, id).catch((e) => { tried.push(`collage failed: ${e.message}`); return null; });
+      if (c) {
+        photo = { ...c, who: parts.map((p) => p.who).join(' and '), by: `${parts.map((p) => p.by).join('; ')}; TalkGlitz collage`, kind: 'collage', licence: '', origin: parts[0].origin, parts: parts.map((p) => ({ who: p.who, by: p.by, origin: p.origin, hash: p.hash })), shows: parts.map((p) => p.who).join(', ') };
+        gallery = []; // the panels are the gallery pictures: don't show them twice
+        tried.push(`collage of ${parts.map((p) => p.who).join(', ')}`);
+      }
+    }
+    const strip = (p) => { if (!p) return p; const { _bytes, ...rest } = p; return rest; };
+    return { photo: strip(photo), gallery: gallery.map(strip), clips, embed, tried };
+  };
   const add = async (cand) => {
     if (got.length >= 4) return;
     const p = await attempt(cand);
@@ -385,7 +482,7 @@ async function pickPicture(art, pages, accounts, id, own = []) {
     tried.push(`editor's photo: ${v.reason}`);
     if (v.ok) {
       const saved = await savePicture(bytes, got.length ? `${id}-${got.length}` : id).catch(() => null);
-      if (saved) got.push({ ...saved, who: (art.people ?? [])[0] ?? '', by: v.signedBy || process.env.TIP_PHOTO_BY || 'TalkGlitz', kind: 'press', licence: '', origin: `editor:${file}`, shows: v.verdict?.who ?? '' });
+      if (saved) got.push({ ...saved, hash: await dhash(bytes).catch(() => ''), _bytes: bytes, who: (art.people ?? [])[0] ?? '', by: v.signedBy || process.env.TIP_PHOTO_BY || 'TalkGlitz', kind: 'press', licence: '', origin: `editor:${file}`, shows: v.verdict?.who ?? '' });
     }
   }
   // a. The people's own posts that the story is about (found in the source articles).
@@ -441,12 +538,16 @@ async function pickPicture(art, pages, accounts, id, own = []) {
       }
     }
   }
-  return done();
+  return await done();
 }
 
 let made = 0;
-// Pictures used in the last 14 days: a new story gets a different one.
-const usedPhotos = new Set(published.filter((a) => now - Date.parse(a.publishedAt) < 14 * 86400_000).flatMap((a) => [a.photo?.origin, a.photo?.page].filter(Boolean)));
+// Pictures used in the last 90 days (main photo and gallery): a new story gets a different one.
+const recentArts = published.filter((a) => now - Date.parse(a.publishedAt) < 90 * 86400_000);
+const usedPhotos = new Set(recentArts.flatMap((a) => [a.photo, ...(a.gallery ?? [])]).flatMap((p) => [p?.origin, p?.page, p?.src]).filter(Boolean));
+// ...and the same picture under another address (a re-upload, a crop, the library copy): compared by a
+// perceptual hash. Hashes of published pictures are cached in content/photo-hashes.json.
+const usedHashes = await recentHashes(recentArts.filter((a) => now - Date.parse(a.publishedAt) < 30 * 86400_000));
 const covered = published.filter((a) => now - Date.parse(a.publishedAt) < 3 * 86400_000).map((a) => new Set((a.sources ?? []).map((s) => s.url)));
 for (const p of picks) {
   if (made >= allowed && !TIP) break;

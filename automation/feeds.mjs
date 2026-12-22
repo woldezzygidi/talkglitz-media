@@ -387,6 +387,9 @@ Answer JSON only:
 "markText": "the exact text of any watermark/logo/signature on the picture, or empty",
 "markIsPersonName": true if the ONLY mark is a person's name or signature (a photographer crediting their work), not a brand, website, blog, channel or company,
 "faceCut": true if the main person's face is cut off by the edge of the picture (forehead/eyes/mouth missing),
+"showsChild": true if any child or baby (under about 16) is visible anywhere in the picture,
+"blurryOrLowQuality": true if the picture is blurry, out of focus, pixelated, heavily compressed, a low-resolution screenshot or a soft video still,
+"bettingBrand": true if any sports-betting, gambling or lottery brand or logo is visible (on a backdrop, shirt or banner),
 "who": "what is shown, briefly",
 "reason": "one short sentence"}`;
   for (const model of models) {
@@ -404,7 +407,7 @@ Answer JSON only:
       const text = (j.candidates?.[0]?.content?.parts ?? []).map((p) => p.text ?? '').join('');
       if (!res.ok || !text) throw new Error(`${model} ${res.status} ${j.error?.message?.slice(0, 80) ?? j.candidates?.[0]?.finishReason ?? ''}`);
       const v = JSON.parse(text.replace(/^```(?:json)?|```$/g, '').trim());
-      const ok = v.fits === true && !v.faceCut && (!v.watermarkOrLogo || (v.markIsPersonName === true && !!v.markText)) && !v.textOverlay && !v.collageOrGraphic && !v.aiGenerated;
+      const ok = v.fits === true && !v.faceCut && !v.showsChild && !v.blurryOrLowQuality && !v.bettingBrand && (!v.watermarkOrLogo || (v.markIsPersonName === true && !!v.markText)) && !v.textOverlay && !v.collageOrGraphic && !v.aiGenerated;
       if (!ok && v.collageOrGraphic && !Buffer.isBuffer(url) && !v.watermarkOrLogo && !v.textOverlay) {
         // Stills stacked into one picture: check each panel on its own and keep the first good one.
         for (const panel of (await splitStack(bytes).catch(() => [])).slice(0, 3)) {
@@ -412,7 +415,7 @@ Answer JSON only:
           if (pv.ok) return { ...pv, reason: 'passed (one panel of a stacked picture)' };
         }
       }
-      const flags = ['watermarkOrLogo', 'textOverlay', 'collageOrGraphic', 'aiGenerated', 'faceCut'].filter((k) => v[k]).join(', ');
+      const flags = ['watermarkOrLogo', 'textOverlay', 'collageOrGraphic', 'aiGenerated', 'faceCut', 'showsChild', 'blurryOrLowQuality', 'bettingBrand'].filter((k) => v[k]).join(', ');
       // A photographer's own signature on the picture: allowed, and they get the credit.
       const signedBy = v.watermarkOrLogo && v.markIsPersonName ? String(v.markText).replace(/^(©|photo:?|by)\s*/i, '').trim().replace(/\b\w/g, (c) => c.toUpperCase()) : '';
       return { ok, bytes, mime, verdict: v, signedBy, reason: ok ? `passed${signedBy ? ` (signed by ${signedBy})` : ''}` : `${v.reason || 'failed the picture rules'}${flags ? ` [${flags}]` : ''}` };

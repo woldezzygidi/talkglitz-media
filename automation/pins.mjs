@@ -34,6 +34,11 @@ const creditOf = (p) => (!p ? '' : (p.kind ?? 'commons') === 'commons' ? `Photo:
 
 async function photoData(a) {
   if (!a.photo?.src) return null;
+  // A picture kept in the repo (/news/media/...): read it from public/.
+  if (a.photo.src.startsWith('/')) {
+    const file = join(ROOT, 'public', a.photo.src);
+    if (existsSync(file)) return dataUri(readFileSync(file), a.photo.src.endsWith('.jpg') ? 'image/jpeg' : 'image/webp');
+  }
   try {
     const r = await fetch(a.photo.src, { signal: AbortSignal.timeout(30000) });
     if (!r.ok) throw new Error(String(r.status));
