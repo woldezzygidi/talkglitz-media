@@ -45,6 +45,22 @@
     {
       "name": "News Central on X",
       "url": "https://x.com/NewsCentralTV/status/2135465588013076937"
+    },
+    {
+      "name": "Naija News (23 Dec)",
+      "url": "https://www.naijanews.com/2026/12/23/fountain-of-life-dispute-police-reportedly-storm-jimmy-odukoyas-residence/"
+    },
+    {
+      "name": "Legit.ng (23 Dec)",
+      "url": "https://www.legit.ng/nigeria/1748333-breaking-police-storm-jimmy-odukoyas-lagos-residency/"
+    },
+    {
+      "name": "QED.ng",
+      "url": "https://www.qed.ng/police-storm-jimmy-odukoyas-home-to-enforce-bench-warrant/"
+    },
+    {
+      "name": "Instablog9ja on X",
+      "url": "https://x.com/instablog9ja/status/2135731826983416098"
     }
   ],
   "photo": {
@@ -79,13 +95,19 @@
     "Jimmy Odukoya has now asked Justice Ogunjobi to withdraw from the case and send the file to the Administrative Judge so it can be reassigned. As an alternative, he asked for the case to be paused until the Court of Appeal decides his appeal, Vanguard and Naija News report.",
     "In the application, dated 21 December, his lawyers argued that the hearings on 11, 14 and 16 December had created a \"genuine and reasonable apprehension\" of bias. They cited the account orders, the bench warrant and the judge's remarks about the police. They relied on the judicial code of conduct and his constitutional right to a fair hearing.",
     "His side had already petitioned the National Judicial Council over the judge on 18 December. In court on Tuesday, Justice Ogunjobi noted that Jimmy \"did not wait for the outcome\" of that petition before asking him to recuse himself. He adjourned the case to 1 March 2027 in deference to the Chief Justice of Nigeria and the Lagos Chief Judge.",
-    "The trustees have not publicly responded to the recusal request."
+    "The trustees have not publicly responded to the recusal request.",
+    {
+      "h": "Update, 23 December: police at his home"
+    },
+    "Armed police surrounded Jimmy Odukoya's home in the Oniru area of Lagos on Wednesday in an attempt to execute the bench warrant, Naija News, Legit.ng and other outlets report.",
+    "According to the reports, officers cordoned off the roads around the property and arrested his police orderly. Legit.ng reported that Odukoya stayed inside and did not give himself up while officers held their positions.",
+    "The warrant was signed by Justice Olufolake Adewunmi-Oshin on 26 November after he failed to appear in court on 18 and 23 November in the contempt proceedings. The police, Odukoya and the church had not commented publicly at the time of writing."
   ],
-  "words": 559,
+  "words": 671,
   "publishedAt": "2026-12-14T14:10:00Z",
-  "updatedAt": "2026-12-22T21:40:00Z",
+  "updatedAt": "2026-12-23T13:55:00Z",
   "checks": {
-    "factCheck": "researched and checked by the TalkGlitz editor (Claude) against Premium Times and TheNigeriaLawyer; unproven allegations attributed and flagged | 22 Dec update: Vanguard (application dated 21 Dec; 'genuine and reasonable apprehension'; Rule 12.1 judicial code, s36(1); NJC petition 18 Dec; judge: 'did not wait for the outcome before he filed another application for me to recuse myself'; adjourned to 1 March 2027 pending NJC). Naija News: asks for file to go to Administrative Judge, alt stay pending appeal; adjourned 'in deference to the CJN and the Chief Judge'. Claimant counsel named differently by the two outlets - omitted."
+    "factCheck": "researched and checked by the TalkGlitz editor (Claude) against Premium Times and TheNigeriaLawyer; unproven allegations attributed and flagged | 22 Dec update: Vanguard (application dated 21 Dec; 'genuine and reasonable apprehension'; Rule 12.1 judicial code, s36(1); NJC petition 18 Dec; judge: 'did not wait for the outcome before he filed another application for me to recuse myself'; adjourned to 1 March 2027 pending NJC). Naija News: asks for file to go to Administrative Judge, alt stay pending appeal; adjourned 'in deference to the CJN and the Chief Judge'. Claimant counsel named differently by the two outlets - omitted. | 23 Dec raid: Naija News (13:43, 'reportedly' throughout): police surrounded residence in Oniru, cordoned, arrested orderly; warrant by Justice Olufolake Adewunmi-Oshin 26 Nov after non-appearance 18 & 23 Nov. Legit.ng (14:25): same; 'Odukoya reportedly refused to give himself up'. No police/Odukoya/church statement. Also QED, Instablog."
   },
   "social": {
     "x": "⚖️ Court rules on Fountain of Life money.\n\nJimmy Odukoya can no longer move church funds alone. What the judge ordered, and what happens Wednesday 👇",
