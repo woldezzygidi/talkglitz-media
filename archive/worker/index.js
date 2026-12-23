@@ -87,14 +87,12 @@ function headersFor(key, status) {
 
 
 /* ── Latest stories strip ─────────────────────────────────────────────────
- * Every archive page gets the five newest talkglitz.media stories at the top
- * of <main>, so readers can see the site is live. The list comes from the
- * main site's RSS feed, is kept for 10 minutes, and is added after the page
+ * Every archive page gets the five newest talkglitz.media stories: under the
+ * story text on old post pages, and at the top of <main> elsewhere. The list comes from the
+ * main site's RSS feed, is kept for 5 minutes, and is added after the page
  * is read from cache, so the "x min ago" times are always current. If the
  * feed can't be read, pages are served exactly as before.
  */
-const LATEST_KEY = 'https://archive.talkglitz.media/__latest-stories-v1';
-const LATEST_TTL = 600;
 
 const decode = (s) =>
   s
@@ -125,23 +123,26 @@ export function parseFeed(xml, count = 5) {
   return out.sort((a, b) => b.at - a.at).slice(0, count);
 }
 
+// Kept in the isolate's memory, not the Cache API: the zone's cache rules
+// stretched the Cache API copy for days (the strip read "Updated 2 d ago").
+let latestMemo = null; // { at, items }
+const LATEST_MEMO_MS = 5 * 60 * 1000;
+
 async function latestStories(env, ctx) {
-  const cache = caches.default;
-  const key = new Request(LATEST_KEY);
-  const hit = await cache.match(key);
-  if (hit) return hit.json();
+  if (latestMemo && Date.now() - latestMemo.at < LATEST_MEMO_MS) return latestMemo.items;
   let items = [];
   try {
-    const req = new Request(MAIN_FEED, { headers: { 'User-Agent': 'TalkGlitz-Archive/1.0' } });
+    // A fresh address every 5 minutes so no layer can hand back an old feed.
+    const bucket = Math.floor(Date.now() / LATEST_MEMO_MS);
+    const req = new Request(`${MAIN_FEED}?v=${bucket}`, { headers: { 'User-Agent': 'TalkGlitz-Archive/1.0', 'Cache-Control': 'no-cache' } });
     // Through the service binding when there is one: a plain fetch() to another Worker on the same zone doesn't reach it.
-    const res = env && env.SITE ? await env.SITE.fetch(req) : await fetch(req);
+    const res = env && env.SITE ? await env.SITE.fetch(req) : await fetch(req, { cf: { cacheTtl: 0 } });
     if (res.ok) items = parseFeed(await res.text());
   } catch {
     items = [];
   }
-  if (items.length) {
-    ctx.waitUntil(cache.put(key, new Response(JSON.stringify(items), { headers: { 'Content-Type': 'application/json', 'Cache-Control': `public, max-age=${LATEST_TTL}` } })));
-  }
+  if (items.length) latestMemo = { at: Date.now(), items };
+  else if (latestMemo) return latestMemo.items; // keep the last good list if the feed hiccups
   return items;
 }
 
@@ -172,22 +173,51 @@ const LATEST_CSS = `.tg-latest{margin-top:1.25rem;margin-bottom:.5rem;padding:1r
 @media (min-width:60rem){.tg-latest__list{grid-template-columns:repeat(5,1fr);gap:1rem}.tg-latest__item a{display:block}.tg-latest__item img{display:block;width:100%;margin-bottom:.5rem}}`;
 
 /** The strip's HTML, or '' when there's nothing to show. Exported for tests. */
-export function latestHtml(items, now = Date.now()) {
+export function latestHtml(items, now = Date.now(), heading = 'Latest on talkglitz.media') {
   if (!items || !items.length) return '';
   const li = items
     .map(
       (x) =>
-        `<li class="tg-latest__item"><a href="${htmlEsc(x.link)}">${x.image ? `<img src="${htmlEsc(x.image)}" alt="" width="88" height="46" loading="lazy" decoding="async">` : '<span></span>'}<span><span class="t">${htmlEsc(x.title)}</span><span class="m">${htmlEsc(x.category ? `${x.category} · ` : '')}${ago(x.at, now)}</span></span></a></li>`,
+        `<li class="tg-latest__item"><a href="${htmlEsc(x.link + (x.link.includes('?') ? '&' : '?') + 'utm_source=archive&utm_medium=latest_strip')}" data-tg-latest="story">${x.image ? `<img src="${htmlEsc(x.image)}" alt="" width="88" height="46" loading="lazy" decoding="async">` : '<span></span>'}<span><span class="t">${htmlEsc(x.title)}</span><span class="m">${htmlEsc(x.category ? `${x.category} · ` : '')}${ago(x.at, now)}</span></span></a></li>`,
     )
     .join('');
-  return `<section class="tg-latest wrap" aria-labelledby="tg-latest-h"><style>${LATEST_CSS}</style><div class="tg-latest__head"><h2 class="tg-latest__title" id="tg-latest-h">Latest on talkglitz.media</h2><span class="tg-latest__live">Updated ${ago(items[0].at, now)}</span><a class="tg-latest__all" href="https://talkglitz.media/">See all stories &rarr;</a></div><ol class="tg-latest__list">${li}</ol></section>`;
+  return `<section class="tg-latest wrap" aria-labelledby="tg-latest-h"><style>${LATEST_CSS}</style><div class="tg-latest__head"><h2 class="tg-latest__title" id="tg-latest-h">${htmlEsc(heading)}</h2><span class="tg-latest__live">Updated ${ago(items[0].at, now)}</span><a class="tg-latest__all" href="https://talkglitz.media/?utm_source=archive&amp;utm_medium=latest_strip" data-tg-latest="all">See all stories &rarr;</a></div><ol class="tg-latest__list">${li}</ol></section>`;
 }
 
-async function withLatest(res, env, ctx) {
+const NOT_STORY = new Set(['page', 'author', 'category', 'tag', 'search', 'by-year', 'year', 'feed']);
+
+/** True for an old post's page (/some-slug/), where the strip goes under the story. Exported for tests. */
+export function isStoryPath(pathname) {
+  const parts = pathname.split('/').filter(Boolean);
+  return parts.length === 1 && !NOT_STORY.has(parts[0]) && !/\./.test(parts[0]) && !/^\d{4}$/.test(parts[0]);
+}
+
+async function withLatest(res, env, ctx, pathname = '/') {
   if (res.status !== 200 || !(res.headers.get('Content-Type') || '').startsWith('text/html')) return res;
   const items = await latestStories(env, ctx).catch(() => []);
-  const strip = latestHtml(items);
+  const story = isStoryPath(pathname);
+  const strip = latestHtml(items, Date.now(), story ? 'Read next on talkglitz.media' : 'Latest on talkglitz.media');
   if (!strip) return res;
+  if (story) {
+    // On a story: right under the story text, where readers finish and look for what to read next.
+    let placed = false;
+    return new HTMLRewriter()
+      .on('article.story div.story__body', {
+        element(el) {
+          el.after(strip, { html: true });
+          placed = true;
+        },
+      })
+      .on('article.story', {
+        element(el) {
+          el.onEndTag((end) => {
+            if (!placed) end.before(strip, { html: true });
+          });
+        },
+      })
+      .transform(res);
+  }
+  // Home, section and tag pages: at the top of the page.
   return new HTMLRewriter()
     .on('main#main', {
       element(el) {
@@ -253,6 +283,6 @@ export default {
       }
     }
     if (request.method === 'HEAD') return new Response(null, res);
-    return withLatest(res, env, ctx);
+    return withLatest(res, env, ctx, url.pathname);
   },
 };
