@@ -4,6 +4,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Link from '@/components/Link';
 import { AdCard } from '@/components/AdCard';
+import { BodyText } from '@/components/BodyText';
 import { Embeds } from '@/components/Embeds';
 import { PhotoViewer } from '@/components/PhotoViewer';
 import { PostCard } from '@/components/PostCard';
@@ -65,6 +66,8 @@ export default async function ArticlePage({ params }: Params) {
   if (!a) notFound();
   const all = getArticles();
   const related = relatedArticles(all, a, 3);
+  // Headlines by slug, so links to other stories read as their headline.
+  const titles = Object.fromEntries(all.map((x) => [x.slug, x.title]));
   // Only topics with their own page are links (see topicSlugs).
   const topics = topicSlugs([...all, ...(await getPosts().catch(() => []))]);
   const url = `${site.url}/news/${a.slug}`;
@@ -176,7 +179,7 @@ export default async function ArticlePage({ params }: Params) {
                     <figcaption className="credit">{photoCredit(extra)}</figcaption>
                   </figure>
                 )}
-                {typeof b === 'string' ? <p>{b}</p> : <h2>{b.h}</h2>}
+                {typeof b === 'string' ? <BodyText text={b} titles={titles} /> : <h2>{b.h}</h2>}
                 {i === midAt && <AdCard ad={midAd} slot="article_mid" layout="inline" />}
               </Fragment>
             );

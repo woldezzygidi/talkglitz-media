@@ -4,6 +4,7 @@
  * Server only.
  */
 import { readdirSync, readFileSync } from 'node:fs';
+import { bodyPlain } from '@/lib/bodyLinks';
 import { join } from 'node:path';
 import { cache } from 'react';
 import type { PostSummary, Tag } from './types';
@@ -95,7 +96,10 @@ export function getArticle(slug: string): Article | null {
   return getArticles().find((a) => a.slug === slug) ?? null;
 }
 
-export const articleText = (a: Article) => a.body.map((b) => (typeof b === 'string' ? b : b.h)).join('\n\n');
+export const articleText = (a: Article) => {
+  const titles = new Map(getArticles().map((x) => [x.slug, x.title]));
+  return a.body.map((b) => (typeof b === 'string' ? bodyPlain(b, (s) => titles.get(s)) : b.h)).join('\n\n');
+};
 
 /** The card shape used by the homepage and topic lists. */
 export function articleSummary(a: Article): PostSummary {

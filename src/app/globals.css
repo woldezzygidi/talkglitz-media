@@ -1629,6 +1629,14 @@ button {
   line-height: 1.7;
 }
 .article__body p { margin: 0 0 1.15em; }
+.article__body p a {
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+}
+.article__body p a:hover { text-decoration-thickness: 2.5px; }
 .article__body h2 {
   font-size: 1.35rem;
   line-height: 1.2;

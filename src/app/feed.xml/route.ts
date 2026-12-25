@@ -1,5 +1,6 @@
 import { site } from '@/lib/config';
 import { getArticles } from '@/lib/articles';
+import { bodyHtml } from '@/lib/bodyLinks';
 import { getPosts } from '@/lib/instagram';
 
 export const revalidate = 600;
@@ -10,7 +11,9 @@ const escape = (s: string) =>
 export async function GET() {
   const posts = (await getPosts().catch(() => [])).slice(0, 40);
 
-  const stories = getArticles()
+  const all = getArticles();
+  const titles = new Map(all.map((x) => [x.slug, x.title]));
+  const stories = all
     .slice(0, 40)
     .map((a) => ({
       at: a.publishedAt,
@@ -22,7 +25,7 @@ export async function GET() {
       <description>${escape(a.dek || a.title)}</description>
       <category>${escape(a.category)}</category>
       <dc:creator>${escape(site.name)} Newsroom</dc:creator>
-      <content:encoded><![CDATA[${a.body.map((b) => (typeof b === 'string' ? `<p>${escape(b)}</p>` : `<h2>${escape(b.h)}</h2>`)).join('').replace(/]]>/g, ']]&gt;')}]]></content:encoded>
+      <content:encoded><![CDATA[${a.body.map((b) => (typeof b === 'string' ? `<p>${bodyHtml(b, (s) => titles.get(s), site.url, escape)}</p>` : `<h2>${escape(b.h)}</h2>`)).join('').replace(/]]>/g, ']]&gt;')}]]></content:encoded>
       <media:content url="${site.url}/api/share/${a.id}" medium="image" type="image/jpeg" width="1200" height="630" />
 ${a.tags.map((t) => `      <category>${escape(t.label)}</category>`).join('\n')}
     </item>`,
