@@ -1,0 +1,106 @@
+{
+ "date": "Saturday, 26 December",
+ "slides": [
+  {
+   "type": "cover",
+   "hero": "/home/claude/ig6/wiz.webp",
+   "pos": "50% 12%",
+   "title": "Six stories Nigeria could not stop talking about today",
+   "names": [
+    "Aluko",
+    "Wizkid",
+    "Adekunle Gold",
+    "Davido"
+   ]
+  },
+  {
+   "type": "feature",
+   "title": "Sone Aluko makes Premier League history",
+   "photo": {
+    "src": "sone-aluko-ipswich-training-dec-2026.webp",
+    "pos": "60% 0",
+    "cap": "Sone Aluko, Ipswich Town"
+   },
+   "text": "The former Super Eagles forward is the <mark>first Nigerian</mark> to manage a Premier League side. CAF says he is the first African too.",
+   "more": "Ipswich drew 0-0 with Brentford, their <mark>first clean sheet in 36 league games</mark>. He is only the interim boss. Should they give him the job?",
+   "credit": "Photo: Ipswich Town FC"
+  },
+  {
+   "type": "number",
+   "num": "₦1bn",
+   "title": "for 19 minutes on stage?",
+   "text": "A Delta governor’s aide says Wizkid took <mark>“close to a billion naira”</mark> for his Benikrukru carnival set.",
+   "photo": {
+    "src": "wizkid-flytime-mic-december-2026.webp",
+    "pos": "40% 8%",
+    "cap": "Wizkid"
+   },
+   "more": "Nobody has confirmed the fee. If it is true, that is about <mark>₦52 million a minute</mark>. Fair price or too much?",
+   "credit": "Photo: Mr JAGs"
+  },
+  {
+   "type": "full",
+   "title": "“My success will not cost me my life.”",
+   "photo": {
+    "src": "/home/claude/ig6/ag.webp",
+    "pos": "50% 8%",
+    "cap": "Adekunle Gold"
+   },
+   "text": "Adekunle Gold paused his sold-out Lagos show to lead fans in <mark>affirmations for 2027</mark>, in the middle of a <mark>37-song</mark> night Funke Akindele opened.",
+   "credit": "Photo: Adekunle Gold"
+  },
+  {
+   "type": "versus",
+   "title": "The UK said he could work. Then it said he couldn’t.",
+   "sides": [
+    {
+     "when": "21 February 2025",
+     "say": "“Permitted to work”"
+    },
+    {
+     "when": "25 July 2025",
+     "say": "“Does not have the right to work”"
+    }
+   ],
+   "text": "Nigerian care worker Samuel Adeyemi lost his job that day. His visa was later refused, <mark>partly for having worked</mark>.",
+   "more": "Now he faces his daughter’s first Christmas without a job.",
+   "credit": "Source: The Herald, via Punch"
+  },
+  {
+   "type": "quote",
+   "title": "Chioma fixed Davido’s sneaker on their night out",
+   "photo": {
+    "src": "/home/claude/ig6/sneaker.webp",
+    "pos": "40% 20%",
+    "cap": "Davido and Chioma"
+   },
+   "text": "The couple were pictured <mark>cuddled up at a club</mark> on their Christmas night out.",
+   "more": "At one point she bent down to sort out his shoe, then they left in a <mark>bright yellow car</mark>. Couple goals, or doing too much?",
+   "credit": "Photo: via YNaija"
+  },
+  {
+   "type": "feature",
+   "title": "Even Tony Elumelu tried Asake’s money dance",
+   "photo": {
+    "src": "tony-elumelu-portrait-june-2026.webp",
+    "pos": "45% 0",
+    "cap": "Tony Elumelu"
+   },
+   "text": "The billionaire was caught on camera <mark>having a go</mark> at Flytime Fest on Christmas night.",
+   "more": "A day later, Asake posted <mark>13 new photos</mark>: a Lamborghini with its doors up, two G-Wagons and one fit after another.",
+   "credit": "Photo: Tony O. Elumelu"
+  },
+  {
+   "type": "end",
+   "title": "Which one got you talking?",
+   "list": [
+    "Aluko makes history",
+    "Wizkid’s ₦1bn question",
+    "Adekunle Gold’s 2027 word",
+    "The Home Office U-turn",
+    "Chioma and the sneaker",
+    "Elumelu’s money dance"
+   ]
+  }
+ ]
+}
