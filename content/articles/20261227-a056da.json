@@ -31,9 +31,9 @@
     }
   ],
   "photo": {
-    "src": "https://pbs.twimg.com/media/Hak4dYEWwAAKvtj?format=jpg&name=orig",
-    "width": 1920,
-    "height": 1920,
+    "src": "https://img.talkglitz.media/news/20261227-a056da-m0.webp",
+    "width": 1600,
+    "height": 1600,
     "who": "Cover art from some of 2026's biggest Nigerian songs and albums",
     "by": "GoldMyneTV (via X)",
     "kind": "press",
@@ -73,5 +73,6 @@
   },
   "checks": {
     "factCheck": "Ranking and chart claims per GoldMyneTV post, attributed. Asake count: 1,2,3,5,6 = five. Post intro names 'EF Moon's breakout hits' as part of list."
-  }
+  },
+  "pin": "https://img.talkglitz.media/pins/20261227-a056da.jpg"
 }

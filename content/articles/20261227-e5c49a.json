@@ -31,7 +31,7 @@
     }
   ],
   "photo": {
-    "src": "https://pbs.twimg.com/media/HafUXDmXsAEPYiT?format=jpg&name=large",
+    "src": "https://img.talkglitz.media/news/20261227-e5c49a-m0.webp",
     "width": 1536,
     "height": 2048,
     "who": "Summer Walker",
@@ -66,5 +66,6 @@
   },
   "checks": {
     "factCheck": "Debut and times per @_ruffRyda and Culnite/Gist24 posts; festival headliner per BellaNaija. Photos from her IG via fan account."
-  }
+  },
+  "pin": "https://img.talkglitz.media/pins/20261227-e5c49a.jpg"
 }

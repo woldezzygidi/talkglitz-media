@@ -25,7 +25,7 @@
     }
   ],
   "photo": {
-    "src": "https://pbs.twimg.com/amplify_video_thumb/2137291609037254656/img/m4oa0dta2NgMo-fA.jpg",
+    "src": "https://img.talkglitz.media/news/20261227-825786-m0.webp",
     "width": 675,
     "height": 1200,
     "who": "Jude Chukwuka",
@@ -60,5 +60,6 @@
   },
   "checks": {
     "factCheck": "Clip 2:45 per CableLifestyle. Fan quote from @Rise_Forge_1 Dec 25."
-  }
+  },
+  "pin": "https://img.talkglitz.media/pins/20261227-825786.jpg"
 }

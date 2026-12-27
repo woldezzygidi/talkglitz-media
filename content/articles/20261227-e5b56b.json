@@ -33,7 +33,7 @@
     }
   ],
   "photo": {
-    "src": "https://pbs.twimg.com/media/HalRCe7XsAA9sbf?format=jpg&name=orig",
+    "src": "https://img.talkglitz.media/news/20261227-e5b56b-m0.webp",
     "width": 1284,
     "height": 1725,
     "who": "Wizkid with his security team in Ghana",
@@ -72,5 +72,6 @@
   },
   "checks": {
     "factCheck": "Video watched in frames: officers lined along road by the festival banners (Yfm/Party Centraal logos). BWD per photo captions and shirts. Replies verbatim (EPO_ab, RICH_9821), unnamed. Skyla/Sabatani per Vistanaij + WizkidSource. As of writing (23:50Z) he had not performed."
-  }
+  },
+  "pin": "https://img.talkglitz.media/pins/20261227-e5b56b.jpg"
 }
