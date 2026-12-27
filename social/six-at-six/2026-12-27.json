@@ -1,0 +1,125 @@
+{
+ "date": "Sunday, 27 December",
+ "slides": [
+  {
+   "type": "cover",
+   "hero": "/home/claude/talkglitz-media/public/news/media/adekunle-gold-black-tie-portrait-oct-2026.webp",
+   "pos": "50% 10%",
+   "title": "Eight stories that had Nigeria talking this Sunday",
+   "names": [
+    "Adekunle Gold",
+    "Davido",
+    "Pastor Bolaji",
+    "Wumi"
+   ]
+  },
+  {
+   "type": "full",
+   "title": "“I can afford to be a failed musician, not a failed father.”",
+   "photo": {
+    "src": "adekunle-gold-black-tie-standing-oct-2026.webp",
+    "pos": "50% 6%",
+    "cap": "Adekunle Gold"
+   },
+   "text": "Why he took <mark>legal action</mark> to protect his daughter.",
+   "credit": "Photo: Adekunle Gold"
+  },
+  {
+   "type": "number",
+   "num": "10:15",
+   "size": 320,
+   "title": "in the morning, not Saturday night",
+   "text": "Davido missed his Saturday slot in Benue, then flew in to say sorry: <mark>“Today I am here.”</mark>",
+   "more": "He performed, but <mark>over half</mark> the crowd had gone, says Leadership.",
+   "photo": {
+    "src": "davido-loyal-video-teaser.webp",
+    "pos": "62% 30%",
+    "cap": "Davido"
+   },
+   "credit": "Photo: Peruzzi, “Loyal” video"
+  },
+  {
+   "type": "feature",
+   "title": "Pastor Bolaji: “The allegations are not true”",
+   "photo": {
+    "src": "bolaji-idowu-preaching-stage.webp",
+    "pos": "45% 0",
+    "cap": "Pastor Bolaji Idowu"
+   },
+   "text": "The Harvesters pastor denied the claims against him in church today, and <mark>apologised to members</mark> for the distress they have faced.",
+   "more": "His wife, Pastor Omowunmi, told him: <mark>“I stand by you no matter what.”</mark> The claims remain unproven and police are still investigating.",
+   "credit": "Photo: via OtownGist"
+  },
+  {
+   "type": "type",
+   "title": "“Not the first, not the second, not the third.”",
+   "size": 176,
+   "text": "Nollywood’s Wumi Toriola showed off <mark>another set of keys</mark> today, with a video tour of the new house.",
+   "more": "“Just one of my many blessings of 2026,” she wrote. Congratulations to her.",
+   "credit": "Source: Wumi Toriola on X"
+  },
+  {
+   "type": "versus",
+   "title": "Diane Russet went back to school at 28",
+   "sides": [
+    {
+     "when": "At 21",
+     "say": "Dropped out"
+    },
+    {
+     "when": "At 30",
+     "say": "First Class Honours"
+    }
+   ],
+   "text": "The BBNaija star now has a business degree from the <mark>University of Buckingham</mark> in the UK.",
+   "more": "She dedicated it to her late father: “This one is for you, Dad.”",
+   "credit": "Source: Diane Russet, via Pulse"
+  },
+  {
+   "type": "feature",
+   "title": "Wizkid lands in Ghana for tonight’s show",
+   "photo": {
+    "src": "wizkid-white-tee-nov-2026.webp",
+    "pos": "40% 0",
+    "cap": "Wizkid"
+   },
+   "text": "“This will be <mark>very special</mark>,” he promised before Taste The Culture at El-Wak Stadium in Accra.",
+   "more": "Stonebwoy, King Promise and R2Bees are on the bill too. In 2022, he <mark>missed his Accra concert</mark>. Will tonight make up for it?",
+   "credit": "Photo: Wizkid"
+  },
+  {
+   "type": "type",
+   "title": "“I must be related to Tafawa Balewa.”",
+   "size": 146,
+   "text": "Mr Eazi says he looks so much like Nigeria’s <mark>first Prime Minister</mark> that he wants a DNA test.",
+   "more": "He has asked the family to “please come forward”. Do you see the resemblance?",
+   "credit": "Source: BBC News Africa, via TheCable"
+  },
+  {
+   "type": "feature",
+   "title": "Olamide takes Detty December to Benin",
+   "photo": {
+    "src": "olamide-instagram-december-2026-silver.webp",
+    "pos": "50% 15%",
+    "cap": "Olamide"
+   },
+   "text": "Baddo performed at the <mark>WeLovEya festival</mark> in Cotonou on Saturday night, and the crowd sang along.",
+   "more": "He shares the two-day bill with <mark>Rick Ross, Offset and Tiakola</mark>.",
+   "credit": "Photo: Olamide"
+  },
+  {
+   "type": "end",
+   "title": "Which one got you talking?",
+   "list": [
+    "Adekunle Gold, the father",
+    "Davido’s Sunday morning show",
+    "Pastor Bolaji speaks",
+    "Wumi’s new house",
+    "Diane’s First Class",
+    "Wizkid in Ghana",
+    "Mr Eazi and Balewa",
+    "Olamide in Cotonou"
+   ]
+  }
+ ]
+}
