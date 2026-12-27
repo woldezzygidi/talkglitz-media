@@ -1,8 +1,8 @@
 {
   "id": "20261216-b33ca1",
   "slug": "wizkid-billed-to-headline-taste-the-culture-festival-in-accra-on-27-december-b33ca1",
-  "title": "Wizkid to headline Taste The Culture festival in Accra on 27 December",
-  "dek": "Big Wiz has reposted the announcement on his own X account. The show is set for El-Wak Stadium, with tickets listed from GH₵240.",
+  "title": "\"This will be very special\": Wizkid lands in Ghana for Taste The Culture in Accra",
+  "dek": "Stonebwoy, King Promise and R2Bees are also billed for Sunday's show at El-Wak Stadium.",
   "category": "Music",
   "tags": [
     "Wizkid",
@@ -13,9 +13,28 @@
     "Concerts"
   ],
   "people": [
-    "Wizkid"
+    "Wizkid",
+    "Stonebwoy",
+    "King Promise",
+    "R2Bees"
   ],
   "sources": [
+    {
+      "name": "Wizkid on X",
+      "url": "https://x.com/wizkidayo/status/2136758999169274313"
+    },
+    {
+      "name": "TV3 Ghana on X",
+      "url": "https://x.com/tv3_ghana/status/2136798305606873537"
+    },
+    {
+      "name": "MyJoyOnline",
+      "url": "https://www.myjoyonline.com/wizkid-stonebwoy-king-promise-headline-taste-the-culture-2026/"
+    },
+    {
+      "name": "MyJoyOnline (2022)",
+      "url": "https://www.myjoyonline.com/safety-and-production-issues-prevented-me-from-performing-in-accra-wizkid/"
+    },
     {
       "name": "Taste The Culture",
       "url": "https://tastetheculturegh.com/"
@@ -44,26 +63,29 @@
     "shows": "Wizkid"
   },
   "embeds": [
+    "https://x.com/wizkidayo/status/2136758999169274313",
     "https://x.com/WizkidSource/status/2133202180186177715"
   ],
   "body": [
-    "Ghana, your turn is coming. Wizkid is set to headline the Taste The Culture festival in Accra on Sunday, 27 December.",
-    "A festival poster carrying his name and photo began circulating on Wednesday afternoon. It lists the date as 27 December and the venue as El-Wak Stadium, under the banner \"December in GH\".",
-    "The festival's own website confirms the same date and venue, and describes the event as a mix of food, music, fashion and street art. tooXclusive also reports that Wizkid \"has officially been announced\" as headliner.",
-    "Wizkid has now co-signed it himself, reposting two of the announcement posts on his own X account, including one that reads \"WIZKID IN GHANA ON 27TH DECEMBER!!!!\". No other acts have been named on the festival's site.",
+    "Wizkid is in Ghana, and he is promising fans something big.",
+    "\"Ghana! I'm inside you !!! this will be very special ! Abonten!!\" he wrote on X on Boxing Day. TV3 Ghana also reported that the singer had landed ahead of Sunday's Taste The Culture festival at El-Wak Stadium in Accra.",
+    "He headlines a bill that now includes Stonebwoy, King Promise, R2Bees, Wendy Shay, Kofi Mole and Saint Chicago, according to MyJoyOnline. Gates open at 1pm on 27 December, and there will also be a food fair, live bands and an art festival.",
+    {
+      "h": "A show Ghana has waited for"
+    },
+    "The date carries some history. In December 2022, Wizkid missed his \"Wizkid Live In Ghana\" concert at the Accra Sports Stadium. He apologised, citing safety and production issues, and said he and his team were working on another show for his fans there.",
     {
       "h": "Tickets"
     },
-    "The poster directs fans to the festival website for tickets. An event listing on Oazis describes it as a day-to-night celebration starting at 12 noon, with tickets sold through Hustle from GH₵240.",
+    "TV3 lists a general ticket at GH₵240. The festival's website, where its poster sends fans for tickets, describes the event as a mix of food, music, fashion and street art.",
     {
       "h": "A packed December for Big Wiz"
     },
-    "Accra becomes the latest stop in a busy month. Wizkid played back-to-back shows in Nairobi and Abuja last weekend, and he is due on stage in Lagos on Friday, 18 December.",
-    "He also told the Abuja crowd that his next album is finished. So Ghanaian fans may be in line to hear something new."
+    "Accra caps a very busy stretch. On Christmas Eve he [brought out Rema and Olamide at Flytime Fest](/news/wizkid-rema-olamide-ayra-starr-fola-flytime-fest-finale-2c6037) in Lagos, and on Christmas Day he [headlined the Benikrukru carnival in Delta](/news/wizkid-rema-tiwa-savage-benikrukru-christmas-carnival-bbf05a), a set that also [got fans talking about his fee](/news/wizkid-1-billion-benikrukru-19-minutes-ossai-ovie-claim-58eb43)."
   ],
-  "words": 218,
+  "words": 205,
   "publishedAt": "2026-12-16T17:47:00Z",
-  "updatedAt": "2026-12-16T17:47:00Z",
+  "updatedAt": "2026-12-27T03:46:00Z",
   "social": {
     "x": "Ghana, are you ready? 🇬🇭🦅\n\nWizkid will headline the Taste The Culture festival at El-Wak Stadium, Accra, on 27 December, and he has reposted the announcement himself.\n\nDate, venue and tickets 👇",
     "facebook": "Wizkid is heading to Ghana 🇬🇭🦅\n\nBig Wiz will headline the Taste The Culture festival in Accra on 27 December. Date, venue and ticket details 👇",
@@ -71,7 +93,7 @@
     "linkedin": "Wizkid will headline the Taste The Culture festival at Accra's El-Wak Stadium on 27 December, adding Ghana to a December run that has already covered Nairobi and Abuja, with Lagos due on Friday."
   },
   "checks": {
-    "factCheck": "Poster viewed in full (name, date, venue); festival site metadata confirms date/venue/description (WebFetch); tooXclusive report published 16:46 UTC; ticket price and hours from the Oazis listing; Wizkid's verified X account checked at 17:50 UTC: he reposted the WizkidSource announcement (14:06) and a second 'WIZKID IN GHANA ON 27TH DECEMBER' post (14:37); organiser's own announcement post not found; Nairobi/Abuja/Lagos dates and album remark from earlier TalkGlitz stories"
+    "factCheck": "Poster viewed in full (name, date, venue); festival site metadata confirms date/venue/description (WebFetch); tooXclusive report published 16:46 UTC; ticket price and hours from the Oazis listing; Wizkid's verified X account checked at 17:50 UTC: he reposted the WizkidSource announcement (14:06) and a second 'WIZKID IN GHANA ON 27TH DECEMBER' post (14:37); organiser's own announcement post not found; Nairobi/Abuja/Lagos dates and album remark from earlier TalkGlitz stories UPDATE 27 Dec 03:50Z: refreshed with Wizkid's own X post (emojis dropped), TV3 Ghana landing report, MyJoyOnline line-up/gates, Dec 2022 no-show per MyJoyOnline."
   },
   "pin": "https://img.talkglitz.media/pins/20261216-b33ca1.jpg"
 }
