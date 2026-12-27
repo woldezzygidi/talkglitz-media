@@ -33,7 +33,7 @@
     }
   ],
   "photo": {
-    "src": "https://pbs.twimg.com/media/HajOVPnWQAAzNe6?format=jpg&name=orig",
+    "src": "https://img.talkglitz.media/news/20261227-8cc3af-m0.webp",
     "width": 950,
     "height": 593,
     "who": "Pastor Bolaji Idowu and his wife, Pastor Omowunmi Idowu",
@@ -77,5 +77,6 @@
   },
   "checks": {
     "factCheck": "USER LINK. Quotes from Leadership + PM News (both 27 Dec); wife quote Vanguard. Accuser not named. Apology framed as for distress only. Photo: still shared by YabaLeftOnline, viewed at full size 950x593. Embedded clip is the user's link: 55s of the pastor speaking."
-  }
+  },
+  "pin": "https://img.talkglitz.media/pins/20261227-8cc3af.jpg"
 }

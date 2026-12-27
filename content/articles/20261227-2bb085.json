@@ -19,7 +19,7 @@
     }
   ],
   "photo": {
-    "src": "https://pbs.twimg.com/amplify_video_thumb/2137146982816784384/img/LCF_OxsrUdhVkUSJ.jpg",
+    "src": "https://img.talkglitz.media/news/20261227-2bb085-m0.webp",
     "width": 1200,
     "height": 678,
     "who": "NO11",
@@ -53,5 +53,6 @@
   },
   "checks": {
     "factCheck": "Quote per carter8f caption of the interview clip. Likes 929 at 18:50Z. Replies verbatim, unnamed."
-  }
+  },
+  "pin": "https://img.talkglitz.media/pins/20261227-2bb085.jpg"
 }

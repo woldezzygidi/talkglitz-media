@@ -27,9 +27,9 @@
     }
   ],
   "photo": {
-    "src": "https://pbs.twimg.com/media/HaeARbTXgAA7anQ?format=jpg&name=large",
-    "width": 1638,
-    "height": 2048,
+    "src": "https://img.talkglitz.media/news/20261227-2ea664-m0.webp",
+    "width": 1600,
+    "height": 2000,
     "who": "Wumi Toriola",
     "by": "Wumi Toriola (via X)",
     "kind": "photo",
@@ -65,5 +65,6 @@
   },
   "checks": {
     "factCheck": "Captions verbatim from @Wumi_Toriola posts 2137103715350065502 and 2136817620775043569 (spacing/quote mark tidied). 10K likes seen on X 14:55Z. Location/price not stated."
-  }
+  },
+  "pin": "https://img.talkglitz.media/pins/20261227-2ea664.jpg"
 }

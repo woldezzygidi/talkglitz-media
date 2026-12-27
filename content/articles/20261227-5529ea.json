@@ -25,7 +25,7 @@
     }
   ],
   "photo": {
-    "src": "https://pbs.twimg.com/media/HagLAo5WsAAJ7bt?format=jpg&name=large",
+    "src": "https://img.talkglitz.media/news/20261227-5529ea-m0.webp",
     "width": 1536,
     "height": 2048,
     "who": "Adekunle Gold on the cover of The Greatest Showman playbill",
@@ -65,5 +65,6 @@
   },
   "checks": {
     "factCheck": "Concert remark per TheCable Lifestyle; headline quote is his exact NotJustOk podcast wording (TVC). Man not named. Day 2 sold out: his own flyer HaigcxdXoAA_TU2. Adejare born May 2020."
-  }
+  },
+  "pin": "https://img.talkglitz.media/pins/20261227-5529ea.jpg"
 }

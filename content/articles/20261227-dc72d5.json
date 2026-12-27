@@ -19,7 +19,7 @@
     }
   ],
   "photo": {
-    "src": "https://pbs.twimg.com/media/Haj3nNsX0AEkjTW?format=jpg&name=orig",
+    "src": "https://img.talkglitz.media/news/20261227-dc72d5-m0.webp",
     "width": 1206,
     "height": 1599,
     "who": "Rema",
@@ -53,5 +53,6 @@
   },
   "checks": {
     "factCheck": "Photos viewed at full size. Fan replies from HypeTribe thread, not named, light spelling tidy. Woman not identified. Does not say when/where taken."
-  }
+  },
+  "pin": "https://img.talkglitz.media/pins/20261227-dc72d5.jpg"
 }

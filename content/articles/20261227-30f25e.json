@@ -23,7 +23,7 @@
     }
   ],
   "photo": {
-    "src": "https://pbs.twimg.com/media/Hai9hHrXcAAw-cz?format=jpg&name=large",
+    "src": "https://img.talkglitz.media/news/20261227-30f25e-m0.webp",
     "width": 1536,
     "height": 2048,
     "who": "Diane Russet",
@@ -60,5 +60,6 @@
   },
   "checks": {
     "factCheck": "Certificate and Instagram caption read directly from images shared by Pulse (Hai9hHoXoAA5fYx, Hai9hHqWQAASkTW). 'Medical school' = tried to pursue medicine, dropped out at 21 per caption."
-  }
+  },
+  "pin": "https://img.talkglitz.media/pins/20261227-30f25e.jpg"
 }

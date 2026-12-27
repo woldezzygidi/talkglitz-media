@@ -40,7 +40,7 @@
     }
   ],
   "photo": {
-    "src": "https://pbs.twimg.com/amplify_video_thumb/2137003231846772736/img/GTjN4JQG-4gGBKdy.jpg",
+    "src": "https://img.talkglitz.media/news/20261227-e53fb9-m0.webp",
     "width": 1200,
     "height": 675,
     "who": "Adekunle Gold",
@@ -82,5 +82,6 @@
   },
   "checks": {
     "factCheck": "Guests and songs all per TurnTable Charts posts with video. Kora: Dacoumba Cissokho is a Senegalese kora player; TurnTable notes 'all the way from Senegal'. 'loudest' softened with may."
-  }
+  },
+  "pin": "https://img.talkglitz.media/pins/20261227-e53fb9.jpg"
 }

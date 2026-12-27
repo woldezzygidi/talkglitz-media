@@ -35,7 +35,7 @@
     }
   ],
   "photo": {
-    "src": "https://pbs.twimg.com/media/Haj2Jn_W0AAM426?format=jpg&name=large",
+    "src": "https://img.talkglitz.media/news/20261227-9306c0-m0.webp",
     "width": 1536,
     "height": 2048,
     "who": "The Official Nigeria Top 100, week of 11 to 17 December 2026",
@@ -75,5 +75,6 @@
   },
   "checks": {
     "factCheck": "Chart graphic Haj2Jn_W0AAM426 read at full size: positions 1-10, last-week figures and '1st week at No.1' badge. Entry counts and album units verbatim from TurnTable posts."
-  }
+  },
+  "pin": "https://img.talkglitz.media/pins/20261227-9306c0.jpg"
 }
