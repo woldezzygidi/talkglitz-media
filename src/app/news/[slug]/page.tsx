@@ -65,7 +65,7 @@ export default async function ArticlePage({ params }: Params) {
   const chart = await getAppleTop10();
   if (!a) notFound();
   const all = getArticles();
-  const related = relatedArticles(all, a, 3);
+  const related = relatedArticles(all, a, 6);
   // Headlines by slug, so links to other stories read as their headline.
   const titles = Object.fromEntries(all.map((x) => [x.slug, x.title]));
   // Only topics with their own page are links (see topicSlugs).

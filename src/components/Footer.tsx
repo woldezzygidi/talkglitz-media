@@ -13,6 +13,7 @@ export function Footer({ bio }: { bio: string }) {
         </div>
         <nav className="foot__cols" aria-label="Footer">
           <ul className="foot__links">
+            <li><Link href="/topic/all-stories">All stories</Link></li>
             <li><Link href="/about">About us</Link></li>
             <li><Link href="/contact">Contact us</Link></li>
             <li><Link href="/contact#tips">Send a tip</Link></li>
