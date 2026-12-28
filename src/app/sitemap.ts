@@ -6,6 +6,10 @@ import { topTags } from '@/lib/transform';
 
 export const revalidate = 3600;
 
+// Next writes picture links into the sitemap as they are. A raw "&" (X picture links
+// have them) makes the file invalid, and Google then ignores every story in it.
+const xml = (s: string) => s.replace(/&(?!amp;)/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const posts = await getPosts().catch(() => []);
   const articles = getArticles();
@@ -23,7 +27,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       lastModified: a.updatedAt ?? a.publishedAt,
       changeFrequency: 'weekly' as const,
       priority: 0.8,
-      ...(a.photo ? { images: [a.photo.src.startsWith('http') ? a.photo.src : `${site.url}${a.photo.src}`] } : {}),
+      ...(a.photo ? { images: [xml(a.photo.src.startsWith('http') ? a.photo.src : `${site.url}${a.photo.src}`)] } : {}),
     })),
     ...posts.map((post) => ({
       url: `${site.url}/post/${post.slug}`,

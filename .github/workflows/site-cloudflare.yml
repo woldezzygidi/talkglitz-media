@@ -103,6 +103,17 @@ jobs:
           # Never publish an empty site because Instagram had a bad moment.
           [ "$posts" -ge 10 ] || { echo "::error::Only $posts posts came back from Instagram; keeping the live site as it is."; exit 1; }
           cp site/_headers site/_redirects out/
+          # Google drops a whole sitemap or feed over one bad character, so check each is valid XML.
+          python3 - <<'PY'
+          import glob, sys, xml.etree.ElementTree as ET
+          bad = 0
+          for f in sorted(glob.glob('out/*.xml')):
+              try:
+                  print('valid', f, sum(1 for _ in ET.parse(f).iter()), 'elements')
+              except ET.ParseError as e:
+                  bad = 1; print(f'::error title=Broken {f}::{e}. Not publishing: Google would ignore the whole file.')
+          sys.exit(bad)
+          PY
 
       - uses: actions/cache@v4
         with:
