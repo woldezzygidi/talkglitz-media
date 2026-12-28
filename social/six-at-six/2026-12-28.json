@@ -1,11 +1,109 @@
-{"date":"Monday, 28 December","slides":[
-{"type":"cover","hero":"/home/claude/talkglitz-media/public/news/media/funke-akindele-dating-advice-big-nergy.webp","pos":"52% 0%","title":"Eight stories that had Nigeria talking this Monday","names":["Funke Akindele","Blaqbonez","Wizkid","AG"]},
-{"type":"number","num":"₦1.23bn","size":268,"title":"and The Four is still going","text":"Funke Akindele’s film is now <mark>Nollywood’s biggest of 2026</mark>, just 18 days after release.","more":"In 2006 she told Daily Sun: <mark>“Some people thought I’d fizzle out.”</mark>","photo":{"src":"the-four-funke-akindele-labake-poster.webp","pos":"50% 40%","cap":"The Four"},"credit":"Figures: FilmOne"},
-{"type":"feature","title":"“Are you stupid?” or “I used to be”?","photo":{"src":"blaqbonez-pressure-video.webp","pos":"50% 10%","cap":"Blaqbonez"},"text":"A fan was in tears over what she thought <mark>Blaqbonez</mark> told her at the airport.","more":"Then he turned up in her replies: <mark>“Babe, it’s ‘I used to be’.”</mark> Say both out loud. You will understand.","credit":"Photo: “Pressure” video"},
-{"type":"full","title":"“This is my second home.”","photo":{"src":"wizkid-flytime-smile-mrjags.webp","pos":"50% 8%","cap":"Wizkid, earlier this month"},"text":"Wizkid hit the stage in Accra <mark>close to 3am</mark>, and told Ghana how much he loves it.","credit":"Photo: Jubril A. Gawat"},
-{"type":"type","title":"Peter Obi’s account number went viral","size":150,"text":"Now people on X say they are <mark>sending him money</mark>, from ₦1,000 to ₦1.5 million.","more":"We could not confirm the receipts are real, and we found <mark>no appeal for money</mark> from Obi or his team.","credit":"Source: posts on X"},
-{"type":"feature","title":"AG’s “Normally” drops today","photo":{"src":"adekunle-gold-tuxedo-car-oct-2026.webp","pos":"45% 0","cap":"Adekunle Gold"},"text":"He sang it at both nights of The Greatest Showman. <mark>Now it is everybody’s turn.</mark>","more":"His note to Lagos: <mark>“You gave me more love than I could have imagined.”</mark>","credit":"Photo: Adekunle Gold"},
-{"type":"type","title":"₦12 million. One club. One night.","size":176,"text":"A US returnee says that is the bill she heard one group run up in Lagos.","more":"<mark>“There’s money in Nigeria, don’t let anybody deceive you,”</mark> she said. We have not checked her figures. Has your December budget survived?","credit":"Source: viral video on X"},
-{"type":"type","title":"Bovi says sorry to a nine-year-old","size":160,"text":"His joke about her father at a Boxing Day show in Lagos <mark>did not land</mark>. She told him, “I don’t like you.”","more":"He has apologised, and says her parents reached out to him. Fans are still split. <mark>Did he go too far?</mark>","credit":"Source: Bovi on X"},
-{"type":"feature","title":"A gift from DJ Arafat’s son","photo":{"src":"davido-instagram-november-2026-bw.webp","pos":"50% 20%","cap":"Davido"},"text":"Davido got a <mark>special T-shirt</mark> from the late Ivorian star’s son before his show in Abidjan.","more":"Then he performed at Mother Africa Festival, <mark>hours after a morning show in Benue</mark>. He is billed again tonight.","credit":"Photo: Davido"},
-{"type":"end","title":"Which one got you talking?","list":["Funke’s ₦1.23 billion","Blaqbonez at the airport","Wizkid’s love for Ghana","Peter Obi’s account","AG’s new song","₦12 million club bill","Bovi’s apology","Davido in Abidjan"]}]}
+{
+ "date": "Monday, 28 December",
+ "slides": [
+  {
+   "type": "custom",
+   "file": "cover28.js",
+   "title": "“Some people thought I’d fizzle out.” ₦1.23bn"
+  },
+  {
+   "type": "number",
+   "num": "₦1.23bn",
+   "size": 268,
+   "title": "and The Four is still going",
+   "text": "Funke Akindele’s film is now <mark>Nollywood’s biggest of 2026</mark>, just 18 days after release.",
+   "more": "In 2006 she told Daily Sun: <mark>“Some people thought I’d fizzle out.”</mark>",
+   "photo": {
+    "src": "the-four-funke-akindele-labake-poster.webp",
+    "pos": "50% 40%",
+    "cap": "The Four"
+   },
+   "credit": "Figures: FilmOne"
+  },
+  {
+   "type": "feature",
+   "title": "“Are you stupid?” or “I used to be”?",
+   "photo": {
+    "src": "blaqbonez-pressure-video.webp",
+    "pos": "50% 10%",
+    "cap": "Blaqbonez"
+   },
+   "text": "A fan was in tears over what she thought <mark>Blaqbonez</mark> told her at the airport.",
+   "more": "Then he turned up in her replies: <mark>“Babe, it’s ‘I used to be’.”</mark> Say both out loud. You will understand.",
+   "credit": "Photo: “Pressure” video"
+  },
+  {
+   "type": "full",
+   "title": "“This is my second home.”",
+   "photo": {
+    "src": "wizkid-flytime-smile-mrjags.webp",
+    "pos": "50% 8%",
+    "cap": "Wizkid, earlier this month"
+   },
+   "text": "Wizkid hit the stage in Accra <mark>close to 3am</mark>, and told Ghana how much he loves it.",
+   "credit": "Photo: Jubril A. Gawat"
+  },
+  {
+   "type": "type",
+   "title": "Peter Obi’s account number went viral",
+   "size": 150,
+   "text": "Now people on X say they are <mark>sending him money</mark>, from ₦1,000 to ₦1.5 million.",
+   "more": "We could not confirm the receipts are real, and we found <mark>no appeal for money</mark> from Obi or his team.",
+   "credit": "Source: posts on X"
+  },
+  {
+   "type": "feature",
+   "title": "AG’s “Normally” drops today",
+   "photo": {
+    "src": "adekunle-gold-tuxedo-car-oct-2026.webp",
+    "pos": "45% 0",
+    "cap": "Adekunle Gold"
+   },
+   "text": "He sang it at both nights of The Greatest Showman. <mark>Now it is everybody’s turn.</mark>",
+   "more": "His note to Lagos: <mark>“You gave me more love than I could have imagined.”</mark>",
+   "credit": "Photo: Adekunle Gold"
+  },
+  {
+   "type": "type",
+   "title": "₦12 million. One club. One night.",
+   "size": 176,
+   "text": "A US returnee says that is the bill she heard one group run up in Lagos.",
+   "more": "<mark>“There’s money in Nigeria, don’t let anybody deceive you,”</mark> she said. We have not checked her figures. Has your December budget survived?",
+   "credit": "Source: viral video on X"
+  },
+  {
+   "type": "type",
+   "title": "Bovi says sorry to a nine-year-old",
+   "size": 160,
+   "text": "His joke about her father at a Boxing Day show in Lagos <mark>did not land</mark>. She told him, “I don’t like you.”",
+   "more": "He has apologised, and says her parents reached out to him. Fans are still split. <mark>Did he go too far?</mark>",
+   "credit": "Source: Bovi on X"
+  },
+  {
+   "type": "feature",
+   "title": "A gift from DJ Arafat’s son",
+   "photo": {
+    "src": "davido-instagram-november-2026-bw.webp",
+    "pos": "50% 20%",
+    "cap": "Davido"
+   },
+   "text": "Davido got a <mark>special T-shirt</mark> from the late Ivorian star’s son before his show in Abidjan.",
+   "more": "Then he performed at Mother Africa Festival, <mark>hours after a morning show in Benue</mark>. He is billed again tonight.",
+   "credit": "Photo: Davido"
+  },
+  {
+   "type": "end",
+   "title": "Which one got you talking?",
+   "list": [
+    "Funke’s ₦1.23 billion",
+    "Blaqbonez at the airport",
+    "Wizkid’s love for Ghana",
+    "Peter Obi’s account",
+    "AG’s new song",
+    "₦12 million club bill",
+    "Bovi’s apology",
+    "Davido in Abidjan"
+   ]
+  }
+ ]
+}
