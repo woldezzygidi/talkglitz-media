@@ -127,6 +127,25 @@ jobs:
             curl -sS -o /dev/null -w "%{http_code} $p\n" "https://talkglitz.media$p"
           done
 
+      # Google can only index what it can open. Warns (never blocks the publish) when a
+      # sitemap, the All stories pages or one of the newest stories is blocked or set to noindex.
+      - name: Check search engines can reach the news
+        if: success()
+        continue-on-error: true
+        run: |
+          stories=$(node -e '
+            const fs=require("fs"),d="content/articles";
+            console.log(fs.readdirSync(d).filter(f=>f.endsWith(".json")).map(f=>JSON.parse(fs.readFileSync(d+"/"+f,"utf8")))
+              .filter(a=>!a.unpublished).sort((x,y)=>Date.parse(y.publishedAt)-Date.parse(x.publishedAt)).slice(0,10).map(a=>"/news/"+a.slug).join("\n"))')
+          for p in /robots.txt /sitemap.xml /news-sitemap.xml /topic/all-stories /topic/all-stories/2 $stories; do
+            code=$(curl -sS -o /tmp/page -D /tmp/head -w "%{http_code}" --max-time 30 "https://talkglitz.media$p" || true)
+            why=""
+            [ "$code" = 200 ] || why="answered $code"
+            grep -qi '^cf-mitigated' /tmp/head && why="$why, blocked by a Cloudflare security rule"
+            grep -qiE '<meta name="robots" content="[^"]*noindex' /tmp/page && why="$why, set to noindex"
+            if [ -n "$why" ]; then echo "::warning title=Google may not reach $p::$why"; else echo "ok $p"; fi
+          done
+
       # Tells Bing, Yandex and other IndexNow search engines (Bing also feeds ChatGPT
       # search and Copilot) about stories from the last day, so they are picked up in minutes.
       - name: Tell search engines about new stories (IndexNow)
