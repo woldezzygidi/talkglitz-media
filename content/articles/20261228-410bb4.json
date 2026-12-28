@@ -28,7 +28,7 @@
     }
   ],
   "photo": {
-    "src": "https://pbs.twimg.com/amplify_video_thumb/2137533032428863488/img/Ji5vca6bybItQ1HN.jpg",
+    "src": "https://img.talkglitz.media/news/20261228-410bb4-m0.webp",
     "width": 720,
     "height": 720,
     "who": "Lagos Commissioner of Police Tijani Fatai",
@@ -70,5 +70,6 @@
   },
   "checks": {
     "factCheck": "User link (News Central IG). Quotes via Premium Times; on-screen captions in News Central clip show 'them were released ... on that day'. Accuser not named; no embed because the posts name him. Pastor not described as arrested. Unproven stated."
-  }
+  },
+  "pin": "https://img.talkglitz.media/pins/20261228-410bb4.jpg"
 }

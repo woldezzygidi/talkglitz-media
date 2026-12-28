@@ -26,7 +26,7 @@
     }
   ],
   "photo": {
-    "src": "https://pbs.twimg.com/media/Han3zx4XkAAgKA7?format=jpg&name=orig",
+    "src": "https://img.talkglitz.media/news/20261228-c539a8-m0.webp",
     "width": 1017,
     "height": 919,
     "who": "Funke Akindele in the Daily Sun, 22 February 2006",
@@ -70,5 +70,6 @@
   },
   "checks": {
     "factCheck": "USER LINK. Clipping read at full size: headline, byline Charle Ezizor, quotes verbatim. Framed as resurfaced. 'almost 21 years': Feb 2006 to Dec 2026 = 20y10m."
-  }
+  },
+  "pin": "https://img.talkglitz.media/pins/20261228-c539a8.jpg"
 }

@@ -29,7 +29,7 @@
     }
   ],
   "photo": {
-    "src": "https://pbs.twimg.com/media/Hajr12FXsAA83g_?format=jpg&name=orig",
+    "src": "https://img.talkglitz.media/news/20261228-786c9c-m0.webp",
     "width": 736,
     "height": 1267,
     "who": "Seyi Vibez",
@@ -68,5 +68,6 @@
   },
   "checks": {
     "factCheck": "Clips watched in frames. Singing word for word attributed. Festival dates from official flyer."
-  }
+  },
+  "pin": "https://img.talkglitz.media/pins/20261228-786c9c.jpg"
 }

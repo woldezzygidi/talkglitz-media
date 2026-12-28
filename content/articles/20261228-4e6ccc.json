@@ -24,7 +24,7 @@
     }
   ],
   "photo": {
-    "src": "https://pbs.twimg.com/amplify_video_thumb/2137304362674262016/img/Yhtt1wu2597qivRa.jpg",
+    "src": "https://img.talkglitz.media/news/20261228-4e6ccc-m0.webp",
     "width": 675,
     "height": 1200,
     "who": "Adekunle Gold at The Greatest Showman in Lagos",
@@ -64,5 +64,6 @@
   },
   "checks": {
     "factCheck": "Both posts read directly 10:44Z and 10:19Z. Time zone not stated in his post."
-  }
+  },
+  "pin": "https://img.talkglitz.media/pins/20261228-4e6ccc.jpg"
 }

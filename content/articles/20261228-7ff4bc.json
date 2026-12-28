@@ -31,9 +31,9 @@
     }
   ],
   "photo": {
-    "src": "https://pbs.twimg.com/media/HajF4y2WwAAJtZa?format=jpg&name=large",
-    "width": 675,
-    "height": 1200,
+    "src": "https://img.talkglitz.media/news/20261228-7ff4bc-m0.webp",
+    "width": 720,
+    "height": 1280,
     "who": "Biola Adebayo at the remembrance in Ikeja",
     "by": "Asiwaju GTV (via dammiedammie35 on X)",
     "kind": "frame",
@@ -69,5 +69,6 @@
   },
   "checks": {
     "factCheck": "QED for attendees/venue. Clip watched. Age and dates per QED."
-  }
+  },
+  "pin": "https://img.talkglitz.media/pins/20261228-7ff4bc.jpg"
 }

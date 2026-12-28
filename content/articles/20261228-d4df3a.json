@@ -27,7 +27,7 @@
     }
   ],
   "photo": {
-    "src": "https://pbs.twimg.com/amplify_video_thumb/2137441205092843521/img/U_erqwNsgUd0VCJ4.jpg",
+    "src": "https://img.talkglitz.media/news/20261228-d4df3a-m0.webp",
     "width": 720,
     "height": 960,
     "who": "The white Lamborghini in the clip shared on Monday",
@@ -66,5 +66,6 @@
   },
   "checks": {
     "factCheck": "Clip watched in frames. Ownership unconfirmed and said so. SVJ 63 limited to 63 coupes (2018 launch; roadster also 63 units)."
-  }
+  },
+  "pin": "https://img.talkglitz.media/pins/20261228-d4df3a.jpg"
 }

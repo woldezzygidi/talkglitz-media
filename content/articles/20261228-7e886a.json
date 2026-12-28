@@ -23,7 +23,7 @@
     }
   ],
   "photo": {
-    "src": "https://pbs.twimg.com/media/HXAm8pOXMAA3bxT?format=jpg&name=orig",
+    "src": "https://img.talkglitz.media/news/20261228-7e886a-m0.webp",
     "width": 1536,
     "height": 2048,
     "who": "Blaqbonez",
@@ -62,5 +62,6 @@
   },
   "checks": {
     "factCheck": "Fan's post read from screenshot (not named). Blaqbonez post read directly, 10,194 likes at 09:50Z. Quote punctuation tidied. Show date from his pinned post. Pinned: LAGOS DEC 30TH."
-  }
+  },
+  "pin": "https://img.talkglitz.media/pins/20261228-7e886a.jpg"
 }

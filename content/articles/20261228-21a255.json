@@ -31,7 +31,7 @@
     }
   ],
   "photo": {
-    "src": "https://pbs.twimg.com/amplify_video_thumb/2137416969737433088/img/c879VHrqnfRi310Y.jpg",
+    "src": "https://img.talkglitz.media/news/20261228-21a255-m0.webp",
     "width": 675,
     "height": 1200,
     "who": "Wizkid on stage in Accra",
@@ -70,5 +70,6 @@
   },
   "checks": {
     "factCheck": "Clip frames watched; words from three independent captions that agree on quoted parts. 'All/some best friends' differs between captions so paraphrased. Fan quote lightly cleaned."
-  }
+  },
+  "pin": "https://img.talkglitz.media/pins/20261228-21a255.jpg"
 }

@@ -32,9 +32,9 @@
     }
   ],
   "photo": {
-    "src": "https://pbs.twimg.com/media/HaitQqXXYAArnmQ?format=jpg&name=orig",
-    "width": 2015,
-    "height": 2607,
+    "src": "https://img.talkglitz.media/news/20261228-5faf1e-m0.webp",
+    "width": 1600,
+    "height": 2070,
     "who": "Wizkid arriving in Accra on Sunday",
     "by": "Ameyaw Debrah (via X)",
     "kind": "photo",
@@ -70,5 +70,6 @@
   },
   "checks": {
     "factCheck": "Clip watched frame by frame: on-screen caption, Wizkid laughing and covering his face confirmed. Spoken words and Ghana location attributed to fans' captions (three separate posts). Man not named. Photo from Accra arrival, 27 Dec, labelled."
-  }
+  },
+  "pin": "https://img.talkglitz.media/pins/20261228-5faf1e.jpg"
 }

@@ -29,7 +29,7 @@
     }
   ],
   "photo": {
-    "src": "https://pbs.twimg.com/amplify_video_thumb/2137419016754941952/img/peKooZ01BmNQGgOB.jpg",
+    "src": "https://img.talkglitz.media/news/20261228-689ba5-m0.webp",
     "width": 675,
     "height": 1200,
     "who": "Summer Walker during her entrance at Detty December Fest",
@@ -69,5 +69,6 @@
   },
   "checks": {
     "factCheck": "Pulse clip watched in close-up: bride stands behind wheelchair with seated older-looking groom figure (may be mannequin/actor, so 'figure dressed as'). Album cover reference: Complex, Revolt. Slick remix from AlbumTalks clips."
-  }
+  },
+  "pin": "https://img.talkglitz.media/pins/20261228-689ba5.jpg"
 }

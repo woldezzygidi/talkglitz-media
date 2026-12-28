@@ -30,7 +30,7 @@
     }
   ],
   "photo": {
-    "src": "https://pbs.twimg.com/media/HXLLD--WsAAG7IU?format=jpg&name=orig",
+    "src": "https://img.talkglitz.media/news/20261228-a88568-m0.webp",
     "width": 1320,
     "height": 1642,
     "who": "Temi Otedola and Mr Eazi in an earlier photo",
@@ -64,5 +64,6 @@
   },
   "checks": {
     "factCheck": "Clip watched in frames (hug/dance, her printed shirt). Kiss attributed. Older photo of the couple, not from the event; caption neutral."
-  }
+  },
+  "pin": "https://img.talkglitz.media/pins/20261228-a88568.jpg"
 }

@@ -29,7 +29,7 @@
     }
   ],
   "photo": {
-    "src": "https://pbs.twimg.com/media/HaiQHDQXIAA24mA?format=jpg&name=orig",
+    "src": "https://img.talkglitz.media/news/20261228-dc8a86-m0.webp",
     "width": 1440,
     "height": 1800,
     "who": "Annie Idibia, and right, with her daughter Olivia",
@@ -69,5 +69,6 @@
   },
   "checks": {
     "factCheck": "Quotes: Legit X transcript + Legit article + Naija News. Cause of fire not known, not stated."
-  }
+  },
+  "pin": "https://img.talkglitz.media/pins/20261228-dc8a86.jpg"
 }

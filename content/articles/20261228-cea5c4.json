@@ -29,7 +29,7 @@
     }
   ],
   "photo": {
-    "src": "https://pbs.twimg.com/media/HaoSPzEWYAAqs0m?format=jpg&name=orig",
+    "src": "https://img.talkglitz.media/news/20261228-cea5c4-m0.webp",
     "width": 1080,
     "height": 1350,
     "who": "The new box office poster for Bestie",
@@ -70,5 +70,6 @@
   },
   "checks": {
     "factCheck": "Figure on FilmOne poster and QED; 175.3m to 24 Dec from our earlier story (328.3-175.3=153). Oversabi Aunty 382,897,436 'in 11 days' from official poster dated 29 Dec 2025. X labels the poster 'Made with AI' (official artwork). Quote read directly."
-  }
+  },
+  "pin": "https://img.talkglitz.media/pins/20261228-cea5c4.jpg"
 }

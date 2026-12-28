@@ -23,7 +23,7 @@
     }
   ],
   "photo": {
-    "src": "https://pbs.twimg.com/amplify_video_thumb/2137259959003869184/img/srJ85DYQJzBgxIZ7.jpg",
+    "src": "https://img.talkglitz.media/news/20261228-627312-m0.webp",
     "width": 675,
     "height": 1200,
     "who": "Genevieve Nnaji's beach sunset, from the clip she shared",
@@ -57,5 +57,6 @@
   },
   "checks": {
     "factCheck": "Clip watched in frames. Comments from YabaLeftOnline thread."
-  }
+  },
+  "pin": "https://img.talkglitz.media/pins/20261228-627312.jpg"
 }

@@ -26,7 +26,7 @@
     }
   ],
   "photo": {
-    "src": "https://pbs.twimg.com/amplify_video_thumb/2137468290985304064/img/ziCbGL-34KArAd5N.jpg",
+    "src": "https://img.talkglitz.media/news/20261228-c4555b-m0.webp",
     "width": 675,
     "height": 1200,
     "who": "Wizkid (right) at the party in Accra",
@@ -61,5 +61,6 @@
   },
   "checks": {
     "factCheck": "Clip watched in frames; music not audible to us, so song claim attributed. Other guests attributed."
-  }
+  },
+  "pin": "https://img.talkglitz.media/pins/20261228-c4555b.jpg"
 }

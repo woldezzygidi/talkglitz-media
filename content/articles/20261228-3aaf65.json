@@ -34,7 +34,7 @@
     }
   ],
   "photo": {
-    "src": "https://pbs.twimg.com/media/HadNLZgXIAADBKW?format=jpg&name=orig",
+    "src": "https://img.talkglitz.media/news/20261228-3aaf65-m0.webp",
     "width": 1080,
     "height": 720,
     "who": "Peter Obi (left) with Rabiu Kwankwaso in Kano on Christmas Day",
@@ -76,5 +76,6 @@
   },
   "checks": {
     "factCheck": "USER LINK. Letter read from Oseni post; spokesperson confirmation 11:27Z. Receipts seen as screenshots, unverified. Account numbers omitted; tweets showing them not embedded. Premium Times and QED fetched. Neutral."
-  }
+  },
+  "pin": "https://img.talkglitz.media/pins/20261228-3aaf65.jpg"
 }

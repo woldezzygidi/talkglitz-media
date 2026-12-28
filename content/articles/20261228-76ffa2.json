@@ -23,9 +23,9 @@
     }
   ],
   "photo": {
-    "src": "https://pbs.twimg.com/amplify_video_thumb/2137427172021116928/img/jSMwpzOaaZw9TB3r.jpg",
-    "width": 720,
-    "height": 1280,
+    "src": "https://img.talkglitz.media/news/20261228-76ffa2-m0.webp",
+    "width": 675,
+    "height": 1200,
     "who": "The woman in the viral video",
     "by": "via Oyindamola on X",
     "kind": "frame",
@@ -65,5 +65,6 @@
   },
   "checks": {
     "factCheck": "Clip frames viewed; spoken words quoted via Instablog9ja and matching captions, attributed. Her figures labelled unverified. Woman not named."
-  }
+  },
+  "pin": "https://img.talkglitz.media/pins/20261228-76ffa2.jpg"
 }

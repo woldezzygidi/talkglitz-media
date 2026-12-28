@@ -50,7 +50,7 @@
     }
   ],
   "photo": {
-    "src": "https://pbs.twimg.com/media/HaOVtbKWIAAKmJV?format=jpg&name=orig",
+    "src": "https://img.talkglitz.media/news/20261228-ed1fc5-m0.webp",
     "width": 1080,
     "height": 1380,
     "who": "Burna Boy and Davido at Flytime Fest",
@@ -107,5 +107,6 @@
   },
   "checks": {
     "factCheck": "THEWILL list 23 Dec; each checked against a second outlet or our own coverage. Tiwa/Davido police petition history left out. Wizkid/Davido flagged as fan wish."
-  }
+  },
+  "pin": "https://img.talkglitz.media/pins/20261228-ed1fc5.jpg"
 }

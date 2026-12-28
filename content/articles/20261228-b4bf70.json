@@ -32,7 +32,7 @@
     }
   ],
   "photo": {
-    "src": "https://pbs.twimg.com/media/HaBQ7XCXcAA8rmw?format=jpg&name=orig",
+    "src": "https://img.talkglitz.media/news/20261228-b4bf70-m0.webp",
     "width": 900,
     "height": 600,
     "who": "Bovi on stage, in an earlier photo",
@@ -72,5 +72,6 @@
   },
   "checks": {
     "factCheck": "Leadership for exchange; Vanguard for reactions; apology quote via Asaky_GRN post; Bovi's own X posts read. Child not named, video not embedded."
-  }
+  },
+  "pin": "https://img.talkglitz.media/pins/20261228-b4bf70.jpg"
 }

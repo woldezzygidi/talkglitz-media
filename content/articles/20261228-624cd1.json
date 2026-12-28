@@ -23,7 +23,7 @@
     }
   ],
   "photo": {
-    "src": "https://pbs.twimg.com/media/HVZ8D6-WgAAZO7h?format=jpg&name=orig",
+    "src": "https://img.talkglitz.media/news/20261228-624cd1-m0.webp",
     "width": 1284,
     "height": 1578,
     "who": "Eniola Badmus, in an earlier photo",
@@ -57,5 +57,6 @@
   },
   "checks": {
     "factCheck": "Clip watched in frames 08:50Z (Jetour sign, black SUV, balloons). Older photo labelled."
-  }
+  },
+  "pin": "https://img.talkglitz.media/pins/20261228-624cd1.jpg"
 }

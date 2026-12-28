@@ -24,7 +24,7 @@
     }
   ],
   "photo": {
-    "src": "https://pbs.twimg.com/media/HaeiY8TXsAAfJ3R?format=jpg&name=orig",
+    "src": "https://img.talkglitz.media/news/20261228-0d666d-m0.webp",
     "width": 1236,
     "height": 1236,
     "who": "Stephen Bitok in Nigeria colours",
@@ -63,5 +63,6 @@
   },
   "checks": {
     "factCheck": "Death confirmed by NFF via Arise; details QED/Premium Times. Cause not stated."
-  }
+  },
+  "pin": "https://img.talkglitz.media/pins/20261228-0d666d.jpg"
 }

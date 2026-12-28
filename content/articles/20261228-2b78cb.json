@@ -20,9 +20,9 @@
     }
   ],
   "photo": {
-    "src": "https://pbs.twimg.com/media/HaYQl0iWUAAuNgW?format=jpg&name=large",
-    "width": 2048,
-    "height": 1619,
+    "src": "https://img.talkglitz.media/news/20261228-2b78cb-m0.webp",
+    "width": 1600,
+    "height": 1265,
     "who": "Funke Akindele (second from left, in red) in a Christmas photo for The Four",
     "by": "Funke Akindele (via X)",
     "kind": "photo",
@@ -58,5 +58,6 @@
   },
   "checks": {
     "factCheck": "Skit watched in frames; quote from her own post. AV read as Avengers from context and replies. Box office figure Leadership."
-  }
+  },
+  "pin": "https://img.talkglitz.media/pins/20261228-2b78cb.jpg"
 }
