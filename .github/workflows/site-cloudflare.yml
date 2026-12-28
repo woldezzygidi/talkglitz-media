@@ -149,7 +149,12 @@ jobs:
             console.log(fs.readdirSync(d).filter(f=>f.endsWith(".json")).map(f=>JSON.parse(fs.readFileSync(d+"/"+f,"utf8")))
               .filter(a=>!a.unpublished).sort((x,y)=>Date.parse(y.publishedAt)-Date.parse(x.publishedAt)).slice(0,10).map(a=>"/news/"+a.slug).join("\n"))')
           for p in /robots.txt /sitemap.xml /news-sitemap.xml /topic/all-stories /topic/all-stories/2 $stories; do
-            code=$(curl -sS -o /tmp/page -D /tmp/head -w "%{http_code}" --max-time 30 "https://talkglitz.media$p" || true)
+            # A brand-new page can take a few seconds to spread, so try up to four times.
+            for try in 1 2 3 4; do
+              code=$(curl -sS -o /tmp/page -D /tmp/head -w "%{http_code}" --max-time 30 "https://talkglitz.media$p" || true)
+              [ "$code" = 200 ] && break
+              sleep 8
+            done
             why=""
             [ "$code" = 200 ] || why="answered $code"
             grep -qi '^cf-mitigated' /tmp/head && why="$why, blocked by a Cloudflare security rule"
