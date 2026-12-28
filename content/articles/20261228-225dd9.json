@@ -34,7 +34,7 @@
     }
   ],
   "photo": {
-    "src": "https://pbs.twimg.com/amplify_video_thumb/2137137480759447552/img/s7FP5Z1lenKnVH7H.jpg",
+    "src": "https://img.talkglitz.media/news/20261228-225dd9-m0.webp",
     "width": 720,
     "height": 900,
     "who": "Ricco Ross in the clip filmed by Segun Arinze",
@@ -74,5 +74,6 @@
   },
   "checks": {
     "factCheck": "Quotes: Vanguard 27 Dec, instablog transcript. Clip watched in frames (Ross, then Arinze). Dance clip from Pulse/AfricaFactsZone captions. Title says first taste = he 'just got here'."
-  }
+  },
+  "pin": "https://img.talkglitz.media/pins/20261228-225dd9.jpg"
 }

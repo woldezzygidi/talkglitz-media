@@ -23,7 +23,7 @@
     }
   ],
   "photo": {
-    "src": "https://pbs.twimg.com/amplify_video_thumb/2137335472577740800/img/fb-7kR_RVtL0nU3n.jpg",
+    "src": "https://img.talkglitz.media/news/20261228-ad1826-m0.webp",
     "width": 675,
     "height": 1200,
     "who": "Adekunle Gold performing \"Normally\" at The Greatest Showman",
@@ -57,5 +57,6 @@
   },
   "checks": {
     "factCheck": "Claim attributed to one concertgoer; not confirmed by AG. Clip watched. Release date from AG's own 22 Dec post; release not yet seen at 01:55Z."
-  }
+  },
+  "pin": "https://img.talkglitz.media/pins/20261228-ad1826.jpg"
 }

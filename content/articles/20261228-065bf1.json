@@ -25,7 +25,7 @@
     }
   ],
   "photo": {
-    "src": "https://pbs.twimg.com/amplify_video_thumb/2137417688989188096/img/G7I1CtZe6DrxZQRn.jpg",
+    "src": "https://img.talkglitz.media/news/20261228-065bf1-m0.webp",
     "width": 675,
     "height": 1200,
     "who": "Teni and Fridayy at Detty December Fest in Lagos",
@@ -63,5 +63,6 @@
   },
   "checks": {
     "factCheck": "Pulse clip watched in frames: Teni and Fridayy together on stage. Song title attributed."
-  }
+  },
+  "pin": "https://img.talkglitz.media/pins/20261228-065bf1.jpg"
 }

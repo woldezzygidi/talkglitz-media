@@ -29,7 +29,7 @@
     }
   ],
   "photo": {
-    "src": "https://pbs.twimg.com/amplify_video_thumb/2137313601018859520/img/f7qTuRFZgbHH4vxa.jpg",
+    "src": "https://img.talkglitz.media/news/20261228-620cf5-m0.webp",
     "width": 675,
     "height": 1200,
     "who": "Davido",
@@ -67,5 +67,6 @@
   },
   "checks": {
     "factCheck": "Clip watched in frames: Davido at jet steps, 'DAVIDO EST ARRIVE' captions, Mother Africa 5th edition sign. Chioma not seen in frames, attributed to reports. Quotes DancehallMag. Performance itself not yet confirmed."
-  }
+  },
+  "pin": "https://img.talkglitz.media/pins/20261228-620cf5.jpg"
 }

@@ -30,7 +30,7 @@
     }
   ],
   "photo": {
-    "src": "https://pbs.twimg.com/amplify_video_thumb/2137380360459608064/img/TSgh1RKoHTmWF7KH.jpg",
+    "src": "https://img.talkglitz.media/news/20261228-ff518e-m0.webp",
     "width": 675,
     "height": 1200,
     "who": "Wizkid performing at El-Wak Stadium in Accra",
@@ -71,5 +71,6 @@
   },
   "checks": {
     "factCheck": "Clips watched in frames: WizkidSource entrance, Jaiye Jaiye, Slow Down (black star screen), Bad To Me; stage set same in all. Other songs from clip captions. First posts 02:49-02:51Z (Ghana = UTC). No guests named."
-  }
+  },
+  "pin": "https://img.talkglitz.media/pins/20261228-ff518e.jpg"
 }

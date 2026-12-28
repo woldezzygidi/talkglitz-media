@@ -30,7 +30,7 @@
     }
   ],
   "photo": {
-    "src": "https://pbs.twimg.com/amplify_video_thumb/2137117302885625856/img/hIyv2RgyglPFBMsG.jpg",
+    "src": "https://img.talkglitz.media/news/20261228-6f49e4-m0.webp",
     "width": 675,
     "height": 1200,
     "who": "Didier Drogba and Fally Ipupa on stage in Abidjan",
@@ -66,5 +66,6 @@
   },
   "checks": {
     "factCheck": "Clip watched in frames, both men recognisable. Date/crowd: Connection Ivoirienne; guests/history: kianjeanmarie.com."
-  }
+  },
+  "pin": "https://img.talkglitz.media/pins/20261228-6f49e4.jpg"
 }

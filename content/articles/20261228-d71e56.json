@@ -31,9 +31,9 @@
     }
   ],
   "photo": {
-    "src": "https://pbs.twimg.com/media/HaUgjMfWwAAldYm?format=jpg&name=large",
-    "width": 2048,
-    "height": 1316,
+    "src": "https://img.talkglitz.media/news/20261228-d71e56-m0.webp",
+    "width": 1600,
+    "height": 1028,
     "who": "Funke Akindele (seated, in blue) and others in Christmas outfits made for The Four",
     "by": "Deji Oluokun (via Funke Akindele on X)",
     "kind": "photo",
@@ -71,5 +71,6 @@
   },
   "checks": {
     "factCheck": "Figures: Leadership 26 Dec, Nairametrics 25 Dec (Fusion Intelligence). Top 5 chart from therestismovie 26 Dec; matches Leadership totals. Photo different frame from any used before."
-  }
+  },
+  "pin": "https://img.talkglitz.media/pins/20261228-d71e56.jpg"
 }

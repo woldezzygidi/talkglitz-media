@@ -30,7 +30,7 @@
     }
   ],
   "photo": {
-    "src": "https://pbs.twimg.com/amplify_video_thumb/2137390784106147840/img/3PH_8bKZZD5LUDag.jpg",
+    "src": "https://img.talkglitz.media/news/20261228-615d0d-m0.webp",
     "width": 675,
     "height": 1200,
     "who": "Davido on stage at Mother Africa Festival in Abidjan",
@@ -66,5 +66,6 @@
   },
   "checks": {
     "factCheck": "Both clips watched in frames. Son's identity attributed to video caption + two accounts; not named, age unknown. Arafat death Aug 2019 well documented."
-  }
+  },
+  "pin": "https://img.talkglitz.media/pins/20261228-615d0d.jpg"
 }
