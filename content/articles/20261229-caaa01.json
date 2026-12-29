@@ -24,7 +24,7 @@
     }
   ],
   "photo": {
-    "src": "https://pbs.twimg.com/media/HarbyinW8AARI4D?format=jpg&name=large",
+    "src": "https://img.talkglitz.media/news/20261229-caaa01-m0.webp",
     "width": 1080,
     "height": 1440,
     "who": "Young Thug on stage in Lagos",
@@ -60,5 +60,6 @@
   },
   "checks": {
     "factCheck": "Clip watched (41s): Thug at stage edge in vest + patch trousers, fan inset, fan wearing dark glasses at end. Fan not named. Outfit matches ThuggerDaily show photos."
-  }
+  },
+  "pin": "https://img.talkglitz.media/pins/20261229-caaa01.jpg"
 }

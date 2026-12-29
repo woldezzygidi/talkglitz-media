@@ -24,7 +24,7 @@
     }
   ],
   "photo": {
-    "src": "https://pbs.twimg.com/amplify_video_thumb/2137832373517443072/img/SgxMRwGqpiyBHVn4.jpg",
+    "src": "https://img.talkglitz.media/news/20261229-546e64-m0.webp",
     "width": 675,
     "height": 1200,
     "who": "Wizkid on a flight this week",
@@ -58,5 +58,6 @@
   },
   "checks": {
     "factCheck": "Chart Data post read. Release date + producer: Wikipedia. Photo: thumbnail of WizkidSource video, 29 Dec, 675x1200 viewed."
-  }
+  },
+  "pin": "https://img.talkglitz.media/pins/20261229-546e64.jpg"
 }

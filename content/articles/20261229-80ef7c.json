@@ -19,7 +19,7 @@
     }
   ],
   "photo": {
-    "src": "https://pbs.twimg.com/media/HYES8CPWYAAoH1O?format=jpg&name=large",
+    "src": "https://img.talkglitz.media/news/20261229-80ef7c-m0.webp",
     "width": 1536,
     "height": 2048,
     "who": "Leo Dasilva, in an earlier photo",
@@ -56,5 +56,6 @@
   },
   "checks": {
     "factCheck": "Post and replies read on his verified X. Reply quotes lightly fixed for spelling (na dt draw = na that draw; Gwagon)."
-  }
+  },
+  "pin": "https://img.talkglitz.media/pins/20261229-80ef7c.jpg"
 }

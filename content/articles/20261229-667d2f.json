@@ -32,7 +32,7 @@
     }
   ],
   "photo": {
-    "src": "https://pbs.twimg.com/media/HZG1yJKWgAAmzwH?format=jpg&name=large",
+    "src": "https://img.talkglitz.media/news/20261229-667d2f-m0.webp",
     "width": 1366,
     "height": 2048,
     "who": "Omah Lay",
@@ -72,5 +72,6 @@
   },
   "checks": {
     "factCheck": "Milestone attributed to The Debut Hub; cross-checked against Ricki Oct 2026 estimate 3.78bn, rank 8. Extended version: his X post 30 Oct 2026. Photo viewed full size."
-  }
+  },
+  "pin": "https://img.talkglitz.media/pins/20261229-667d2f.jpg"
 }

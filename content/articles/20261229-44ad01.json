@@ -29,7 +29,7 @@
     }
   ],
   "photo": {
-    "src": "https://pbs.twimg.com/media/HapqwZ9X0AA2k3S?format=jpg&name=large",
+    "src": "https://img.talkglitz.media/news/20261229-44ad01-m0.webp",
     "width": 1080,
     "height": 1350,
     "who": "Young Thug in Lagos this week",
@@ -64,5 +64,6 @@
   },
   "checks": {
     "factCheck": "Clip watched (101s): Thug seated on monitor speaking into mic. His exact words not transcribed; paraphrased from post. Rolls-Royce ownership attributed to fans."
-  }
+  },
+  "pin": "https://img.talkglitz.media/pins/20261229-44ad01.jpg"
 }

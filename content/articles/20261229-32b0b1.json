@@ -27,7 +27,7 @@
     }
   ],
   "photo": {
-    "src": "https://pbs.twimg.com/media/Hasgo_cW4AAWbaP?format=jpg&name=large",
+    "src": "https://img.talkglitz.media/news/20261229-32b0b1-m0.webp",
     "width": 1152,
     "height": 2048,
     "who": "DJ Tunez and SPINALL in Cotonou",
@@ -63,5 +63,6 @@
   },
   "checks": {
     "factCheck": "Clip watched (16s): Wizkid (white tee) hugs SPINALL (striped shirt), Tunez in green cap laughs, palms together. Line as captioned by several pages. IDs match Tunez's own photo post."
-  }
+  },
+  "pin": "https://img.talkglitz.media/pins/20261229-32b0b1.jpg"
 }

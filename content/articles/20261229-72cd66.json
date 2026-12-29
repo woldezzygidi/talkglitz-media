@@ -30,7 +30,7 @@
     }
   ],
   "photo": {
-    "src": "https://pbs.twimg.com/media/HNLMMJPWMAAawy8?format=jpg&name=large",
+    "src": "https://img.talkglitz.media/news/20261229-72cd66-m0.webp",
     "width": 1444,
     "height": 2048,
     "who": "Angélique Kidjo, in an earlier photo",
@@ -70,5 +70,6 @@
   },
   "checks": {
     "factCheck": "Clip watched (20s, 4K): hug, Sunday Are in navy cap bows and talks, Kidjo in purple. Yoruba line attributed to fans (quoted by 5 separate commenters, spelling normalised). Kidjo parentage: Wikipedia. Nominees: Grammy.com."
-  }
+  },
+  "pin": "https://img.talkglitz.media/pins/20261229-72cd66.jpg"
 }

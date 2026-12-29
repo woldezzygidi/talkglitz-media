@@ -28,7 +28,7 @@
     }
   ],
   "photo": {
-    "src": "https://pbs.twimg.com/media/HVKoW5vW8AATm-P?format=jpg&name=large",
+    "src": "https://img.talkglitz.media/news/20261229-e0c2b9-m0.webp",
     "width": 1320,
     "height": 1952,
     "who": "Davido, in an earlier photo",
@@ -66,5 +66,6 @@
   },
   "checks": {
     "factCheck": "GbaramatuVoice post read in full; The Trumpet same. Davido own confirmation not seen. 2023 trip: Legit."
-  }
+  },
+  "pin": "https://img.talkglitz.media/pins/20261229-e0c2b9.jpg"
 }

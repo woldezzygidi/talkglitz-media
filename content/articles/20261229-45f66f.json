@@ -29,7 +29,7 @@
     }
   ],
   "photo": {
-    "src": "https://pbs.twimg.com/media/HataXyvXMAARU30?format=jpg&name=large",
+    "src": "https://img.talkglitz.media/news/20261229-45f66f-m0.webp",
     "width": 720,
     "height": 1280,
     "who": "Davido, Chioma and their team arrive in Nigeria",
@@ -66,5 +66,6 @@
   },
   "checks": {
     "factCheck": "Davido's own post read; landing clip watched (52s): Davido, Chioma (navy jumpsuit, books), Isreal in white with red cap. 7pm from earlier verified story 8ad00b."
-  }
+  },
+  "pin": "https://img.talkglitz.media/pins/20261229-45f66f.jpg"
 }

@@ -23,9 +23,9 @@
     }
   ],
   "photo": {
-    "src": "https://pbs.twimg.com/media/Har9wV0WsAA2-g1?format=jpg&name=large",
-    "width": 1638,
-    "height": 2048,
+    "src": "https://img.talkglitz.media/news/20261229-e03828-m0.webp",
+    "width": 1600,
+    "height": 2000,
     "who": "Jada P with her children",
     "by": "Jada P (via X)",
     "kind": "photo",
@@ -60,5 +60,6 @@
   },
   "checks": {
     "factCheck": "Both posts read on her verified account, photos viewed full size. Children publicly shared by parents; not named. Wizkid's kids per user's rule OK."
-  }
+  },
+  "pin": "https://img.talkglitz.media/pins/20261229-e03828.jpg"
 }

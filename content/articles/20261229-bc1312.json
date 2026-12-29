@@ -28,7 +28,7 @@
     }
   ],
   "photo": {
-    "src": "https://pbs.twimg.com/media/HathEjqXMAAKbLu?format=jpg&name=large",
+    "src": "https://img.talkglitz.media/news/20261229-bc1312-m0.webp",
     "width": 1320,
     "height": 1642,
     "who": "Wizkid and Jada P with their daughter",
@@ -64,5 +64,6 @@
   },
   "checks": {
     "factCheck": "Photos viewed full size; photographer confirmed credit on own account. Children publicly shared by parents; child not named."
-  }
+  },
+  "pin": "https://img.talkglitz.media/pins/20261229-bc1312.jpg"
 }
