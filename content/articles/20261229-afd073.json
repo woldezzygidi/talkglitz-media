@@ -32,7 +32,7 @@
     }
   ],
   "photo": {
-    "src": "https://pbs.twimg.com/amplify_video_thumb/2138026788223614977/img/DUiGy0IwulQi9fLk.jpg",
+    "src": "https://img.talkglitz.media/news/20261229-afd073-m0.webp",
     "width": 675,
     "height": 1200,
     "who": "Fireboy DML at the National Theatre, Lagos",
@@ -75,5 +75,6 @@
   },
   "checks": {
     "factCheck": "Pulse clip viewed (29s). Mum photos viewed (text overlays quoted; identified by Twin_Szn and by the wording). Sell-out per Twin_Szn, Firecitizens_ and poster. Comments copied from posts, swear words left out where not quoted, light spelling fixes. Guests (Lojay, Seun Kuti per fans) NOT named: no footage seen."
-  }
+  },
+  "pin": "https://img.talkglitz.media/pins/20261229-afd073.jpg"
 }

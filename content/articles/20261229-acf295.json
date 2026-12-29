@@ -35,7 +35,7 @@
     }
   ],
   "photo": {
-    "src": "https://pbs.twimg.com/media/HZSAHQjW0AAcCW6?format=jpg&name=large",
+    "src": "https://img.talkglitz.media/news/20261229-acf295-m0.webp",
     "width": 1366,
     "height": 2048,
     "who": "Victony, in an earlier photo",
@@ -76,5 +76,6 @@
   },
   "checks": {
     "factCheck": "Positions read from two screenshots of the Billboard chart posted by AlbumTalksHQ (Slick LW2, peak 1, 25 wks, 1 wk at No.1; Mi Chico 15 wks at No.1; Korin new 3; Chanel 24 wks; Aza mi new 7), matching chartdata. Comments copied from threads."
-  }
+  },
+  "pin": "https://img.talkglitz.media/pins/20261229-acf295.jpg"
 }

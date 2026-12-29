@@ -22,7 +22,7 @@
     }
   ],
   "photo": {
-    "src": "https://pbs.twimg.com/media/HattyP3WcAA3LJ7?format=jpg&name=large",
+    "src": "https://img.talkglitz.media/news/20261229-5b98e7-m0.webp",
     "width": 720,
     "height": 960,
     "who": "Odumodublvck and Portable",
@@ -59,5 +59,6 @@
   },
   "checks": {
     "factCheck": "Clip viewed in 12 frames across 2m40s: Portable and Odumodublvck on the tarmac, Port Harcourt International Airport sign visible, fans outside, car. Shoday not seen in frames, attributed to caption. Line about wahala attributed to a commenter. Replies copied from thread, spelling tidied."
-  }
+  },
+  "pin": "https://img.talkglitz.media/pins/20261229-5b98e7.jpg"
 }

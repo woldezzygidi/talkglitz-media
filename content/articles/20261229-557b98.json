@@ -31,7 +31,7 @@
     }
   ],
   "photo": {
-    "src": "https://pbs.twimg.com/media/HHvXqFsXgAU_eO-?format=jpg&name=large",
+    "src": "https://img.talkglitz.media/news/20261229-557b98-m0.webp",
     "width": 1500,
     "height": 2048,
     "who": "Asake, in an earlier photo",
@@ -69,5 +69,6 @@
   },
   "checks": {
     "factCheck": "All four posts read on Asake's own verified X account 29 Dec (15:50-17:20 UTC). Replies copied from the thread, spelling tidied. Times: luckiest girl 16:03, wife 16:57 UTC."
-  }
+  },
+  "pin": "https://img.talkglitz.media/pins/20261229-557b98.jpg"
 }
