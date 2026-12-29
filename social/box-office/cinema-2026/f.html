@@ -1,0 +1,32 @@
+<!doctype html><meta charset=utf8><style>
+*{box-sizing:border-box;margin:0}body{width:1600px;height:900px;position:relative;overflow:hidden;font-family:Anton;background:#07080f}
+.room{position:absolute;inset:0;background:radial-gradient(ellipse 1000px 620px at 50% 36%,#2b3c63 0,#121a30 48%,#05060c 100%)}
+.wall{position:absolute;top:0;bottom:0;width:260px;background:repeating-linear-gradient(90deg,#0000 0 40px,#0006 52px,#ffffff08 60px,#0000 70px)}
+.scr{position:absolute;left:255px;top:44px;width:1090px;height:560px;background:radial-gradient(ellipse at 50% 45%,#fdf6e3,#e9d9b2 70%,#cdb784);border-radius:6px;box-shadow:0 0 0 12px #0b0d16,0 0 0 15px #3b4a72,0 0 150px 20px #f7e3ad66;overflow:hidden}
+.scr:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,#0000 0 3px,#7a5a1008 3px 5px)}
+.sweep{position:absolute;inset:-300px;background:conic-gradient(from 0deg at 50% 50%,#b6975533 0 118deg,#0000 118deg)}
+.h,.v{position:absolute;background:#2a220f55}.h{left:0;right:0;top:50%;height:3px}.v{top:0;bottom:0;left:50%;width:3px}
+.c{position:absolute;left:50%;top:50%;border:7px solid #2a220f;border-radius:50%;transform:translate(-50%,-50%)}
+.ten{position:absolute;left:0;right:0;top:50%;transform:translateY(-54%);text-align:center;font-size:350px;line-height:1;color:#15110a}
+.ttl{position:absolute;left:0;right:0;bottom:0;padding:16px 0 18px;text-align:center;background:#c1121f;color:#fff;font-size:63px;line-height:1.08;letter-spacing:1px}
+.ttl em{font-style:normal;color:#ffd54a}
+.tag{position:absolute;top:18px;left:22px;color:#c1121f;font-size:26px;letter-spacing:4px}.tag2{position:absolute;top:18px;right:22px;color:#2a220f;font-size:26px;letter-spacing:4px}
+.star{position:absolute;filter:drop-shadow(0 0 14px #0007) drop-shadow(0 20px 24px #000c)}
+.beam{position:absolute;inset:0;background:radial-gradient(ellipse 700px 420px at 50% 72%,#f7e3ad22,#0000)}
+svg{position:absolute;left:0;bottom:0}
+.mk{position:absolute;bottom:14px;left:0;right:0;text-align:center;color:#ffe9b8;font-size:20px;letter-spacing:3px}
+</style><body><div class=room></div><div class=wall style="left:0"></div><div class=wall style="right:0"></div>
+<div class=scr><div class=sweep></div><div class=h></div><div class=v></div><div class=c style="width:430px;height:430px;margin-top:-66px"></div><div class=c style="width:374px;height:374px;border-width:3px;margin-top:-66px"></div>
+<div class=ten style="margin-top:-66px;font-size:270px">10</div><div class=tag>CINEMAS 2026</div><div class=tag2>JAN — DEC</div>
+<div class=ttl>TOP 10 NAIJA <em>CINEMA</em> MOVIES<br><span style="font-size:40px;letter-spacing:4px">RATED BY CINEMAGOERS</span></div></div>
+<div class=beam></div>
+<img class=star src=bimbo.png style="left:-24px;bottom:60px;height:690px"><img class=star src=funke.png style="right:-70px;bottom:70px;height:640px">
+<svg width=1600 height=330 viewBox="0 0 1600 330" id=s></svg>
+<div class=mk><span style="font-size:26px;letter-spacing:1.5px">talkGlitz</span> &nbsp;EXCLUSIVE</div>
+<script>
+let o='';const row=(y,n,off,sc,seat,head)=>{const w=1600/n;for(let i=-1;i<=n;i++){const x=i*w+off;o+=`<rect x=${x+w*.1} y=${y} width=${w*.8} height=260 rx=${26*sc} fill="${seat}"/><rect x=${x+w*.1} y=${y} width=${w*.8} height=6 rx=3 fill="#ff8a8a33"/>`;if((i*7+n)%5!==0){const cx=x+w/2,r=27*sc;o+=`<ellipse cx=${cx} cy=${y-r*.55} rx=${r} ry=${r*1.15} fill="${head}"/><path d="M${cx-r*2} ${y+r*1.9} q${r*.3} ${-r*1.7} ${r*2} ${-r*1.7} t${r*2} ${r*1.7}z" fill="${head}"/>${(i*3+n)%4==1?`<circle cx=${cx} cy=${y-r*1.85} r=${r*.55} fill="${head}"/>`:''}`}}};
+row(120,15,10,.95,'#5d0d16','#0c0a12');row(200,12,-30,1.2,'#7b111d','#07060b');row(290,10,20,1.45,'#3c070d','#040307');s.innerHTML=o;
+// score cards held up
+const cards=[[470,52,'9'],[655,66,'8'],[905,48,'10'],[1130,66,'7']];const N='http://www.w3.org/2000/svg';
+cards.forEach(([x,y,t],i)=>{s.innerHTML+=`<g transform="translate(${x} ${y}) rotate(${[-7,5,-4,8][i]})"><rect x=-6 y=30 width=12 height=90 fill="#0c0a12"/><rect x=-38 y=-34 width=76 height=72 rx=8 fill="#fff8e6" stroke="#c1121f" stroke-width=5 /><text x=0 y=20 text-anchor=middle font-family=Anton font-size=50 fill="#15110a">${t}</text></g>`});
+</script>
