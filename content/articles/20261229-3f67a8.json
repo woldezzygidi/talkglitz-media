@@ -10,7 +10,9 @@
     "Benikrukru",
     "Viral"
   ],
-  "people": [],
+  "people": [
+    "Wizkid"
+  ],
   "sources": [
     {
       "name": "Olakunle on X",
@@ -25,7 +27,16 @@
       "url": "https://x.com/GStubborn10434/status/2136808222904156372"
     }
   ],
-  "photo": null,
+  "photo": {
+    "src": "https://pbs.twimg.com/media/Hae731JWIAAqe2_?format=jpg&name=large",
+    "width": 1366,
+    "height": 2048,
+    "who": "Wizkid at the Benikrukru Christmas Carnival, wearing the jacket",
+    "by": "Kelly Adoh (via X)",
+    "kind": "photo",
+    "origin": "https://x.com/kellyadoh/status/2136883163938906170",
+    "shows": "Wizkid performs in the dark khaki jacket, silver glasses and a chain, holding a microphone on stage at the Benikrukru Christmas Carnival in Delta State."
+  },
   "embeds": [
     "https://x.com/Olakunle_Omoba/status/2137128873561313420",
     "https://x.com/DAMIADENUGA/status/2137881167906959564"
@@ -48,7 +59,7 @@
   ],
   "words": 238,
   "publishedAt": "2026-12-29T12:50:00Z",
-  "updatedAt": "2026-12-29T12:50:00Z",
+  "updatedAt": "2026-12-29T13:43:00Z",
   "social": {
     "x": "A fan caught Wizkid's jacket and reportedly turned down ₦2 MILLION for it 😭\n\nHis friend filmed him sleeping in it.\n\nNow there's a \"comment your price\" video 👇",
     "linkedin": "The fan who caught Wizkid's jacket at a Delta carnival reportedly turned down ₦2 million for it. Now there is a \"comment your price\" video."
