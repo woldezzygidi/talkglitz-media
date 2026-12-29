@@ -40,7 +40,7 @@
     }
   ],
   "photo": {
-    "src": "https://pbs.twimg.com/media/HaEmbO1WgAAIWVt?format=jpg&name=orig",
+    "src": "https://img.talkglitz.media/news/20261228-9a9b23-m0.webp",
     "width": 960,
     "height": 1200,
     "who": "EF Moon, photographed for Deeds Magazine this year",
@@ -84,5 +84,6 @@
   },
   "checks": {
     "factCheck": "Chart image viewed directly (LW 2, peak 1, weeks 3; Korin new, peak 3; Ikebe LW 1, weeks 12). Pulse + Hype Tribe + Debut Hub agree. Official site copy available to us still showed last week, where EF Moon was No. 2."
-  }
+  },
+  "pin": "https://img.talkglitz.media/pins/20261228-9a9b23.jpg"
 }

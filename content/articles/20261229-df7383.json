@@ -44,9 +44,9 @@
     }
   ],
   "photo": {
-    "src": "https://pbs.twimg.com/amplify_video_thumb/2137681637500465152/img/WrTO7wh09B8sYjCt.jpg",
-    "width": 888,
-    "height": 1452,
+    "src": "https://img.talkglitz.media/news/20261229-df7383-m0.webp",
+    "width": 734,
+    "height": 1200,
     "who": "Patrice Talon and Wizkid",
     "by": "Falone Senou / WeLovEya (via X)",
     "kind": "frame",
@@ -85,5 +85,6 @@
   },
   "checks": {
     "factCheck": "Watched: arrival clip, hug clip (14s), airport clip (25s). Talon named by on-screen caption 'M. Patrice TALON et WIZKID' in festival-branded clip plus several accounts. Presidency 6 Apr 2016-24 May 2026. 'pool party' per poster/fan captions."
-  }
+  },
+  "pin": "https://img.talkglitz.media/pins/20261229-df7383.jpg"
 }

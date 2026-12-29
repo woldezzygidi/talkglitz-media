@@ -30,7 +30,7 @@
     }
   ],
   "photo": {
-    "src": "https://pbs.twimg.com/amplify_video_thumb/2137669484269678593/img/atuB--tOPlBccbO8.jpg",
+    "src": "https://img.talkglitz.media/news/20261228-73b7d3-m0.webp",
     "width": 1200,
     "height": 675,
     "who": "The stage at the BON Awards in Enugu on Monday night",
@@ -70,5 +70,6 @@
   },
   "checks": {
     "factCheck": "TheCable Lifestyle on site (two video posts). No details of his death or family matters included. Winners to be added when confirmed."
-  }
+  },
+  "pin": "https://img.talkglitz.media/pins/20261228-73b7d3.jpg"
 }

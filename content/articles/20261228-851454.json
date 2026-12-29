@@ -33,9 +33,9 @@
     }
   ],
   "photo": {
-    "src": "https://pbs.twimg.com/media/Hamo4NdWQAA7UhS?format=jpg&name=orig",
-    "width": 2048,
-    "height": 1366,
+    "src": "https://img.talkglitz.media/news/20261228-851454-m0.webp",
+    "width": 1600,
+    "height": 1067,
     "who": "Wizkid on stage in Accra in the early hours of Monday",
     "by": "Taste The Culture (via X)",
     "kind": "photo",
@@ -74,5 +74,6 @@
   },
   "checks": {
     "factCheck": "Poster details via two posts (WizkidCentral 28 Dec, Elozino 27 Dec). Worded as due/on the way: arrival not yet seen. DJ Tunez post 21:22Z quoted."
-  }
+  },
+  "pin": "https://img.talkglitz.media/pins/20261228-851454.jpg"
 }

@@ -30,7 +30,7 @@
     }
   ],
   "photo": {
-    "src": "https://pbs.twimg.com/media/HanP_r2WUAE_7G2?format=jpg&name=orig",
+    "src": "https://img.talkglitz.media/news/20261228-194a0d-m0.webp",
     "width": 1080,
     "height": 1920,
     "who": "Didi B (left) and Davido on stage in Abidjan",
@@ -71,5 +71,6 @@
   },
   "checks": {
     "factCheck": "Clips watched frame by frame: on-screen tag 'Party @didibofficial', two performers visible; dinner video shows Davido eating, 'Attieke Mama' caption. Likes read at 20:50Z. Fan quote punctuation added only as full stop."
-  }
+  },
+  "pin": "https://img.talkglitz.media/pins/20261228-194a0d.jpg"
 }

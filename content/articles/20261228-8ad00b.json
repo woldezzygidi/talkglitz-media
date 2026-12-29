@@ -38,7 +38,7 @@
     }
   ],
   "photo": {
-    "src": "https://pbs.twimg.com/media/Haopnm4XoAAtGQc?format=jpg&name=orig",
+    "src": "https://img.talkglitz.media/news/20261228-8ad00b-m0.webp",
     "width": 720,
     "height": 960,
     "who": "A performer at Carnival Calabar on Monday",
@@ -81,5 +81,6 @@
   },
   "checks": {
     "factCheck": "Photos viewed. Yemi Alade worded as billed (no performance confirmation seen). Dates/venue from Tribune, THEWILL, state government. Edition number omitted (sources differ)."
-  }
+  },
+  "pin": "https://img.talkglitz.media/pins/20261228-8ad00b.jpg"
 }

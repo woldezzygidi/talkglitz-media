@@ -183,7 +183,7 @@
   },
   "gallery": [
     {
-      "src": "https://africanmoviedb.com/image/title/svpumbuvhzz9w62cck56zffh.webp",
+      "src": "https://img.talkglitz.media/news/20261229-98c677-m1.webp",
       "width": 1080,
       "height": 1350,
       "who": "Gingerrr poster",
@@ -193,7 +193,7 @@
       "shows": "Official poster of Gingerrr"
     },
     {
-      "src": "https://media-cdn.nollywood.com/cdn-cgi/image/width=1200,fit=cover,gravity=auto,format=auto,quality=90/photo-poster-01KAZSW4ZWXTKQPJ6BCTK9QWKT.jpg",
+      "src": "https://img.talkglitz.media/news/20261229-98c677-m2.webp",
       "width": 1200,
       "height": 1600,
       "who": "Son of the Soil poster",
@@ -203,7 +203,7 @@
       "shows": "Official poster of Son of the Soil"
     },
     {
-      "src": "https://africanmoviedb.com/image/title/pieqyae1gzbt80pz2r7zf7eg.webp",
+      "src": "https://img.talkglitz.media/news/20261229-98c677-m3.webp",
       "width": 1080,
       "height": 1449,
       "who": "Everything Is New Again poster",
@@ -213,7 +213,7 @@
       "shows": "Official poster of Everything Is New Again"
     },
     {
-      "src": "https://nollywire.com/media/originals/2025/10/Colours-of-Fire-2025-Movie-Poster-Directed-by-Niyi-Akinmolayan-Nollywire.jpg",
+      "src": "https://img.talkglitz.media/news/20261229-98c677-m4.webp",
       "width": 1439,
       "height": 1770,
       "who": "Colours of Fire poster",
@@ -223,7 +223,7 @@
       "shows": "Official poster of Colours of Fire"
     },
     {
-      "src": "https://nollywire.com/media/originals/2022/02/King-Of-Thieves-Agesinkole-2022-Movie-Poster.jpeg",
+      "src": "https://img.talkglitz.media/news/20261229-98c677-m5.webp",
       "width": 750,
       "height": 938,
       "who": "King of Thieves poster",
@@ -233,7 +233,7 @@
       "shows": "Official poster of King of Thieves"
     },
     {
-      "src": "https://images.justwatch.com/poster/358114598/s718/jagun-jagun-2-war-of-warriors.jpg",
+      "src": "https://img.talkglitz.media/news/20261229-98c677-m6.webp",
       "width": 718,
       "height": 1024,
       "who": "Jagun Jagun 2 poster",
@@ -243,9 +243,9 @@
       "shows": "Official poster of Jagun Jagun 2"
     },
     {
-      "src": "https://nollywire.com/media/originals/2026/01/Agesinkole-2-movie-poster-2025-Nollywire-scaled.jpg",
-      "width": 2047,
-      "height": 2560,
+      "src": "https://img.talkglitz.media/news/20261229-98c677-m7.webp",
+      "width": 1600,
+      "height": 2001,
       "who": "Agesinkole 2: King of Thieves poster",
       "by": "Euphoria360, via Nollywire",
       "kind": "press",
@@ -253,7 +253,7 @@
       "shows": "Official poster of Agesinkole 2: King of Thieves"
     },
     {
-      "src": "https://nollywire.com/media/originals/2025/09/Oversabi-Aunty-official-poster-2025-Nollywire.jpg",
+      "src": "https://img.talkglitz.media/news/20261229-98c677-m8.webp",
       "width": 1080,
       "height": 1350,
       "who": "Oversabi Aunty poster",
@@ -263,7 +263,7 @@
       "shows": "Official poster of Oversabi Aunty"
     },
     {
-      "src": "https://nollywire.com/media/originals/2025/08/Behind-The-Scenes-Official-Movie-Poster-2025-Nollywire-1.jpg",
+      "src": "https://img.talkglitz.media/news/20261229-98c677-m9.webp",
       "width": 1080,
       "height": 1350,
       "who": "Behind the Scenes poster",
@@ -273,7 +273,7 @@
       "shows": "Official poster of Behind the Scenes"
     },
     {
-      "src": "https://nollywire.com/media/originals/2025/04/My-Fathers-Shadow-poster-2025-Nollywire.jpg",
+      "src": "https://img.talkglitz.media/news/20261229-98c677-m10.webp",
       "width": 1358,
       "height": 1694,
       "who": "My Father's Shadow poster",
@@ -282,5 +282,6 @@
       "origin": "https://nollywire.com/titles/my-fathers-shadow/",
       "shows": "Official poster of My Father's Shadow"
     }
-  ]
+  ],
+  "pin": "https://img.talkglitz.media/pins/20261229-98c677.jpg"
 }
