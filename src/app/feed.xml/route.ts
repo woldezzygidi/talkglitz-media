@@ -25,7 +25,7 @@ export async function GET() {
       <description>${escape(a.dek || a.title)}</description>
       <category>${escape(a.category)}</category>
       <dc:creator>${escape(site.name)} Newsroom</dc:creator>
-      <content:encoded><![CDATA[${a.body.map((b) => (typeof b === 'string' ? `<p>${bodyHtml(b, (s) => titles.get(s), site.url, escape)}</p>` : `<h2>${escape(b.h)}</h2>`)).join('').replace(/]]>/g, ']]&gt;')}]]></content:encoded>
+      <content:encoded><![CDATA[${a.body.map((b) => (typeof b === 'string' ? `<p>${bodyHtml(b, (s) => titles.get(s), site.url, escape)}</p>` : `<h2>${escape('rank' in b ? `${b.rank}. ${b.h}` : b.h)}</h2>`)).join('').replace(/]]>/g, ']]&gt;')}]]></content:encoded>
       <media:content url="${site.url}/api/share/${a.id}" medium="image" type="image/jpeg" width="1200" height="630" />
 ${a.tags.map((t) => `      <category>${escape(t.label)}</category>`).join('\n')}
     </item>`,

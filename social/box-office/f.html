@@ -1,0 +1,33 @@
+<!doctype html><meta charset=utf8><style>
+*{box-sizing:border-box;margin:0}body{width:1600px;height:900px;position:relative;overflow:hidden;font-family:Anton;background:radial-gradient(ellipse 900px 620px at 50% 45%,#8a1220 0,#4a0813 45%,#1b0207 100%)}
+.cur{position:absolute;inset:0;background:repeating-linear-gradient(90deg,#0000 0 26px,#0005 40px,#0000 58px,#ff304018 72px,#0000 86px)}
+.beam{position:absolute;bottom:-60px;width:260px;height:1200px;background:linear-gradient(0deg,#ffe9a800,#ffe9a838 60%,#ffe9a800);clip-path:polygon(44% 100%,56% 100%,100% 0,0 0);transform-origin:50% 100%}
+.sign{position:absolute;left:50%;transform:translateX(-50%)}
+.top{top:26px;width:700px;height:176px;background:linear-gradient(#ffcf3f,#f39a12);border-radius:90px 90px 14px 14px;box-shadow:0 0 0 8px #7a0d18,0 0 80px #ffb52e99}
+.top b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:400 118px/1 Anton;letter-spacing:7px;color:#b30f1d;text-shadow:0 4px 0 #6d0711,0 0 1px #000;padding-top:6px}
+.board{top:216px;width:790px;height:392px;background:#fffaf0;border:22px solid #c11626;border-radius:12px;box-shadow:0 0 0 6px #6d0711,0 26px 60px #000a,0 0 110px #ffdf9a88,inset 0 0 60px #ffd98a88}
+.ln{position:absolute;left:0;right:0;text-align:center;white-space:nowrap;color:#161013;line-height:1}
+.rail{position:absolute;left:0;right:0;height:5px;background:linear-gradient(#cbbf a5,#fff);background:#d9cdb4;box-shadow:0 1px 0 #fff}
+.bulb{position:absolute;width:13px;height:13px;border-radius:50%;background:radial-gradient(#fff,#ffe27a 55%,#ffb300);box-shadow:0 0 12px 4px #ffd45fb0;transform:translate(-50%,-50%)}
+.star{position:absolute;filter:drop-shadow(0 0 26px #ffcf5a66) drop-shadow(0 18px 20px #000a)}
+.carpet{position:absolute;left:0;right:0;bottom:0;height:216px;background:linear-gradient(#2a040a00,#160206 40%)}
+.tk{position:absolute;bottom:34px;left:28px;right:28px;display:flex;gap:8px}
+.t{flex:1;height:176px;background:linear-gradient(#ffd75a,#f7b32b);color:#2a0509;position:relative;padding:14px 6px 0;text-align:center;-webkit-mask:radial-gradient(circle 9px at 0 58%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 9px at 100% 58%,#0000 98%,#000) right/51% 100% no-repeat}
+.t:nth-child(even){background:linear-gradient(#fffaf0,#f1e2c4)}
+.t i{font:400 74px/1 Anton;display:block;color:#b30f1d;height:84px}.t hr{border:0;border-top:3px dashed #2a050966;margin:2px 10px 0}
+.t span{height:62px;display:flex;align-items:center;justify-content:center;font:400 20px/1.08 Anton;letter-spacing:.3px;text-transform:uppercase}
+.mk{position:absolute;bottom:8px;left:0;right:0;text-align:center;color:#ffe9b8;font:400 15px/1 Anton;letter-spacing:3px}
+</style><body><div class=cur></div>
+<div class=beam style="left:110px;transform:rotate(24deg)"></div><div class=beam style="right:110px;transform:rotate(-24deg)"></div>
+<img class=star src=toyin_c.png style="left:-22px;bottom:190px;height:560px"><img class=star src=funke_c.png style="right:-26px;bottom:190px;height:590px">
+<div class="sign top"><b>BOX OFFICE</b></div>
+<div class="sign board"><div class=ln style="top:16px;font-size:98px">10 NAIJA MOVIES</div><div class=rail style="top:126px"></div><div class=ln style="top:138px;font-size:98px;color:#c11626">ON NETFLIX 2026</div><div class=rail style="top:248px"></div><div class=ln style="top:262px;font-size:76px;letter-spacing:3px">RATED BY VIEWERS</div></div>
+<div class=carpet></div><div class=tk id=tk></div><div class=mk>TALKGLITZ.MEDIA EXCLUSIVE</div>
+<script>
+const F=['Gingerrr','Son of the Soil','Everything Is New Again','Colours of Fire','King of Thieves','Jagun Jagun 2','King of<br>Thieves 2','Oversabi Aunty','Behind the Scenes',"My Father's Shadow"];
+/* no order given away: tickets are alphabetical, without scores */
+[...F].sort().forEach(n=>tk.innerHTML+=`<div class=t><i>★</i><hr><span>${n}</span></div>`);
+const B=(x,y)=>{const b=document.createElement('div');b.className='bulb';b.style.left=x+'px';b.style.top=y+'px';document.body.append(b)};
+const bx=405,by=216,bw=790,bh=392,p=11;for(let x=0;x<=24;x++){B(bx+p+x*(bw-2*p)/24,by+p);B(bx+p+x*(bw-2*p)/24,by+bh-p)}for(let y=1;y<12;y++){B(bx+p,by+p+y*(bh-2*p)/12);B(bx+bw-p,by+p+y*(bh-2*p)/12)}
+const s=document.createElementNS('http://www.w3.org/2000/svg','path');s.setAttribute('d','M462 196 V118 A80 80 0 0 1 542 38 H1058 A80 80 0 0 1 1138 118 V196');const L=s.getTotalLength();for(let i=0;i<=34;i++){const q=s.getPointAtLength(L*i/34);B(q.x,q.y)}
+</script>

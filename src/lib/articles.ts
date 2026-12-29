@@ -38,7 +38,18 @@ function creditLine(p: ArticlePhoto): string {
   return `Photo: ${p.by}`;
 }
 
-export type ArticleBlock = string | { h: string };
+export interface RankBlock {
+  /** The entry's name (also its heading). */
+  h: string;
+  /** Its place in a countdown list; a block with a rank is drawn as a card with its own picture. */
+  rank: number;
+  /** Index of its picture in the gallery. */
+  pic?: number;
+  score?: string;
+  meta?: string;
+}
+export type ArticleBlock = string | { h: string } | RankBlock;
+export const isRank = (b: ArticleBlock): b is RankBlock => typeof b !== 'string' && 'rank' in b;
 
 export interface Article {
   id: string;
@@ -98,7 +109,7 @@ export function getArticle(slug: string): Article | null {
 
 export const articleText = (a: Article) => {
   const titles = new Map(getArticles().map((x) => [x.slug, x.title]));
-  return a.body.map((b) => (typeof b === 'string' ? bodyPlain(b, (s) => titles.get(s)) : b.h)).join('\n\n');
+  return a.body.map((b) => (typeof b === 'string' ? bodyPlain(b, (s) => titles.get(s)) : isRank(b) ? `${b.rank}. ${b.h}` : b.h)).join('\n\n');
 };
 
 /** The card shape used by the homepage and topic lists. */

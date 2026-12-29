@@ -2325,3 +2325,12 @@ button {
   border-color: var(--ink);
   font-weight: 800;
 }
+
+/* Countdown lists: one equal card per entry, picture beside the number, name and score. */
+.rank { display: grid; grid-template-columns: minmax(0, 42%) minmax(0, 1fr); gap: 1.25rem; align-items: start; margin: 2.75rem 0 1.25rem; padding-top: 1.75rem; border-top: 2px solid currentColor; scroll-margin-top: 5rem; }
+.rank__photo { margin: 0; }
+.rank__photo img { aspect-ratio: 4 / 5; max-height: none; height: auto; object-fit: contain; }
+.article__body .rank__no { margin: 0; font-size: clamp(4rem, 16vw, 7.5rem); line-height: .85; font-weight: 900; letter-spacing: -.05em; }
+.article__body .rank__name { margin: .75rem 0 0; font-size: clamp(1.35rem, 4.5vw, 2rem); line-height: 1.1; overflow-wrap: anywhere; }
+.article__body .rank__score { margin: .6rem 0 0; font-size: 1.25rem; font-weight: 800; }
+.article__body .rank__meta { margin: .5rem 0 0; line-height: 1.45; font-size: .95rem; opacity: .75; }

@@ -14,7 +14,8 @@ import { AppleTop10 } from '@/components/AppleTop10';
 import { getAppleTop10 } from '@/lib/apple';
 import { TimeAgo } from '@/components/TimeAgo';
 import { articleSummary, articleText, getArticle, getArticles, relatedArticles, topicSlugs } from '@/lib/articles';
-import { photoCredit } from '@/lib/articles';
+import RankCard from '@/components/RankCard';
+import { isRank, photoCredit } from '@/lib/articles';
 import { otherAd, pickAd } from '@/lib/ads';
 import { site } from '@/lib/config';
 import { formatFull } from '@/lib/format';
@@ -133,6 +134,9 @@ export default async function ArticlePage({ params }: Params) {
     ],
   };
 
+  // A countdown list places its own pictures, one per entry.
+  const ranked = a.body.some(isRank);
+
   return (
     <>
       <article className="article wrap">
@@ -169,7 +173,7 @@ export default async function ArticlePage({ params }: Params) {
         <div className="article__body">
           {a.body.map((b, i) => {
             // Extra pictures sit between paragraphs: after the 2nd, 4th and 6th.
-            const extra = i > 0 && i % 2 === 0 ? a.gallery?.[i / 2 - 1] : undefined;
+            const extra = !ranked && i > 0 && i % 2 === 0 ? a.gallery?.[i / 2 - 1] : undefined;
             return (
               <Fragment key={i}>
                 {extra && (
@@ -179,7 +183,7 @@ export default async function ArticlePage({ params }: Params) {
                     <figcaption className="credit">{photoCredit(extra)}</figcaption>
                   </figure>
                 )}
-                {typeof b === 'string' ? <BodyText text={b} titles={titles} /> : <h2>{b.h}</h2>}
+                {typeof b === 'string' ? <BodyText text={b} titles={titles} /> : isRank(b) ? <RankCard b={b} photo={b.pic === undefined ? undefined : a.gallery?.[b.pic]} /> : <h2>{b.h}</h2>}
                 {i === midAt && <AdCard ad={midAd} slot="article_mid" layout="inline" />}
               </Fragment>
             );
@@ -188,7 +192,7 @@ export default async function ArticlePage({ params }: Params) {
 
         {/* Pictures beyond the ones placed between paragraphs: a grid after the story. */}
         {(() => {
-          const more = a.gallery?.slice(Math.floor((a.body.length - 1) / 2)) ?? [];
+          const more = ranked ? [] : a.gallery?.slice(Math.floor((a.body.length - 1) / 2)) ?? [];
           return more.length ? (
             <section className="article__more" aria-label="More pictures">
               {more.map((g) => (
