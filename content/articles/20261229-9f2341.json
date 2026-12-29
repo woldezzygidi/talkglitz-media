@@ -20,7 +20,16 @@
       "url": "https://x.com/ChuksEricE/status/2137800628776698265"
     }
   ],
-  "photo": null,
+  "photo": {
+    "src": "/news/media/ex-girlfriend-wedding-invitation-talkglitz.webp",
+    "width": 2000,
+    "height": 1125,
+    "who": "A talkGlitz invitation to your ex's wedding",
+    "by": "talkGlitz design",
+    "kind": "press",
+    "origin": "talkglitz:ex-wedding-invitation",
+    "shows": "Two illustrated cards on aso-oke style cloth: one invites you to your ex's wedding, the other says don't bring your friends"
+  },
   "embeds": [
     "https://x.com/Asaky_GRN/status/2137815194906828945"
   ],
@@ -42,7 +51,7 @@
   ],
   "words": 244,
   "publishedAt": "2026-12-29T08:48:00Z",
-  "updatedAt": "2026-12-29T08:48:00Z",
+  "updatedAt": "2026-12-29T13:52:00Z",
   "social": {
     "x": "He went to his ex-girlfriend's wedding with his boys 😭😭\n\nThen the bride came out dancing.\n\nHis face said everything 👇",
     "linkedin": "A viral video shows a man attending his ex-girlfriend's wedding with his friends, and the internet has plenty to say about it."
