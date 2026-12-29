@@ -69,7 +69,7 @@ export async function GET(_req: Request, { params }: { params: Promise<{ id: str
             <div style={{ display: 'flex', alignItems: 'center', gap: 22 }}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={logo} width={104} height={104} alt="" />
-              <span style={{ fontFamily: 'Bold', fontSize: 58, letterSpacing: -1 }}>TalkGlitz</span>
+              <span style={{ fontFamily: 'Bold', fontSize: 58, letterSpacing: -1 }}>talkGlitz</span>
             </div>
             {draft.category && (
               <span style={{ display: 'flex', background: '#efc41c', color: '#131313', padding: '10px 24px', borderRadius: 999, fontSize: 32 }}>

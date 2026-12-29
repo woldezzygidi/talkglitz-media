@@ -2,7 +2,7 @@ import { site } from '@/lib/config';
 import { getArticles, photoCredit } from '@/lib/articles';
 
 /**
- * TalkGlitz's own articles only, each with its picture, for Pinterest's
+ * talkGlitz's own articles only, each with its picture, for Pinterest's
  * "auto-publish Pins from RSS" (Pinterest checks it about once a day and
  * pins new items to the chosen board).
  */

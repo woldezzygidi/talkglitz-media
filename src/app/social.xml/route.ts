@@ -2,7 +2,7 @@ import { site } from '@/lib/config';
 import { getArticles } from '@/lib/articles';
 
 /**
- * TalkGlitz's own stories with a ready-to-post caption in <description>, for
+ * talkGlitz's own stories with a ready-to-post caption in <description>, for
  * RSS auto-posters (LinkedIn, Buffer, dlvr.it, Zapier and the like). The caption
  * is the story's hand-written LinkedIn copy when there is one, otherwise the
  * headline plus the dek's first sentence, then one call to action and up to three

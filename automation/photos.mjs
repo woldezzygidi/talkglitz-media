@@ -106,7 +106,7 @@ export async function findPhoto(name) {
 
 /**
  * Recent posts on someone's official Instagram (a business/creator account),
- * read through the Instagram Graph API's business discovery with TalkGlitz's
+ * read through the Instagram Graph API's business discovery with talkGlitz's
  * own token. Returns [{id, permalink, caption, timestamp, type, image}] or [].
  */
 export async function instagramPosts(handle, { token = process.env.IG_ACCESS_TOKEN, me = process.env.IG_USER_ID || '17841402010188718' } = {}) {

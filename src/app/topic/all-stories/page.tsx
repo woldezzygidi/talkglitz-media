@@ -3,7 +3,7 @@ import { pageMeta } from '@/lib/meta';
 
 export const metadata = pageMeta({
   title: 'All stories',
-  description: 'Every TalkGlitz story, newest first: Nigerian celebrity news, music, Nollywood and pop culture.',
+  description: 'Every talkGlitz story, newest first: Nigerian celebrity news, music, Nollywood and pop culture.',
   path: allStoriesPath(1),
 });
 

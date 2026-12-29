@@ -23,7 +23,7 @@ function deny(status: 401 | 403 | 429, message: string, extra: Record<string, st
     headers: {
       'Cache-Control': 'no-store',
       'X-Robots-Tag': 'noindex, nofollow',
-      ...(status === 401 ? { 'WWW-Authenticate': 'Basic realm="TalkGlitz Studio", charset="UTF-8"' } : {}),
+      ...(status === 401 ? { 'WWW-Authenticate': 'Basic realm="talkGlitz Studio", charset="UTF-8"' } : {}),
       ...extra,
     },
   });
@@ -89,7 +89,7 @@ export async function proxy(req: NextRequest) {
     await recordFailedLogin(ip);
     await audit('login.failed', req, { path: req.nextUrl.pathname, reason: given ? 'wrong-password' : 'malformed' });
   }
-  return deny(401, 'Sign in to the TalkGlitz Studio.');
+  return deny(401, 'Sign in to the talkGlitz Studio.');
 }
 
 export const config = { matcher: ['/studio', '/studio/:path*', '/api/studio/action'] };

@@ -1,6 +1,6 @@
 # archive.talkglitz.media
 
-The old TalkGlitz WordPress site (23,380 articles, 2015–2026), kept as a fast
+The old talkGlitz WordPress site (23,380 articles, 2015–2026), kept as a fast
 static archive at the same addresses it always had. No new posts are added.
 
 - `data/` holds the cleaned articles (one gzipped JSON file per year) and

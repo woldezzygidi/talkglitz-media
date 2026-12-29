@@ -29,13 +29,13 @@ Actions → New repository secret**. Never paste keys into chat or code.
 
 ## Threads
 1. In the same Meta app, add the **Threads API** use case with
-   `threads_basic` and `threads_content_publish`; add the TalkGlitz Threads
+   `threads_basic` and `threads_content_publish`; add the talkGlitz Threads
    account as a tester and accept the invite in Threads settings.
 2. Generate a long-lived Threads token (valid 60 days) and note the Threads user ID.
 3. Secrets: `THREADS_USER_ID`, `THREADS_TOKEN`. Refresh the token before 60 days.
 
 ## LinkedIn company page
-1. linkedin.com/developers → Create app → link it to the TalkGlitz company page
+1. linkedin.com/developers → Create app → link it to the talkGlitz company page
    and verify it from the page's admin.
 2. Request the **Community Management API** product (approval can take days).
 3. Generate a token with `w_organization_social` (valid 60 days; approved apps
@@ -46,7 +46,7 @@ Actions → New repository secret**. Never paste keys into chat or code.
 
 ## Pinterest business account
 1. developers.pinterest.com → create an app (needs approval for standard access).
-2. Create a board for stories (e.g. "TalkGlitz News") and note its board ID.
+2. Create a board for stories (e.g. "talkGlitz News") and note its board ID.
 3. Get an OAuth token with `boards:read`, `pins:write` (refresh token lasts a year).
 4. Secrets: `PINTEREST_BOARD_ID`, and either `PINTEREST_TOKEN`, or
    `PINTEREST_REFRESH_TOKEN` + `PINTEREST_APP_ID` + `PINTEREST_APP_SECRET`.

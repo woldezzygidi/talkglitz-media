@@ -1,7 +1,7 @@
 /* ==========================================================================
    talkglitz.media
 
-   Colours come from the TalkGlitz Media logo: its black for ink, its red for
+   Colours come from the talkGlitz Media logo: its black for ink, its red for
    links and focus, its yellow for stickers, and all four of its TV colours
    (green, yellow, red, blue) for the ring around a story.
 
@@ -1695,7 +1695,7 @@ button {
 @media (max-width: 600px) { .photoview__nav { width: 38px; height: 52px; font-size: 1.8rem; } }
 
 /* ── Sponsored cards ──────────────────────────────────────────────────────
-   Built to read like a TalkGlitz card (same type, radius and sticker), so a
+   Built to read like a talkGlitz card (same type, radius and sticker), so a
    reader looks at them instead of scrolling past a "banner". Always labelled
    "Sponsored"; the whole card is one link. */
 
@@ -1879,7 +1879,7 @@ button {
   }
 }
 
-/* ── Google favourite sources ("Add TalkGlitz on Google") ─────────────── */
+/* ── Google favourite sources ("Add talkGlitz on Google") ─────────────── */
 
 .gfav {
   margin: 1.75rem 0 0;

@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from 'react';
 /**
  * The people's own posts that a story is about (Instagram, X, YouTube, TikTok),
  * played right here on the page with each platform's official embed player:
- * readers watch the video or read the post without leaving TalkGlitz.
+ * readers watch the video or read the post without leaving talkGlitz.
  * Each player loads as it scrolls into view.
  */
 type Kind = 'youtube' | 'instagram' | 'x' | 'tiktok';

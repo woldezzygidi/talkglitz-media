@@ -20,7 +20,7 @@ export default async function AboutPage() {
 
   return (
     <DocPage
-      title="About TalkGlitz"
+      title="About talkGlitz"
       lede="Nigerian entertainment and pop culture, told quickly, told fairly, and told the way Nigerians actually talk about it."
     >
       <p>
@@ -31,10 +31,10 @@ export default async function AboutPage() {
 
       <h2 id="how-we-report">How we report</h2>
       <p>
-        Since December 2026, TalkGlitz publishes its own stories. Every hour our newsroom reads Nigeria’s entertainment
+        Since December 2026, talkGlitz publishes its own stories. Every hour our newsroom reads Nigeria’s entertainment
         outlets and Google News, looks at what Nigerians are searching for, and picks the few stories most worth telling.
         Each one is reported across every outlet covering it, researched for backstory, and written as an original
-        TalkGlitz article.
+        talkGlitz article.
       </p>
       <p>
         We use AI tools (Google Gemini) to help draft these articles, under strict rules, and nothing is published unless it
@@ -71,7 +71,7 @@ export default async function AboutPage() {
       </p>
       <p>
         Everything we published between 2015 and 2026 is kept in the{' '}
-        <a href={site.archiveUrl}>TalkGlitz Archive</a>, searchable and at the same addresses it always had.
+        <a href={site.archiveUrl}>talkGlitz Archive</a>, searchable and at the same addresses it always had.
       </p>
 
       <h2>What we stand for</h2>

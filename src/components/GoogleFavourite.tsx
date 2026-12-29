@@ -1,7 +1,7 @@
 import { site } from '@/lib/config';
 
 /**
- * "Add TalkGlitz on Google": Google's favourite-sources deep link (formerly
+ * "Add talkGlitz on Google": Google's favourite-sources deep link (formerly
  * "preferred sources"). Once added, readers see more of our stories in Top
  * Stories and Search. Google asks for "Add to favorites" wording on the button.
  */

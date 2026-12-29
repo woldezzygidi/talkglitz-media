@@ -1,5 +1,5 @@
 // Newsroom photo research: list recent posts on official Instagram accounts (Graph API
-// business discovery, TalkGlitz's own token) and save their images, so editors can pick
+// business discovery, talkGlitz's own token) and save their images, so editors can pick
 // the best original photo and credit the account. Usage: node automation/ig-posts.mjs out handle1 handle2 …
 // Optional env SINCE (ISO date) keeps only posts from then on.
 import { mkdir, writeFile } from 'node:fs/promises';

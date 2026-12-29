@@ -18,7 +18,7 @@ p{font-size:41px;line-height:1.3;font-weight:500;text-wrap:pretty}mark{backgroun
 .ft{margin-top:auto;display:flex;font-size:28px;font-weight:600;justify-content:space-between}
 .num{font-stretch:75%;font-weight:800;letter-spacing:0;line-height:.82}`;
 const stripe=k=>`<div class="stripe">${Object.values(C).map(c=>`<i style="background:${c}"></i>`).join('')}</div>`;
-const hd=n=>`<div class="hd"><img src="${logo}">TalkGlitz<b>${n?`Story ${n} of ${N}`:ed.date}</b></div>`;
+const hd=n=>`<div class="hd"><img src="${logo}">talkGlitz<b>${n?`Story ${n} of ${N}`:ed.date}</b></div>`;
 const ph=(p,st)=>`<div class="ph" style="${st}"><img src="${img(p.src)}" style="object-position:${p.pos||'50% 20%'}"><span class="cap">${p.cap}</span></div>`;
 const L={
 cover:s=>`<div class="s" style="background:#131313;color:#fff;padding-bottom:56px"><img src="${img(s.hero)}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:${s.pos}"><div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(19,19,19,.72) 0,rgba(19,19,19,0) 17%,rgba(19,19,19,0) 42%,rgba(19,19,19,.9) 74%,#131313 100%)"></div>${stripe()}<div style="position:relative;display:flex;flex-direction:column;flex:1">${hd()}

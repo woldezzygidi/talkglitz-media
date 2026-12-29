@@ -217,7 +217,7 @@ export function demoStories(now = Date.now()): IgMedia[] {
 
 export const demoProfile: Profile = {
   username: 'talkglitz',
-  name: 'TalkGlitz Media',
+  name: 'talkGlitz Media',
   bio: 'Nigerian entertainment and pop culture platform.',
   avatar: '/logo.webp',
   followers: null,

@@ -10,7 +10,7 @@ const html=`<style>${ff}*{box-sizing:border-box;margin:0}body{width:1080px;heigh
 .tag{background:#131313;color:#fff;font-weight:700;font-size:28px;padding:7px 14px}</style>
 <svg class="a" style="inset:0" width="1080" height="1350">${rays}</svg>
 <div class="a" style="left:0;top:0;width:100%;height:20px;display:flex">${['#35c46b','#131313','#ff5a4a','#6ea8ff'].map(c=>`<i style="flex:1;background:${c}"></i>`).join('')}</div>
-<div class="a" style="left:60px;right:60px;top:56px;display:flex;align-items:center;gap:14px;font-size:30px;font-weight:700"><img src="${logo}" style="width:54px;height:54px;border-radius:50%">TalkGlitz<span style="margin-left:auto">Monday, 28 December</span></div>
+<div class="a" style="left:60px;right:60px;top:56px;display:flex;align-items:center;gap:14px;font-size:30px;font-weight:700"><img src="${logo}" style="width:54px;height:54px;border-radius:50%">talkGlitz<span style="margin-left:auto">Monday, 28 December</span></div>
 <h1 class="a" style="left:60px;top:132px;width:980px;font-size:112px;line-height:.93">“Some people thought<br>I’d fizzle out.”</h1>
 <div class="a" style="left:50px;top:345px;font-stretch:75%;font-weight:800;font-size:292px;line-height:.9;letter-spacing:-.02em;color:#131313">₦<span style="margin-left:14px">1.23bn</span></div>
 <img class="a" src="${P('wiz2')}" style="left:-250px;top:640px">

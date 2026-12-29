@@ -1,5 +1,5 @@
 /**
- * TalkGlitz's own articles, written by the newsroom (automation/newsroom.mjs)
+ * talkGlitz's own articles, written by the newsroom (automation/newsroom.mjs)
  * and stored as content/articles/<id>.json. Read when the site is built.
  * Server only.
  */

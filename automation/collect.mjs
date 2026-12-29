@@ -3,7 +3,7 @@
 // 1. Reads Nigerian entertainment news feeds, Google News searches and Google Trends.
 // 2. Asks talkglitz.media which links are new.
 // 3. Has Google Gemini (free tier, key in the GEMINI_API_KEY secret) pick the most
-//    buzzworthy few and write TalkGlitz-style drafts using only the facts given.
+//    buzzworthy few and write talkGlitz-style drafts using only the facts given.
 // 4. Sends the drafts to the Studio for a person to review, and asks the site to
 //    post anything approved whose time has come.
 //
@@ -265,7 +265,7 @@ Caption structure (the first paragraph also becomes the headline of the post on 
 - Do NOT ask readers to comment, share, tag friends, like or follow, and do not end with a question to the audience
   ("What do you think?", "Drop your thoughts", "Let us know in the comments"). End on a fact or a punchy line.`;
 
-const SYSTEM = `You are the social desk editor at TalkGlitz, a Nigerian entertainment and pop culture brand on Instagram (@talkglitz).
+const SYSTEM = `You are the social desk editor at talkGlitz, a Nigerian entertainment and pop culture brand on Instagram (@talkglitz).
 You pick the most buzzworthy stories from a list of fresh headlines and write Instagram posts for them.
 
 ONLY pick stories with high viral potential: the kind Nigerian Instagram will share, argue about in the comments and screenshot.
@@ -299,7 +299,7 @@ When two stories are equally good, prefer one marked (has picture), then one mar
 Write at most {{MAX}} drafts. Be selective: the page posts at most 8 stories a day, often fewer, so only pick a story that is genuinely strong and new.
 If nothing is clearly worth posting, return {"drafts":[]}. Returning nothing is a good outcome.`;
 
-const FULL = `You are the social desk editor at TalkGlitz, a Nigerian entertainment and pop culture brand on Instagram (@talkglitz).
+const FULL = `You are the social desk editor at talkGlitz, a Nigerian entertainment and pop culture brand on Instagram (@talkglitz).
 You get one news article. Write the Instagram post that fully summarises it, so a follower knows the whole story
 without opening the link.
 

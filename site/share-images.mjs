@@ -38,7 +38,7 @@ function headlineCard(title, label = 'News') {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">
 <rect width="100%" height="100%" fill="#131313"/>
 <rect x="0" y="0" width="300" height="14" fill="#1faa59"/><rect x="300" y="0" width="300" height="14" fill="#f5c400"/><rect x="600" y="0" width="300" height="14" fill="#e63946"/><rect x="900" y="0" width="300" height="14" fill="#3a86ff"/>
-<text x="80" y="120" font-family="DejaVu Sans, Arial, sans-serif" font-weight="700" font-size="40" fill="#ffffff">TalkGlitz</text>
+<text x="80" y="120" font-family="DejaVu Sans, Arial, sans-serif" font-weight="700" font-size="40" fill="#ffffff">talkGlitz</text>
 <rect x="80" y="150" rx="18" width="${Math.max(140, xml(label).length * 22 + 48)}" height="44" fill="#f5c400"/>
 <text x="104" y="181" font-family="DejaVu Sans, Arial, sans-serif" font-weight="700" font-size="26" fill="#131313">${xml(label)}</text>
 ${text}
@@ -47,7 +47,7 @@ ${text}
 }
 let made = 0, reused = 0, failed = 0;
 
-// True when a picture already carries the TalkGlitz four-colour stripe along its top
+// True when a picture already carries the talkGlitz four-colour stripe along its top
 // edge (signature collages, branded posters): those get no second stripe or pill.
 async function hasStripe(buf) {
   try {
@@ -73,7 +73,7 @@ await Promise.all(Array.from({ length: 6 }, async () => {
     const target = join(out, 'api/share', id);
     if (existsSync(cached)) { copyFileSync(cached, target); reused++; continue; }
     // Articles: their credited lead photo, whole (no faces cut) over a blurred copy,
-    // with the TalkGlitz stripe and address. No photo: a TalkGlitz headline card.
+    // with the talkGlitz stripe and address. No photo: a talkGlitz headline card.
     if (article) {
       try {
         let jpeg;

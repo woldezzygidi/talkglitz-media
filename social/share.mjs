@@ -1,4 +1,4 @@
-// Auto-share new TalkGlitz stories to X, Facebook, Threads, LinkedIn and Pinterest.
+// Auto-share new talkGlitz stories to X, Facebook, Threads, LinkedIn and Pinterest.
 //
 // Runs every ~10 minutes from .github/workflows/social-share.yml. A story is
 // shared once it has been live for SHARE_DELAY_MIN minutes (default 10) and

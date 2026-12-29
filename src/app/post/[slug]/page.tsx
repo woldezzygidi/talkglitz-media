@@ -214,7 +214,7 @@ export default async function PostPage({ params }: Params) {
       {latest.length > 0 && (
         <section className="latest wrap" aria-labelledby="latest-news-heading">
           <h2 id="latest-news-heading" className="section-title">
-            Latest on TalkGlitz
+            Latest on talkGlitz
           </h2>
           <ul className="feed feed--plain">
             {latest.map((a) => (

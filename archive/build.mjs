@@ -142,7 +142,7 @@ const navCats = topCats.slice(0, 9).map(([s]) => s);
 
 function page({ path, title, description, body, canonical, jsonLd, robots, ogType = 'website', bodyClass = '', image = `${SITE}/og.png` }) {
   const url = `${SITE}${canonical ?? path}`;
-  const fullTitle = title ? `${title} | TalkGlitz Archive` : 'TalkGlitz Archive: Nigerian entertainment, 2015–2026';
+  const fullTitle = title ? `${title} | talkGlitz Archive` : 'talkGlitz Archive: Nigerian entertainment, 2015–2026';
   return `<!doctype html>
 <html lang="en-NG">
 <head>
@@ -152,9 +152,9 @@ function page({ path, title, description, body, canonical, jsonLd, robots, ogTyp
 <meta name="description" content="${esc(description)}">
 <link rel="canonical" href="${esc(url)}">
 ${robots ? `<meta name="robots" content="${robots}">` : ''}
-<meta property="og:site_name" content="TalkGlitz Archive">
+<meta property="og:site_name" content="talkGlitz Archive">
 <meta property="og:type" content="${ogType}">
-<meta property="og:title" content="${esc(title || 'TalkGlitz Archive')}">
+<meta property="og:title" content="${esc(title || 'talkGlitz Archive')}">
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${esc(url)}">
 <meta property="og:image" content="${esc(image)}">
@@ -173,9 +173,9 @@ ${jsonLd ? `<script type="application/ld+json">${JSON.stringify(jsonLd).replace(
 <a class="skip" href="#main">Skip to content</a>
 <header class="mast">
   <div class="mast__bar wrap">
-    <a class="mast__home" href="/" aria-label="TalkGlitz Archive home">
+    <a class="mast__home" href="/" aria-label="talkGlitz Archive home">
       <img src="/logo.webp" alt="" width="48" height="48">
-      <span class="mast__name">TalkGlitz <span class="mast__arch">Archive</span></span>
+      <span class="mast__name">talkGlitz <span class="mast__arch">Archive</span></span>
     </a>
     <a class="btn btn--solid" href="${MAIN}">Today’s stories</a>
   </div>
@@ -194,8 +194,8 @@ ${body}
 <footer class="foot">
   <div class="foot__inner wrap">
     <div class="foot__brand">
-      <span class="foot__name">TalkGlitz <span class="mast__arch">Archive</span></span>
-      <p>${posts.length.toLocaleString('en')} stories on Nigerian celebrities, music, film, politics and pop culture, published on TalkGlitz between 2015 and 2026. New stories now appear on <a href="${MAIN}">talkglitz.media</a> and on Instagram.</p>
+      <span class="foot__name">talkGlitz <span class="mast__arch">Archive</span></span>
+      <p>${posts.length.toLocaleString('en')} stories on Nigerian celebrities, music, film, politics and pop culture, published on talkGlitz between 2015 and 2026. New stories now appear on <a href="${MAIN}">talkglitz.media</a> and on Instagram.</p>
     </div>
     <ul class="foot__links">
       <li><a href="${MAIN}">talkglitz.media</a></li>
@@ -207,7 +207,7 @@ ${body}
       <li><a href="${MAIN}/cookies">Cookie policy</a></li>
       <li><a href="#cookie-settings" data-cookie-settings>Cookie settings</a></li>
     </ul>
-    <p class="foot__fine">© ${new Date().getUTCFullYear()} TalkGlitz Media.</p>
+    <p class="foot__fine">© ${new Date().getUTCFullYear()} talkGlitz Media.</p>
   </div>
 </footer>
 </body>
@@ -330,7 +330,7 @@ ${photo.credit ? `<figcaption>${photo.credit}</figcaption>` : photo.caption ? `<
     articleSection: p.c.map(catName),
     keywords: p.g.map(tagName).join(', '),
     author: { '@type': 'Person', name: authorName(p.a), url: `${SITE}/author/${p.a}/` },
-    publisher: { '@type': 'Organization', name: 'TalkGlitz Media', url: MAIN, logo: { '@type': 'ImageObject', url: `${SITE}/logo.webp` } },
+    publisher: { '@type': 'Organization', name: 'talkGlitz Media', url: MAIN, logo: { '@type': 'ImageObject', url: `${SITE}/logo.webp` } },
   };
 
   const body = `<article class="story wrap tv-${tone(p)}">
@@ -339,7 +339,7 @@ ${photo.credit ? `<figcaption>${photo.credit}</figcaption>` : photo.caption ? `<
     <h1 class="story__title">${esc(p.t)}</h1>
     <p class="story__byline">By <a href="/author/${esc(p.a)}/">${esc(authorName(p.a))}</a><span class="dot" aria-hidden="true"></span><time datetime="${p.d}">${longDate(p.d)}</time><span class="dot" aria-hidden="true"></span>${minutes} min read</p>
     <div class="story__tools">${shareBar(`${SITE}/${p.s}/`, p.t, true)}
-    <a class="gfav-chip" href="https://www.google.com/preferences/favorites?q=talkglitz.media" target="_blank" rel="noopener" data-gfav="archive_byline" aria-label="Add TalkGlitz to your favourite sources on Google"><img class="gfav__g" src="${MAIN}/news/media/google-g.svg" alt="" width="18" height="18" decoding="async"><span>Add <strong>TalkGlitz</strong> on Google</span><span class="gfav-chip__star" aria-hidden="true">★</span></a>
+    <a class="gfav-chip" href="https://www.google.com/preferences/favorites?q=talkglitz.media" target="_blank" rel="noopener" data-gfav="archive_byline" aria-label="Add talkGlitz to your favourite sources on Google"><img class="gfav__g" src="${MAIN}/news/media/google-g.svg" alt="" width="18" height="18" decoding="async"><span>Add <strong>talkGlitz</strong> on Google</span><span class="gfav-chip__star" aria-hidden="true">★</span></a>
     </div>
   </header>
   ${lead}
@@ -349,9 +349,9 @@ ${bodyHtml}
   ${adCard(withMid ? endAd : midAd, 'archive_end')}
   ${p.g.length ? `<ul class="tags" aria-label="Tags">${p.g.slice(0, 14).map((g) => `<li><a href="/tag/${g}/">${esc(tagName(g))}</a></li>`).join('')}</ul>` : ''}
   ${shareBar(`${SITE}/${p.s}/`, p.t, false)}
-  <aside class="gfav" aria-label="Follow us on Google"><a class="gfav__link" href="https://www.google.com/preferences/favorites?q=talkglitz.media" target="_blank" rel="noopener" data-gfav="archive_end"><span class="gfav__badge" aria-hidden="true"><img class="gfav__g" src="${MAIN}/news/media/google-g.svg" alt="" width="36" height="36" decoding="async" loading="lazy"></span><span class="gfav__text"><span class="gfav__title">See TalkGlitz first on Google</span><span class="gfav__pitch">Add us to your favourite sources and our stories show up first in Top Stories and Search. One tap, free.</span></span><span class="gfav__cta"><span aria-hidden="true">★</span> Add to favourites</span></a></aside>
+  <aside class="gfav" aria-label="Follow us on Google"><a class="gfav__link" href="https://www.google.com/preferences/favorites?q=talkglitz.media" target="_blank" rel="noopener" data-gfav="archive_end"><span class="gfav__badge" aria-hidden="true"><img class="gfav__g" src="${MAIN}/news/media/google-g.svg" alt="" width="36" height="36" decoding="async" loading="lazy"></span><span class="gfav__text"><span class="gfav__title">See talkGlitz first on Google</span><span class="gfav__pitch">Add us to your favourite sources and our stories show up first in Top Stories and Search. One tap, free.</span></span><span class="gfav__cta"><span aria-hidden="true">★</span> Add to favourites</span></a></aside>
   <aside class="note">
-    <p><strong>From the TalkGlitz archive.</strong> First published ${longDate(p.d)}. For today’s entertainment news, visit <a href="${MAIN}">talkglitz.media</a> or follow <a href="${IG}" rel="noopener" target="_blank">@talkglitz</a> on Instagram.</p>
+    <p><strong>From the talkGlitz archive.</strong> First published ${longDate(p.d)}. For today’s entertainment news, visit <a href="${MAIN}">talkglitz.media</a> or follow <a href="${IG}" rel="noopener" target="_blank">@talkglitz</a> on Instagram.</p>
   </aside>
 </article>
 <nav class="adjacent wrap" aria-label="Neighbouring stories">
@@ -378,7 +378,7 @@ ${more.length ? `<section class="wrap more" aria-labelledby="more-h">
   const lead = posts[0];
   const home = `<section class="wrap intro">
   <h1 class="intro__title">Ten years of Naija gist, kept.</h1>
-  <p class="intro__lede">${posts.length.toLocaleString('en')} stories published on TalkGlitz from ${years[0]} to ${years[years.length - 1]}: celebrities, music, Nollywood, politics, sport and everything Nigeria talked about. New stories now live on <a href="${MAIN}">talkglitz.media</a>.</p>
+  <p class="intro__lede">${posts.length.toLocaleString('en')} stories published on talkGlitz from ${years[0]} to ${years[years.length - 1]}: celebrities, music, Nollywood, politics, sport and everything Nigeria talked about. New stories now live on <a href="${MAIN}">talkglitz.media</a>.</p>
   <form class="search-box" action="/search/" role="search">
     <label class="sr-only" for="q">Search the archive</label>
     <input id="q" name="q" type="search" placeholder="Search ${posts.length.toLocaleString('en')} stories" autocomplete="off">
@@ -400,7 +400,7 @@ ${posts.slice(1, PER_PAGE).map((p) => card(p)).join('\n')}
 // Old WordPress search links look like /?s=davido. Send them to the archive search.
 (function(){var s=new URLSearchParams(location.search).get('s');if(s)location.replace('/search/?q='+encodeURIComponent(s));})();
 </script>`;
-  write('/', page({ path: '/', title: '', description: `The TalkGlitz archive: ${posts.length.toLocaleString('en')} stories on Nigerian entertainment and pop culture, 2015 to 2026.`, body: home }));
+  write('/', page({ path: '/', title: '', description: `The talkGlitz archive: ${posts.length.toLocaleString('en')} stories on Nigerian entertainment and pop culture, 2015 to 2026.`, body: home }));
   for (let n = 2; n <= total; n++) {
     const slice = posts.slice((n - 1) * PER_PAGE, n * PER_PAGE);
     const path = `/page/${n}/`;
@@ -409,7 +409,7 @@ ${posts.slice(1, PER_PAGE).map((p) => card(p)).join('\n')}
   <div class="grid">${slice.map((p) => card(p)).join('\n')}</div>
   ${pager('/', n, total)}
 </section>`;
-    write(path, page({ path, title: `Latest in the archive, page ${n}`, description: 'Stories from the TalkGlitz archive.', body, robots: 'noindex, follow' }));
+    write(path, page({ path, title: `Latest in the archive, page ${n}`, description: 'Stories from the talkGlitz archive.', body, robots: 'noindex, follow' }));
   }
 }
 
@@ -421,7 +421,7 @@ for (const [c, list] of byCat) {
     heading: catName(c),
     kicker: 'Section',
     intro: `${list.length.toLocaleString('en')} ${list.length === 1 ? 'story' : 'stories'} from ${ym(list[list.length - 1].d)[0]} to ${ym(list[0].d)[0]}.`,
-    description: `${catName(c)} stories from the TalkGlitz archive.`,
+    description: `${catName(c)} stories from the talkGlitz archive.`,
     tone: colourOf.get(c),
   });
   // WordPress also answered /category/child/ for nested sections.
@@ -437,7 +437,7 @@ for (const [g, list] of byTag) {
     heading: tagName(g),
     kicker: 'Tag',
     intro: `${list.length.toLocaleString('en')} ${list.length === 1 ? 'story' : 'stories'} tagged ${esc(tagName(g))}.`,
-    description: `Stories tagged ${tagName(g)} in the TalkGlitz archive.`,
+    description: `Stories tagged ${tagName(g)} in the talkGlitz archive.`,
   });
 }
 
@@ -447,8 +447,8 @@ for (const [a, list] of byAuthor) {
     list,
     heading: authorName(a),
     kicker: 'Writer',
-    intro: `${list.length.toLocaleString('en')} ${list.length === 1 ? 'story' : 'stories'} for TalkGlitz, ${ym(list[list.length - 1].d)[0]}–${ym(list[0].d)[0]}.`,
-    description: `Stories by ${authorName(a)} in the TalkGlitz archive.`,
+    intro: `${list.length.toLocaleString('en')} ${list.length === 1 ? 'story' : 'stories'} for talkGlitz, ${ym(list[list.length - 1].d)[0]}–${ym(list[0].d)[0]}.`,
+    description: `Stories by ${authorName(a)} in the talkGlitz archive.`,
   });
 }
 
@@ -463,7 +463,7 @@ for (const [key, list] of byMonth) {
     heading: `${MONTHS[Number(m) - 1]} ${y}`,
     kicker: 'Month',
     intro: `${list.length.toLocaleString('en')} ${list.length === 1 ? 'story' : 'stories'} published in ${MONTHS[Number(m) - 1]} ${y}.`,
-    description: `TalkGlitz stories from ${MONTHS[Number(m) - 1]} ${y}.`,
+    description: `talkGlitz stories from ${MONTHS[Number(m) - 1]} ${y}.`,
   });
 }
 for (const [y, months] of yearsMap) {
@@ -474,7 +474,7 @@ for (const [y, months] of yearsMap) {
     heading: y,
     kicker: 'Year',
     intro: `${list.length.toLocaleString('en')} stories. By month: ${months.sort().map((m) => `<a href="/${y}/${m}/">${MONTHS[Number(m) - 1].slice(0, 3)}</a>`).join(' ')}`,
-    description: `TalkGlitz stories from ${y}.`,
+    description: `talkGlitz stories from ${y}.`,
   });
 }
 
@@ -490,7 +490,7 @@ for (const [y, months] of yearsMap) {
   write('/years/', page({
     path: '/years/',
     title: 'Browse the archive',
-    description: 'Every year, month, section and writer in the TalkGlitz archive.',
+    description: 'Every year, month, section and writer in the talkGlitz archive.',
     body: `<section class="wrap list"><header class="list__head"><h1 class="list__title">Browse the archive</h1></header>
 <div class="browse">${rows.join('\n')}</div>
 <h2 class="section-title">Sections</h2><ul class="chips">${sections}</ul>
@@ -507,7 +507,7 @@ for (const [y, months] of yearsMap) {
   write('/search/', page({
     path: '/search/',
     title: 'Search',
-    description: 'Search every story in the TalkGlitz archive.',
+    description: 'Search every story in the talkGlitz archive.',
     robots: 'noindex, follow',
     body: `<section class="wrap list">
   <header class="list__head"><h1 class="list__title">Search the archive</h1></header>
@@ -550,11 +550,11 @@ function redirectPage(to) {
 writeFileSync(join(OUT, '404.html'), page({
   path: '/404/',
   title: 'Story not found',
-  description: 'This page is not in the TalkGlitz archive.',
+  description: 'This page is not in the talkGlitz archive.',
   robots: 'noindex',
   body: `<section class="wrap empty">
   <h1 class="list__title">That story isn’t in the archive</h1>
-  <p>The link may be mistyped, or the page was never part of TalkGlitz. Try searching for it, or browse by year.</p>
+  <p>The link may be mistyped, or the page was never part of talkGlitz. Try searching for it, or browse by year.</p>
   <form class="search-box" action="/search/" role="search">
     <label class="sr-only" for="q">Search the archive</label>
     <input id="q" name="q" type="search" placeholder="Search the archive" autocomplete="off">

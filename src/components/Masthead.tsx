@@ -9,7 +9,7 @@ export function Wordmark() {
       {/* Decorative: the name is spelled out beside it. */}
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src="/logo.webp" alt="" width={56} height={56} className="wordmark__logo" />
-      TalkGlitz
+      talkGlitz
     </span>
   );
 }

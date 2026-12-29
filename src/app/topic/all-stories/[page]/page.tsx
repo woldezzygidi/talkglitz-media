@@ -15,7 +15,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const n = Number((await params).page);
   return pageMeta({
     title: `All stories, page ${n}`,
-    description: `Every TalkGlitz story, newest first. Page ${n}.`,
+    description: `Every talkGlitz story, newest first. Page ${n}.`,
     path: allStoriesPath(n),
   });
 }

@@ -4,7 +4,7 @@
 // logo, text, collage or AI look) and must have a named owner. Order:
 //   1. the people's own posts embedded in the article (Instagram / X);
 //   2. freely licensed Wikimedia Commons photos of them (Wikidata's photo, then a file search);
-//   3. TalkGlitz's own library (saved @talkglitz Instagram posts, the old site's photos);
+//   3. talkGlitz's own library (saved @talkglitz Instagram posts, the old site's photos);
 //   4. photos in the source articles whose caption names the person and the owner (not agencies).
 // Saves to media-out/news/<id>[-n].webp (the workflow uploads them) and updates the article.
 import { readdirSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs';
@@ -108,7 +108,7 @@ for (const { f, a } of todo) {
     const media = await postMedia(url);
     for (const ph of media.photos.slice(0, 4)) await tryOne({ url: ph, kind: platform === 'X' ? 'x' : 'instagram', who: name, by: `${name} / ${platform}`, origin: url, label: `${name}, from their own ${platform} post` });
   }
-  // 2–3. For each person in turn (the story's main person first): Commons, then TalkGlitz's library.
+  // 2–3. For each person in turn (the story's main person first): Commons, then talkGlitz's library.
   // The lead picture must be of the main person; others only fill the gallery.
   for (const [i, name] of people.entries()) {
     if (i > 0 && !got.length) break; // no picture of the main person: don't lead with someone else

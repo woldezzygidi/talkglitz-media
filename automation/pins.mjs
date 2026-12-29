@@ -1,4 +1,4 @@
-// Pinterest pin images (1000×1500, the 2:3 shape Pinterest shows largest) for TalkGlitz
+// Pinterest pin images (1000×1500, the 2:3 shape Pinterest shows largest) for talkGlitz
 // articles that don't have one yet: the credited photo, the headline, the category and
 // the site name. Saved to media-out/pins/<id>.jpg (uploaded to img.talkglitz.media/pins/)
 // and recorded on the article as "pin", which talkglitz.media/pinterest.xml uses.

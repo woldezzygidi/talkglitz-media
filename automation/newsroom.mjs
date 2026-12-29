@@ -1,11 +1,11 @@
-// The TalkGlitz newsroom. Runs on GitHub Actions (.github/workflows/newsroom.yml).
+// The talkGlitz newsroom. Runs on GitHub Actions (.github/workflows/newsroom.yml).
 //
 // 1. Reads Nigerian entertainment feeds, Google News and Google Trends (sources.json).
 // 2. Gemini picks the strongest new stories (buzz across outlets, trending searches).
 // 3. Reports each one: finds every outlet covering it (Google News search), reads up
 //    to 6 of them, and adds background on the people from Wikipedia.
 //    A story needs at least 2 independent outlets, or it waits.
-// 4. Writes an ORIGINAL TalkGlitz article in its own voice. Only facts confirmed by
+// 4. Writes an ORIGINAL talkGlitz article in its own voice. Only facts confirmed by
 //    2+ outlets (or the person's own words, or the background) are stated plainly;
 //    a single-outlet detail is left out or clearly attributed.
 // 5. Checks before publishing, and drops the story if any fails:
@@ -21,7 +21,7 @@
 //    It is resized and saved to R2 (img.talkglitz.media/news/<id>.webp).
 //    House rules: no children, nothing blurry/low-res (shortest side 600px+), no betting brands, never a
 //    picture used on another story in the last 90 days (also caught by a perceptual hash, so re-uploads
-//    and library copies don't slip through), and when the story has two or more people, a TalkGlitz
+//    and library copies don't slip through), and when the story has two or more people, a talkGlitz
 //    signature collage (one panel each, stripe, name tags, talkglitz.media mark) with no duplicate gallery.
 //    The people's own Instagram / X / YouTube / TikTok posts are embedded to play on the page.
 // 7. Saves it as content/articles/<id>.json. The workflow commits it and rebuilds the site.
@@ -66,14 +66,14 @@ const recent = published
 
 /* ── Prompts ──────────────────────────────────────────────────────────── */
 
-const PICK = `You are the news editor of TalkGlitz (talkglitz.media), a Nigerian entertainment and pop culture news site.
-From the fresh headlines, pick the stories most worth a full TalkGlitz article right now.
+const PICK = `You are the news editor of talkGlitz (talkglitz.media), a Nigerian entertainment and pop culture news site.
+From the fresh headlines, pick the stories most worth a full talkGlitz article right now.
 
 Score each candidate 1–10 for how much our readers will want to read and share it.
 Our audience (TikTok/Pinterest analytics, Dec 2026): mostly 18–34, pan-African — Nigeria and Ghana first, then
 Ivory Coast, Kenya, Senegal, South Africa, Uganda, Cameroon. Nigerian stories lead, but big Ghanaian and wider African
 pop-culture stories (and Nigerian stars' moments across Africa) count too.
-What our readers engage with most (TalkGlitz's own Pinterest and Instagram history):
+What our readers engage with most (talkGlitz's own Pinterest and Instagram history):
 - stars speaking for themselves: a celebrity revealing, explaining, responding, celebrating or clapping back,
   in their own words (posts, interviews) — "Omah Lay reveals why he dropped out of school" kind of story;
 - personal milestones and life news of famous people: weddings, babies, birthdays, new homes, cars, gifts, new looks;
@@ -94,9 +94,9 @@ anything about minors; medical or health claims; rumours from unnamed sources; s
 Return JSON only: {"picks":[{"index": <item number>, "score": <1-10>, "why": "one line of evidence"}]}
 At most {{MAX}} picks with score {{MIN}} or more. Returning {"picks":[]} is a good outcome when nothing is strong.`;
 
-const WRITE = `You are a senior writer at TalkGlitz (talkglitz.media), a Nigerian entertainment and pop culture news site.
-Write an ORIGINAL TalkGlitz news story. You are given several outlets' reports (SOURCE n) and BACKGROUND
-on the people. Every TalkGlitz story is our own reporting, in our own voice, and every claim must be verifiable.
+const WRITE = `You are a senior writer at talkGlitz (talkglitz.media), a Nigerian entertainment and pop culture news site.
+Write an ORIGINAL talkGlitz news story. You are given several outlets' reports (SOURCE n) and BACKGROUND
+on the people. Every talkGlitz story is our own reporting, in our own voice, and every claim must be verifiable.
 
 What you may state:
 - A fact reported by AT LEAST TWO different SOURCES: state it plainly in our voice, no attribution needed.
@@ -147,13 +147,13 @@ Shape:
 
 Return JSON only: {"title":"","dek":"","body":["paragraph", {"h":"subhead"}, "paragraph"],"tags":[],"people":[],"category":"","risky":false}`;
 
-const EDIT = `You are the copy editor at TalkGlitz. Fix the DRAFT so every problem listed is gone (rephrase any copied
+const EDIT = `You are the copy editor at talkGlitz. Fix the DRAFT so every problem listed is gone (rephrase any copied
 wording completely in fresh words and a different sentence order, keeping the facts), using the SOURCES and
 BACKGROUND (B). For each problem: delete the sentence or phrase, or attribute it to the outlet or person by name, or
 rewrite it to say only what two or more sources confirm. Remove hype and interpretation. Keep everything else as it is,
 in the same JSON shape. Never add new facts. Return JSON only, the whole corrected article.`;
 
-const CHECK = `You are the fact-checker at TalkGlitz. Verify the ARTICLE against the SOURCES (independent outlets,
+const CHECK = `You are the fact-checker at talkGlitz. Verify the ARTICLE against the SOURCES (independent outlets,
 numbered) and the BACKGROUND (B).
 Go through the article sentence by sentence and list every factual claim (names, numbers, dates, titles, places,
 events, quotes, who-said-what). For each, give the ids of the materials that support it, e.g. [1,3] or ["B"], and say whether the article
@@ -357,7 +357,7 @@ async function recentHashes(list) {
   return out;
 }
 
-/** The TalkGlitz signature collage: 720x1000 panels, 8px gaps, the four-colour stripe on top,
+/** The talkGlitz signature collage: 720x1000 panels, 8px gaps, the four-colour stripe on top,
  *  a name tag on each panel and the talkglitz.media mark top-right. */
 async function savePictureCollage(parts, id) {
   const sharp = (await import('sharp')).default;
@@ -435,7 +435,7 @@ async function pickPicture(art, pages, accounts, id, own = []) {
   const attempt = async (cand) => {
     if (!cand.url || tried.length >= 14) return null;
     if (usedPhotos.has(cand.origin) || usedPhotos.has(cand.url)) { tried.push(`${cand.kind}: already used on a recent story`); return null; }
-    if (String(cand.origin ?? '').startsWith('article:')) { tried.push(`${cand.kind}: already used on an earlier TalkGlitz story`); return null; }
+    if (String(cand.origin ?? '').startsWith('article:')) { tried.push(`${cand.kind}: already used on an earlier talkGlitz story`); return null; }
     const key = (o) => String(o ?? '').replace(/^.*File:/, '').replace(/[_ ]?\((cropped|crop)[^)]*\)/i, '').replace(/\.\w+$/, '').toLowerCase();
     if (got.some((g) => key(g.origin) === key(cand.origin))) return null; // same photo, another crop
     const v = await checkImage(cand.url, story, cand.label);
@@ -451,7 +451,7 @@ async function pickPicture(art, pages, accounts, id, own = []) {
   const got = [];
   const clips = [];
   const done = async () => {
-    // Two or more people in the story, each with their own picture: the TalkGlitz signature collage
+    // Two or more people in the story, each with their own picture: the talkGlitz signature collage
     // (one panel each, the four-colour stripe, name tags, the talkglitz.media mark) is the main picture.
     const byWho = [];
     for (const g of got) if (g.who && !byWho.some((b) => flat(b.who) === flat(g.who))) byWho.push(g);
@@ -461,7 +461,7 @@ async function pickPicture(art, pages, accounts, id, own = []) {
       const parts = byWho.slice(0, 3);
       const c = await savePictureCollage(parts, id).catch((e) => { tried.push(`collage failed: ${e.message}`); return null; });
       if (c) {
-        photo = { ...c, who: parts.map((p) => p.who).join(' and '), by: `${parts.map((p) => p.by).join('; ')}; TalkGlitz collage`, kind: 'collage', licence: '', origin: parts[0].origin, parts: parts.map((p) => ({ who: p.who, by: p.by, origin: p.origin, hash: p.hash })), shows: parts.map((p) => p.who).join(', ') };
+        photo = { ...c, who: parts.map((p) => p.who).join(' and '), by: `${parts.map((p) => p.by).join('; ')}; talkGlitz collage`, kind: 'collage', licence: '', origin: parts[0].origin, parts: parts.map((p) => ({ who: p.who, by: p.by, origin: p.origin, hash: p.hash })), shows: parts.map((p) => p.who).join(', ') };
         gallery = []; // the panels are the gallery pictures: don't show them twice
         tried.push(`collage of ${parts.map((p) => p.who).join(', ')}`);
       }
@@ -478,11 +478,11 @@ async function pickPicture(art, pages, accounts, id, own = []) {
   // 0. A picture the editor sent with the tip (TIP_PHOTO_FILE, credited to TIP_PHOTO_BY): still checked.
   for (const file of (process.env.TIP_PHOTO_FILE ?? '').split(',').map((x) => x.trim()).filter((x) => x && existsSync(x))) {
     const bytes = readFileSync(file);
-    const v = await checkImage(bytes, story, `${(art.people ?? [])[0] ?? ''}, a photo supplied by the TalkGlitz editor`);
+    const v = await checkImage(bytes, story, `${(art.people ?? [])[0] ?? ''}, a photo supplied by the talkGlitz editor`);
     tried.push(`editor's photo: ${v.reason}`);
     if (v.ok) {
       const saved = await savePicture(bytes, got.length ? `${id}-${got.length}` : id).catch(() => null);
-      if (saved) got.push({ ...saved, hash: await dhash(bytes).catch(() => ''), _bytes: bytes, who: (art.people ?? [])[0] ?? '', by: v.signedBy || process.env.TIP_PHOTO_BY || 'TalkGlitz', kind: 'press', licence: '', origin: `editor:${file}`, shows: v.verdict?.who ?? '' });
+      if (saved) got.push({ ...saved, hash: await dhash(bytes).catch(() => ''), _bytes: bytes, who: (art.people ?? [])[0] ?? '', by: v.signedBy || process.env.TIP_PHOTO_BY || 'talkGlitz', kind: 'press', licence: '', origin: `editor:${file}`, shows: v.verdict?.who ?? '' });
     }
   }
   // a. The people's own posts that the story is about (found in the source articles).
@@ -520,7 +520,7 @@ async function pickPicture(art, pages, accounts, id, own = []) {
     if (!c) continue;
     await add({ url: c.src, label: `${c.who} (Wikimedia Commons photo linked to their Wikidata entry, file: ${decodeURIComponent(c.src.split('/').pop())})`, kind: 'commons', who: c.who, by: c.by, licence: c.licence, origin: c.page });
   }
-  // c. TalkGlitz's own library: the saved @talkglitz Instagram posts and the old site's photos.
+  // c. talkGlitz's own library: the saved @talkglitz Instagram posts and the old site's photos.
   for (const name of [...new Set([...accounts.map((x) => x.name), ...(art.people ?? [])])]) {
     for (const c of libraryPhotos(name, 8)) {
       if (got.length >= 2) break;

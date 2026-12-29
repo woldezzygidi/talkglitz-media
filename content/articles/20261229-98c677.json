@@ -57,11 +57,11 @@
     }
   ],
   "photo": {
-    "src": "/news/media/box-office-netflix-2026-tg.webp",
+    "src": "/news/media/box-office-netflix-2026-talkglitz.webp",
     "width": 2000,
     "height": 1125,
     "who": "Toyin Abraham and Funke Akindele",
-    "by": "TalkGlitz design, with pictures from Toyin Abraham and FilmOne",
+    "by": "talkGlitz design, with pictures from Toyin Abraham and FilmOne",
     "kind": "press",
     "origin": "talkglitz:box-office-netflix-2026",
     "shows": "A cinema marquee reading 10 Naija movies on Netflix 2026, rated by viewers, with Toyin Abraham and Funke Akindele in gowns beside it"
@@ -69,7 +69,7 @@
   "embeds": [],
   "body": [
     "Everybody has an opinion on Nollywood. So we collected them.",
-    "TalkGlitz found ten Nigerian films that landed on Netflix in Nigeria between January and December 2026. For each one, we gathered what people said about it and turned it into one score out of 10. Films only, no series.",
+    "talkGlitz found ten Nigerian films that landed on Netflix in Nigeria between January and December 2026. For each one, we gathered what people said about it and turned it into one score out of 10. Films only, no series.",
     "The biggest surprise: going to No. 1 on Netflix does not mean people liked the film. Here is the countdown, from the lowest score to the highest.",
     {
       "h": "Gingerrr",
@@ -169,13 +169,13 @@
     "The critics were Afrocritik, Premium Times, Nollycritic, Media Peephole and Dami The Creative on TikTok. On X we read 129 public verdicts, including replies and a few quoted by Vanguard. Where Letterboxd shows no average, we averaged the reviews visible on the page. We checked everything on 28 and 29 December.",
     "This is a snapshot, not a scientific poll. IMDb and Letterboxd are open to people outside Nigeria, some reviews date from a film's cinema run, and not every film had all four sources. We left out one number: IMDb shows 9.4 for King of Thieves 2, but we could not confirm how many people voted, and it was far above everything else we found. With it, the film would have scored 7.5.",
     "The Herd is missing because it reached Netflix in November 2025.",
-    "Next in this TalkGlitz series: the best Nollywood films in cinemas this year, as rated by the people who bought tickets."
+    "Next in this talkGlitz series: the best Nollywood films in cinemas this year, as rated by the people who bought tickets."
   ],
   "words": 1040,
   "publishedAt": "2026-12-29T00:16:00Z",
   "updatedAt": "2026-12-29T00:16:00Z",
   "social": {
-    "x": "EXCLUSIVE: We rated 10 Nigerian movies on Netflix in 2026 using what viewers actually said on X, TikTok, IMDb and Letterboxd 🎬\n\nTwo films that hit No. 1 finished LAST. And first place was decided by less than 0.1.\n\nDo you agree with the list? 👇",
+    "x": "EXCLUSIVE: 10 Nigerian movies on Netflix in 2026, rated by viewers 🎬\n\nTwo films that hit No. 1 finished at the BOTTOM. First place was decided by less than 0.1.\n\nDo you agree? 👇",
     "linkedin": "Exclusive: we rated 10 Nigerian movies that landed on Netflix in 2026, using what viewers and critics said on X, TikTok, IMDb and Letterboxd. Two films that went to No. 1 finished at the bottom."
   },
   "checks": {

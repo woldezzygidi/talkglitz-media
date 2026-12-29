@@ -1,4 +1,4 @@
-// Daily TikTok video for @talkglitz, made from the day's best TalkGlitz story.
+// Daily TikTok video for @talkglitz, made from the day's best talkGlitz story.
 // Runs on GitHub Actions (.github/workflows/tiktok.yml) before the 7–8pm peak.
 //
 // 1. Gemini picks the most TikTok-worthy story of the last 30 hours (with a credited
@@ -52,7 +52,7 @@ if (!pool.length) {
 pool = pool.slice(0, 8);
 
 const plain = (a) => a.body.map((b) => (typeof b === 'string' ? b : `## ${b.h}`)).join('\n');
-const SCRIPT = `You run the TikTok for TalkGlitz (@talkglitz), a Nigerian/African entertainment page. You write the on-screen
+const SCRIPT = `You run the TikTok for talkGlitz (@talkglitz), a Nigerian/African entertainment page. You write the on-screen
 text for a short news video the way a sharp Naija pop-culture page admin would: casual, warm, quick, a little cheeky,
 never stiff. Our viewers are 18–34 and pan-African (Nigeria, Ghana, Ivory Coast, Kenya, Senegal, South Africa...), and
 96% find us through TikTok SEARCH, so the names people search (the star, the song/film/show/challenge) must appear.
@@ -63,7 +63,7 @@ Pick the ONE story below that will do best on TikTok (a famous face, a feeling, 
 - "caption": the TikTok caption, max 150 characters, how a real page admin types: relaxed, can use light pidgin or
   one emoji, names in it, ends with a question that gets people commenting.
 - "hashtags": 4–6 hashtags people actually search (the names, the show/song, one of #Afrobeats #Nollywood #BBNaija
-  #NaijaGist, and #TalkGlitz). No hashtag stuffing.
+  #NaijaGist, and #talkGlitz). No hashtag stuffing.
 - "searchTerms": 3 phrases people would type into TikTok search to find this.
 
 Sound human, not like a press release or a bot: no "heartfelt", "testament", "legacy" clichés, "in a touching tribute",
@@ -75,7 +75,7 @@ Return JSON only: {"index":0,"hook":"","beats":[""],"caption":"","hashtags":["#"
 let script;
 if (process.env.TIKTOK_LOCAL === '1') {
   const a = pool[0];
-  script = { index: 0, hook: a.title.split(' ').slice(0, 7).join(' '), beats: a.body.filter((b) => typeof b === 'string').slice(0, 3).map((p) => p.split(/(?<=\.)\s/)[0].split(' ').slice(0, 14).join(' ')), caption: a.dek, hashtags: ['#TalkGlitz'], searchTerms: [] };
+  script = { index: 0, hook: a.title.split(' ').slice(0, 7).join(' '), beats: a.body.filter((b) => typeof b === 'string').slice(0, 3).map((p) => p.split(/(?<=\.)\s/)[0].split(' ').slice(0, 14).join(' ')), caption: a.dek, hashtags: ['#talkGlitz'], searchTerms: [] };
 } else {
   const list = pool.map((a, i) => `STORY ${i}: ${a.title}\n${a.dek}\n${plain(a).slice(0, 2500)}`).join('\n\n');
   script = await gemini(SCRIPT, list, { temperature: 0.7 });
@@ -132,7 +132,7 @@ log(`  ${pics.length} picture(s)${clip ? ', 1 video clip' : ''}`);
 const strip = `<div style="position:absolute;left:0;right:0;top:0;height:14px;display:flex"><i style="flex:1;background:#1aa72c"></i><i style="flex:1;background:#efc41c"></i><i style="flex:1;background:#c22020"></i><i style="flex:1;background:#08b0d0"></i></div>
 <div style="position:absolute;top:120px;left:70px;display:flex;align-items:center;gap:22px">
   <img src="${logo}" style="width:96px;height:96px;border-radius:50%;background:#fff"/>
-  <div style="color:#fff;font-size:44px;font-weight:800;letter-spacing:-.5px">TalkGlitz</div>
+  <div style="color:#fff;font-size:44px;font-weight:800;letter-spacing:-.5px">talkGlitz</div>
   <div style="background:#efc41c;color:#131313;font-size:32px;font-weight:800;padding:6px 18px;border-radius:10px;text-transform:uppercase">${esc(a.category)}</div>
 </div>`;
 // Background for one picture: blurred fill, the picture, its credit. `hole` leaves the box empty for a video.
@@ -228,7 +228,7 @@ execFileSync('ffmpeg', ['-y', '-loglevel', 'error', ...inputs, '-f', 'lavfi', '-
 
 /* ── Queue entry ────────────────────────────────────────────────────────── */
 const tags = [...new Set((script.hashtags ?? []).map((t) => `#${String(t).replace(/^#+/, '').replace(/\s+/g, '')}`).filter((t) => t.length > 2))];
-if (!tags.includes('#TalkGlitz')) tags.push('#TalkGlitz');
+if (!tags.includes('#talkGlitz')) tags.push('#talkGlitz');
 const entry = {
   day,
   article: a.id,

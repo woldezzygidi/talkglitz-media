@@ -134,7 +134,7 @@ async function latestStories(env, ctx) {
   try {
     // A fresh address every 5 minutes so no layer can hand back an old feed.
     const bucket = Math.floor(Date.now() / LATEST_MEMO_MS);
-    const req = new Request(`${MAIN_FEED}?v=${bucket}`, { headers: { 'User-Agent': 'TalkGlitz-Archive/1.0', 'Cache-Control': 'no-cache' } });
+    const req = new Request(`${MAIN_FEED}?v=${bucket}`, { headers: { 'User-Agent': 'talkGlitz-Archive/1.0', 'Cache-Control': 'no-cache' } });
     // Through the service binding when there is one: a plain fetch() to another Worker on the same zone doesn't reach it.
     const res = env && env.SITE ? await env.SITE.fetch(req) : await fetch(req, { cf: { cacheTtl: 0 } });
     if (res.ok) items = parseFeed(await res.text());

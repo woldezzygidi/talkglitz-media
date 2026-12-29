@@ -1,5 +1,5 @@
 /*
- * TalkGlitz: Google Analytics, only with consent.
+ * talkGlitz: Google Analytics, only with consent.
  *
  * Nothing from Google loads, and no analytics cookie is set, until the reader
  * presses "Accept". The choice is kept in this browser (localStorage, which is

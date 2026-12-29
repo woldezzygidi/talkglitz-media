@@ -19,7 +19,7 @@ Open http://localhost:3000. With no Instagram token the site runs in **demo mode
 
 This uses Instagram's official API. There is no approved way to read an account without a token, and scraping gets sites blocked.
 
-The live site is connected through the Meta app **TalkGlitz Website** (app ID 1815174563134088, under the TalkGlitz Media Network business portfolio) with a **system-user token that never expires**. If the token ever has to be replaced:
+The live site is connected through the Meta app **talkGlitz Website** (app ID 1815174563134088, under the talkGlitz Media Network business portfolio) with a **system-user token that never expires**. If the token ever has to be replaced:
 
 1. Go to https://developers.facebook.com/apps/1815174563134088 → Use cases → the Instagram use case → **API setup with Unified login**.
 2. Under *2. Generate access tokens*, click **Generate token** next to `talkglitz`. An Instagram login window opens; approve it as @talkglitz.
@@ -169,7 +169,7 @@ talkglitz.media currently serves an existing site with its own article URLs. Poi
 Every hour a GitHub Action (`.github/workflows/studio.yml`, script in `automation/`)
 reads Nigerian entertainment news feeds, Google News and Google Trends, has Google
 Gemini (free tier; key in the `GEMINI_API_KEY` repository secret) write up to three
-TalkGlitz-style drafts using only the facts in the source, and sends them to
+talkGlitz-style drafts using only the facts in the source, and sends them to
 `talkglitz.media/studio`.
 
 A person reviews each draft at **talkglitz.media/studio** (username `studio`,
