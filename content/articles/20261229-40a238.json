@@ -19,9 +19,9 @@
     }
   ],
   "photo": {
-    "src": "https://pbs.twimg.com/media/HaqGvplXgAQStkA?format=jpg&name=large",
-    "width": 1638,
-    "height": 2048,
+    "src": "https://img.talkglitz.media/news/20261229-40a238-m0.webp",
+    "width": 1600,
+    "height": 2000,
     "who": "Sophia Momodu and her daughter Imade",
     "by": "Sophia Momodu (via Pulse Nigeria on X)",
     "kind": "photo",
@@ -54,5 +54,6 @@
   },
   "checks": {
     "factCheck": "3 photos viewed at full size. Parents are public figures who share the child's photos (user rule). Kept to clothes and family."
-  }
+  },
+  "pin": "https://img.talkglitz.media/pins/20261229-40a238.jpg"
 }

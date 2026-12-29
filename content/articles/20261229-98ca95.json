@@ -36,7 +36,7 @@
     }
   ],
   "photo": {
-    "src": "https://pbs.twimg.com/media/HarLZQdXMAAP_O2?format=jpg&name=large",
+    "src": "https://img.talkglitz.media/news/20261229-98ca95-m0.webp",
     "width": 768,
     "height": 1024,
     "who": "Scarlet Gomez (centre) at the BON Awards",
@@ -75,5 +75,6 @@
   },
   "checks": {
     "factCheck": "Top awards agree across Okay News, UgoBe Kingsley (X, video) and CelebrityGist. Others attributed to Okay News. Scarlet ID by caption tagging @thescarletgomez."
-  }
+  },
+  "pin": "https://img.talkglitz.media/pins/20261229-98ca95.jpg"
 }

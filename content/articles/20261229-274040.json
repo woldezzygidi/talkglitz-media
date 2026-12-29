@@ -35,9 +35,9 @@
     }
   ],
   "photo": {
-    "src": "https://pbs.twimg.com/amplify_video_thumb/2137740642130264064/img/G1MtGkCYPSodjvi0.jpg",
-    "width": 720,
-    "height": 1280,
+    "src": "https://img.talkglitz.media/news/20261229-274040-m0.webp",
+    "width": 675,
+    "height": 1200,
     "who": "Young Thug on stage in Lagos",
     "by": "biggestfc0 (via X)",
     "kind": "frame",
@@ -72,5 +72,6 @@
   },
   "checks": {
     "factCheck": "Watched both clips (57s entrance with Detty Dec Fest logo; 23s stage). Entrance clip posted 02:06 UTC = 3:06am Lagos. Quote lightly recased: original 'This is my problem with Concerts in lagos Young Thug is just performing now since'. No guest named."
-  }
+  },
+  "pin": "https://img.talkglitz.media/pins/20261229-274040.jpg"
 }

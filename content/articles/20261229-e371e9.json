@@ -31,9 +31,9 @@
     }
   ],
   "photo": {
-    "src": "https://pbs.twimg.com/media/HarLCm6X0AA0cok?format=jpg&name=large",
-    "width": 1638,
-    "height": 2048,
+    "src": "https://img.talkglitz.media/news/20261229-e371e9-m0.webp",
+    "width": 1600,
+    "height": 2000,
     "who": "Davido",
     "by": "Bekky (via X)",
     "kind": "photo",
@@ -70,5 +70,6 @@
   },
   "checks": {
     "factCheck": "Davido named by TTT News line-up and on CNN-branded poster image. Times 7:00-12:30 ET (KpopStarz) = 13:00-18:30 WAT. Not on Cooper/Cohen lineup (Yahoo, memorabletv)."
-  }
+  },
+  "pin": "https://img.talkglitz.media/pins/20261229-e371e9.jpg"
 }

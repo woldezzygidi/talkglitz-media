@@ -34,9 +34,9 @@
     }
   ],
   "photo": {
-    "src": "https://pbs.twimg.com/amplify_video_thumb/2137731964937363456/img/eNJrK_oISIFVjMhZ.jpg",
-    "width": 720,
-    "height": 1280,
+    "src": "https://img.talkglitz.media/news/20261229-f40c23-m0.webp",
+    "width": 675,
+    "height": 1200,
     "who": "The stage at Detty December Fest before Young Thug came on",
     "by": "SanTa ExqCobar (via X)",
     "kind": "frame",
@@ -80,5 +80,6 @@
   },
   "checks": {
     "factCheck": "FCCPC warning 21 Dec. Portal/steps per CrispNG. Prices/no start time per DOT TIX. FCCPC has NOT commented on the Young Thug show; nothing in text says so."
-  }
+  },
+  "pin": "https://img.talkglitz.media/pins/20261229-f40c23.jpg"
 }
