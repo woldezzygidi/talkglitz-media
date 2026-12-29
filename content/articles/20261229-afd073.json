@@ -1,80 +1,91 @@
 {
-  "id": "20261229-afd073",
-  "slug": "fireboy-dml-sold-out-national-theatre-zuko-concert-mum-red-afd073",
-  "title": "Fireboy DML sells out the National Theatre, and his mum came dressed for the occasion",
-  "dek": "She wore red. So did he. And fans say nobody has sat down since he started.",
-  "category": "Music",
-  "tags": [
-    "Fireboy DML",
-    "Zuko",
-    "National Theatre",
-    "Detty December"
-  ],
-  "people": [
-    "Fireboy DML"
-  ],
-  "sources": [
-    {
-      "name": "Pulse Nigeria on X",
-      "url": "https://x.com/PulseNigeria247/status/2138027600282812739"
-    },
-    {
-      "name": "Twin Szn on X, on his mum",
-      "url": "https://x.com/Twin_Szn/status/2138010828398100758"
-    },
-    {
-      "name": "Twin Szn on X, on the sell-out",
-      "url": "https://x.com/Twin_Szn/status/2137990364321693911"
-    },
-    {
-      "name": "topetyez_ on X",
-      "url": "https://x.com/topetyez_/status/2138024619072225483"
-    }
-  ],
-  "photo": {
-    "src": "https://img.talkglitz.media/news/20261229-afd073-m0.webp",
-    "width": 675,
-    "height": 1200,
-    "who": "Fireboy DML at the National Theatre, Lagos",
-    "by": "Pulse Nigeria (via X)",
-    "kind": "frame",
-    "origin": "https://x.com/PulseNigeria247/status/2138027600282812739",
-    "shows": "Fireboy DML, in a red military-style jacket with gold buttons, a red head wrap and green leather trousers, sings into a microphone on stand at the National Theatre in Lagos on 29 December 2026."
+ "id": "20261229-afd073",
+ "slug": "fireboy-dml-sold-out-national-theatre-zuko-concert-mum-red-afd073",
+ "title": "Fireboy DML sells out the National Theatre, and his mum came dressed for the occasion",
+ "dek": "She wore red. So did he. And fans say nobody has sat down since he started.",
+ "category": "Music",
+ "tags": [
+  "Fireboy DML",
+  "Zuko",
+  "National Theatre",
+  "Detty December"
+ ],
+ "people": [
+  "Fireboy DML"
+ ],
+ "sources": [
+  {
+   "name": "Pulse Nigeria on X",
+   "url": "https://x.com/PulseNigeria247/status/2138027600282812739"
   },
-  "embeds": [
-    "https://x.com/PulseNigeria247/status/2138027600282812739",
-    "https://x.com/Twin_Szn/status/2138010828398100758"
-  ],
-  "body": [
-    "Fireboy DML walked out tonight in a red jacket with gold buttons, a red head wrap and green leather trousers. He closed his eyes, held the microphone stand and started to sing. The National Theatre in Lagos took it from there.",
-    "His ZUKO! concert was announced as sold out a few hours before the doors opened.",
-    {
-      "h": "\"It's Fireboy DML's day\""
-    },
-    "The proudest person in the building may not be a fan at all. Pictures of his mother heading out for the show have been going round, and she is in a long red gown with stones, pearls on her neck and a small black bag.",
-    "\"Hi guys, it's Fireboy DML's day,\" says the message on one of them. On another: \"Let's enjoy an amazing Zuko experience.\"",
-    "The internet being the internet, somebody had to ask: \"Is she single?\"",
-    {
-      "h": "Nobody is sitting down"
-    },
-    "The posts coming out of the hall all sound the same. \"Nobody even sat down since he started,\" one person wrote, adding that the whole hall was \"singing every song words for words\".",
-    "\"I thought you people said Fireboy was unserious, see as concert full,\" another said. A third is already pleading for the year to end here: \"Make nobody do another show again.\"",
-    "Those at home are not taking it well. \"Fireboy better not sing Dopamine tonight, make I no explode with jealousy,\" one fan warned.",
-    {
-      "h": "Why tonight matters"
-    },
-    "This is his big Lagos night for ZUKO!, [his fifth album, which came out in October](/news/fireboy-dml-takes-zuko-to-the-national-theatre-on-29-december-c25c7c). Fans are also posting about guests joining him on stage. We will add their names once we have seen the footage.",
-    "Were you there? What did he open with?"
-  ],
-  "words": 266,
-  "publishedAt": "2026-12-29T21:55:00Z",
-  "updatedAt": "2026-12-29T21:55:00Z",
-  "social": {
-    "x": "Fireboy DML sold out the National Theatre tonight 🔥❤️\n\nAnd see how his MUM dressed for it 😍\n\nFans say nobody has sat down since he started 👇",
-    "linkedin": "Fireboy DML has sold out the National Theatre in Lagos for his ZUKO! concert, and his mother came dressed in red for it."
+  {
+   "name": "Twin Szn on X, on his mum",
+   "url": "https://x.com/Twin_Szn/status/2138010828398100758"
   },
-  "checks": {
-    "factCheck": "Pulse clip viewed (29s). Mum photos viewed (text overlays quoted; identified by Twin_Szn and by the wording). Sell-out per Twin_Szn, Firecitizens_ and poster. Comments copied from posts, swear words left out where not quoted, light spelling fixes. Guests (Lojay, Seun Kuti per fans) NOT named: no footage seen."
+  {
+   "name": "Twin Szn on X, on the sell-out",
+   "url": "https://x.com/Twin_Szn/status/2137990364321693911"
   },
-  "pin": "https://img.talkglitz.media/pins/20261229-afd073.jpg"
+  {
+   "name": "topetyez_ on X",
+   "url": "https://x.com/topetyez_/status/2138024619072225483"
+  },
+  {
+   "name": "Pulse Nigeria on X, on Seun Kuti",
+   "url": "https://x.com/PulseNigeria247/status/2138032317310411066"
+  }
+ ],
+ "photo": {
+  "src": "https://img.talkglitz.media/news/20261229-afd073-m0.webp",
+  "width": 675,
+  "height": 1200,
+  "who": "Fireboy DML at the National Theatre, Lagos",
+  "by": "Pulse Nigeria (via X)",
+  "kind": "frame",
+  "origin": "https://x.com/PulseNigeria247/status/2138027600282812739",
+  "shows": "Fireboy DML, in a red military-style jacket with gold buttons, a red head wrap and green leather trousers, sings into a microphone on stand at the National Theatre in Lagos on 29 December 2026."
+ },
+ "embeds": [
+  "https://x.com/PulseNigeria247/status/2138027600282812739",
+  "https://x.com/PulseNigeria247/status/2138032317310411066",
+  "https://x.com/Twin_Szn/status/2138010828398100758"
+ ],
+ "body": [
+  "Fireboy DML walked out tonight in a red jacket with gold buttons, a red head wrap and green leather trousers. He closed his eyes, held the microphone stand and started to sing. The National Theatre in Lagos took it from there.",
+  "His ZUKO! concert was announced as sold out a few hours before the doors opened.",
+  {
+   "h": "\"It's Fireboy DML's day\""
+  },
+  "The proudest person in the building may not be a fan at all. Pictures of his mother heading out for the show have been going round, and she is in a long red gown with stones, pearls on her neck and a small black bag.",
+  "\"Hi guys, it's Fireboy DML's day,\" says the message on one of them. On another: \"Let's enjoy an amazing Zuko experience.\"",
+  "The internet being the internet, somebody had to ask: \"Is she single?\"",
+  {
+   "h": "Nobody is sitting down"
+  },
+  "The posts coming out of the hall all sound the same. \"Nobody even sat down since he started,\" one person wrote, adding that the whole hall was \"singing every song words for words\".",
+  "\"I thought you people said Fireboy was unserious, see as concert full,\" another said. A third is already pleading for the year to end here: \"Make nobody do another show again.\"",
+  "Those at home are not taking it well. \"Fireboy better not sing Dopamine tonight, make I no explode with jealousy,\" one fan warned.",
+  {
+   "h": "Then Seun Kuti walked out"
+  },
+  "With the crowd already up, Fireboy brought out Seun Kuti, who came down the steps in a dark shirt with his saxophone, grinning. The two of them threw their hands in the air and hugged in the middle of the stage.",
+  "One person at the show was finished: \"Seun Kuti got so much aura! Fireboy is giving a show of my life!\"",
+  "Fans say Lojay also came on to perform Goddess with him, and that nobody sang Letting Go. We have not seen that part on video yet.",
+  {
+   "h": "Why tonight matters"
+  },
+  "This is his big Lagos night for ZUKO!, [his fifth album, which came out in October](/news/fireboy-dml-takes-zuko-to-the-national-theatre-on-29-december-c25c7c).",
+  "Were you there? What did he open with?"
+ ],
+ "words": 349,
+ "publishedAt": "2026-12-29T21:55:00Z",
+ "updatedAt": "2026-12-29T22:52:00Z",
+ "social": {
+  "x": "Fireboy DML sold out the National Theatre tonight 🔥❤️\n\nAnd see how his MUM dressed for it 😍\n\nFans say nobody has sat down since he started 👇",
+  "linkedin": "Fireboy DML has sold out the National Theatre in Lagos for his ZUKO! concert, and his mother came dressed in red for it."
+ },
+ "checks": {
+  "factCheck": "Pulse clip viewed (29s). Mum photos viewed (text overlays quoted; identified by Twin_Szn and by the wording). Sell-out per Twin_Szn, Firecitizens_ and poster. Comments copied from posts, swear words left out where not quoted, light spelling fixes. Guests (Lojay, Seun Kuti per fans) NOT named: no footage seen. UPDATE 22:52: Seun Kuti clip viewed twice (Pulse 16s; Twin_Szn 16s): face clear, saxophone, hug. Lojay per one attendee only, attributed."
+ },
+ "pin": "https://img.talkglitz.media/pins/20261229-afd073.jpg"
 }
