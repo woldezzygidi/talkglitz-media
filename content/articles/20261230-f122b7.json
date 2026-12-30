@@ -29,14 +29,14 @@
     }
   ],
   "photo": {
-    "src": "/news/media/davido-popcaan-not-calabar-talkglitz.webp",
-    "width": 2000,
-    "height": 1125,
-    "who": "Davido, in an earlier photo",
-    "by": "talkGlitz design, with a picture from Davido (Instagram)",
-    "kind": "press",
-    "origin": "talkglitz:davido-not-calabar",
-    "shows": "A talkGlitz fact-check graphic: Davido sings into a microphone in front of a drawn arena with an American flag hanging from the roof, beside the words Not Calabar and Toronto, July 2025."
+    "src": "/news/media/davido-oriade-night-two-instagram.webp",
+    "width": 1344,
+    "height": 896,
+    "who": "Davido on stage in Lagos earlier in December",
+    "by": "Davido (Instagram)",
+    "kind": "photo",
+    "origin": "https://www.instagram.com/davido/",
+    "shows": "Davido sings into a microphone in a green knitted top, with sunglasses on his head. File photo."
   },
   "embeds": [
     "https://x.com/5iveAliveWT/status/1949305509170795000"
@@ -64,7 +64,7 @@
   ],
   "words": 282,
   "publishedAt": "2026-12-29T23:58:00Z",
-  "updatedAt": "2026-12-30T14:47:00Z",
+  "updatedAt": "2026-12-30T18:58:00Z",
   "social": {
     "x": "That video of Davido bringing out Popcaan in Calabar? 👀\n\nLook at the ceiling. There is an AMERICAN FLAG 😭🇺🇸\n\nWe found where it really came from 👇",
     "linkedin": "Fact check: the viral video of Davido and Popcaan in Calabar was filmed in Toronto in July 2025."

@@ -28,14 +28,14 @@
     }
   ],
   "photo": {
-    "src": "/news/media/seyi-vibez-statement-tbs-talkglitz.webp",
-    "width": 2000,
-    "height": 1125,
-    "who": "Seyi Vibez in an earlier photo",
-    "by": "talkGlitz design, with a picture from Seyi Vibez on Instagram",
-    "kind": "press",
-    "origin": "talkglitz:seyi-vibez-statement",
-    "shows": "A black and white picture of Seyi Vibez from earlier in December, beside his words No performance in the world is worth a single human life."
+    "src": "https://pbs.twimg.com/media/HFzbIvOWYAASDX8?format=jpg&name=large",
+    "width": 1152,
+    "height": 2048,
+    "who": "Seyi Vibez in a photo he shared in April",
+    "by": "Seyi Vibez (via X)",
+    "kind": "photo",
+    "origin": "https://x.com/seyi_vibez/status/2043749285712314742",
+    "shows": "Seyi Vibez, in a white T-shirt and white trousers, stands indoors with his hand to his face. File photo."
   },
   "embeds": [
     "https://x.com/AlbumTalksHQ/status/2138343269675458631"
@@ -66,7 +66,7 @@
   ],
   "words": 334,
   "publishedAt": "2026-12-30T18:48:00Z",
-  "updatedAt": "2026-12-30T18:48:00Z",
+  "updatedAt": "2026-12-30T18:58:00Z",
   "social": {
     "x": "\"No performance in the world is worth a single human life.\"\n\nSeyi Vibez has spoken after the deaths at his Lagos concert. He apologised to fans, says the organisers did not have the show ready, and says he has reported to the police.",
     "linkedin": "Seyi Vibez has released a statement after the deaths at his Lagos concert, apologising to fans and saying he has reported to the police."
