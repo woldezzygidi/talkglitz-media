@@ -56,14 +56,14 @@
     }
   ],
   "photo": {
-    "src": "/news/media/seyi-vibez-dec-2026.webp",
-    "width": 960,
-    "height": 1200,
-    "who": "Seyi Vibez in a photo he shared on 9 December",
-    "by": "Seyi Vibez / Instagram",
-    "kind": "press",
-    "origin": "https://www.instagram.com/seyi_vibez/p/DgvOX93lOFg/",
-    "shows": "A black and white picture of Seyi Vibez looking to the side. File photo."
+    "src": "https://pbs.twimg.com/media/HFzbIvOWYAASDX8?format=jpg&name=large",
+    "width": 1152,
+    "height": 2048,
+    "who": "Seyi Vibez in a photo he shared in April",
+    "by": "Seyi Vibez (via X)",
+    "kind": "photo",
+    "origin": "https://x.com/seyi_vibez/status/2043749285712314742",
+    "shows": "Seyi Vibez, in a white T-shirt and white trousers, stands indoors with his hand to his face. File photo."
   },
   "embeds": [],
   "body": [
