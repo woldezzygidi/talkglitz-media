@@ -29,7 +29,7 @@
     }
   ],
   "photo": {
-    "src": "https://pbs.twimg.com/media/Hau1TgOWsAAj7fc?format=jpg&name=large",
+    "src": "https://img.talkglitz.media/news/20261230-df9c02-m0.webp",
     "width": 1599,
     "height": 1066,
     "who": "Governor Bassey Otu and Davido on Tuesday, before the show",
@@ -67,5 +67,6 @@
   },
   "checks": {
     "factCheck": "Quotes from X auto-captions of the clip (FwTrex): stood on the car; Nobody touched me; Calabar is different x2. Count 53/63 disputed, said so. Land request attributed to viewers. D3VID version has betting overlay: not embedded."
-  }
+  },
+  "pin": "https://img.talkglitz.media/pins/20261230-df9c02.jpg"
 }

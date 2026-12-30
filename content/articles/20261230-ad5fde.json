@@ -28,7 +28,7 @@
     }
   ],
   "photo": {
-    "src": "https://pbs.twimg.com/media/HY3t3ApW0AAeN4E?format=jpg&name=large",
+    "src": "https://img.talkglitz.media/news/20261230-ad5fde-m0.webp",
     "width": 726,
     "height": 1281,
     "who": "Lagos tourism commissioner Toke Benson-Awoyinka at an event earlier in December",
@@ -63,5 +63,6 @@
   },
   "checks": {
     "factCheck": "Vanguard 13:16 UTC + TVC 13:21 UTC 30 Dec. TVC wrote 'him' for the commissioner; Vanguard says Mrs. BBC: singer not commented. Safety advice is general crowd guidance."
-  }
+  },
+  "pin": "https://img.talkglitz.media/pins/20261230-ad5fde.jpg"
 }

@@ -24,7 +24,7 @@
     }
   ],
   "photo": {
-    "src": "https://pbs.twimg.com/amplify_video_thumb/2138281949772800000/img/kJnBmD2G9EKM80qi.jpg",
+    "src": "https://img.talkglitz.media/news/20261230-09f743-m0.webp",
     "width": 675,
     "height": 1200,
     "who": "Wizkid at the table, moments before the fan came over",
@@ -61,5 +61,6 @@
   },
   "checks": {
     "factCheck": "Watched 13.6s clip frame by frame. Comments copied from thread 30 Dec 17:55 UTC. Location/date unknown, said so. Fan not named."
-  }
+  },
+  "pin": "https://img.talkglitz.media/pins/20261230-09f743.jpg"
 }
