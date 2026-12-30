@@ -1,290 +1,291 @@
 {
- "id": "20261230-0e56f7",
- "slug": "top-10-nigerian-cinema-movies-2026-rated-by-cinemagoers-0e56f7",
- "title": "Exclusive: The top 10 Nigerian cinema movies of 2026, as rated by the people who went to see them",
- "dek": "We read what cinemagoers said on X, Nollywood.com and Letterboxd, then did the maths. Less than a tenth of a point separates the top three.",
- "category": "Movies",
- "tags": [
-  "Nollywood",
-  "Cinema",
-  "Call of My Life",
-  "The Four",
-  "Funke Akindele",
-  "Toyin Abraham",
-  "Agbara Nla"
- ],
- "people": [
-  "Funke Akindele",
-  "Toyin Abraham",
-  "Uzoamaka Power",
-  "Bimbo Akintola",
-  "Odunlade Adekola",
-  "Bimbo Ademoye"
- ],
- "sources": [
-  {
-   "name": "Nollywood.com user ratings on X",
-   "url": "https://x.com/Nollywoodcom/status/2112854863990157491"
+  "id": "20261230-0e56f7",
+  "slug": "top-10-nigerian-cinema-movies-2026-rated-by-cinemagoers-0e56f7",
+  "title": "Exclusive: The top 10 Nigerian cinema movies of 2026, as rated by the people who went to see them",
+  "dek": "We read what cinemagoers said on X, Nollywood.com and Letterboxd, then did the maths. Less than a tenth of a point separates the top three.",
+  "category": "Movies",
+  "tags": [
+    "Nollywood",
+    "Cinema",
+    "Call of My Life",
+    "The Four",
+    "Funke Akindele",
+    "Toyin Abraham",
+    "Agbara Nla"
+  ],
+  "people": [
+    "Funke Akindele",
+    "Toyin Abraham",
+    "Uzoamaka Power",
+    "Bimbo Akintola",
+    "Odunlade Adekola",
+    "Bimbo Ademoye"
+  ],
+  "sources": [
+    {
+      "name": "Nollywood.com user ratings on X",
+      "url": "https://x.com/Nollywoodcom/status/2112854863990157491"
+    },
+    {
+      "name": "Letterboxd: Call of My Life",
+      "url": "https://letterboxd.com/film/call-of-my-life/"
+    },
+    {
+      "name": "Letterboxd: The Four",
+      "url": "https://letterboxd.com/film/the-four-no-one-fights-alone/"
+    },
+    {
+      "name": "Letterboxd: Baba Segi's Wives",
+      "url": "https://letterboxd.com/film/the-secret-lives-of-baba-segis-wives/"
+    },
+    {
+      "name": "Dami The Creative on TikTok",
+      "url": "https://www.tiktok.com/@thecreativexx/video/7708804417331481878"
+    },
+    {
+      "name": "Afrocritik",
+      "url": "https://afrocritik.com/dammy-twitch-call-of-my-life-review/"
+    },
+    {
+      "name": "Nollycritic",
+      "url": "https://nollycritic.com/the-best-nollywood-movies-of-2026-so-far/"
+    },
+    {
+      "name": "CinAfrik",
+      "url": "https://cinafrik.com/reviews.php?country=nigeria"
+    },
+    {
+      "name": "Guardian: box office numbers",
+      "url": "https://guardian.ng/life/nollywoods-2026-box-office-run-in-numbers/"
+    }
+  ],
+  "photo": {
+    "src": "/news/media/top-10-cinema-movies-2026-talkglitz.webp",
+    "width": 2000,
+    "height": 1125,
+    "who": "Bimbo Ademoye and Funke Akindele",
+    "by": "talkGlitz design, with pictures from Bimbo Ademoye and FilmOne",
+    "kind": "press",
+    "origin": "talkglitz:top-10-cinema-2026",
+    "shows": "A cinema audience holds up score cards in front of a big screen showing the number 10, with Bimbo Ademoye and Funke Akindele beside it"
   },
-  {
-   "name": "Letterboxd: Call of My Life",
-   "url": "https://letterboxd.com/film/call-of-my-life/"
+  "embeds": [],
+  "body": [
+    "You bought the ticket, you sat through the trailers, and then you went on X to tell everybody what you thought. We were reading.",
+    "This is the second list in our end-of-year series, after [the Netflix one](/news/nigerian-movies-netflix-2026-rated-by-viewers-98c677). This time it is films that opened in Nigerian cinemas between January and December 2026, ranked by what audiences said, with reviewers counting for less.",
+    "It is close. Very close. Here is the countdown.",
+    {
+      "h": "Love and New Notes",
+      "rank": 10,
+      "pic": 0,
+      "score": "6.6 out of 10",
+      "meta": "In cinemas from 13 February. With Timini Egbuson, Sophie Alakija and Odunlade Adekola"
+    },
+    "Nobody can agree on this one. Timini Egbuson's 1984 love story picked up nine nominations at the BON Awards and [won Best Screenplay](/news/bon-awards-2026-winners-the-herd-scarlet-gomez-bucci-franklin-98ca95), and TikTok reviewer Dami The Creative gave it 8.5. Afrocritik gave it 2 out of 5.",
+    "The audience was split along the same line. Four viewers who scored it on X gave it nines and tens, 26 people on Nollywood.com settled on 6.8, and the reviews we read on Letterboxd averaged only 2.6 out of 5. It still made about ₦400 million.",
+    {
+      "h": "Dear Ajayi",
+      "rank": 9,
+      "pic": 1,
+      "score": "6.8 out of 10",
+      "meta": "In cinemas from 13 November. With Bimbo Akintola and Tosin Adeyemi"
+    },
+    "The quiet one. Two sisters, one sick mother, and a film that takes its time. It went to Venice and it is Nigeria's entry for the Oscars.",
+    "Those who love it really love it: four of the eight ratings we read on Letterboxd were 4 out of 5. It is not a party film, and very few people scored it on X, so this number rests on a small group.",
+    {
+      "h": "The Boy Who Gave",
+      "rank": 8,
+      "pic": 2,
+      "score": "6.9 out of 10",
+      "meta": "In cinemas from 15 May. With Allison Precious Emmanuel, Tina Mba and Blossom Chukwujekwu"
+    },
+    "The one you may have missed. Allison Precious Emmanuel wrote it, directed it and plays the first-born son who has to raise his siblings.",
+    "\"I'll give it an 8/10. I didn't see that beach scene coming,\" one viewer wrote. Dami The Creative also gave it 8, and named it his most underrated film of the year.",
+    {
+      "h": "Bestie",
+      "rank": 7,
+      "pic": 3,
+      "score": "7.0 out of 10",
+      "meta": "In cinemas from 16 December. With Toyin Abraham, Bolaji Ogunmola and Kunle Remi"
+    },
+    "Love it or leave it. Of the 13 viewers whose scores we counted on X, nine gave it a perfect 10. The others went as low as 2.",
+    "\"I cried, I laughed,\" said one of the tens. \"Not a bad movie. Just there for me,\" said a five. The Nollywood Reporter found the shouting too much, but praised Bolaji Ogunmola.",
+    {
+      "h": "Five Figurines",
+      "rank": 6,
+      "pic": 4,
+      "score": "7.1 out of 10",
+      "meta": "In cinemas from 13 November. With Bimbo Akintola, Uche Montana and Chimezie Imo"
+    },
+    "A mother, a dead son and five small carvings. Bimbo Akintola appears twice on this list, and this is the angrier of the two performances.",
+    "\"Reminded me so much of old Nollywood,\" one viewer said, and that feeling came up again and again. It has 7.5 from 21 users on Nollywood.com and 7.9 from Dami The Creative, who said it was worth your money.",
+    {
+      "h": "The Secret Lives of Baba Segi's Wives",
+      "rank": 5,
+      "pic": 5,
+      "score": "7.2 out of 10",
+      "meta": "In cinemas from 4 December. With Odunlade Adekola, Iyabo Ojo, Mercy Aigbe, Bimbo Ademoye and Omowunmi Dada"
+    },
+    "Lola Shoneyin's novel finally became a film, and people came out for it. It has passed ₦680 million.",
+    "\"Solid 7/10. A good watch,\" was one of the lower marks we found on X. The rest were tens. Letterboxd users, who are harder to please, have it at 3.36 out of 5. And who did they go for? \"Favourite character Baba Segi,\" one of the tens wrote, meaning Odunlade Adekola.",
+    {
+      "h": "Onobiren: A Woman's Story",
+      "rank": 4,
+      "pic": 6,
+      "score": "7.2 out of 10",
+      "meta": "In cinemas from 6 March. With Ruby Akubueze, Deyemi Okanlawon, Patience Ozokwor and Bisola Aiyeola"
+    },
+    "The surprise of the list. Laju Iren's story of a young woman from Warri did not have the biggest money or the biggest noise, but all seven viewers who scored it on X gave it 10.",
+    "\"10/10, no biases,\" one of them promised. Critics were cooler, and we could not find ratings from other platforms, so we held its score back to be fair to the rest.",
+    {
+      "h": "The Four",
+      "rank": 3,
+      "pic": 7,
+      "score": "7.3 out of 10",
+      "meta": "In cinemas from 11 December. With Funke Akindele, Bisola Aiyeola, Waje and Lateef Adedimeji"
+    },
+    "Funke Akindele's film has [passed ₦1 billion](/news/funke-akindele-the-four-1-2-billion-fastest-nollywood-film-8a90e0) and started a hundred arguments. For every person complaining, we kept finding someone like this: \"10/10, as a first time cinema attendee.\"",
+    "\"This movie had me fighting back tears in the cinema yesterday,\" another viewer wrote, giving it 9. The common complaint is the slow start. IMDb is where it drops, showing 6.9 on one listing and 6.1 on another, so we used the middle.",
+    {
+      "h": "Agbara Nla: The Return",
+      "rank": 2,
+      "pic": 8,
+      "score": "7.3 out of 10",
+      "meta": "In cinemas from 1 October. Directed by Damilola and Joshua Mike-Bamiloye"
+    },
+    "People did not just watch this one. \"We recited bible verses,\" one viewer said. \"I say 'we' because it was everyone in the cinema.\"",
+    "More than 30 years after the original, Mount Zion's sequel has the highest rating of any film on Nollywood.com, 8.7 from 47 users. \"As someone that gets bored of movies easily, I rate Agbara Nla a 10/10 movie,\" one viewer wrote. Letterboxd was less moved, and some people there did not like the use of AI.",
+    {
+      "h": "Call of My Life",
+      "rank": 1,
+      "pic": 9,
+      "score": "7.3 out of 10",
+      "meta": "In cinemas from 15 May. With Uzoamaka Power, Andrew Bunting, Zubby Michael and Beverly Osu"
+    },
+    "It wins by the smallest gap on the list, and it wins because more people spoke up for it than for any other film here.",
+    "Dammy Twitch's rom-com about a call centre agent and a customer had 22 viewers scoring it on X, and 16 gave it 10. \"The cinema was full. We were all cheesing and laughing loudly,\" one said. \"I was kicking my feet,\" another admitted.",
+    "Not everybody was in love. \"That movie was like a 4/10 ngl but y'all can keep up the hype,\" one viewer wrote. But reviewers liked it too, from 8.5 by Dami The Creative to 3.8 out of 5 by Afrocritik. And it made ₦902 million, all of it before December.",
+    {
+      "h": "How we worked out the scores"
+    },
+    "What audiences said is worth 70 per cent of each score. That covers user ratings on Nollywood.com, Letterboxd and IMDb where we could see them, and 86 scores out of 10 that viewers posted on X. We left out marks from cast members, promoters and copied posts.",
+    "Reviewers make up the other 30 per cent: Dami The Creative, Afrocritik, Nollycritic, Naijasabi and CinAfrik.",
+    "To stop a film with three happy fans from beating a film with 60 ratings, we pulled small groups of scores towards the middle. Where two films were level, the one with more audience ratings went ahead. We checked everything on 29 December.",
+    "It is a snapshot, not a scientific poll. People who post about a film usually loved it or hated it, and December films are still collecting opinions.",
+    "To Adaego With Love, Phoenix Fury and Black Market came closest to making the ten. Films from late 2025 that were still showing in January, such as Behind the Scenes and Oversabi Aunty, were not counted.",
+    "Next in the series: the best Nollywood films on YouTube this year."
+  ],
+  "words": 993,
+  "publishedAt": "2026-12-29T23:46:00Z",
+  "updatedAt": "2026-12-29T23:46:00Z",
+  "social": {
+    "x": "EXCLUSIVE: The top 10 Nigerian cinema movies of 2026, rated by the people who went to see them 🎬🍿\n\nLess than 0.1 separates the top three.\n\nIs your favourite No. 1? 👇",
+    "linkedin": "Exclusive: the top 10 Nigerian cinema movies of 2026, ranked by what cinemagoers said on X, Nollywood.com and Letterboxd. Less than a tenth of a point separates the top three."
   },
-  {
-   "name": "Letterboxd: The Four",
-   "url": "https://letterboxd.com/film/the-four-no-one-fights-alone/"
+  "checks": {
+    "factCheck": "Data + script: /home/claude/exclusives (BRIEF.md, cinema.py). Posters viewed."
   },
-  {
-   "name": "Letterboxd: Baba Segi's Wives",
-   "url": "https://letterboxd.com/film/the-secret-lives-of-baba-segis-wives/"
-  },
-  {
-   "name": "Dami The Creative on TikTok",
-   "url": "https://www.tiktok.com/@thecreativexx/video/7708804417331481878"
-  },
-  {
-   "name": "Afrocritik",
-   "url": "https://afrocritik.com/dammy-twitch-call-of-my-life-review/"
-  },
-  {
-   "name": "Nollycritic",
-   "url": "https://nollycritic.com/the-best-nollywood-movies-of-2026-so-far/"
-  },
-  {
-   "name": "CinAfrik",
-   "url": "https://cinafrik.com/reviews.php?country=nigeria"
-  },
-  {
-   "name": "Guardian: box office numbers",
-   "url": "https://guardian.ng/life/nollywoods-2026-box-office-run-in-numbers/"
-  }
- ],
- "photo": {
-  "src": "/news/media/top-10-cinema-movies-2026-talkglitz.webp",
-  "width": 2000,
-  "height": 1125,
-  "who": "Bimbo Ademoye and Funke Akindele",
-  "by": "talkGlitz design, with pictures from Bimbo Ademoye and FilmOne",
-  "kind": "press",
-  "origin": "talkglitz:top-10-cinema-2026",
-  "shows": "A cinema audience holds up score cards in front of a big screen showing the number 10, with Bimbo Ademoye and Funke Akindele beside it"
- },
- "embeds": [],
- "body": [
-  "You bought the ticket, you sat through the trailers, and then you went on X to tell everybody what you thought. We were reading.",
-  "This is the second list in our end-of-year series, after [the Netflix one](/news/nigerian-movies-netflix-2026-rated-by-viewers-98c677). This time it is films that opened in Nigerian cinemas between January and December 2026, ranked by what audiences said, with reviewers counting for less.",
-  "It is close. Very close. Here is the countdown.",
-  {
-   "h": "Love and New Notes",
-   "rank": 10,
-   "pic": 0,
-   "score": "6.6 out of 10",
-   "meta": "In cinemas from 13 February. With Timini Egbuson, Sophie Alakija and Odunlade Adekola"
-  },
-  "Nobody can agree on this one. Timini Egbuson's 1984 love story picked up nine nominations at the BON Awards and [won Best Screenplay](/news/bon-awards-2026-winners-the-herd-scarlet-gomez-bucci-franklin-98ca95), and TikTok reviewer Dami The Creative gave it 8.5. Afrocritik gave it 2 out of 5.",
-  "The audience was split along the same line. Four viewers who scored it on X gave it nines and tens, 26 people on Nollywood.com settled on 6.8, and the reviews we read on Letterboxd averaged only 2.6 out of 5. It still made about ₦400 million.",
-  {
-   "h": "Dear Ajayi",
-   "rank": 9,
-   "pic": 1,
-   "score": "6.8 out of 10",
-   "meta": "In cinemas from 13 November. With Bimbo Akintola and Tosin Adeyemi"
-  },
-  "The quiet one. Two sisters, one sick mother, and a film that takes its time. It went to Venice and it is Nigeria's entry for the Oscars.",
-  "Those who love it really love it: four of the eight ratings we read on Letterboxd were 4 out of 5. It is not a party film, and very few people scored it on X, so this number rests on a small group.",
-  {
-   "h": "The Boy Who Gave",
-   "rank": 8,
-   "pic": 2,
-   "score": "6.9 out of 10",
-   "meta": "In cinemas from 15 May. With Allison Precious Emmanuel, Tina Mba and Blossom Chukwujekwu"
-  },
-  "The one you may have missed. Allison Precious Emmanuel wrote it, directed it and plays the first-born son who has to raise his siblings.",
-  "\"I'll give it an 8/10. I didn't see that beach scene coming,\" one viewer wrote. Dami The Creative also gave it 8, and named it his most underrated film of the year.",
-  {
-   "h": "Bestie",
-   "rank": 7,
-   "pic": 3,
-   "score": "7.0 out of 10",
-   "meta": "In cinemas from 16 December. With Toyin Abraham, Bolaji Ogunmola and Kunle Remi"
-  },
-  "Love it or leave it. Of the 13 viewers whose scores we counted on X, nine gave it a perfect 10. The others went as low as 2.",
-  "\"I cried, I laughed,\" said one of the tens. \"Not a bad movie. Just there for me,\" said a five. The Nollywood Reporter found the shouting too much, but praised Bolaji Ogunmola.",
-  {
-   "h": "Five Figurines",
-   "rank": 6,
-   "pic": 4,
-   "score": "7.1 out of 10",
-   "meta": "In cinemas from 13 November. With Bimbo Akintola, Uche Montana and Chimezie Imo"
-  },
-  "A mother, a dead son and five small carvings. Bimbo Akintola appears twice on this list, and this is the angrier of the two performances.",
-  "\"Reminded me so much of old Nollywood,\" one viewer said, and that feeling came up again and again. It has 7.5 from 21 users on Nollywood.com and 7.9 from Dami The Creative, who said it was worth your money.",
-  {
-   "h": "The Secret Lives of Baba Segi's Wives",
-   "rank": 5,
-   "pic": 5,
-   "score": "7.2 out of 10",
-   "meta": "In cinemas from 4 December. With Odunlade Adekola, Iyabo Ojo, Mercy Aigbe, Bimbo Ademoye and Omowunmi Dada"
-  },
-  "Lola Shoneyin's novel finally became a film, and people came out for it. It has passed ₦680 million.",
-  "\"Solid 7/10. A good watch,\" was one of the lower marks we found on X. The rest were tens. Letterboxd users, who are harder to please, have it at 3.36 out of 5. And who did they go for? \"Favourite character Baba Segi,\" one of the tens wrote, meaning Odunlade Adekola.",
-  {
-   "h": "Onobiren: A Woman's Story",
-   "rank": 4,
-   "pic": 6,
-   "score": "7.2 out of 10",
-   "meta": "In cinemas from 6 March. With Ruby Akubueze, Deyemi Okanlawon, Patience Ozokwor and Bisola Aiyeola"
-  },
-  "The surprise of the list. Laju Iren's story of a young woman from Warri did not have the biggest money or the biggest noise, but all seven viewers who scored it on X gave it 10.",
-  "\"10/10, no biases,\" one of them promised. Critics were cooler, and we could not find ratings from other platforms, so we held its score back to be fair to the rest.",
-  {
-   "h": "The Four",
-   "rank": 3,
-   "pic": 7,
-   "score": "7.3 out of 10",
-   "meta": "In cinemas from 11 December. With Funke Akindele, Bisola Aiyeola, Waje and Lateef Adedimeji"
-  },
-  "Funke Akindele's film has [passed ₦1 billion](/news/funke-akindele-the-four-1-2-billion-fastest-nollywood-film-8a90e0) and started a hundred arguments. For every person complaining, we kept finding someone like this: \"10/10, as a first time cinema attendee.\"",
-  "\"This movie had me fighting back tears in the cinema yesterday,\" another viewer wrote, giving it 9. The common complaint is the slow start. IMDb is where it drops, showing 6.9 on one listing and 6.1 on another, so we used the middle.",
-  {
-   "h": "Agbara Nla: The Return",
-   "rank": 2,
-   "pic": 8,
-   "score": "7.3 out of 10",
-   "meta": "In cinemas from 1 October. Directed by Damilola and Joshua Mike-Bamiloye"
-  },
-  "People did not just watch this one. \"We recited bible verses,\" one viewer said. \"I say 'we' because it was everyone in the cinema.\"",
-  "More than 30 years after the original, Mount Zion's sequel has the highest rating of any film on Nollywood.com, 8.7 from 47 users. \"As someone that gets bored of movies easily, I rate Agbara Nla a 10/10 movie,\" one viewer wrote. Letterboxd was less moved, and some people there did not like the use of AI.",
-  {
-   "h": "Call of My Life",
-   "rank": 1,
-   "pic": 9,
-   "score": "7.3 out of 10",
-   "meta": "In cinemas from 15 May. With Uzoamaka Power, Andrew Bunting, Zubby Michael and Beverly Osu"
-  },
-  "It wins by the smallest gap on the list, and it wins because more people spoke up for it than for any other film here.",
-  "Dammy Twitch's rom-com about a call centre agent and a customer had 22 viewers scoring it on X, and 16 gave it 10. \"The cinema was full. We were all cheesing and laughing loudly,\" one said. \"I was kicking my feet,\" another admitted.",
-  "Not everybody was in love. \"That movie was like a 4/10 ngl but y'all can keep up the hype,\" one viewer wrote. But reviewers liked it too, from 8.5 by Dami The Creative to 3.8 out of 5 by Afrocritik. And it made ₦902 million, all of it before December.",
-  {
-   "h": "How we worked out the scores"
-  },
-  "What audiences said is worth 70 per cent of each score. That covers user ratings on Nollywood.com, Letterboxd and IMDb where we could see them, and 86 scores out of 10 that viewers posted on X. We left out marks from cast members, promoters and copied posts.",
-  "Reviewers make up the other 30 per cent: Dami The Creative, Afrocritik, Nollycritic, Naijasabi and CinAfrik.",
-  "To stop a film with three happy fans from beating a film with 60 ratings, we pulled small groups of scores towards the middle. Where two films were level, the one with more audience ratings went ahead. We checked everything on 29 December.",
-  "It is a snapshot, not a scientific poll. People who post about a film usually loved it or hated it, and December films are still collecting opinions.",
-  "To Adaego With Love, Phoenix Fury and Black Market came closest to making the ten. Films from late 2025 that were still showing in January, such as Behind the Scenes and Oversabi Aunty, were not counted.",
-  "Next in the series: the best Nollywood films on YouTube this year."
- ],
- "words": 993,
- "publishedAt": "2026-12-29T23:46:00Z",
- "updatedAt": "2026-12-29T23:46:00Z",
- "social": {
-  "x": "EXCLUSIVE: The top 10 Nigerian cinema movies of 2026, rated by the people who went to see them 🎬🍿\n\nLess than 0.1 separates the top three.\n\nIs your favourite No. 1? 👇",
-  "linkedin": "Exclusive: the top 10 Nigerian cinema movies of 2026, ranked by what cinemagoers said on X, Nollywood.com and Letterboxd. Less than a tenth of a point separates the top three."
- },
- "checks": {
-  "factCheck": "Data + script: /home/claude/exclusives (BRIEF.md, cinema.py). Posters viewed."
- },
- "gallery": [
-  {
-   "src": "https://media-cdn.nollywood.com/cdn-cgi/image/width=1200,fit=cover,gravity=auto,format=auto,quality=90/photo-poster-01KDZPFBHK3AYK0E2XWKBJ3FEF.jpg",
-   "width": 1200,
-   "height": 1600,
-   "who": "Love and New Notes poster",
-   "by": "Film producers, via Nollywood.com",
-   "kind": "press",
-   "origin": "https://nollywood.com/movies/love-and-new-notes",
-   "shows": "Official poster of Love and New Notes"
-  },
-  {
-   "src": "https://pbs.twimg.com/media/HRxuao4bgAElFJg?format=jpg&name=large",
-   "width": 1536,
-   "height": 2048,
-   "who": "Dear Ajayi poster",
-   "by": "Damilola Orimogunje (via X)",
-   "kind": "press",
-   "origin": "https://x.com/DamiOrimogunje/status/2097672983078646229",
-   "shows": "Official poster of Dear Ajayi"
-  },
-  {
-   "src": "https://nollywire.com/media/originals/2025/12/The-Boy-Who-Gave-official-poster-2025-Nollywire.jpeg",
-   "width": 720,
-   "height": 1001,
-   "who": "The Boy Who Gave poster",
-   "by": "Film producers, via Nollywire",
-   "kind": "press",
-   "origin": "https://nollywire.com/films/the-boy-who-gave",
-   "shows": "Official poster of The Boy Who Gave"
-  },
-  {
-   "src": "https://media-cdn.nollywood.com/cdn-cgi/image/width=1200,fit=cover,gravity=auto,format=auto,quality=90/photo-poster-01M8XG37NH1TNDM6HREPT3Q587.webp",
-   "width": 1200,
-   "height": 1595,
-   "who": "Bestie poster",
-   "by": "Toyin Abraham Productions, via Nollywood.com",
-   "kind": "press",
-   "origin": "https://nollywood.com/movies/bestie",
-   "shows": "Official poster of Bestie"
-  },
-  {
-   "src": "https://pbs.twimg.com/media/HUgXxQ4WUAEsQyU?format=jpg&name=large",
-   "width": 1686,
-   "height": 2048,
-   "who": "Five Figurines poster",
-   "by": "Clinton Joshua (via X)",
-   "kind": "press",
-   "origin": "https://x.com/clintonjoshua_/status/2109962573340938322",
-   "shows": "Official poster of Five Figurines"
-  },
-  {
-   "src": "https://images.justwatch.com/poster/358963526/s718/the-secret-lives-of-baba-segis-wives.jpg",
-   "width": 718,
-   "height": 1024,
-   "who": "The Secret Lives of Baba Segi's Wives poster",
-   "by": "Film producers, via JustWatch",
-   "kind": "press",
-   "origin": "https://www.justwatch.com/uk/movie/the-secret-lives-of-baba-segis-wives",
-   "shows": "Official poster of The Secret Lives of Baba Segi's Wives"
-  },
-  {
-   "src": "https://nollywire.com/media/originals/2025/10/Onobiren-A-Womans-Story-movie-poster-2026-Nollywire.jpg",
-   "width": 1080,
-   "height": 1440,
-   "who": "Onobiren: A Woman's Story poster",
-   "by": "Film producers, via Nollywire",
-   "kind": "press",
-   "origin": "https://nollywire.com/films/onobiren-a-womans-story",
-   "shows": "Official poster of Onobiren: A Woman's Story"
-  },
-  {
-   "src": "https://nollywire.com/media/originals/2026/08/The-Four-Offical-poster-2026-Nollywire.jpeg",
-   "width": 720,
-   "height": 874,
-   "who": "The Four poster",
-   "by": "Funke Ayotunde Akindele Network, via Nollywire",
-   "kind": "press",
-   "origin": "https://nollywire.com/films/the-four-no-one-fights-alone",
-   "shows": "Official poster of The Four"
-  },
-  {
-   "src": "https://media-cdn.nollywood.com/cdn-cgi/image/width=1200,fit=cover,gravity=auto,format=auto,quality=90/photo-poster-01M2FYW27VGGJJ3W70GEXDGGWN.jpg",
-   "width": 1200,
-   "height": 1598,
-   "who": "Agbara Nla: The Return poster",
-   "by": "Mount Zion Films, via Nollywood.com",
-   "kind": "press",
-   "origin": "https://nollywood.com/movies/agbara-nla-the-return",
-   "shows": "Official poster of Agbara Nla: The Return"
-  },
-  {
-   "src": "https://pbs.twimg.com/media/HEbf1tnaoAAXzzr?format=jpg&name=large",
-   "width": 1686,
-   "height": 2048,
-   "who": "Call of My Life poster",
-   "by": "Dammy Twitch (via X)",
-   "kind": "press",
-   "origin": "https://x.com/DammyTwitch/status/2037562044086435984",
-   "shows": "Official poster of Call of My Life"
-  }
- ]
+  "gallery": [
+    {
+      "src": "https://img.talkglitz.media/news/20261230-0e56f7-m1.webp",
+      "width": 1200,
+      "height": 1600,
+      "who": "Love and New Notes poster",
+      "by": "Film producers, via Nollywood.com",
+      "kind": "press",
+      "origin": "https://nollywood.com/movies/love-and-new-notes",
+      "shows": "Official poster of Love and New Notes"
+    },
+    {
+      "src": "https://img.talkglitz.media/news/20261230-0e56f7-m2.webp",
+      "width": 1536,
+      "height": 2048,
+      "who": "Dear Ajayi poster",
+      "by": "Damilola Orimogunje (via X)",
+      "kind": "press",
+      "origin": "https://x.com/DamiOrimogunje/status/2097672983078646229",
+      "shows": "Official poster of Dear Ajayi"
+    },
+    {
+      "src": "https://img.talkglitz.media/news/20261230-0e56f7-m3.webp",
+      "width": 720,
+      "height": 1001,
+      "who": "The Boy Who Gave poster",
+      "by": "Film producers, via Nollywire",
+      "kind": "press",
+      "origin": "https://nollywire.com/films/the-boy-who-gave",
+      "shows": "Official poster of The Boy Who Gave"
+    },
+    {
+      "src": "https://img.talkglitz.media/news/20261230-0e56f7-m4.webp",
+      "width": 1200,
+      "height": 1595,
+      "who": "Bestie poster",
+      "by": "Toyin Abraham Productions, via Nollywood.com",
+      "kind": "press",
+      "origin": "https://nollywood.com/movies/bestie",
+      "shows": "Official poster of Bestie"
+    },
+    {
+      "src": "https://img.talkglitz.media/news/20261230-0e56f7-m5.webp",
+      "width": 1600,
+      "height": 1944,
+      "who": "Five Figurines poster",
+      "by": "Clinton Joshua (via X)",
+      "kind": "press",
+      "origin": "https://x.com/clintonjoshua_/status/2109962573340938322",
+      "shows": "Official poster of Five Figurines"
+    },
+    {
+      "src": "https://img.talkglitz.media/news/20261230-0e56f7-m6.webp",
+      "width": 718,
+      "height": 1024,
+      "who": "The Secret Lives of Baba Segi's Wives poster",
+      "by": "Film producers, via JustWatch",
+      "kind": "press",
+      "origin": "https://www.justwatch.com/uk/movie/the-secret-lives-of-baba-segis-wives",
+      "shows": "Official poster of The Secret Lives of Baba Segi's Wives"
+    },
+    {
+      "src": "https://img.talkglitz.media/news/20261230-0e56f7-m7.webp",
+      "width": 1080,
+      "height": 1440,
+      "who": "Onobiren: A Woman's Story poster",
+      "by": "Film producers, via Nollywire",
+      "kind": "press",
+      "origin": "https://nollywire.com/films/onobiren-a-womans-story",
+      "shows": "Official poster of Onobiren: A Woman's Story"
+    },
+    {
+      "src": "https://img.talkglitz.media/news/20261230-0e56f7-m8.webp",
+      "width": 720,
+      "height": 874,
+      "who": "The Four poster",
+      "by": "Funke Ayotunde Akindele Network, via Nollywire",
+      "kind": "press",
+      "origin": "https://nollywire.com/films/the-four-no-one-fights-alone",
+      "shows": "Official poster of The Four"
+    },
+    {
+      "src": "https://img.talkglitz.media/news/20261230-0e56f7-m9.webp",
+      "width": 1200,
+      "height": 1598,
+      "who": "Agbara Nla: The Return poster",
+      "by": "Mount Zion Films, via Nollywood.com",
+      "kind": "press",
+      "origin": "https://nollywood.com/movies/agbara-nla-the-return",
+      "shows": "Official poster of Agbara Nla: The Return"
+    },
+    {
+      "src": "https://img.talkglitz.media/news/20261230-0e56f7-m10.webp",
+      "width": 1600,
+      "height": 1944,
+      "who": "Call of My Life poster",
+      "by": "Dammy Twitch (via X)",
+      "kind": "press",
+      "origin": "https://x.com/DammyTwitch/status/2037562044086435984",
+      "shows": "Official poster of Call of My Life"
+    }
+  ],
+  "pin": "https://img.talkglitz.media/pins/20261230-0e56f7.jpg"
 }

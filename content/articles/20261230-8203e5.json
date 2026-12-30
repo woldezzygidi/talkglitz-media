@@ -73,5 +73,6 @@
   },
   "checks": {
     "factCheck": "Views/likes from Jikoro (stored page read 30 Dec ~02:00 UTC; likes labelled on film page). Trend consistent: 20M 27 Dec, 25.16M and 27M 28 Dec. YouTube page itself could not be opened (rate limit). Quotes from Legit.ng and our 516eef story."
-  }
+  },
+  "pin": "https://img.talkglitz.media/pins/20261230-8203e5.jpg"
 }
