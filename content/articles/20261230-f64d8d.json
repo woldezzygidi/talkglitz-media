@@ -23,7 +23,7 @@
     }
   ],
   "photo": {
-    "src": "https://pbs.twimg.com/media/HavUmMMXAAAIoed?format=jpg&name=large",
+    "src": "https://img.talkglitz.media/news/20261230-f64d8d-m0.webp",
     "width": 1170,
     "height": 1552,
     "who": "Wizkid on stage in an earlier photo",
@@ -63,5 +63,6 @@
   },
   "checks": {
     "factCheck": "Clip watched in 18 frames (26.4s): reaction described from frames; who won NOT stated as fact. Photo: earlier stage picture (the clip frame has a branded bottle in it). The yellow car pictures going round (Cleverlydey4u) are a LOOKALIKE, not Wizkid: not used. Comments copied from both threads."
-  }
+  },
+  "pin": "https://img.talkglitz.media/pins/20261230-f64d8d.jpg"
 }

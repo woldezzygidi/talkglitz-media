@@ -28,7 +28,7 @@
     }
   ],
   "photo": {
-    "src": "https://pbs.twimg.com/media/Hazrhl9XAAASouj?format=jpg&name=large",
+    "src": "https://img.talkglitz.media/news/20261230-2f0b94-m0.webp",
     "width": 986,
     "height": 1202,
     "who": "Seyi Vibez in an earlier photo",
@@ -74,5 +74,6 @@
   },
   "checks": {
     "factCheck": "USER LINK. Clip watched in frames (5.8s). Name: family post + The Whistler. Police have not released names: stated. First name only; sibling not named; post of the body NOT linked or mentioned. Comments copied from the thread. Photo: neutral earlier picture of the singer, labelled; no clear photo of the event exists without a naked man on stage or low quality."
-  }
+  },
+  "pin": "https://img.talkglitz.media/pins/20261230-2f0b94.jpg"
 }

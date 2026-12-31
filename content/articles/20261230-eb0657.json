@@ -30,7 +30,7 @@
     }
   ],
   "photo": {
-    "src": "https://pbs.twimg.com/media/HWLcPvMW4AAaHSK?format=jpg&name=large",
+    "src": "https://img.talkglitz.media/news/20261230-eb0657-m0.webp",
     "width": 828,
     "height": 736,
     "who": "Chukwudi Onuorah and Rachael Okonkwo",
@@ -71,5 +71,6 @@
   },
   "checks": {
     "factCheck": "Clip watched in frames (54s). Engagement first reported 1-2 Nov 2026 (TheCable, Punch); framed as full video + date, not a new engagement. FB caption quoted via Legit.ng. Fiance's family details left out. Comments copied from ChuksEricE and NigeriaStories threads. Photo 828x736 viewed, sharp, Nov 2026, labelled."
-  }
+  },
+  "pin": "https://img.talkglitz.media/pins/20261230-eb0657.jpg"
 }

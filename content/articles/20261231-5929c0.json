@@ -184,7 +184,7 @@
   },
   "gallery": [
     {
-      "src": "https://img.youtube.com/vi/doOAXm-K8dU/maxresdefault.jpg",
+      "src": "https://img.talkglitz.media/news/20261231-5929c0-m1.webp",
       "width": 1280,
       "height": 720,
       "who": "Mother's Bargain poster",
@@ -194,7 +194,7 @@
       "shows": "Official poster of Mother's Bargain"
     },
     {
-      "src": "https://media-cdn.nollywood.com/cdn-cgi/image/width=1200,fit=cover,gravity=auto,format=auto,quality=90/photo-poster-01M9RFD5Z8VHTSTSK4XYY1SQX6.png",
+      "src": "https://img.talkglitz.media/news/20261231-5929c0-m2.webp",
       "width": 1200,
       "height": 1800,
       "who": "Okosisi poster",
@@ -204,7 +204,7 @@
       "shows": "Official poster of Okosisi"
     },
     {
-      "src": "https://media-cdn.nollywood.com/cdn-cgi/image/width=1200,fit=cover,gravity=auto,format=auto,quality=90/photo-poster-01M349PMNWJ3YWVJ2HXQD807AT.jpg",
+      "src": "https://img.talkglitz.media/news/20261231-5929c0-m3.webp",
       "width": 1200,
       "height": 1506,
       "who": "Second Chances poster",
@@ -214,7 +214,7 @@
       "shows": "Official poster of Second Chances"
     },
     {
-      "src": "https://img.youtube.com/vi/MkSYwS5a7lg/maxresdefault.jpg",
+      "src": "https://img.talkglitz.media/news/20261231-5929c0-m4.webp",
       "width": 1280,
       "height": 720,
       "who": "Mirrors and Reflections poster",
@@ -224,7 +224,7 @@
       "shows": "Official poster of Mirrors and Reflections"
     },
     {
-      "src": "https://media-cdn.nollywood.com/cdn-cgi/image/width=1200,fit=cover,gravity=auto,format=auto,quality=90/photo-poster-01M2MQ7GBDQ0C4030RXBZEK5GE.png",
+      "src": "https://img.talkglitz.media/news/20261231-5929c0-m5.webp",
       "width": 1200,
       "height": 1582,
       "who": "Sibe poster",
@@ -234,7 +234,7 @@
       "shows": "Official poster of Sibe"
     },
     {
-      "src": "https://media-cdn.nollywood.com/cdn-cgi/image/width=1200,fit=cover,gravity=auto,format=auto,quality=90/photo-poster-01M6ZR1B388A49XFESJETH6JMT.jpg",
+      "src": "https://img.talkglitz.media/news/20261231-5929c0-m6.webp",
       "width": 1200,
       "height": 1506,
       "who": "Beyond Blood poster",
@@ -244,7 +244,7 @@
       "shows": "Official poster of Beyond Blood"
     },
     {
-      "src": "https://media-cdn.nollywood.com/cdn-cgi/image/width=1200,fit=cover,gravity=auto,format=auto,quality=90/photo-poster-01M2JGHB94ZSRRCACPK2P88CNS.jpg",
+      "src": "https://img.talkglitz.media/news/20261231-5929c0-m7.webp",
       "width": 1200,
       "height": 2138,
       "who": "Monica poster",
@@ -254,7 +254,7 @@
       "shows": "Official poster of Monica"
     },
     {
-      "src": "https://media-cdn.nollywood.com/cdn-cgi/image/width=1200,fit=cover,gravity=auto,format=auto,quality=90/photo-poster-01M2JGHB5X4R7VEB0MXWA413R6.jpg",
+      "src": "https://img.talkglitz.media/news/20261231-5929c0-m8.webp",
       "width": 1200,
       "height": 1506,
       "who": "Monica 2 poster",
@@ -264,7 +264,7 @@
       "shows": "Official poster of Monica 2"
     },
     {
-      "src": "https://media-cdn.nollywood.com/cdn-cgi/image/width=1200,fit=cover,gravity=auto,format=auto,quality=90/photo-poster-01M3WPPBD38302GY9GQ8N399D7.jpg",
+      "src": "https://img.talkglitz.media/news/20261231-5929c0-m9.webp",
       "width": 1200,
       "height": 1500,
       "who": "My 30th Wedding poster",
@@ -274,7 +274,7 @@
       "shows": "Official poster of My 30th Wedding"
     },
     {
-      "src": "https://media-cdn.nollywood.com/cdn-cgi/image/width=1200,fit=cover,gravity=auto,format=auto,quality=90/photo-poster-01MAK0RK8NNY0WQV4BPZQYDSN6.jpg",
+      "src": "https://img.talkglitz.media/news/20261231-5929c0-m10.webp",
       "width": 1200,
       "height": 1485,
       "who": "A Child Called Stay poster",
@@ -283,5 +283,6 @@
       "origin": "https://nollywood.com/movies/a-child-called-stay",
       "shows": "Official poster of A Child Called Stay"
     }
-  ]
+  ],
+  "pin": "https://img.talkglitz.media/pins/20261231-5929c0.jpg"
 }

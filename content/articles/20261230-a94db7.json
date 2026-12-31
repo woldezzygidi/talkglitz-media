@@ -29,7 +29,7 @@
     }
   ],
   "photo": {
-    "src": "https://pbs.twimg.com/media/HazwQEYWYAEJoCL?format=jpg&name=large",
+    "src": "https://img.talkglitz.media/news/20261230-a94db7-m0.webp",
     "width": 1179,
     "height": 1239,
     "who": "Bernie and Meiqi Liu",
@@ -66,5 +66,6 @@
   },
   "checks": {
     "factCheck": "Registry pictures carry his own @yallmeetbernie watermark: signing, rings, Ministry of Interior sign. Proposals: YabaLeftOnline posts (Shanghai, second proposal, months after Nigeria). Comments copied from YabaLeftOnline thread."
-  }
+  },
+  "pin": "https://img.talkglitz.media/pins/20261230-a94db7.jpg"
 }

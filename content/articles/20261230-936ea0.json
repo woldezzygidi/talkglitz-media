@@ -30,7 +30,7 @@
     }
   ],
   "photo": {
-    "src": "https://pbs.twimg.com/media/HazyEn3XgAAHHpZ?format=jpg&name=large",
+    "src": "https://img.talkglitz.media/news/20261230-936ea0-m0.webp",
     "width": 1453,
     "height": 2048,
     "who": "Blaqbonez",
@@ -74,5 +74,6 @@
   },
   "checks": {
     "factCheck": "Reply posted 19:02 UTC = 20:02 Lagos; 29K likes at 21:50 UTC. Fan question read from the quoted post. Venue Queens Park (AlbumTalks + our c5e5d3). Young Thug clip watched: dressing room; not said to be at the show. Concert deaths mentioned soberly; jokes about Seyi Vibez/police NOT quoted. Kept the claim clip about Seyi Vibez (508BROS) out."
-  }
+  },
+  "pin": "https://img.talkglitz.media/pins/20261230-936ea0.jpg"
 }

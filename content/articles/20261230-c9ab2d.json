@@ -35,7 +35,7 @@
     }
   ],
   "photo": {
-    "src": "https://pbs.twimg.com/media/Haz9DCdXgAATWpS?format=jpg&name=large",
+    "src": "https://img.talkglitz.media/news/20261230-c9ab2d-m0.webp",
     "width": 1426,
     "height": 2048,
     "who": "Leonardo DiCaprio and Kate Winslet in Titanic",
@@ -77,5 +77,6 @@
   },
   "checks": {
     "factCheck": "USER LINK (Polymarket). Numbers: Collider ($681.4m/12 days, Titanic $674.4m now 11th, Infinity War $678.8m 10th), Business Upturn agrees ($674.3m; worldwide >$2.2bn). Polymarket says 28 years, trades say nearly 29. Comments copied from Polymarket thread."
-  }
+  },
+  "pin": "https://img.talkglitz.media/pins/20261230-c9ab2d.jpg"
 }

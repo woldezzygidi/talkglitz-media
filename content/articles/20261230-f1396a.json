@@ -32,7 +32,7 @@
     }
   ],
   "photo": {
-    "src": "https://pbs.twimg.com/media/Hazk-gOXAAEHSPF?format=jpg&name=large",
+    "src": "https://img.talkglitz.media/news/20261230-f1396a-m0.webp",
     "width": 1080,
     "height": 1350,
     "who": "Tiwa Savage",
@@ -74,5 +74,6 @@
   },
   "checks": {
     "factCheck": "Letter read directly (HazZy6YWgAAqufX, dated 21 Dec 2026). Video quotes from the clip's own captions. Malawi: Guardian. Comments copied from Netng, Punch, NigeriaStories threads."
-  }
+  },
+  "pin": "https://img.talkglitz.media/pins/20261230-f1396a.jpg"
 }

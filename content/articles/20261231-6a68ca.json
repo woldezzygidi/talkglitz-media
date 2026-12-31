@@ -29,9 +29,9 @@
     }
   ],
   "photo": {
-    "src": "https://pbs.twimg.com/media/HarRDMaXMAAdaGR?format=jpg&name=large",
-    "width": 1638,
-    "height": 2048,
+    "src": "https://img.talkglitz.media/news/20261231-6a68ca-m0.webp",
+    "width": 1600,
+    "height": 2000,
     "who": "E-Money",
     "by": "E-Money (via Ifeanyi Akorjuru on X)",
     "kind": "photo",
@@ -70,5 +70,6 @@
   },
   "checks": {
     "factCheck": "Clip watched in frames (56s). Amount NOT stated as fact (posts conflict). Cars/motorcycles: Legit.ng, before the event. Line-up read from the flyer; 'listed', not said to have performed. Kcee is the older brother. Comments copied from ChuksEricE thread; tribal comments left out."
-  }
+  },
+  "pin": "https://img.talkglitz.media/pins/20261231-6a68ca.jpg"
 }
