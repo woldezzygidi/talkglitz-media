@@ -31,9 +31,9 @@
     }
   ],
   "photo": {
-    "src": "https://pbs.twimg.com/amplify_video_thumb/2138181519617265664/img/su7zQ9kXXhjWY4Tl.jpg:large",
-    "width": 1974,
-    "height": 1080,
+    "src": "https://img.talkglitz.media/news/20261231-7765d9-m0.webp",
+    "width": 1600,
+    "height": 875,
     "who": "Shina Peller (right) with Edmund Obilo on State Affairs",
     "by": "State Affairs (via carter on X)",
     "kind": "frame",
@@ -76,5 +76,6 @@
   },
   "checks": {
     "factCheck": "Quotes per GoldMyne and The Eagle Online (30 Dec). Date 'around 2014' is his. No charges or names."
-  }
+  },
+  "pin": "https://img.talkglitz.media/pins/20261231-7765d9.jpg"
 }

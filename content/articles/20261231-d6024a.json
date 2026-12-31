@@ -25,7 +25,7 @@
     }
   ],
   "photo": {
-    "src": "https://pbs.twimg.com/media/HavaR3AXMAAPAt-?format=jpg&name=large",
+    "src": "https://img.talkglitz.media/news/20261231-d6024a-m0.webp",
     "width": 1355,
     "height": 1806,
     "who": "Wizkid on stage, in a photo shared this week",
@@ -63,5 +63,6 @@
   },
   "checks": {
     "factCheck": "Attributed to fans throughout; no official announcement seen 31 Dec 13:00 UTC. Clip watched (31s, performance montage). Clubbing clip: Olamide0fficial 2138573690669326844."
-  }
+  },
+  "pin": "https://img.talkglitz.media/pins/20261231-d6024a.jpg"
 }

@@ -25,7 +25,7 @@
     }
   ],
   "photo": {
-    "src": "https://pbs.twimg.com/media/Hazm-j_WwAA9Cqm?format=jpg&name=large",
+    "src": "https://img.talkglitz.media/news/20261231-f29b6e-m0.webp",
     "width": 1536,
     "height": 2048,
     "who": "Asake on stage, in photos shared this week",
@@ -70,5 +70,6 @@
   },
   "checks": {
     "factCheck": "FCCPC statement read in full on its X account, 31 Dec. Organisers invited, not artists."
-  }
+  },
+  "pin": "https://img.talkglitz.media/pins/20261231-f29b6e.jpg"
 }

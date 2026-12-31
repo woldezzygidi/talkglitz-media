@@ -29,7 +29,7 @@
     }
   ],
   "photo": {
-    "src": "https://pbs.twimg.com/media/HaxTJP_WwAE764M?format=jpg&name=large",
+    "src": "https://img.talkglitz.media/news/20261231-3ede56-m0.webp",
     "width": 1366,
     "height": 2048,
     "who": "Femi Adebayo",
@@ -72,5 +72,6 @@
   },
   "checks": {
     "factCheck": "Posts and comments read on X 31 Dec 12:50 UTC. Outfits per BellaNaija. Both state 50 themselves."
-  }
+  },
+  "pin": "https://img.talkglitz.media/pins/20261231-3ede56.jpg"
 }

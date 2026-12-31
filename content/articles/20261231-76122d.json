@@ -27,9 +27,9 @@
     }
   ],
   "photo": {
-    "src": "https://pbs.twimg.com/media/HYJFYT0WQAA5IdD?format=jpg&name=large",
-    "width": 2048,
-    "height": 1351,
+    "src": "https://img.talkglitz.media/news/20261231-76122d-m0.webp",
+    "width": 1600,
+    "height": 1055,
     "who": "Chike, in a photo he shared in November",
     "by": "Chike (via X)",
     "kind": "photo",
@@ -64,5 +64,6 @@
   },
   "checks": {
     "factCheck": "Clip watched (56s): white suit, tables, mic. Quote per clip poster + Legit. Show date/venue from his own post + flyer. Allegations about his private life in the comments deliberately left out."
-  }
+  },
+  "pin": "https://img.talkglitz.media/pins/20261231-76122d.jpg"
 }

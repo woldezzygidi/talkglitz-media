@@ -41,7 +41,7 @@
     }
   ],
   "photo": {
-    "src": "https://pbs.twimg.com/media/Ha25p0MWQAE_gHs?format=jpg&name=large",
+    "src": "https://img.talkglitz.media/news/20261231-99ff1d-m0.webp",
     "width": 1211,
     "height": 2048,
     "who": "Seyi Vibez, in a photo shared after he reported to the police",
@@ -82,5 +82,6 @@
   },
   "checks": {
     "factCheck": "Bail/surety attributed to LIB via ChuksEricE + Instablog. Videos watched 13:50 UTC: Burna Boy and Seyi Vibez both visible in police yard. No police confirmation. Organiser not named."
-  }
+  },
+  "pin": "https://img.talkglitz.media/pins/20261231-99ff1d.jpg"
 }

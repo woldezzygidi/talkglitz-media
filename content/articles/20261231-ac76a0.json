@@ -23,7 +23,7 @@
     }
   ],
   "photo": {
-    "src": "https://pbs.twimg.com/media/HavaZG3XcAEggGc?format=jpg&name=large",
+    "src": "https://img.talkglitz.media/news/20261231-ac76a0-m0.webp",
     "width": 1536,
     "height": 2048,
     "who": "Wizkid on stage, in photos shared this week",
@@ -65,5 +65,6 @@
   },
   "checks": {
     "factCheck": "Quote per fan page caption (Zion heard, not seen). Skyla's relationship not stated. Comments copied 31 Dec 14:55 UTC."
-  }
+  },
+  "pin": "https://img.talkglitz.media/pins/20261231-ac76a0.jpg"
 }
