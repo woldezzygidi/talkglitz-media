@@ -32,7 +32,7 @@
     }
   ],
   "photo": {
-    "src": "https://pbs.twimg.com/media/Ha4pUhwWYAA6bj9?format=jpg&name=large",
+    "src": "https://img.talkglitz.media/news/20261231-e94964-m0.webp",
     "width": 1200,
     "height": 1480,
     "who": "Tems, in a photo shared by Pulse Nigeria on 31 December",
@@ -80,5 +80,6 @@
   },
   "checks": {
     "factCheck": "Chart Radar 31 Dec 10:45; Pulse 19:15; temspov 20:39 figures copied; Sanwo-Olu card viewed (10 songs). Comments copied from Pulse replies."
-  }
+  },
+  "pin": "https://img.talkglitz.media/pins/20261231-e94964.jpg"
 }

@@ -23,7 +23,7 @@
     }
   ],
   "photo": {
-    "src": "https://pbs.twimg.com/media/Ha4waBOXoAAFqZZ?format=jpg&name=large",
+    "src": "https://img.talkglitz.media/news/20261231-778c08-m0.webp",
     "width": 1206,
     "height": 1490,
     "who": "Rema, in photos he shared on New Year's Eve",
@@ -60,5 +60,6 @@
   },
   "checks": {
     "factCheck": "Post, caption and comments read on X 31 Dec 18:50 UTC. Album = fan speculation only. Quote ellipsis removed in 'thanks bro' comment (original: 'enjoyable….thanks bro')."
-  }
+  },
+  "pin": "https://img.talkglitz.media/pins/20261231-778c08.jpg"
 }

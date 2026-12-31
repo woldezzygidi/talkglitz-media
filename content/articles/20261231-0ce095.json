@@ -36,7 +36,7 @@
     }
   ],
   "photo": {
-    "src": "https://pbs.twimg.com/media/Ha5guLoWQAAHjlr?format=jpg&name=large",
+    "src": "https://img.talkglitz.media/news/20261231-0ce095-m0.webp",
     "width": 1152,
     "height": 2048,
     "who": "The entrance to the Greater Lagos Countdown at Tafawa Balewa Square on Thursday night",
@@ -80,5 +80,6 @@
   },
   "checks": {
     "factCheck": "Clip watched 31 Dec (police, barriers, fire truck, gate). Photo viewed full size. Comments copied from X search results 31 Dec: Trillz_007, Mojss_AA, Justdeyobserve0, lovell_d4d, Elonlovesmiles. Paintings seen in photos by ademiportant and Sholisea."
-  }
+  },
+  "pin": "https://img.talkglitz.media/pins/20261231-0ce095.jpg"
 }

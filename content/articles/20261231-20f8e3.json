@@ -33,7 +33,7 @@
     }
   ],
   "photo": {
-    "src": "https://pbs.twimg.com/media/HandVN0XEAAnLwY?format=jpg&name=large",
+    "src": "https://img.talkglitz.media/news/20261231-20f8e3-m0.webp",
     "width": 1200,
     "height": 1500,
     "who": "Asake, in a photo shared by Pulse Nigeria on 28 December",
@@ -88,5 +88,6 @@
   },
   "checks": {
     "factCheck": "Figures copied from four Album Talks posts of 31 Dec; attributed, not official Audiomack data. Comments copied from replies."
-  }
+  },
+  "pin": "https://img.talkglitz.media/pins/20261231-20f8e3.jpg"
 }

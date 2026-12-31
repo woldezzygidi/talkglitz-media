@@ -27,7 +27,7 @@
     }
   ],
   "photo": {
-    "src": "https://pbs.twimg.com/media/Hat-H7fWAAApEz1?format=jpg&name=large",
+    "src": "https://img.talkglitz.media/news/20261231-84717b-m0.webp",
     "width": 1179,
     "height": 1475,
     "who": "Davido and Chioma on a jet, in photos shared this week",
@@ -69,5 +69,6 @@
   },
   "checks": {
     "factCheck": "Clip watched (22s): Davido on a jet, blanket. House quote attributed to people sharing the clip. Comments copied 31 Dec 17:50 UTC. Own post quoted from @davido."
-  }
+  },
+  "pin": "https://img.talkglitz.media/pins/20261231-84717b.jpg"
 }

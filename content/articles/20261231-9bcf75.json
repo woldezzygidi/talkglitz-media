@@ -32,7 +32,7 @@
     }
   ],
   "photo": {
-    "src": "https://pbs.twimg.com/media/Ha47DqIWYAADPPV?format=jpg&name=large",
+    "src": "https://img.talkglitz.media/news/20261231-9bcf75-m0.webp",
     "width": 1536,
     "height": 2048,
     "who": "Seyi Vibez at WeLovEya in Cotonou on 27 December",
@@ -70,5 +70,6 @@
   },
   "checks": {
     "factCheck": "Compared 31 Dec photos with 28 Dec videos: same beanie, T-shirt trim, jeans, stage set. Our own 28 Dec story 786c9c describes same outfit. No evidence of a show on 31 Dec as of 19:55 UTC."
-  }
+  },
+  "pin": "https://img.talkglitz.media/pins/20261231-9bcf75.jpg"
 }

@@ -38,7 +38,7 @@
     }
   ],
   "photo": {
-    "src": "https://pbs.twimg.com/media/Ha4nFEQXQAED5j0?format=jpg&name=large",
+    "src": "https://img.talkglitz.media/news/20261231-b29b4f-m0.webp",
     "width": 1366,
     "height": 768,
     "who": "Apostle Johnson Suleman in an earlier photo, beside the poster of A Child Called Stay",
@@ -82,5 +82,6 @@
   },
   "checks": {
     "factCheck": "Quotes from written transcript (phspecials/gsbabatunde/esegbonaluis identical) and QED report; clip viewed (Suleman on his church stage). 46M from IntelRegion screenshot 17:26 UTC. Enenche: attributed to AbujaOnPoint 'appears to'. Critic comments copied from X."
-  }
+  },
+  "pin": "https://img.talkglitz.media/pins/20261231-b29b4f.jpg"
 }

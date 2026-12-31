@@ -30,7 +30,7 @@
     }
   ],
   "photo": {
-    "src": "https://pbs.twimg.com/media/Ha5KsmrbQAANXkv?format=jpg&name=large",
+    "src": "https://img.talkglitz.media/news/20261231-dc114b-m0.webp",
     "width": 1320,
     "height": 1320,
     "who": "Burna Boy in the \"Dai Dai\" video",
@@ -70,5 +70,6 @@
   },
   "checks": {
     "factCheck": "PopBase 31 Dec 20:08; World Music Awards 30 Dec; kworb figures in our 24 Dec story (1.5709B vs 1.5669B) consistent with 1.6B by 30 Dec at 4M+/day. Comments copied from replies."
-  }
+  },
+  "pin": "https://img.talkglitz.media/pins/20261231-dc114b.jpg"
 }
