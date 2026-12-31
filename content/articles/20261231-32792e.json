@@ -30,7 +30,7 @@
     }
   ],
   "photo": {
-    "src": "https://pbs.twimg.com/media/Ha1Zu_UWQAAxobb?format=jpg&name=large",
+    "src": "https://img.talkglitz.media/news/20261231-32792e-m0.webp",
     "width": 1536,
     "height": 2048,
     "who": "Blaqbonez",
@@ -71,5 +71,6 @@
   },
   "checks": {
     "factCheck": "AG clip watched (86s): AG in red T-shirt with Blaqbonez, face clear. TML Vibez named by Roundtable TV (clip watched, attributed). Songs from titles of clips by AlbumTalks, WeTalkSound, Roundtable, Blogger685. Comments copied from search results. Photo by a fan, credited."
-  }
+  },
+  "pin": "https://img.talkglitz.media/pins/20261231-32792e.jpg"
 }
