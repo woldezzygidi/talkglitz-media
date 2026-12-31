@@ -1,8 +1,8 @@
 {
   "id": "20261230-93102a",
   "slug": "seyi-vibez-lagos-concert-tbs-three-dead-police-93102a",
-  "title": "Police confirm three deaths at Seyi Vibez's Lagos concert, arrest the organiser and ask the singer to report",
-  "dek": "Five other people were seriously injured at Tafawa Balewa Square. Police say the disorder followed reports that he did not perform.",
+  "title": "Seyi Vibez is in police custody after three people died at his Lagos concert",
+  "dek": "Police say he reported to their Ikeja headquarters on Wednesday evening. The concert's organiser was arrested earlier.",
   "category": "Music",
   "tags": [
     "Seyi Vibez",
@@ -53,6 +53,14 @@
     {
       "name": "Vanguard, organisers' statement",
       "url": "https://www.vanguardngr.com/2026/12/we-are-deeply-saddened-organisers-react-to-tragic-incident-at-seyi-vibezs-concert/"
+    },
+    {
+      "name": "Channels Television, police confirm custody",
+      "url": "https://www.channelstv.com/2026/12/31/police-confirm-seyi-vibez-turns-himself-in-over-concert-that-left-three-dead/"
+    },
+    {
+      "name": "Vanguard, police custody",
+      "url": "https://www.vanguardngr.com/2026/12/lagos-concert-tragedy-police-take-seyi-vibez-into-custody/"
     }
   ],
   "photo": {
@@ -67,14 +75,17 @@
   },
   "embeds": [],
   "body": [
-    "Three people who went out for a concert in Lagos on Tuesday night have died, the police say.",
-    "It happened at \"Seyi Vibez Swaguu Live in Concert\" at Tafawa Balewa Square. \"The unfortunate incident claimed three (3) lives, comprising one female and two males,\" the Lagos police said in a statement on Wednesday. Their names have not been released.",
-    "Five other people were seriously injured and are being treated at Lagos Island General Hospital.",
+    "Update, Thursday morning: Seyi Vibez is in police custody, the Lagos police have confirmed.",
+    "The singer, whose real name is Balogun Afolabi, \"reported at the Command Headquarters, Ikeja, yesterday, 30th December 2026, at about 7:20 p.m.,\" police spokesperson Abimbola Adebisi said in a statement. \"He has since been taken into custody, while the investigation into the incident remains ongoing.\"",
+    "The police had asked him to report after three people died and five others were seriously injured at his show on Tuesday night. The statement does not say he has been charged with any offence.",
+    "The three people who died had gone out for a concert, \"Seyi Vibez Swaguu Live in Concert\", at Tafawa Balewa Square.",
+    "\"The unfortunate incident claimed three (3) lives, comprising one female and two males,\" the Lagos police said on Wednesday. Their names have not been released.",
+    "The five injured people are being treated at Lagos Island General Hospital.",
     {
       "h": "What the police say"
     },
     "The disturbance followed reports that Seyi Vibez did not perform, although people had paid to see him, according to police spokesperson Abimbola Adebisi. She said officers and crowd-control measures were in place before it turned violent.",
-    "The concert's organiser, a 35-year-old man, has been arrested. Police say they are also looking for Seyi Vibez. \"He is advised to report immediately at the nearest Police station or the Lagos State Police Command Headquarters,\" the statement said.",
+    "The concert's organiser, a 35-year-old man, was arrested on Wednesday. Police also said they were looking for Seyi Vibez and advised him to report to them, which they now say he has done.",
     "Lagos police commissioner Tijani Fatai sent his condolences to the families, asked people to stay calm and promised a thorough investigation. He also asked people not to share information that has not been verified.",
     "Update, Wednesday afternoon: the police say it was not a stampede. \"The people died, but it was not as a result of a stampede,\" Assistant Inspector-General Jimoh Moshood told journalists at the venue. He said people ran in different directions after a disturbance on the stage, and that anger over the singer's absence made it worse.",
     "\"Proper crowd control was provided, but that was beyond crowd control at that point in time,\" he said. The bodies are to go through autopsies, so the exact cause of the deaths has not been given.",
@@ -92,18 +103,18 @@
     {
       "h": "What we don't know yet"
     },
-    "Update, Wednesday evening: [Seyi Vibez has released a statement](/news/seyi-vibez-statement-tbs-concert-deaths-reported-to-police-19d9dc). He apologised to fans, said the organisers did not have the show properly set up, and said he has reported himself to the police. The investigation has only just started.",
+    "Update, Wednesday evening: [Seyi Vibez has released a statement](/news/seyi-vibez-statement-tbs-concert-deaths-reported-to-police-19d9dc). He apologised to fans, said the organisers did not have the show properly set up, and said he had reported himself to the police.",
     "Some posts online give higher death figures. The police figure is three.",
     "The Lagos State government has promised [stricter rules for artists and promoters](/news/lagos-government-stricter-concert-rules-artists-promoters-seyi-vibez-ad5fde) and handed the case to the police. The Tafawa Balewa Square board, which hires out the venue, also sent its condolences and said organisers are responsible for keeping their promises to the people who attend.",
     "It comes nine days after the consumer protection agency [warned concert organisers about long delays](/news/fccpc-warns-concert-organisers-asake-late-show-a7057f), following a string of Lagos shows that started in the early hours.",
     "Our thoughts are with the families of those who died."
   ],
-  "words": 338,
+  "words": 644,
   "publishedAt": "2026-12-30T10:47:00Z",
-  "updatedAt": "2026-12-30T18:58:00Z",
+  "updatedAt": "2026-12-31T09:46:00Z",
   "social": {
-    "x": "Police have confirmed that three people died and five were seriously injured at Seyi Vibez's concert in Lagos.\n\nThe organiser has been arrested, and police have asked the singer to report to them.\n\nWhat we know so far:",
-    "linkedin": "Lagos police have confirmed three deaths and five serious injuries at Seyi Vibez's concert at Tafawa Balewa Square. The organiser has been arrested and police have asked the singer to report."
+    "x": "Lagos police say Seyi Vibez is in custody.\n\nThey say he reported to their headquarters in Ikeja on Wednesday evening. Three people died and five were seriously injured at his concert on Tuesday night. The investigation continues.",
+    "linkedin": "Lagos police have confirmed that Seyi Vibez is in custody after three people died at his concert at Tafawa Balewa Square. The investigation continues."
   },
   "checks": {
     "factCheck": "Police statement 30 Dec via Guardian (10:19 UTC), Nairametrics (09:56), Vanguard (09:31). Organiser not named (private person, not charged). No cause asserted. DJ Lawy quotes via NigerianEye/Legit. Sober tone, no embeds of victims."
