@@ -25,7 +25,7 @@
     }
   ],
   "photo": {
-    "src": "https://pbs.twimg.com/amplify_video_thumb/2138802675680526336/img/9ZituowSfUkknlDo.jpg:large",
+    "src": "https://img.talkglitz.media/news/20270101-d8d6a7-m0.webp",
     "width": 720,
     "height": 1280,
     "who": "Jidex and Asake at the Grand Mosque in Mecca",
@@ -62,5 +62,6 @@
   },
   "checks": {
     "factCheck": "Both clips watched. 'Waved and continued' from Quamclips caption (attributed). Comments copied from Cleverlydey4u/itzbasito replies."
-  }
+  },
+  "pin": "https://img.talkglitz.media/pins/20270101-d8d6a7.jpg"
 }

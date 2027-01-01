@@ -27,7 +27,7 @@
     }
   ],
   "photo": {
-    "src": "https://pbs.twimg.com/media/Ha3A9x9WUAAoTNO?format=jpg&name=large",
+    "src": "https://img.talkglitz.media/news/20270101-1f0e1d-m0.webp",
     "width": 977,
     "height": 977,
     "who": "Burna Boy in an earlier photo",
@@ -68,5 +68,6 @@
   },
   "checks": {
     "factCheck": "Video frames viewed: on-screen text 'Rolex Day-Date 40 Platinum Diamond Bezel Meteorite Dial Ref 228396TBR', 'For the African Giant', 'F.P.Journe Elegante 48 Titalyt'. Dealer prices read on both pages. Purchase vs gift unknown. Comments copied from X."
-  }
+  },
+  "pin": "https://img.talkglitz.media/pins/20270101-1f0e1d.jpg"
 }

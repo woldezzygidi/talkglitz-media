@@ -27,7 +27,7 @@
     }
   ],
   "photo": {
-    "src": "https://pbs.twimg.com/media/Ha5_zorW0AEkO8Y?format=jpg&name=large",
+    "src": "https://img.talkglitz.media/news/20270101-55514b-m0.webp",
     "width": 1206,
     "height": 1502,
     "who": "Mercy Aigbe in her 49th birthday photos",
@@ -74,5 +74,6 @@
   },
   "checks": {
     "factCheck": "Quotes and comments copied from her two Instagram posts. Birth date 1 Jan 1978 (Wikipedia) matches her own '49'. Photographer credit from her caption."
-  }
+  },
+  "pin": "https://img.talkglitz.media/pins/20270101-55514b.jpg"
 }

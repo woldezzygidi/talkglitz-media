@@ -28,7 +28,7 @@
     }
   ],
   "photo": {
-    "src": "https://pbs.twimg.com/media/Ha6LSK5XsAAha-T?format=jpg&name=large",
+    "src": "https://img.talkglitz.media/news/20270101-bfa2ee-m0.webp",
     "width": 1206,
     "height": 1454,
     "who": "Omobanke (Soji Taiwo)",
@@ -71,5 +71,6 @@
   },
   "checks": {
     "factCheck": "Quotes and comments copied from his own Instagram reel. Video frames viewed. Location and price not stated. Afeez Owo = @officialafeezowo."
-  }
+  },
+  "pin": "https://img.talkglitz.media/pins/20270101-bfa2ee.jpg"
 }

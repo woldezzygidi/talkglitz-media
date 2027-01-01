@@ -27,7 +27,7 @@
     }
   ],
   "photo": {
-    "src": "https://pbs.twimg.com/media/HZKhzzmWIAALVY8?format=jpg&name=large",
+    "src": "https://img.talkglitz.media/news/20270101-901eb6-m0.webp",
     "width": 1206,
     "height": 1592,
     "who": "Seyi Vibez in an earlier photo",
@@ -65,5 +65,6 @@
   },
   "checks": {
     "factCheck": "Quote from Punch via KioskNews and Beloud copies (both identical). Punch site not readable by our tool. Organiser not named. No charge filed; stated clearly."
-  }
+  },
+  "pin": "https://img.talkglitz.media/pins/20270101-901eb6.jpg"
 }

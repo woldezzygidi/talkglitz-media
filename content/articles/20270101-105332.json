@@ -34,7 +34,7 @@
     }
   ],
   "photo": {
-    "src": "https://pbs.twimg.com/media/Ha1FwNwXQAAR3Bt?format=jpg&name=large",
+    "src": "https://img.talkglitz.media/news/20270101-105332-m0.webp",
     "width": 1186,
     "height": 2048,
     "who": "Jayda Wayda in Lagos this week",
@@ -77,5 +77,6 @@
   },
   "checks": {
     "factCheck": "Clip frames watched (mymixtapez/DailyLoud): Jayda in blue fringe dress, man holding phone with Lil Baby on call. Slum2School comment read from screenshot Ha4wFsdXkAAzZSS. Comments copied from Daily Loud replies."
-  }
+  },
+  "pin": "https://img.talkglitz.media/pins/20270101-105332.jpg"
 }

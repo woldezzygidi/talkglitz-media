@@ -27,7 +27,7 @@
     }
   ],
   "photo": {
-    "src": "https://pbs.twimg.com/media/HOuWegtWAAAWEeg?format=jpg&name=large",
+    "src": "https://img.talkglitz.media/news/20270101-66a75b-m0.webp",
     "width": 810,
     "height": 1080,
     "who": "Masterkraft and Princess Dinma at their proposal in August 2026",
@@ -67,5 +67,6 @@
   },
   "checks": {
     "factCheck": "His caption read from Instablog9ja screenshot; QED.NG for name, credits, engagement in August. Comments copied from Instablog9ja replies."
-  }
+  },
+  "pin": "https://img.talkglitz.media/pins/20270101-66a75b.jpg"
 }

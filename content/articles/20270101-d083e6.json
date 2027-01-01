@@ -37,7 +37,7 @@
     }
   ],
   "photo": {
-    "src": "https://pbs.twimg.com/media/Ha58x3rXMAAW6Jc?format=jpg&name=large",
+    "src": "https://img.talkglitz.media/news/20270101-d083e6-m0.webp",
     "width": 1320,
     "height": 1210,
     "who": "Burna Boy on stage at Tafawa Balewa Square in the first hour of 2027",
@@ -76,5 +76,6 @@
   },
   "checks": {
     "factCheck": "Clip frames watched (89s): Burna on stage, lights down, wide crowd shots. Words from benny.'s transcript, matched by Teeniiola, KlassiqPeter, ybomolaja posts; audio not heard by us, so attributed. Expletive left out. Comments copied from replies."
-  }
+  },
+  "pin": "https://img.talkglitz.media/pins/20270101-d083e6.jpg"
 }

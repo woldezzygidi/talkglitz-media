@@ -173,7 +173,7 @@
   },
   "gallery": [
     {
-      "src": "https://img.youtube.com/vi/Nr_Km2sqsCY/maxresdefault.jpg",
+      "src": "https://img.talkglitz.media/news/20270101-589f6c-m1.webp",
       "width": 1280,
       "height": 720,
       "who": "Slick",
@@ -183,7 +183,7 @@
       "shows": "Still from the visualizer of Slick"
     },
     {
-      "src": "https://img.youtube.com/vi/TIRkQPe77J0/maxresdefault.jpg",
+      "src": "https://img.talkglitz.media/news/20270101-589f6c-m2.webp",
       "width": 1280,
       "height": 720,
       "who": "MCBH",
@@ -193,7 +193,7 @@
       "shows": "Still from the MCBH video"
     },
     {
-      "src": "https://img.youtube.com/vi/HRfb4NVD8LE/sddefault.jpg",
+      "src": "https://img.talkglitz.media/news/20270101-589f6c-m3.webp",
       "width": 640,
       "height": 480,
       "who": "Asake and Blaqbonez",
@@ -203,7 +203,7 @@
       "shows": "Asake and Blaqbonez in the Chanel video"
     },
     {
-      "src": "https://img.youtube.com/vi/PAZ0eGMWhuM/maxresdefault.jpg",
+      "src": "https://img.talkglitz.media/news/20270101-589f6c-m4.webp",
       "width": 1280,
       "height": 720,
       "who": "Sarz and BNXN",
@@ -213,7 +213,7 @@
       "shows": "Sarz and BNXN in the Back Outside video"
     },
     {
-      "src": "https://img.youtube.com/vi/RQOg16kmFJM/maxresdefault.jpg",
+      "src": "https://img.talkglitz.media/news/20270101-589f6c-m5.webp",
       "width": 1280,
       "height": 720,
       "who": "Worship",
@@ -223,7 +223,7 @@
       "shows": "Asake in white in the Worship video"
     },
     {
-      "src": "https://img.youtube.com/vi/rRjtTx49hkc/maxresdefault.jpg",
+      "src": "https://img.talkglitz.media/news/20270101-589f6c-m6.webp",
       "width": 1280,
       "height": 720,
       "who": "Mayorkun, Davido and FOLA",
@@ -233,7 +233,7 @@
       "shows": "Mayorkun, Davido and FOLA in the B4 B4 video"
     },
     {
-      "src": "https://img.youtube.com/vi/5TUNZ6jIJck/maxresdefault.jpg",
+      "src": "https://img.talkglitz.media/news/20270101-589f6c-m7.webp",
       "width": 1280,
       "height": 720,
       "who": "Big Bum Bum",
@@ -243,7 +243,7 @@
       "shows": "Still from the Big Bum Bum video"
     },
     {
-      "src": "https://img.youtube.com/vi/NCyOpHmh0mA/maxresdefault.jpg",
+      "src": "https://img.talkglitz.media/news/20270101-589f6c-m8.webp",
       "width": 1280,
       "height": 720,
       "who": "Asake",
@@ -253,7 +253,7 @@
       "shows": "Asake in the Forgiveness video"
     },
     {
-      "src": "https://img.youtube.com/vi/z22zRnTlgMg/maxresdefault.jpg",
+      "src": "https://img.talkglitz.media/news/20270101-589f6c-m9.webp",
       "width": 1280,
       "height": 720,
       "who": "Asake",
@@ -263,7 +263,7 @@
       "shows": "Asake in the Gratitude video"
     },
     {
-      "src": "https://img.youtube.com/vi/4IuUYpS9RjE/maxresdefault.jpg",
+      "src": "https://img.talkglitz.media/news/20270101-589f6c-m10.webp",
       "width": 1280,
       "height": 720,
       "who": "Wizkid and Asake",
@@ -272,5 +272,6 @@
       "origin": "https://www.youtube.com/watch?v=4IuUYpS9RjE",
       "shows": "Artwork for Jogodo, from the REAL EP"
     }
-  ]
+  ],
+  "pin": "https://img.talkglitz.media/pins/20270101-589f6c.jpg"
 }

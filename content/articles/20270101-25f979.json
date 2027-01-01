@@ -27,7 +27,7 @@
     }
   ],
   "photo": {
-    "src": "https://pbs.twimg.com/media/Ha5TrSdWEAE6AMF?format=jpg&name=large",
+    "src": "https://img.talkglitz.media/news/20270101-25f979-m0.webp",
     "width": 720,
     "height": 1079,
     "who": "Rachael Okonkwo and Chukwudi Onuorah in their pre-wedding photos",
@@ -69,5 +69,6 @@
   },
   "checks": {
     "factCheck": "Her replies read directly from YabaLeftOnline screenshot Ha31b12WMAAvEkp. 'Widower' in her own words. Comments copied from YabaLeftOnline replies."
-  }
+  },
+  "pin": "https://img.talkglitz.media/pins/20270101-25f979.jpg"
 }

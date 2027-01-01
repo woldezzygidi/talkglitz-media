@@ -28,7 +28,7 @@
     }
   ],
   "photo": {
-    "src": "https://pbs.twimg.com/amplify_video_thumb/2138776620475252736/img/Gxm7bjYQnixWLNGj.jpg:large",
+    "src": "https://img.talkglitz.media/news/20270101-35d05c-m0.webp",
     "width": 720,
     "height": 960,
     "who": "Davido shooting knockout on New Year's night",
@@ -67,5 +67,6 @@
   },
   "checks": {
     "factCheck": "Clip watched second by second (25-36s): smoke at hand, kicks leg, throws, walks off; no visible injury. IG story photo seen. Comments copied from replies to Cleverlydey4u/Olamide0fficial posts."
-  }
+  },
+  "pin": "https://img.talkglitz.media/pins/20270101-35d05c.jpg"
 }
