@@ -32,7 +32,7 @@
     }
   ],
   "photo": {
-    "src": "https://pbs.twimg.com/media/Ha6Ez8uX0AAlWUp?format=jpg&name=large",
+    "src": "https://img.talkglitz.media/news/20270101-d6c85f-m0.webp",
     "width": 1142,
     "height": 1522,
     "who": "Itele (Ibrahim Yekini) at the Kaaba in Mecca",
@@ -75,5 +75,6 @@
   },
   "checks": {
     "factCheck": "Words copied from his own Instagram (@iteledicon01). Age left out: sources disagree (47 per one X post, 32 in 2023 per Legit). Family matter deliberately not mentioned."
-  }
+  },
+  "pin": "https://img.talkglitz.media/pins/20270101-d6c85f.jpg"
 }

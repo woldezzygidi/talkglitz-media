@@ -37,9 +37,9 @@
     }
   ],
   "photo": {
-    "src": "https://pbs.twimg.com/media/HawgkI6XcAEGn4d?format=jpg&name=large",
-    "width": 1638,
-    "height": 2048,
+    "src": "https://img.talkglitz.media/news/20270101-13f594-m0.webp",
+    "width": 1600,
+    "height": 2000,
     "who": "Davido on stage in Calabar on 29 December",
     "by": "Timeless Xposure Africa / Stevo Dee (via X)",
     "kind": "photo",
@@ -80,5 +80,6 @@
   },
   "checks": {
     "factCheck": "Waterside video watched: queue, boats, few or no life jackets visible. Performance itself not yet confirmed: wording 'set to'."
-  }
+  },
+  "pin": "https://img.talkglitz.media/pins/20270101-13f594.jpg"
 }

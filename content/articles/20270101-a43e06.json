@@ -37,7 +37,7 @@
     }
   ],
   "photo": {
-    "src": "https://pbs.twimg.com/media/HZGSqX7WwAApkfL?format=jpg&name=large",
+    "src": "https://img.talkglitz.media/news/20270101-a43e06-m0.webp",
     "width": 1366,
     "height": 2048,
     "who": "Shamz Garuba",
@@ -83,5 +83,6 @@
   },
   "checks": {
     "factCheck": "New-act story. Kamaru role: Wikipedia cast list. 29 Jan date: eeliveblog/2138925114473226316. Training line from ShockNG post text (not a direct quote). Comments copied from his post."
-  }
+  },
+  "pin": "https://img.talkglitz.media/pins/20270101-a43e06.jpg"
 }

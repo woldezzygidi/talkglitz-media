@@ -25,7 +25,7 @@
     }
   ],
   "photo": {
-    "src": "https://pbs.twimg.com/media/HQXkGr5W4AA2NpG?format=jpg&name=orig",
+    "src": "https://img.talkglitz.media/news/20270101-0af4f4-m0.webp",
     "width": 1024,
     "height": 608,
     "who": "Davido and his father, Dr Deji Adeleke, with family members in an earlier photo",
@@ -61,5 +61,6 @@
   },
   "checks": {
     "factCheck": "Clip watched (22s): man in white with cap dances with girls; identity and grandchildren per captions. Davido not seen in frames viewed. Photo is earlier family photo published by Punch Aug 2026. Children not named."
-  }
+  },
+  "pin": "https://img.talkglitz.media/pins/20270101-0af4f4.jpg"
 }

@@ -32,7 +32,7 @@
     }
   ],
   "photo": {
-    "src": "https://pbs.twimg.com/media/Ha5TP47WMAArIOJ?format=jpg&name=large",
+    "src": "https://img.talkglitz.media/news/20270101-abc651-m0.webp",
     "width": 1080,
     "height": 1439,
     "who": "Davido on stage in 2026 (file photo)",
@@ -77,5 +77,6 @@
   },
   "checks": {
     "factCheck": "Broadcast clip watched frame by frame: caption DAVIDO \"I KNOW WHO I BE\", Paris 12:09 AM, CNN 6:09 PM ET. Clip not embedded (betting pop-up on the recording). Concert-footage line is our observation. First single of 2026: Obahwitdvibe on X."
-  }
+  },
+  "pin": "https://img.talkglitz.media/pins/20270101-abc651.jpg"
 }

@@ -20,9 +20,9 @@
     }
   ],
   "photo": {
-    "src": "https://pbs.twimg.com/media/Ha4yoTvXUAAaNA7?format=jpg&name=large",
-    "width": 1638,
-    "height": 2048,
+    "src": "https://img.talkglitz.media/news/20270101-74a820-m0.webp",
+    "width": 1600,
+    "height": 2000,
     "who": "Toyin Abraham in the photos she posted on New Year's Eve",
     "by": "Toyin Abraham on X",
     "kind": "photo",
@@ -67,5 +67,6 @@
   },
   "checks": {
     "factCheck": "All quotes from her own X post (capitals lowered for reading). No cause named or guessed. Comments copied from replies ('inspite' spelled 'in spite')."
-  }
+  },
+  "pin": "https://img.talkglitz.media/pins/20270101-74a820.jpg"
 }

@@ -29,7 +29,7 @@
     }
   ],
   "photo": {
-    "src": "https://pbs.twimg.com/media/HRYGRX-XgAAeAVv?format=jpg&name=large",
+    "src": "https://img.talkglitz.media/news/20270101-bbd5fa-m0.webp",
     "width": 1440,
     "height": 1800,
     "who": "2Baba with his daughter Isabel, in earlier photos",
@@ -68,5 +68,6 @@
   },
   "checks": {
     "factCheck": "Video frames watched. Siblings present per two posts (attributed). Alcohol in the clip not mentioned. Dating quote from Legit post of 4 Sep 2026."
-  }
+  },
+  "pin": "https://img.talkglitz.media/pins/20270101-bbd5fa.jpg"
 }
