@@ -128,7 +128,13 @@ jobs:
         working-directory: site
         run: |
           set -euo pipefail
-          find ../out -type f | wc -l
+          # Cloudflare's free plan allows 20,000 files per version. Next.js writes about three
+          # "__next.*" prefetch files per page; links here never prefetch (src/components/Link.tsx)
+          # and clicks load the page's own .txt, so they are left out.
+          find ../out -type f -name '__next.*' -delete
+          files=$(find ../out -type f | wc -l)
+          echo "Files to publish: $files of 20000"
+          [ "$files" -lt 18000 ] || echo "::warning title=Nearly full::$files files; Cloudflare's free limit is 20,000."
           npx --yes wrangler@4 deploy
 
       - name: Check the live site
