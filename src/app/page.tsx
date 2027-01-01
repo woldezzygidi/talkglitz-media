@@ -9,7 +9,8 @@ import { Stories } from '@/components/Stories';
 import { TimeAgo } from '@/components/TimeAgo';
 import { feed, site } from '@/lib/config';
 import { getPosts, getProfile, getStories } from '@/lib/instagram';
-import { articleSummary, getArticles } from '@/lib/articles';
+import { articleSummary, getArticles, getExclusives, isExclusive } from '@/lib/articles';
+import { Exclusives } from '@/components/Exclusives';
 import { photoCredit } from '@/lib/articles';
 import { toSummary } from '@/lib/transform';
 import type { PostSummary } from '@/lib/types';
@@ -62,7 +63,7 @@ export default async function HomePage() {
         <section className="lead wrap" aria-labelledby="lead-title">
           <div className="lead__head">
             <p className="lead__meta">
-              <span className="sticker">{leadArticle.category}</span>
+              <span className="sticker">{isExclusive(leadArticle) ? 'Exclusive' : leadArticle.category}</span>
               <TimeAgo iso={leadArticle.publishedAt} />
             </p>
             <h1 id="lead-title" className="lead__title">
@@ -72,7 +73,7 @@ export default async function HomePage() {
           {leadArticle.photo && (
             <figure className="lead__media lead__media--photo">
               <Link href={`/news/${leadArticle.slug}`} tabIndex={-1} aria-hidden="true">
-                <IgImage src={leadArticle.photo.src} fallback="/og.png" alt="" className="lead__img" eager />
+                <IgImage src={leadArticle.photo.thumb ?? leadArticle.photo.src} fallback="/og.png" alt="" className="lead__img" eager />
               </Link>
               <figcaption className="credit">
                 {photoCredit(leadArticle.photo)}
@@ -119,6 +120,8 @@ export default async function HomePage() {
           </a>
         </section>
       )}
+
+      <Exclusives items={getExclusives().filter((a) => a.id !== leadArticle?.id).slice(0, 4)} />
 
       <div className="wrap">
         <GoogleFavourite variant="strip" slot="home_strip" />

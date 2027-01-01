@@ -12,6 +12,8 @@ import type { PostSummary, Tag } from './types';
 export interface ArticlePhoto {
   who: string;
   src: string;
+  /** A 4:5 version for cards, for wide designed covers whose sides would be cut off (exclusives). */
+  thumb?: string;
   width?: number;
   height?: number;
   /** instagram: the person's official account; commons: free licence; press: owner named by the outlet. */
@@ -82,6 +84,12 @@ export function tagOf(name: string): Tag {
   return { slug: label.toLowerCase(), label };
 }
 
+/** talkGlitz Exclusives: our own ranked lists, named "Exclusive: …" in the headline. */
+export const isExclusive = (a: Pick<Article, 'title'>) => /^exclusive:/i.test(a.title);
+/** The headline without "Exclusive:", for places that already say so. */
+export const plainTitle = (a: Pick<Article, 'title'>) => a.title.replace(/^exclusive:\s*/i, '');
+export const getExclusives = () => getArticles().filter(isExclusive);
+
 type Raw = Omit<Article, 'tags'> & { tags?: string[] };
 
 /** Every published article, newest first. */
@@ -118,12 +126,12 @@ export function articleSummary(a: Article): PostSummary {
     id: a.id,
     slug: a.slug,
     href: `/news/${a.slug}`,
-    label: a.category,
+    label: isExclusive(a) ? 'Exclusive' : a.category,
     kind: 'photo',
     title: a.title,
     excerpt: a.dek,
     timestamp: a.publishedAt,
-    cover: a.photo?.src ?? null,
+    cover: a.photo?.thumb ?? a.photo?.src ?? null,
     coverFallback: '/og.png',
     slideCount: 1,
   };

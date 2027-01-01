@@ -13,7 +13,7 @@ import { GoogleFavourite } from '@/components/GoogleFavourite';
 import { AppleTop10 } from '@/components/AppleTop10';
 import { getAppleTop10 } from '@/lib/apple';
 import { TimeAgo } from '@/components/TimeAgo';
-import { articleSummary, articleText, getArticle, getArticles, relatedArticles, topicSlugs } from '@/lib/articles';
+import { articleSummary, articleText, getArticle, getArticles, isExclusive, relatedArticles, topicSlugs } from '@/lib/articles';
 import RankCard from '@/components/RankCard';
 import { isRank, photoCredit } from '@/lib/articles';
 import { otherAd, pickAd } from '@/lib/ads';
@@ -142,7 +142,13 @@ export default async function ArticlePage({ params }: Params) {
       <article className="article wrap">
         <header className="article__head">
           <p className="post__meta">
-            <span className="sticker">{a.category}</span>
+            {isExclusive(a) ? (
+              <Link href="/exclusives" className="sticker">
+                Exclusive
+              </Link>
+            ) : (
+              <span className="sticker">{a.category}</span>
+            )}
             <TimeAgo iso={a.publishedAt} />
           </p>
           <h1 className="article__title">{a.title}</h1>
