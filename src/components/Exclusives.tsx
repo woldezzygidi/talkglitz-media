@@ -30,7 +30,7 @@ export function Exclusives({ items }: { items: Article[] }) {
         <h2 id="excl-heading" className="section-title">
           talkGlitz Exclusives
         </h2>
-        <Link href="/exclusives" className="excl__all">
+        <Link href="/topic/exclusives" className="excl__all">
           See all
         </Link>
       </div>

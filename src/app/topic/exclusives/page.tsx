@@ -5,11 +5,11 @@ import { pageMeta } from '@/lib/meta';
 
 const description = 'talkGlitz Exclusives: our own ranked lists of the best Nigerian movies, songs, actors and new artists, and how we scored them.';
 
-export const metadata = pageMeta({ title: 'talkGlitz Exclusives', description, path: '/exclusives' });
+export const metadata = pageMeta({ title: 'talkGlitz Exclusives', description, path: '/topic/exclusives' });
 
 export default function ExclusivesPage() {
   const items = getExclusives();
-  const url = `${site.url}/exclusives`;
+  const url = `${site.url}/topic/exclusives`;
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'CollectionPage',

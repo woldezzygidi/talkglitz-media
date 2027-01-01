@@ -143,7 +143,7 @@ export default async function ArticlePage({ params }: Params) {
         <header className="article__head">
           <p className="post__meta">
             {isExclusive(a) ? (
-              <Link href="/exclusives" className="sticker">
+              <Link href="/topic/exclusives" className="sticker">
                 Exclusive
               </Link>
             ) : (

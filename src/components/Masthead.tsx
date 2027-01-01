@@ -42,7 +42,7 @@ export function Masthead({ topics, hasStories }: { topics: Tag[]; hasStories: bo
             </Link>
           </li>
           <li>
-            <Link href="/exclusives" className="mast__link">
+            <Link href="/topic/exclusives" className="mast__link">
               Exclusives
             </Link>
           </li>
