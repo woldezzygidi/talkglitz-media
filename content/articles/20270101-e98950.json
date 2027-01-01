@@ -27,9 +27,9 @@
     }
   ],
   "photo": {
-    "src": "https://pbs.twimg.com/media/Ha-My0QX0AE5bRq?format=jpg&name=large",
-    "width": 2068,
-    "height": 2757,
+    "src": "https://img.talkglitz.media/news/20270101-e98950-m0.webp",
+    "width": 1536,
+    "height": 2048,
     "who": "Burna Boy outside a club on New Year's Day",
     "by": "1BENNY7G (via X)",
     "kind": "photo",
@@ -69,5 +69,6 @@
   },
   "checks": {
     "factCheck": "Photos viewed at full size; model per fan page jiggy7g, attributed. Carbon 1/15 claim attributed and marked unconfirmed. Comments copied from replies."
-  }
+  },
+  "pin": "https://img.talkglitz.media/pins/20270101-e98950.jpg"
 }

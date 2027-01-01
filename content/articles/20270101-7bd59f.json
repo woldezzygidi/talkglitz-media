@@ -32,9 +32,9 @@
     }
   ],
   "photo": {
-    "src": "https://pbs.twimg.com/media/GgEef1lXsAAFw1F?format=jpg&name=large",
-    "width": 2048,
-    "height": 1366,
+    "src": "https://img.talkglitz.media/news/20270101-7bd59f-m0.webp",
+    "width": 1600,
+    "height": 1067,
     "who": "Anthony Joshua in Abeokuta in December 2024",
     "by": "Dapo Abiodun (via X)",
     "kind": "photo",
@@ -74,5 +74,6 @@
   },
   "checks": {
     "factCheck": "Compared six frames of today's repost with Instablog9ja's upload of 30 Dec 2024 (28 seconds each): identical. X search of his account since 25 Dec shows one post."
-  }
+  },
+  "pin": "https://img.talkglitz.media/pins/20270101-7bd59f.jpg"
 }

@@ -37,7 +37,7 @@
     }
   ],
   "photo": {
-    "src": "https://pbs.twimg.com/media/Ha-TjrKW4AAqPw9?format=jpg&name=large",
+    "src": "https://img.talkglitz.media/news/20270101-894019-m0.webp",
     "width": 1536,
     "height": 2048,
     "who": "Davido and Chioma on stage in Okerenkoko on New Year's Day",
@@ -88,5 +88,6 @@
   },
   "checks": {
     "factCheck": "Performance seen in frames of two clips of the GbaramatuVoice live broadcast (not embedded: those reposts carry a betting pop-up). Arrival clip watched. Photo is from December and labelled."
-  }
+  },
+  "pin": "https://img.talkglitz.media/pins/20270101-894019.jpg"
 }

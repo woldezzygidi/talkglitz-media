@@ -32,7 +32,7 @@
     }
   ],
   "photo": {
-    "src": "https://pbs.twimg.com/media/Ha-TjrOWkAE-fhR?format=jpg&name=large",
+    "src": "https://img.talkglitz.media/news/20270101-2941ef-m0.webp",
     "width": 1536,
     "height": 2048,
     "who": "Chioma Adeleke arriving by boat in Okerenkoko on New Year's Day",
@@ -72,5 +72,6 @@
   },
   "checks": {
     "factCheck": "Six frames of the video viewed: tray with banded notes, Chioma on sofa in pink, Davido in black tee. Amount unconfirmed and not stated. Giver not named. Comments copied from posts. Photo from December, labelled."
-  }
+  },
+  "pin": "https://img.talkglitz.media/pins/20270101-2941ef.jpg"
 }

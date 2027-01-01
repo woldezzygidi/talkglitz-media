@@ -31,7 +31,7 @@
     }
   ],
   "photo": {
-    "src": "https://pbs.twimg.com/media/Hazm9l0WkAA15_t?format=jpg&name=large",
+    "src": "https://img.talkglitz.media/news/20270101-b6a580-m0.webp",
     "width": 1536,
     "height": 2048,
     "who": "Asake on stage, in photos shared this week",
@@ -80,5 +80,6 @@
   },
   "checks": {
     "factCheck": "Post read on his own verified X account (original Yoruba). Numbers read 14:49 UTC. Alerts attributed, not confirmed; no account numbers or names printed. Scam warning added."
-  }
+  },
+  "pin": "https://img.talkglitz.media/pins/20270101-b6a580.jpg"
 }

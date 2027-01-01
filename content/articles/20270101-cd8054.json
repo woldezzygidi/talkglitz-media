@@ -21,9 +21,9 @@
     }
   ],
   "photo": {
-    "src": "https://pbs.twimg.com/media/Ha7t_cnW4AAOR9e?format=jpg&name=large",
-    "width": 1668,
-    "height": 2048,
+    "src": "https://img.talkglitz.media/news/20270101-cd8054-m0.webp",
+    "width": 1600,
+    "height": 1965,
     "who": "Tony Elumelu, his wife Awele and their seven children",
     "by": "Tony Elumelu (via X)",
     "kind": "photo",
@@ -63,5 +63,6 @@
   },
   "checks": {
     "factCheck": "All four photos viewed at full size. 19K likes read 13:50 UTC. Comments copied from his post; the critical ones about other matters left out."
-  }
+  },
+  "pin": "https://img.talkglitz.media/pins/20270101-cd8054.jpg"
 }

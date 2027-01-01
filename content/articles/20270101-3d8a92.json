@@ -31,7 +31,7 @@
     }
   ],
   "photo": {
-    "src": "https://pbs.twimg.com/media/Ha9e6qUXsAEcH8d?format=jpg&name=large",
+    "src": "https://img.talkglitz.media/news/20270101-3d8a92-m0.webp",
     "width": 720,
     "height": 1280,
     "who": "Seyi Vibez on his way to Okerenkoko on Friday",
@@ -72,5 +72,6 @@
   },
   "checks": {
     "factCheck": "Arrival video watched in frames. Comments copied from replies to Cleverlydey4u/status/2139025123520979250. No charge found in searches at 16:50 UTC."
-  }
+  },
+  "pin": "https://img.talkglitz.media/pins/20270101-3d8a92.jpg"
 }

@@ -32,7 +32,7 @@
     }
   ],
   "photo": {
-    "src": "https://pbs.twimg.com/media/Ha98tpuWoAAV53w?format=jpg&name=orig",
+    "src": "https://img.talkglitz.media/news/20270101-31838a-m0.webp",
     "width": 1280,
     "height": 720,
     "who": "Seyi Vibez on stage in Okerenkoko on Friday",
@@ -74,5 +74,6 @@
   },
   "checks": {
     "factCheck": "Words as transcribed by HypeTribe, NotJustOk, Dami Adenuga and GbaramatuVoice (all agree on the core lines). Six frames of the GbaramatuVoice video viewed. Comments copied from the posts."
-  }
+  },
+  "pin": "https://img.talkglitz.media/pins/20270101-31838a.jpg"
 }

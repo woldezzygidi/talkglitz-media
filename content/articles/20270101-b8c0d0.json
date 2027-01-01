@@ -28,7 +28,7 @@
     }
   ],
   "photo": {
-    "src": "https://pbs.twimg.com/media/Ha-EkoZWMAA9xmA?format=jpg&name=large",
+    "src": "https://img.talkglitz.media/news/20270101-b8c0d0-m0.webp",
     "width": 1410,
     "height": 2048,
     "who": "EF Moon",
@@ -68,5 +68,6 @@
   },
   "checks": {
     "factCheck": "Clip viewed in frames: dark, face unclear, so 'said to be'. 23 days: The Debut Hub. Comments copied from replies to the clip."
-  }
+  },
+  "pin": "https://img.talkglitz.media/pins/20270101-b8c0d0.jpg"
 }
