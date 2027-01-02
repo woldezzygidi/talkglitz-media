@@ -31,17 +31,21 @@
     {
       "name": "OkayAfrica, on Lova Lova",
       "url": "https://www.okayafrica.com/tiwa-savage-duncan-mighty-link-up-for-her-new-smooth-tune-lova-lova/153462"
+    },
+    {
+      "name": "Bayelsan Pride on X, photo",
+      "url": "https://x.com/BayelsanPride/status/2139309288589803814"
     }
   ],
   "photo": {
-    "src": "https://pbs.twimg.com/amplify_video_thumb/2139243385428869121/img/RV6axhdMch3bIk3V.jpg:large",
-    "width": 675,
-    "height": 1200,
-    "who": "Tiwa Savage on stage at Timaya Day in Yenagoa",
-    "by": "Oyindamola (via X)",
-    "kind": "frame",
-    "origin": "https://x.com/dammiedammie35/status/2139243431209959695",
-    "shows": "Tiwa Savage, in a white top, short white skirt and white boots, bends forward on a wide stage under red light, with the band behind her."
+    "src": "https://pbs.twimg.com/media/HbBaZXhWQAAghTy?format=jpg&name=orig",
+    "width": 2048,
+    "height": 1118,
+    "who": "The crowd round the stage at Timaya Day 5.0 in Yenagoa",
+    "by": "Bayelsan Pride (via X)",
+    "kind": "photo",
+    "origin": "https://x.com/BayelsanPride/status/2139309288589803814",
+    "shows": "Seen from above at night, thousands of people fill the grass around a lit stage at the stadium in Yenagoa."
   },
   "embeds": [
     "https://x.com/Bartonarab/status/2139290936446181878",
