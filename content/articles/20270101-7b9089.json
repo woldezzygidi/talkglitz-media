@@ -28,7 +28,7 @@
     }
   ],
   "photo": {
-    "src": "https://pbs.twimg.com/media/Ha-Qbp-XgAEBdxQ?format=jpg&name=large",
+    "src": "https://img.talkglitz.media/news/20270101-7b9089-m0.webp",
     "width": 1600,
     "height": 900,
     "who": "Asha Sharma, the CEO of Xbox",
@@ -72,5 +72,6 @@
   },
   "checks": {
     "factCheck": "User link (Polymarket). Full original post read on her own account. She gave no numbers: stated. Comments copied from replies. CEO since 20 Feb 2026: Inven Global."
-  }
+  },
+  "pin": "https://img.talkglitz.media/pins/20270101-7b9089.jpg"
 }

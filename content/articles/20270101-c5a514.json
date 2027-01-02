@@ -37,7 +37,7 @@
     }
   ],
   "photo": {
-    "src": "https://pbs.twimg.com/amplify_video_thumb/2138950286169227264/img/4hEAxqC3TkTmNeUH.jpg",
+    "src": "https://img.talkglitz.media/news/20270101-c5a514-m0.webp",
     "width": 675,
     "height": 1200,
     "who": "Timaya at the stadium in Yenagoa on Friday",
@@ -81,5 +81,6 @@
   },
   "checks": {
     "factCheck": "Crowd clip and inspection clip viewed in frames. Line-up from the event page; nobody named as having performed yet. Comments copied from X."
-  }
+  },
+  "pin": "https://img.talkglitz.media/pins/20270101-c5a514.jpg"
 }

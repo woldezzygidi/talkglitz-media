@@ -31,7 +31,7 @@
     }
   ],
   "photo": {
-    "src": "https://pbs.twimg.com/media/Ha-jRXhWMAE6pGv?format=jpg&name=orig",
+    "src": "https://img.talkglitz.media/news/20270101-6c1a84-m0.webp",
     "width": 1101,
     "height": 1527,
     "who": "Wizkid on stage in an earlier show",
@@ -69,5 +69,6 @@
   },
   "checks": {
     "factCheck": "Six frames viewed: night and daylight clips, red car, crowd. Exact time not stated by the source, so not claimed. Photo labelled earlier show."
-  }
+  },
+  "pin": "https://img.talkglitz.media/pins/20270101-6c1a84.jpg"
 }

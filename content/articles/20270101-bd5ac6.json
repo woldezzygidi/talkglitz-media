@@ -32,7 +32,7 @@
     }
   ],
   "photo": {
-    "src": "https://pbs.twimg.com/media/Ha9UKTsWUAAYlZF?format=jpg&name=orig",
+    "src": "https://img.talkglitz.media/news/20270101-bd5ac6-m0.webp",
     "width": 982,
     "height": 1002,
     "who": "Rema (left) in a turban and garland on an earlier visit to India",
@@ -75,5 +75,6 @@
   },
   "checks": {
     "factCheck": "Letter image and Rema's post read in full. Tour facts: Guardian. Comments copied from HypeTribe's replies."
-  }
+  },
+  "pin": "https://img.talkglitz.media/pins/20270101-bd5ac6.jpg"
 }
