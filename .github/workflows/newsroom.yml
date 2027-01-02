@@ -4,10 +4,11 @@
 name: Newsroom
 
 on:
-  # Every hour at :17, one story a run, up to 10 a day. (The repo is public, so
+  # Twice an hour (GitHub skips most timed runs when busy), one story a run, up to 10 a day,
+  # and always one when nothing new has gone up for 3 hours. (The repo is public, so
   # Actions minutes are free; hourly also makes up for runs GitHub skips when busy.)
   schedule:
-    - cron: '17 * * * *'
+    - cron: '17,43 * * * *'
   workflow_dispatch:
     inputs:
       dry_run:

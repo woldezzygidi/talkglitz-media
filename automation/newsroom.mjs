@@ -59,7 +59,13 @@ const seen = existsSync(SEEN) ? JSON.parse(readFileSync(SEEN, 'utf8')) : {};
 const now = Date.now();
 for (const [k, t] of Object.entries(seen)) if (now - t > 7 * 86400_000) delete seen[k];
 const lastDay = published.filter((a) => now - Date.parse(a.publishedAt) < 86400_000);
-const allowed = Math.min(MAX_PER_RUN, MAX_PER_DAY - lastDay.length);
+// Stories added by hand count towards the daily limit, so a busy day used to lock the bot out just when
+// the desk went quiet (2 Jan 2027: 16 hours with nothing new). After QUIET_HOURS with no new story, one
+// more is always allowed.
+const QUIET_HOURS = Number(process.env.QUIET_HOURS || 3);
+const newest = Math.max(0, ...published.map((a) => Date.parse(a.publishedAt) || 0).filter((t) => t <= now));
+const quiet = now - newest > QUIET_HOURS * 3600_000;
+const allowed = Math.max(quiet ? 1 : 0, Math.min(MAX_PER_RUN, MAX_PER_DAY - lastDay.length));
 const recent = published
   .filter((a) => now - Date.parse(a.publishedAt) < 3 * 86400_000)
   .map((a) => a.title);
@@ -260,7 +266,7 @@ if (TIP) {
   picks = [{ index: 0, score: 10 }];
   log(`Tip: ${fresh[0].title}`);
 } else {
-log(`Published in the last 24h: ${lastDay.length}/${MAX_PER_DAY}. This run may publish ${Math.max(0, allowed)}.`);
+log(`Published in the last 24h: ${lastDay.length}/${MAX_PER_DAY}. This run may publish ${Math.max(0, allowed)}${quiet ? ` (nothing new for over ${QUIET_HOURS} hours)` : ''}.`);
 if (allowed <= 0) process.exit(0);
 
 ({ items, trends } = await gather(cfg, 18));
